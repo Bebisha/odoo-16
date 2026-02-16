@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_form_inherit_pr" model="ir.ui.view">
+        <field name="name">stock.picking.inherited.form.pr</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']"
+                   position="attributes">
+                <attribute name="attrs">{'column_invisible': ['|', ('parent.picking_type_code', '=', 'incoming'),('parent.immediate_transfer', '=', True)], 'readonly': ['|', ('is_initial_demand_editable', '=', False), '&amp;', '&amp;', ('show_operations', '=', True), ('is_locked', '=', True), ('is_initial_demand_editable', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']"
+                   position="after">
+                <field name="product_uom_qty" string="Order Qty"
+                       attrs="{'column_invisible': ['|', ('parent.picking_type_code', '!=', 'incoming'),('parent.immediate_transfer', '=', True)], 'readonly': ['|', ('is_initial_demand_editable', '=', False), '&amp;', '&amp;', ('show_operations', '=', True), ('is_locked', '=', True), ('is_initial_demand_editable', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='quantity_done']"
+                   position="attributes">
+                <attribute name="attrs">{'readonly': [('product_id', '=', False)], 'column_invisible':['|', ('parent.picking_type_code', '=', 'incoming'),('parent.state', '=', 'draft'), ('parent.immediate_transfer', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='quantity_done']"
+                   position="after">
+                  <field name="quantity_done" string="Received Qty" attrs="{'readonly': [('product_id', '=', False)], 'column_invisible':['|', ('parent.picking_type_code', '!=', 'incoming'),('parent.state', '=', 'draft'), ('parent.immediate_transfer', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+
+    <!--    action and view for Confirmation Wizard-->
+
+    <record id="view_confirm_action_wizard_form_pr" model="ir.ui.view">
+        <field name="name">confirm.action.wizard.form</field>
+        <field name="model">confirm.action.wizard.pr</field>
+        <field name="arch" type="xml">
+            <form string="Confirm Action">
+                <group>
+                    <field name="message" readonly="1" />
+                </group>
+                <footer>
+                    <button string="Ok" type="object" name="action_confirm" class="btn-primary"/>
+<!--                    <button string="Cancel" type="object" name="action_cancel" class="btn-secondary"/>-->
+                    <button string="Cancel" name="cancel" special="cancel" class="oe_highlight"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_confirm_action_wizard_pr" model="ir.actions.act_window">
+        <field name="name">Confirm Action</field>
+        <field name="res_model">confirm.action.wizard.pr</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_confirm_action_wizard_form_pr"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

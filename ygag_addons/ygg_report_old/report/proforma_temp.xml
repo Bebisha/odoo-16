@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_ygg_proforma">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.internal_layout">
+                    <div class="page" style="font-size:12px;">
+                        <div class="row col-12">
+                            <div class="col-6">
+                                <span t-esc="doc.company_id.name"/>
+                                <p class="mb-0">
+                                    <t t-if="doc.company_id.street">
+                                        <span t-esc="doc.company_id.street"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.street2">
+                                        <span t-esc="doc.company_id.street2"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.city">
+                                        <span t-esc="doc.company_id.city"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.state_id.display_name">
+                                        <span t-esc="doc.company_id.state_id.display_name"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.country_id.display_name">
+                                        <span t-esc="doc.company_id.country_id.display_name"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.vat">
+                                        TRN:
+                                        <span t-esc="doc.company_id.vat"/>
+                                    </t>
+                                </p>
+                            </div>
+                            <div class="col-6" style="text-align:right;">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)"
+                                     style="width:100px;text-align:right" alt="Logo"
+                                     class="float-right"/>
+                            </div>
+                        </div>
+
+                        <div style="font-family: sans-serif;margin:0px;">
+                            <div class="row">
+                                <div style="text-align:right" class="col-12">
+                                    <h5 style="text-align:right">Proforma Invoice</h5>
+                                    <p>Date:
+                                        <span t-field="doc.date_order" t-options='{"widget": "date"}'/>
+                                        <br/>
+                                        Ref#:
+                                        <span t-field="doc.name"/>
+                                        <t t-if="doc.po_number">
+                                            <br/>
+                                            PO Number:
+                                            <span t-field="doc.po_number"/>
+                                        </t>
+                                    </p>
+                                </div>
+                            </div>
+                            <table class='table table-borderless table-condensed table-hover'>
+                                <tr width="100%" style="font-size:12px;">
+                                    <td width="75%" align="left">
+                                        <t t-if="doc.partner_id.alternate_name">
+                                            <span t-esc="doc.partner_id.alternate_name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="doc.partner_id.name"/>
+                                        </t>
+
+                                        <p class="mb-0">
+                                            <t t-if="doc.partner_id.street">
+                                                <span t-esc="doc.partner_id.street"/>
+                                                <br/>
+                                            </t>
+                                            <t t-if="doc.partner_id.street2">
+                                                <span t-esc="doc.partner_id.street2"/>
+                                                <br/>
+                                            </t>
+                                            <t t-if="doc.partner_id.city"><span t-esc="doc.partner_id.city"/>,
+                                            </t>
+                                            <t t-if="doc.partner_id.state_id.display_name"><span
+                                                    t-esc="doc.partner_id.state_id.display_name"/>,
+                                            </t>
+                                            <t t-if="doc.partner_id.country_id.display_name">
+                                                <span t-esc="doc.partner_id.country_id.display_name"/>
+                                                <br/>
+                                            </t>
+                                            <t t-if="doc.partner_id.vat">
+                                                TRN:
+                                                <span t-esc="doc.partner_id.vat"/>
+                                            </t>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class='table table_cus' style="font-size:12px;">
+                                <!-- Header -->
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Sr.No
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">
+                                            Description
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Qty
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">
+                                            Unit Price Local Currency
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">FX
+                                            Rate
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Total Price
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Subtotal
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <!-- Body -->
+                                <tbody style="border:1pt solid black;">
+                                    <t t-set="sl" t-value="0"/>
+                                    <t t-foreach="doc.order_line" t-as="line">
+                                        <t t-if="line.product_id.is_topup">
+                                            <tr>
+                                                <t t-set="sl" t-value="sl+1"/>
+                                                <td style="border: 1pt solid black;">
+                                                    <span t-esc="sl"/>
+                                                </td>
+                                                <td style="border: 1pt solid black;" width="40%">
+                                                    <span t-field="line.name"/>
+                                                </td>
+                                                <td style="text-align:center;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    <span t-field="line.price_subtotal"
+                                                          t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-else="">
+                                            <tr>
+                                                <t t-set="sl" t-value="sl+1"/>
+                                                <td style="border: 1pt solid black;">
+                                                    <span t-esc="sl"/>
+                                                </td>
+                                                <td style="border: 1pt solid black;" width="40%">
+                                                    <span t-field="line.name"/>
+                                                </td>
+                                                <td style="text-align:center;border: 1pt solid black;">
+                                                    <span t-field="line.product_uom_qty"/>
+                                                </td>
+                                                <t t-if="line.converted_currency_id != line.currency_id">
+                                                    <td style="text-align:right;border: 1pt solid black;">
+                                                        <span t-esc="line.converted_amount"
+                                                              t-options="{'widget': 'monetary', 'display_currency': line.converted_currency_id}"/>
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <td style="text-align:right;border: 1pt solid black;">
+                                                        <span t-esc="line.price_unit"
+                                                              t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
+                                                    </td>
+                                                </t>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                    <span t-field="line.exchange_rate"
+                                                          t-options="{'widget': 'float', 'precision': 2}"/>
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                    <span t-field="line.unit_price_in_partner_base_currency"
+                                                          t-options="{'widget': 'monetary', 'display_currency': line.partner_base_currency_id}"/>
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    <span t-field="line.subtotal_in_partner_base_currency"
+                                                          t-options="{'widget': 'monetary', 'display_currency': line.partner_base_currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr style="background-color: #f2f2f2;">
+                                        <td colspan="3"
+                                            style="background-color:white;border:none;border-left: 1pt solid white;border-bottom: 1pt solid white;border-right: 1pt solid black;"/>
+                                        <td colspan="3" style="text-align:right;border: 1pt solid black;">
+                                            <b>VAT (Out of Scope)</b>
+                                        </td>
+                                        <td style="text-align:right;" class="total-amount">
+                                            <span t-field="doc.amount_tax_in_base_currency"/>
+                                        </td>
+                                    </tr>
+                                    <!-- Total row -->
+                                    <tr style="background-color: #f2f2f2;">
+                                        <td colspan="3"
+                                            style="background-color:white;border:none;border-left: 1pt solid white;border-bottom: 1pt solid white;border-right: 1pt solid black;"/>
+                                        <td colspan="3" style="text-align:right;border: 1pt solid black;">
+                                            <b>TOTAL</b>
+                                        </td>
+                                        <td style="text-align:right;" class="total-amount">
+                                            <span t-field="doc.amount_total_in_base_currency"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="row mb-1">
+                                <span>
+                                    <b>TERMS OF PAYMENT :</b>
+                                    <span t-field="doc.payment_term_id"/>
+                                </span>
+                                <br/>
+                            </div>
+
+                            <t t-set="bank_account"
+                               t-value="request.env['res.partner.bank'].search([('partner_id', '=', doc.company_id.partner_id.id)], limit=1)"/>
+                            <t t-set="company_bank_accounts"
+                               t-value="request.env['res.partner.bank'].sudo().search([('partner_id', '=', doc.company_id.partner_id.id), ('currency_id', '=', doc.partner_id.base_currency_id.id)])"/>
+                            <div style="page-break-inside: avoid;">
+                                <div class="row col-12">
+                                    <div class="col-8">
+                                        <table t-if="bank_account" class='table table_cus'
+                                               style="width:100%;border:1pt solid black;">
+                                            <tbody style="border:1pt solid black;">
+                                                <tr style="border:1pt solid black;">
+                                                    <td style="border:1pt solid black;">
+                                                        <b>Account Name:</b>
+                                                        <span t-esc="bank_account.account_name"/>
+                                                        <br/>
+                                                        <b>Account No:</b>
+                                                        <span t-esc="bank_account.acc_number"/>
+                                                        <br/>
+                                                        <b>IBAN:</b>
+                                                        <span t-esc="bank_account.iban_no"/>
+                                                        <br/>
+                                                        <b>SWIFT Code:</b>
+                                                        <span t-esc="bank_account.swift_code"/>
+                                                        <br/>
+                                                        <b>Bank:</b>
+                                                        <span t-esc="bank_account.bank_id.name"/>
+                                                        <br/>
+                                                        <b>Branch Code:</b>
+                                                        <span t-esc="bank_account.branch_code"/>
+                                                        <br/>
+                                                        <b>Currency:</b>
+                                                        <span t-field="bank_account.currency_id"/>
+                                                        <br/>
+                                                    </td>
+                                                </tr>
+                                                <tr style="border:1pt solid black;">
+                                                    <td style="border:1pt solid black;">
+                                                        <span>This is an electronically generated invoice and does not
+                                                            require
+                                                            signature and stamp.
+                                                        </span>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                        <table t-elif="" class='table table_cus'
+                                               style="width:100%;border:1pt solid black;">
+                                            <tbody style="border:1pt solid black;">
+                                                <tr style="border:1pt solid black;">
+                                                    <td style="border:1pt solid black;">
+                                                        <b>Account Name:</b>
+                                                        <span>YouGotaGift.com Ltd.</span>
+                                                        <br/>
+                                                        <b>Account No:</b>
+                                                        <span>1025231189503</span>
+                                                        <br/>
+                                                        <b>IBAN:</b>
+                                                        <span>AE100260001025231189503</span>
+                                                        <br/>
+                                                        <b>SWIFT Code:</b>
+                                                        <span>EBILAEAD</span>
+                                                        <br/>
+                                                        <b>Bank:</b>
+                                                        <span>Emirates NBD-DMC Branch</span>
+                                                        <br/>
+                                                        <b>Branch Code:</b>
+                                                        <span>4128</span>
+                                                        <br/>
+                                                        <b>Currency:</b>
+                                                        <span>AED</span>
+                                                        <br/>
+                                                    </td>
+                                                </tr>
+                                                <tr style="border:1pt solid black;">
+                                                    <td style="border:1pt solid black;">
+                                                        <span>This is an electronically generated invoice and does not
+                                                            require
+                                                            signature and stamp.
+                                                        </span>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-2">
+                                    </div>
+                                    <div class="col-2">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                    </div>
+                                </div>
+
+                            <br/>
+
+
+<!--                            <table t-if="company_bank_accounts" class='table table_cus'-->
+<!--                                   style="width:80%;border:1pt solid black;">-->
+<!--                                <tbody>-->
+<!--                                    <t t-set="sl" t-value="0"/>-->
+
+<!--                                    <tr>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Sr.No</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Type</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Currency</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Account Number</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>IBAN No.</b>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                    <t t-foreach="company_bank_accounts" t-as="line">-->
+<!--                                        <tr>-->
+<!--                                            <t t-set="sl" t-value="sl+1"/>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-esc="sl"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.type"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.currency_id"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.acc_number"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.iban_no"/>-->
+<!--                                            </td>-->
+<!--                                        </tr>-->
+<!--                                    </t>-->
+<!--                                </tbody>-->
+<!--                            </table>-->
+                                </div>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        <div class="text-center" style="font-size:10px;">
+
+                            <hr style="border:2px solid black;"/>
+                            <!--                            <span class="text-center" t-field="o.company_id.footer_layout" style="font-size:10px;"/>-->
+
+                            <div t-if="report_type == 'pdf'" class="text-muted" style="font-size:10px;">
+                                Page:
+                                <span class="page"/>
+                                /
+                                <span class="topage"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+
+    </template>
+
+    <template id="report_arabic_ygg_proforma">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.internal_layout">
+                    <div class="page" style="font-size:12px;">
+                        <div class="row col-12">
+                            <div class="col-6">
+                                <span t-esc="doc.company_id.name"/>
+                                <p class="mb-0">
+                                    <t t-if="doc.company_id.street">
+                                        <span t-esc="doc.company_id.street"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.street2">
+                                        <span t-esc="doc.company_id.street2"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.city">
+                                        <span t-esc="doc.company_id.city"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.state_id.display_name">
+                                        <span t-esc="doc.company_id.state_id.display_name"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.country_id.display_name">
+                                        <span t-esc="doc.company_id.country_id.display_name"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="doc.company_id.vat">
+                                        TRN:
+                                        <span t-esc="doc.company_id.vat"/>
+                                    </t>
+                                </p>
+                            </div>
+                            <div class="col-6" style="text-align:right;">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)"
+                                     style="width:100px;text-align:right" alt="Logo"
+                                     class="float-right"/>
+                            </div>
+                        </div>
+
+                        <div style="font-family: sans-serif;margin:0px;">
+                            <div class="row">
+                                <div style="text-align:right" class="col-12">
+                                    <h5 style="text-align:right">Proforma Invoice / الفاتورة الأولية</h5>
+
+                                    <p><span>Date/تاريخ :</span>
+                                        <span t-field="doc.date_order" t-options='{"widget": "date"}'/>
+                                        <br/>
+                                        Ref#/مرجع:
+                                        <span t-field="doc.name"/>
+                                        <t t-if="doc.po_number">
+                                            <br/>
+                                            PO Number/رقم أمر الشراء:
+                                            <span t-field="doc.po_number"/>
+                                        </t>
+                                    </p>
+                                </div>
+                            </div>
+                            <table class='table table-borderless table-condensed table-hover'>
+                                <tr width="100%" style="font-size:12px;">
+                                    <td width="75%" align="left">
+                                        <t t-if="doc.partner_id.alternate_name">
+                                            <span t-esc="doc.partner_id.alternate_name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="doc.partner_id.name"/>
+                                        </t>
+
+                                        <p class="mb-0">
+                                            <t t-if="doc.partner_id.street">
+                                                <span t-esc="doc.partner_id.street"/>
+                                                <br/>
+                                            </t>
+                                            <t t-if="doc.partner_id.street2">
+                                                <span t-esc="doc.partner_id.street2"/>
+                                                <br/>
+                                            </t>
+                                            <t t-if="doc.partner_id.city"><span t-esc="doc.partner_id.city"/>,
+                                            </t>
+                                            <t t-if="doc.partner_id.state_id.display_name"><span
+                                                    t-esc="doc.partner_id.state_id.display_name"/>,
+                                            </t>
+                                            <t t-if="doc.partner_id.country_id.display_name">
+                                                <span t-esc="doc.partner_id.country_id.display_name"/>
+                                                <br/>
+                                            </t>
+                                            <t t-if="doc.partner_id.vat">
+                                                TRN:
+                                                <span t-esc="doc.partner_id.vat"/>
+                                            </t>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class='table table_cus' style="font-size:12px;">
+                                <!-- Header -->
+                                <thead>
+                                    <tr>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Sr.No<br/>رقم
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">
+                                            Description<br/>وصف
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Qty<br/>كمية
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">
+                                            Unit Price Local Currency<br/>سعر الوحدة بالعملة المحلية
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">FX
+                                            Rate<br/>معدل الفوركس
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Total Price<br/>السعر الإجمالي
+                                        </th>
+                                        <th style="border: 1pt solid black;background-color: #7CB9E8">Subtotal<br/>المجموع الفرعي
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <!-- Body -->
+                                <tbody style="border:1pt solid black;">
+                                    <t t-set="sl" t-value="0"/>
+                                    <t t-foreach="doc.order_line" t-as="line">
+                                        <t t-if="line.product_id.is_topup">
+                                            <tr>
+                                                <t t-set="sl" t-value="sl+1"/>
+                                                <td style="border: 1pt solid black;">
+                                                    <span t-esc="sl"/>
+                                                </td>
+                                                <td style="border: 1pt solid black;" width="40%">
+                                                    <span t-field="line.name"/>
+                                                </td>
+                                                <td style="text-align:center;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    <span t-field="line.price_subtotal"
+                                                          t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-else="">
+                                            <tr>
+                                                <t t-set="sl" t-value="sl+1"/>
+                                                <td style="border: 1pt solid black;">
+                                                    <span t-esc="sl"/>
+                                                </td>
+                                                <td style="border: 1pt solid black;" width="40%">
+                                                    <span t-field="line.name"/>
+                                                </td>
+                                                <td style="text-align:center;border: 1pt solid black;">
+                                                    <span t-field="line.product_uom_qty"/>
+                                                </td>
+                                                <t t-if="line.converted_currency_id != line.currency_id">
+                                                    <td style="text-align:right;border: 1pt solid black;">
+                                                        <span t-esc="line.converted_amount"
+                                                              t-options="{'widget': 'monetary', 'display_currency': line.converted_currency_id}"/>
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <td style="text-align:right;border: 1pt solid black;">
+                                                        <span t-esc="line.price_unit"
+                                                              t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
+                                                    </td>
+                                                </t>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                    <span t-field="line.exchange_rate"
+                                                          t-options="{'widget': 'float', 'precision': 2}"/>
+                                                </td>
+                                                <td style="text-align:right;border: 1pt solid black;">
+                                                    <span t-field="line.unit_price_in_partner_base_currency"
+                                                          t-options="{'widget': 'monetary', 'display_currency': line.partner_base_currency_id}"/>
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    <span t-field="line.subtotal_in_partner_base_currency"
+                                                          t-options="{'widget': 'monetary', 'display_currency': line.partner_base_currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr style="background-color: #f2f2f2;">
+                                        <td colspan="2"
+                                            style="background-color:white;border:none;border-left: 1pt solid white;border-bottom: 1pt solid white;border-right: 1pt solid black;"/>
+                                        <td colspan="4" style="text-align:right;border: 1pt solid black;">
+                                            <b>VAT (Out of Scope) ضريبة القيمة المضافة</b>
+                                        </td>
+                                        <td style="text-align:right;" class="total-amount">
+                                            <span t-field="doc.amount_tax_in_base_currency"/>
+                                        </td>
+                                    </tr>
+                                    <!-- Total row -->
+                                    <tr style="background-color: #f2f2f2;">
+                                        <td colspan="2"
+                                            style="background-color:white;border:none;border-left: 1pt solid white;border-bottom: 1pt solid white;border-right: 1pt solid black;"/>
+                                        <td colspan="4" style="text-align:right;border: 1pt solid black;">
+                                            <b>TOTAL المجموع</b>
+                                        </td>
+                                        <td style="text-align:right;" class="total-amount">
+                                            <span t-field="doc.amount_total_in_base_currency"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="row mb-1">
+                                <span>
+                                    <b>TERMS OF PAYMENT/شروط الدفع :</b>
+                                    <span t-field="doc.payment_term_id"/>
+                                </span>
+                                <br/>
+                            </div>
+
+                            <t t-set="bank_account"
+                               t-value="request.env['res.partner.bank'].search([('partner_id', '=', doc.company_id.partner_id.id)], limit=1)"/>
+                            <t t-set="company_bank_accounts"
+                               t-value="request.env['res.partner.bank'].sudo().search([('partner_id', '=', doc.company_id.partner_id.id), ('currency_id', '=', doc.partner_id.base_currency_id.id)])"/>
+                            <div style="page-break-inside: avoid;">
+                                <div class="row col-12">
+                                    <div class="col-8">
+                                        <table class='table table_cus'
+                                               style="width:100%;border:1pt solid black;">
+                                            <tbody style="border:1pt solid black;">
+                                                <tr style="border:1pt solid black;">
+                                                    <td style="border:1pt solid black;">
+                                                        <b>Account Name:</b>
+                                                        <span>YouGotaGift.com Ltd.</span>
+                                                        <b>:إسم الحساب</b>
+                                                        <br/>
+                                                        <b>Account No:</b>
+                                                        <span>1025231189503</span>
+                                                        <b>:رقم الحساب</b>
+                                                        <br/>
+                                                        <b>IBAN:</b>
+                                                        <span>AE100260001025231189503</span>
+                                                        <b>:رقم الحساب البنكي الدولي</b>
+                                                        <br/>
+                                                        <b>SWIFT Code:</b>
+                                                        <span>EBILAEAD</span>
+                                                        <b>:رمز السرعة</b>
+                                                        <br/>
+                                                        <b>Bank:</b>
+                                                        <span>Emirates NBD-DMC Branch</span>
+                                                        <b>:بنك</b>
+                                                        <br/>
+                                                        <b>Branch Code:</b>
+                                                        <span>4128</span>
+                                                        <b>:رمز الفرع</b>
+                                                        <br/>
+                                                        <b>Currency:</b>
+                                                        <span>AED</span>
+                                                        <b>:عملة</b>
+                                                        <br/>
+                                                    </td>
+                                                </tr>
+                                                <tr style="border:1pt solid black;">
+                                                    <td style="border:1pt solid black;">
+                                                        <span>This is an electronically generated invoice and does not
+                                                            require
+                                                            signature and stamp.
+                                                        </span>
+                                                        <br/>
+                                                        <span>هذه فاتورة يتم إنشاؤها إلكترونيًا ولا تتطلب توقيعًا أو
+                                                            ختمًا.
+                                                        </span>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-4">
+                                    </div>
+                                </div>
+                            </div>
+
+
+<!--                            <table t-if="company_bank_accounts" class='table table_cus'-->
+<!--                                   style="width:80%;border:1pt solid black;">-->
+<!--                                <tbody>-->
+<!--                                    <t t-set="sl" t-value="0"/>-->
+
+<!--                                    <tr>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Sr. No<br/>رقم</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Type<br/>نوع الحساب</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Currency<br/>عملة</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>Account Number<br/>رقم الحساب</b>-->
+<!--                                        </td>-->
+<!--                                        <td style="border:1pt solid black;">-->
+<!--                                            <b>IBAN No.<br/>رقم الآيبان</b>-->
+<!--                                        </td>-->
+<!--                                    </tr>-->
+<!--                                    <t t-foreach="company_bank_accounts" t-as="line">-->
+<!--                                        <tr>-->
+<!--                                            <t t-set="sl" t-value="sl+1"/>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-esc="sl"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.type"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.currency_id"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.acc_number"/>-->
+<!--                                            </td>-->
+<!--                                            <td style="border:1pt solid black;">-->
+<!--                                                <span t-field="line.iban_no"/>-->
+<!--                                            </td>-->
+<!--                                        </tr>-->
+<!--                                    </t>-->
+<!--                                </tbody>-->
+<!--                            </table>-->
+                        </div>
+                    </div>
+                    <div class="footer">
+                        <div class="text-center" style="font-size:10px;">
+                            <hr style="border:2px solid black;"/>
+                            <div t-if="report_type == 'pdf'" class="text-muted" style="font-size:10px;">
+                                Page:
+                                <span class="page"/>
+                                /
+                                <span class="topage"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+
+    </template>
+
+    <record id="paperformat_proforma" model="report.paperformat">
+        <field name="name">Paperformat for the ygg Proforma report</field>
+        <field name="default" eval="False"/>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="dpi">96</field>
+    </record>
+    <record id="action_report_ygg_proforma" model="ir.actions.report">
+        <field name="name">Pro-Forma Invoice Quotation</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="print_report_name">'Quotation - %s' % (object.name)</field>
+        <field name="report_name">ygg_report.report_ygg_proforma</field>
+        <field name="report_file">ygg_report.report_ygg_proforma</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="paperformat_id" ref="paperformat_proforma"/>
+    </record>
+
+    <record id="action_arabic_report_ygg_proforma" model="ir.actions.report">
+        <field name="name">Arabic - Pro-Forma Invoice Quotation</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="print_report_name">'Arabic Pro-Forma Quotation - %s' % (object.name)</field>
+        <field name="report_name">ygg_report.report_arabic_ygg_proforma</field>
+        <field name="report_file">ygg_report.report_arabic_ygg_proforma</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="paperformat_id" ref="paperformat_proforma"/>
+    </record>
+</odoo>

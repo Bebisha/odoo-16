@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jornal_voucher_form_view" model="ir.ui.view">
+        <field name="name">journal.voucher.form.view</field>
+        <field name="model">journal.voucher</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,post"/>
+                    <button name="button_post" type="object" string="Post" class="btn-primary" states="draft"/>
+                    <button name="cancel" type="object" string="Cancel" states="draft,post"/>
+                    <button name="reset" type="object" string="Reset" states="cancel"/>
+                    <button name="print_cheque" attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')]}"
+                            type="object" string="Print Cheque" states="post"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_inline oe_stat_button" type="object" name="view_inter_company_entry"
+                                groups="base.group_multi_company"
+                                icon="fa-list" string="Inter-Company Entries" widget="statinfo"
+                                attrs="{'invisible':['|', ('state','!=','post'),('is_intercompany_transfer','=',False)]}"/>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="is_intercompany_transfer"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"/>
+                            <field name="journal_id" required="1"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"
+                                   domain="[('company_id','=',company_id)]"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="journal_type" invisible="1"/>
+                            <field name="payment_type"
+                                   attrs="{'invisible':[('journal_type','!=','bank')], 'readonly':[('state','in',['post','cancel'])]}"/>
+                            <field name="pdc_date"
+                                   attrs="{'invisible':[('payment_type','!=','pdc')], 'required':[('payment_type','=','pdc')]}"/>
+                            <field name="pdc_cleared"
+                                   attrs="{'invisible':[('payment_type','!=','pdc')]}"/>
+                            <field name="cheq_no" invisible="1"/>
+                            <field name="recipt_payment"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"/>
+                            <field name="partner_id"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"/>
+                            <field name="heading" invisible="1"/>
+                            <field name="is_petty_cash" invisible="1"/>
+                            <field name="ref"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"/>
+                        </group>
+
+                        <group>
+                            <field name="date"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"/>
+                            <field name="branch_id"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"/>
+                            <field name="account_id" required="1"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"/>
+                            <field name="move_id"/>
+                            <field name="payment_method_line_id"
+                                   attrs="{'readonly':[('state','in',['post','cancel'])]}"
+                                   options="{'no_create': True}"/>
+                            <field name="cheque_series"
+                                   attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly':[('state','in',['post','cancel'])], 'required': [('payment_method_code', '=', 'check_printing')]}"/>
+                            <field name="cheque_leaf_no"
+                                   attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly':[('state','in',['post','cancel'])], 'required': [('payment_method_code', '=', 'check_printing')]}"/>
+                            <field name="cheque_transaction_date"
+                                   attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly':[('state','in',['post','cancel'])], 'required': [('payment_method_code', '=', 'check_printing')]}"/>
+                            <field name="cheque_payee_name"
+                                   attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly':[('state','in',['post','cancel'])], 'required': [('payment_method_code', '=', 'check_printing')]}"/>
+                            <field name="available_payment_method_line_ids" invisible="1"/>
+                            <field name="payment_method_code" invisible="1"/>
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page string="Operations">
+                            <field name="line_id" attrs="{'readonly':[('state','in',['post','cancel'])]}">
+                                <tree editable="bottom">
+                                    <field name="account_id" required="1"/>
+                                    <field name="partner_id"/>
+                                    <field name="supplier_invoice"
+                                           attrs="{'column_invisible':[('parent.is_petty_cash','=',False)]}"/>
+                                    <field name="invoice_date"
+                                           attrs="{'column_invisible':[('parent.is_petty_cash','=',False)], 'required': [('supplier_invoice', '=', True)]}"/>
+                                    <field name="bp_description" invisible="1"/>
+                                    <field name="label" attrs="{'required':[('parent.is_petty_cash','=',False)]}"/>
+                                    <field name="analytic_distribution" widget="analytic_distribution"
+                                           optional="show"
+                                           options="{'account_field': 'account_id', 'business_domain': 'general'}"/>
+                                    <field name="tax_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="debit" invisible="1"/>
+                                    <field name="credit" invisible="1"/>
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="amount"/>
+
+                                    <field name="tax_amount" invisible="1"/>
+                                    <field name="sub_total" optional="hide"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="account_id"/>
+                                            <field name="label"/>
+                                        </group>
+                                        <group>
+                                            <field name="partner_id"/>
+                                            <field name="amount"/>
+                                            <field name="tag_ids"/>
+                                            <field name="tax_ids"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                            <group name="note_group" col="6" class="mt-2 mt-md-0">
+                                <group colspan="4">
+                                </group>
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="part_total_amount">
+                                    <field name="operation_total_untaxed" colspan="2"/>
+                                    <field name="operation_total_tax" colspan="2"/>
+                                    <field name="operation_total_amount" colspan="2"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Inter-company Fund Transfer"
+                              attrs="{'invisible':[('is_intercompany_transfer','=',False)]}">
+                            <field name="fund_transfer_ids" context="{'default_partner_id': partner_id}">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="company_id"/>
+                                    <field name="partner_id" invisible="0"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="company_account_id" string="Payment For"/>
+                                    <field name="related_account_id" invisible="1"/>
+                                    <field name="description"/>
+                                    <field name="amount"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record model='ir.ui.view' id='journal_voucher_tree_view'>
+        <field name="name">journal.voucher.tree.view</field>
+        <field name="model">journal.voucher</field>
+        <field name="arch" type="xml">
+            <tree default_order="date desc">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="move_id"/>
+                <field name="account_id"/>
+                <field name="journal_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'post'"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_journal_vouchers" model="ir.actions.act_window">
+        <field name="name">Journal Voucher</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">journal.voucher</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="kg_intercompany_fund_transfer.journal_voucher_tree_view"/>
+        <field name="domain">[('is_petty_cash','=',False)]</field>
+    </record>
+
+    <record id="action_bank_voucher" model="ir.actions.act_window">
+        <field name="name">Bank Voucher</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">journal.voucher</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('journal_type','=','bank')]</field>
+        <field name="view_id" ref="kg_intercompany_fund_transfer.journal_voucher_tree_view"/>
+    </record>
+    <record id="action_petty_cash" model="ir.actions.act_window">
+        <field name="name">Petty Cash</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">journal.voucher</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">
+            {'default_is_petty_cash': True}
+
+        </field>
+        <field name="domain">[('is_petty_cash','=',True)]</field>
+
+        <!--        <field name="domain">[('journal_type','=','bank')]</field>-->
+        <field name="view_id" ref="kg_intercompany_fund_transfer.journal_voucher_tree_view"/>
+    </record>
+
+    <menuitem action="action_journal_vouchers" name="Journal Voucher" id="kg_menu_journal_voucher"
+              parent="account.menu_finance_entries_accounting_miscellaneous"/>
+
+    <menuitem action="action_petty_cash" name="Petty Cash" id="kg_menu_petty_cash"
+              parent="account.menu_finance_entries_accounting_miscellaneous"/>
+    <menuitem action="action_petty_cash" name="Petty Cash" id="kg_menu_petty_cash_po"
+              parent="purchase.menu_procurement_management" sequence="8"/>
+
+</odoo>

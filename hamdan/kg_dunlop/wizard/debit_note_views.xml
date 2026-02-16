@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="debit_note_wizard_form_view" model="ir.ui.view">
+        <field name="model">debit.note.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="partner_id"/>
+
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+                    </group>
+
+                </group>
+
+                <footer>
+                    <button name="print_debit_note_pdf" string="Print PDF" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="debit_note_wizard_action" model="ir.actions.act_window">
+        <field name="name">Debit Note</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">debit.note.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="debit_note_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+
+<!--    <menuitem id="debit_note_wizard_menu_action" name="Debit Note"-->
+<!--              parent="sale.menu_sale_report"-->
+<!--              action="debit_note_wizard_action" groups="dunlop_company_group"/>-->
+</odoo>

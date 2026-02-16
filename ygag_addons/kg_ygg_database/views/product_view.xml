@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_search_form_view_ygg" model="ir.ui.view">
+            <field name="name">product.search.ygg.form</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_search_form_view"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="product_code" string="Code"
+                           filter_domain="[('product_code', 'ilike', self)]"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="action_brand_product" model="ir.actions.act_window">
+            <field name="name">Brand Products</field>
+            <field name="res_model">product.product</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('is_brand','=', True)]</field>
+            <field name="context">{
+                'default_is_brand': True,
+                }
+            </field>
+        </record>
+
+        <record id="view_product_product_form" model="ir.ui.view">
+            <field name="name">product.product</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='options']" position='inside'>
+                    <span class="d-inline-block">
+                            <field name="is_topup"/>
+                            <label for="is_topup"/>
+                        </span>
+                    <span class="d-inline-block">
+                            <field name="is_generic"/>
+                            <label for="is_generic"/>
+                        </span>
+                </xpath>
+                <xpath expr="//field[@name='barcode']" position="after">
+                    <field name="retailer_id"/>
+                    <field name="core_product_id"/>
+                    <field name="product_code"/>
+                    <field name="region_id" options='{"no_open": True}'/>
+                    <field name="ygg_currency_id"/>
+                    <field name="sales_type"/>
+                </xpath>
+                <xpath expr="//page" position="after">
+                    <page string="Discount">
+                        <field name="corp_discount_lines">
+                            <tree editable="bottom">
+                                <field name="corporate_id"/>
+                                <field name="brand_id" invisible="1"/>
+                                <field name="discount_fixed"/>
+                                <field name="discount_percentage"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_brand_product_form" model="ir.ui.view">
+            <field name="name">product.product</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_product_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='barcode']" position="after">
+                    <field name="product_code"/>
+                    <field name="sales_type" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="retailer_id"/>
+                    <field name="ygg_currency_id"/>
+                    <field name="region_id" options='{"no_open": True}'/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_create_entry_gift_shop_order_line" model="ir.actions.server">
+        <field name="name">Create Entry</field>
+        <field name="model_id" ref="model_gift_shop_order_line" />
+        <field name="binding_model_id" ref="model_gift_shop_order_line" />
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.action_create_entry()
+        </field>
+    </record>
+    <record id="action_tree_action_post_gift_shop_order_line" model="ir.actions.server">
+        <field name="name">Post Entries</field>
+        <field name="model_id" ref="model_gift_shop_order_line" />
+        <field name="binding_model_id" ref="model_gift_shop_order_line" />
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.action_post_entries()
+        </field>
+    </record>
+
+    <record id="gift_shop_order_line_view_form" model="ir.ui.view">
+        <field name="name">gift.shop.order.line.view.form</field>
+        <field name="model">gift.shop.order.line</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <button
+                        string="Create Entry"
+                        name="action_create_entry"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': [('move_ids', '!=', [])]}" />
+                    <button
+                        string="Reset"
+                        name="action_reset"
+                        type="object"
+                        attrs="{'invisible': [('move_ids', '=', [])]}" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_order"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-credit-card">
+                            <field name="order_no" string="Order" widget="statinfo" />
+                        </button>
+                        <button
+                            class="oe_stat_button"
+                            type="object"
+                            name="view_entry"
+                            icon="fa-list"
+                            string="Entry"
+                            attrs="{'invisible': [('move_ids', '=', [])]}">
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="ygg_record_id" />
+                        <h1>
+                            <field name="ygg_record_id" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_no" />
+                            <field name="brand_id" />
+                            <field name="corporate_id" />
+                            <field name="retailer_id" />
+                            <field name="reference_id" />
+                            <field name="is_intercompany" />
+                            <field name="state" string="Invoice Status" />
+                            <field name="move_ids" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="status" />
+                            <field name="currency_id" />
+                            <field name="commission_value" />
+                            <field name="discount_amount_in_base_currency" />
+                            <field name="base_amount" />
+                            <field name="amount" invisible="1" />
+                        </group>
+                        <group string="Dates">
+                            <field name="sold_on" />
+                            <field name="expiry_date" />
+                            <field name="cancelled_on" />
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name="activity_ids" widget="mail_activity" />
+                    <field name="message_ids" widget="mail_thread" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_gift_shop_order_line_filter" model="ir.ui.view">
+        <field name="name">gift.shop.order.line.filter</field>
+        <field name="model">gift.shop.order.line</field>
+        <field name="priority" eval="15" />
+        <field name="arch" type="xml">
+            <search string="Search GiftShop Activation Orders">
+                <field name="order_no" />
+                <field name="ygg_record_id" />
+                <field name="reference_id" />
+            </search>
+        </field>
+    </record>
+
+    <record id="gift_shop_order_line_tree" model="ir.ui.view">
+        <field name="name">gift.shop.order.line</field>
+        <field name="model">gift.shop.order.line</field>
+        <field name="arch" type="xml">
+            <tree
+                string="Gift Shop"
+                decoration-info="state =='invoice'"
+                decoration-success="state =='entry_posted'">
+                <field name="sold_on" />
+                <field name="order_no" />
+                <field name="ygg_record_id" optional="hide" />
+                <field name="corporate_id" />
+                <field name="invoicing_type" />
+                <field name="reference_id" />
+                <field name="brand_id" />
+                <field name="retailer_id" />
+                <field name="is_intercompany" optional="hide" />
+                <field name="currency_id" />
+                <field name="discount_amount_in_base_currency" sum="Total" />
+                <field name="base_amount" sum="Total" />
+                <field name="amount" optional="hide" sum="Total" />
+                <field name="commission_value" sum="Commission Total" />
+                <field name="discount_fixed" sum="total_discount" optional="hide" />
+                <field name="expiry_date" optional="hide" />
+                <field name="cancelled_on" optional="hide" />
+                <field name="state" />
+                <field name="status" />
+                <field name="shop_gift_ids" widget="many2many_tags" optional="hide" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="gift_shop_order_line_action" model="ir.actions.act_window">
+        <field name="name">GiftShop Activation Orders</field>
+        <field name="res_model">gift.shop.order.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('invoicing_type', '=', 'gift_activation')]</field>
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

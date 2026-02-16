@@ -1,0 +1,203 @@
+<odoo>
+    <data>
+        <template id="exit_interview_report_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <div class="header">
+                            <table class='table table-borderless table-condensed table-hover'
+                                   style='width:100%;margin:5pt;'>
+                                <tr>
+                                    <td width="50%">
+                                        <img t-if='doc.company_id.logo'
+                                             t-att-src='image_data_uri(doc.company_id.logo)'
+                                             alt='Logo' style="max-width: 200px; max-height: 150px;"/>
+                                    </td>
+                                    <td style='width:50%'>
+                                        <b>
+                                            <span t-field='doc.company_id.name'
+                                                  style="font-size:30"/>
+                                        </b>
+                                        <br/>
+                                        <t t-if='doc.company_id.city'>
+                                            <span t-field='doc.company_id.city' style='font-size:13'/>,
+                                        </t>
+                                        <t t-if='doc.company_id.state_id.name'>
+                                            <span t-field='doc.company_id.state_id.name' style='font-size:13'/>,
+                                        </t>
+                                        <t t-if='doc.company_id.country_id.name'>
+                                            <span t-field='doc.company_id.country_id.name' style='font-size:13'/>
+                                        </t>
+                                        <t t-if='doc.company_id.phone'>
+                                            <br/>
+                                            Tel.
+                                            <span t-field='doc.company_id.phone'/>
+                                        </t>
+                                        <br/>
+                                        <t t-if='doc.company_id.zip'>
+                                            PO Box:
+                                            <span t-field='doc.company_id.zip'/>|
+                                        </t>
+                                        <t t-if='doc.company_id.website'>
+                                            <span t-field='doc.company_id.website'/>
+                                        </t>
+                                        <br/>
+                                        <t t-if='doc.company_id.vat'>
+                                            TRN:
+                                            <span t-field='doc.company_id.vat'/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <table class='table table-borderless table-condensed table-hover'
+                               style='width:100%;margin:5pt;'>
+                            <tr width="100%" align="left" style="font-size:30px;">
+                                <td width="100%" colspan="2">
+                                    <span t-field="doc.employee_id.name"/>
+                                </td>
+                            </tr>
+                            <tr width="100%" align="right" style="font-size:15px;">
+                                <td width="90%">
+                                    <span>
+                                        <b>
+                                            Date :
+                                        </b>
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%B %d, %Y')"/>
+                                    </span>
+                                </td>
+                                <td width="10%"/>
+                            </tr>
+                            <tr style="border-bottom: 1px solid black;width:100%">
+                                <td style="border-bottom: 1px solid black;" colspan="2"/>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <table class='table table-borderless table-condensed table-hover'
+                               style='width:100%;margin:5pt;'>
+                            <tr width="100%" style="font-size:13px;" align="left">
+                                <td width="15%">
+                                    <span>Request Date</span>
+                                </td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.request_date"/>
+                                </td>
+                                <td width="4%"/>
+                                <td width="15%">Department</td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.department_id.name"/>
+                                </td>
+                                <td width="4%"/>
+                            </tr>
+                            <tr width="100%" style="font-size:13px;" align="left">
+                                <td width="15%">
+                                    <span>Last Day of Work</span>
+                                </td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.last_working_date"/>
+                                </td>
+                                <td width="4%"/>
+                                <td width="15%">Job Position</td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.position_id.name"/>
+                                </td>
+                                <td width="4%"/>
+                            </tr>
+                            <tr width="100%" style="font-size:13px;" align="left">
+                                <td width="15%">
+                                    <span>Manager</span>
+                                </td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.manager_id.name"/>
+                                </td>
+                                <td width="4%"/>
+                                <td width="15%">Contract</td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.contract_id.name"/>
+                                </td>
+                                <td width="4%"/>
+                            </tr>
+                            <tr width="100%" style="font-size:13px;" align="left">
+                                <td width="15%">
+                                    <span>Requestor</span>
+                                </td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.requestor_id.name"/>
+                                </td>
+                                <td width="4%"/>
+                                <td width="15%">Exit Type</td>
+                                <td width="1%"/>
+                                <td width="30%">
+                                    <span t-field="doc.exit_type"/>
+                                </td>
+                                <td width="4%"/>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <table class='table table-borderless table-condensed table-hover'
+                               style='width:100%;margin:5pt;'>
+                            <tr width="100%" align="left" style="font-size:13px;">
+                                <td width="100%" colspan="3">
+                                    <span>
+                                        <b>
+                                            Reason For Leaving:
+                                        </b>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%" style="font-size:13px;">
+                                <td width="5%"/>
+                                <td width="90%">
+                                    <span t-field="doc.reason_for_exit" text-align="justify"/>
+                                </td>
+                                <td width="5%"/>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="footer">
+                        <table class="table table-borderless table-condensed table-hover">
+                            <tr style="border-bottom: 1px solid black;width:100%">
+                                <td style="border-bottom: 1px solid black;" colspan="4"/>
+                            </tr>
+                            <tr width="100%" style="font-size:13px;">
+                                <td width="5%" align="left">
+                                    <span>Date:</span>
+                                </td>
+                                <td width="12%" align="left">
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </td>
+                                <td width="20%" align="left">
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%H:%M:%S %p')"/>
+                                </td>
+                                <td width="63%" align="right">
+                                    <span>
+                                        Page
+                                        <span class="page"/>
+                                        of
+                                        <span class="topage"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

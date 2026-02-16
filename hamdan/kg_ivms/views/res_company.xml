@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ivms_connector" model="ir.ui.view">
+        <field name="name">view.ivms.connector</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='general_info']" position="after">
+                <page name="ivms_connector" string="IVMS" attrs="{'invisible': [('transport', '=', False)]}">
+                    <group>
+                        <group>
+                            <field name="api_key" attrs="{'required': [('transport', '=', True)]}"/>
+                            <field name="contractor_no" attrs="{'required': [('transport', '=', True)]}"/>
+                        </group>
+                        <group>
+                            <field name="user_name" attrs="{'required': [('transport', '=', True)]}"/>
+                            <field name="password" attrs="{'required': [('transport', '=', True)]}"/>
+                        </group>
+                        <group string="URL">
+                            <field name="login_url" attrs="{'required': [('transport', '=', True)]}"/>
+                            <field name="vehicle_url" attrs="{'required': [('transport', '=', True)]}"/>
+                            <field name="driver_url" attrs="{'required': [('transport', '=', True)]}"/>
+                            <field name="event_update_url" attrs="{'required': [('transport', '=', True)]}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+             <xpath expr="//field[@name='favicon']" position="after">
+                <field name="company_code"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

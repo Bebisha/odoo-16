@@ -1,0 +1,208 @@
+<odoo>
+    <data>
+        <!--  Adding a field in purchase order tree view and also invisible a field  -->
+        <record id="purchase_order_inherit_tree_id" model="ir.ui.view">
+            <field name="name">purchase.order.inherit.purchase.order.tree</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="billing_status"/>
+                    <field name="payment_state" widget="badge"
+                           decoration-danger="payment_state == 'not_paid'"
+                           decoration-warning="payment_state in ('partial')"
+                           decoration-success="payment_state in ('paid')"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_status']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="estimation_purchase_order_inherit_tree_view_id" model="ir.ui.view">
+            <field name="name">estimation.purchase.order.inherit.purchase.order.tree</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='amount_total']" position="after">
+                    <field name="billing_status" widget="badge"
+                           decoration-success="billing_status == 'invoiced'"
+                           decoration-info="billing_status == 'to invoice'"
+                           optional="show"/>
+                    <field name="payment_state" widget="badge"
+                           decoration-danger="payment_state == 'not_paid'"
+                           decoration-warning="payment_state in ('partial')"
+                           decoration-success="payment_state in ('paid')"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_status']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Adding billing state field in PO form view -->
+        <record id="purchase_order_inherit_form_id" model="ir.ui.view">
+            <field name="name">purchase.order.form</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button" type="object" name="get_parent" string="Revision"
+                            icon="fa-address-card" attrs="{'invisible':[('parent_id','=',False)] }">
+                    </button>
+                    <button class="oe_stat_button" type="object" name="get_childs" string="Revised"
+                            icon="fa-address-card" attrs="{'invisible':[('child_counts','=',0)] }">
+                        <field string="Revised" name="child_counts" widget="statinfo" invisible="1"/>
+
+                    </button>
+
+                </div>
+                <xpath expr="//field[@name='receipt_status']" position="after">
+                    <field name="billing_status" invisible="1"/>
+                    <field name="payment_state" invisible="1"/>
+                    <field name="parent_id" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_status']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="purchase_order_inherit" model="ir.ui.view">
+            <field name="name">purchase.order.kg.ultracare</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_subtotal']"
+                       position="after">
+                    <field name="is_select" widget="boolean_toggle"/>
+                </xpath>
+                <xpath expr="//button[@name='action_create_invoice'][2]" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_create_invoice'][1]" position="replace">
+                    <!--                    <button name="create_bill_from_lpo" type="object" string="Create Bill"-->
+                    <!--                            attrs="{'invisible': [('state', 'in', ['draft','done'])]}"-->
+                    <!--                            class="oe_highlight"/>-->
+                    <button string="Create Bill"
+                            name="action_open_billing_wizard"
+                            attrs="{'invisible': [('state', 'in', ['draft','done'])]}"
+                            type="object"
+                            class="btn-primary"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="LPO REQUISITION FORM">
+                        <group>
+                            <group>
+                                <!--                                <field name="lpo_datetime"/>-->
+                                <field name="date_order" string="DATE &amp; TIME:"/>
+                                <field name="name" string="LPO NUMBER"/>
+                                <field name="project_rel_id" string="PROJECT:"/>
+
+                                <field name="estimation_id" string="BOQ REF:" invisible="1"/>
+                                <field name="estimation_name" string="BOQ REF:"/>
+                                <field name="lpo_line_item" string="LINE ITEM"/>
+                                <field name="partner_id" string="VENDOR NAME:"/>
+
+                                <field name="lpo_description" string="DESCRIPTION:"/>
+                                <field name="lpo_net_price" string="NET PRICE [AED]:"/>
+                                <field name="taxes_id" widget="many2many_tags" string="VAT"/>
+                                <field name="lpo_price_vat" string="PRICE+VAT [AED]:"/>
+                                <field name="lpo_payment_terms" string="PAYMENT TERMS:"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <field name="lpo_balance" string="BALANCE"/>
+                            <label for="lpo_budget_cost" string="BUDGETED COST:"/>
+                            <div name="lpo_budget_cost_def">
+                                <field name="lpo_budget_cost" class="oe_read_only" required="0"/>
+                                <div class="oe_edit_only" name="edit_alia" dir="ltr">
+                                    <field name="lpo_budget_cost" class="oe_inline"/>[%
+                                    <field name="discount_perc" class="oe_inline"/>]
+                                    <field name="discount_amount" class="oe_inline"/>
+
+                                </div>
+                            </div>
+                            <label for="lpo_discounted_price" string="DISCOUNTED PRICE:"/>
+                            <div name="lpo_discounted_price_def">
+                                <field name="lpo_discounted_price" class="oe_read_only" string="Email Alias"
+                                       required="0"/>
+                                <div class="oe_edit_only" name="edit_alias" dir="ltr">
+                                    <field name="lpo_discounted_price" class="oe_inline"/>[%
+                                    <field name="discount_per" class="oe_inline"/>]
+                                    <field name="discount" class="oe_inline"/>
+                                    <field name="discount_description" class="oe_inline"/>
+
+                                </div>
+                            </div>
+                            <field name="lpo_sales_price" string="SALES PRICE:"/>
+                            <field name="lpo_negotiation" string="NEGOTIATION"/>
+                            <field name="approval_level" invisible="1"/>
+                            <field name="approved_by_level_1" invisible="1"/>
+                            <field name="approved_sign_level_1" invisible="1"/>
+                            <field name="approved_by_level_2" invisible="1"/>
+                            <field name="approved_by_level_3" invisible="1"/>
+                            <field name="approved_by_level_4" invisible="1"/>
+                        </group>
+                        <group string="Department">
+                            <group>
+                                <!-- Label for Procurement Dept. Comment -->
+                                <!--                                <label for="procurement_comment" />-->
+                                <field name="procurement_comment" widget="text"
+                                       placeholder="Enter Procurement Dept. Comments"/>
+                            </group>
+                            <group>
+                                <!-- Label for Project Manager Comment -->
+                                <!--                                <label for="project_manager_comment" />-->
+                                <field name="project_manager_comment" widget="text"
+                                       placeholder="Enter Project Manager Comments"/>
+                            </group>
+                            <group>
+                                <!-- Label for Estimation Dept. Comment -->
+                                <!--                                <label for="estimation_comment" />-->
+                                <field name="estimation_comment" widget="text"
+                                       placeholder="Enter Estimation Dept. Comments"/>
+                            </group>
+                            <group>
+                                <!-- Label for Finance Dept. Comment -->
+                                <!--                                <label for="finance_comment" />-->
+                                <field name="finance_comment" widget="text" placeholder="Enter Finance Dept. Comments"/>
+                            </group>
+                        </group>
+                        <group string="Remarks and notes:">
+                            <field name="remarks" widget="text"
+                                   placeholder="Remarks and notes"/>
+
+
+                        </group>
+
+                        <!--                        <group>-->
+
+
+                        <!--                            <table style="width:100%; border-collapse:collapse; text-align:center;">-->
+                        <!--                                <tr width="100%">-->
+                        <!--                                    <td style="border:1px solid #000; height:40px;">-->
+                        <!--                                        <span>Procurement Dept.</span>-->
+                        <!--                                    </td>-->
+                        <!--                                </tr>-->
+                        <!--                                <tr  width="100%">-->
+                        <!--                                    <td style="border:1px solid #000; height:40px;">-->
+                        <!--                                        <field name="procurement_comment" widget="text"-->
+                        <!--                                               placeholder="Enter Procurement Dept. Comments"/>-->
+                        <!--                                    </td>-->
+                        <!--                                </tr>-->
+                        <!--                            </table>-->
+
+
+                        <!--                        </group>-->
+
+
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ygg_intercompany_trans_tree" model="ir.ui.view">
+            <field name="name">ygg.intercompany.trans.tree</field>
+            <field name="model">ygg.intercompany.trans</field>
+            <field name="arch" type="xml">
+                <tree string="Inter-Company Transfer">
+                    <field name="company_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ygg_intercompany_transig_form" model="ir.ui.view">
+            <field name="name">ygg.intercompany.trans.form</field>
+            <field name="model">ygg.intercompany.trans</field>
+            <field name="arch" type="xml">
+                <form string="Inter-Company Transfer">
+                    <header>
+                       <button name="action_create_entry" type="object" class="btn-primary" string="Generate Entry" states="draft"/>
+                       <field name="state" widget="statusbar" statusbar_visible="draft"/>
+
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="view_entry"
+                                    icon="fa-list" string="Entry">
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="start_date" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                                <field name="company_id" options='{"no_open": True}' attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                            </group>
+                            <group>
+                                <field name="end_date" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+
+                            </group>
+                        </group>
+                        <button name="action_compute" type="object" class="btn-primary" string="Compute" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                        <field name="cost_line_ids" attrs="{'readonly': [('state', '=', 'posted')]}">
+                            <tree editable="bottom">
+                                <field name="company_id" options='{"no_open": True}'/>
+                                <field name="vendor_id" options='{"no_open": True}'/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="cost" string="Cost" sum="Total Cost"/>
+                            </tree>
+                        </field>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_intercompany_trans" model="ir.actions.act_window">
+            <field name="name">Inter-Company Transfer</field>
+            <field name="res_model">ygg.intercompany.trans</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

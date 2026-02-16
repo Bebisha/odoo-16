@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ot_batch_tree_view" model="ir.ui.view">
+        <field name="name">overtime.batch.tree</field>
+        <field name="model">overtime.batch</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'validate'"
+                       decoration-success="state in ('approved')"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="ot_batch_form_view" model="ir.ui.view">
+        <field name="name">overtime.batch.form</field>
+        <field name="model">overtime.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <button string="Import" type="object"
+                            name="import_ot" states="draft"/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='cancel'/>
+                    <button string="Cancel" type="object"
+                            name="cancel" states="validate,draft,approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validate,approve"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="start_date" string="Period"/>
+                            <div class="o_row">
+                                <field name="start_date" class="oe_inline o_hr_narrow_field"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                -
+                                <field name="end_date" class="oe_inline o_hr_narrow_field"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            </div>
+                            <field name="effective_date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                        <group>
+                            <field name="ref" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="company_id" options="{'no_create':1,'no_create_edit':1}"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+
+                        <notebook>
+                            <page name="ot_lines" string="OT Lines">
+                                <field name="ot_line_ids" readonly="1">
+                                    <tree string="Workmen Compensation" editable="bottom">
+<!--                                        <field name="name"/>-->
+                                        <field name="employee_id"/>
+                                        <field name="type"/>
+                                        <field name="hours_worked"/>
+                                        <field name="date"/>
+                                        <field name="effective_date"/>
+                                        <field name="ot_amount" optional="hide" invisible="1"/>
+                                        <field name="payroll_transaction_id" optional="hide"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_hr_ot_batch_request" model="ir.actions.act_window">
+        <field name="name">Over Time</field>
+        <field name="res_model">overtime.batch</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a Batch Reuest.
+            </p>
+        </field>
+    </record>
+
+    <record id="ot_company_rec_rule" model="ir.rule">
+        <field name="name">OverTime Company Rule</field>
+        <field name="model_id" ref="model_overtime_batch"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">
+            ['|',('company_id','=',False),('company_id', 'in', company_ids)]
+        </field>
+    </record>
+
+
+    <menuitem name="Over Time"
+              parent="menu_hr_services_request"
+              id="menu_hr_ot__batch_request"
+              action="action_hr_ot_batch_request"/>
+
+
+
+</odoo>

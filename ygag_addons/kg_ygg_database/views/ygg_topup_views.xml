@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_create_topups_invoice" model="ir.actions.server">
+            <field name="name">Create Invoice</field>
+            <field name="model_id" ref="model_ygg_topup"/>
+            <field name="binding_model_id" ref="model_ygg_topup"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.create_single_invoice()
+            </field>
+        </record>
+
+        <record id="action_tree_action_post_topup" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_ygg_topup"/>
+            <field name="binding_model_id" ref="model_ygg_topup"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+
+        <record id="action_create_topups_payment" model="ir.actions.server">
+            <field name="name">Create Payment</field>
+            <field name="model_id" ref="model_ygg_topup"/>
+            <field name="binding_model_id" ref="model_ygg_topup"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.create_single_payment()
+            </field>
+        </record>
+
+        <record id="ygg_topup_tree" model="ir.ui.view">
+            <field name="name">ygg.topup.tree</field>
+            <field name="model">ygg.topup</field>
+            <field name="arch" type="xml">
+                <tree string="YGG Topup" decoration-info="topup_status in ('invoice_created', 'payment_created')"
+                      decoration-success="topup_status in ('invoice_posted', 'payment_posted')">
+                    <field name="ygg_record_id"/>
+                    <field name="create_date" string="Fetching Time"/>
+                    <field name="corporate_id"/>
+                    <field name="mode_of_payment"/>
+                    <field name="customer_type"/>
+                    <field name="inv_on_topup"/>
+                    <field name="amount" sum="Amount"/>
+                    <field name="amount_payable" sum="Amount Payable"/>
+                    <field name="service_fee" sum="service Fee"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="base_currency_id" optional="show"/>
+                    <field name="top_up_date"/>
+                    <field name="payment_id"/>
+                    <field name="company_id"/>
+                    <field name="status"/>
+                    <field name="topup_status"/>
+                    <field name="reference_id"/>
+                    <field name="move_ids" invisible="1"/>
+                    <field name="payment_id" invisible="1"/>
+                    <field name="check_topup_status" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="view_ygg_topup_filter" model="ir.ui.view">
+            <field name="name">ygg.topup.filter</field>
+            <field name="model">ygg.topup</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Topup">
+                    <field name="ygg_record_id"/>
+                    <field name="corporate_id"/>
+                    <field name="currency_id"/>
+                    <field name="currency_id"/>
+                    <field name="base_currency_id"/>
+                    <field name="payment_journal_id"/>
+                    <field name="status"/>
+                    <filter string="Pre-Paid" name="pre_paid" domain="[('customer_type','=','pre_paid')]"/>
+                    <filter string="Special" name="special" domain="[('customer_type','=','special')]"/>
+                    <filter string="Invoice on Topup" name="inv_topup" domain="[('inv_on_topup','=', True)]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Invoice on Topup" name="inv_on_topup" domain="[]"
+                                context="{'group_by': 'inv_on_topup'}"/>
+                        <filter string="Customer Type" name="customer_type" domain="[]"
+                                context="{'group_by': 'customer_type'}"/>
+                        <filter string="Topup Date" name="top_up_date" domain="[]"
+                                context="{'group_by': 'top_up_date'}"/>
+                        <filter string="Currency" name="currency_id" domain="[]" context="{'group_by': 'currency_id'}"/>
+                        <filter string="Base Currency" name="base_currency_id" domain="[]"
+                                context="{'group_by': 'base_currency_id'}"/>
+                        <filter string="Company" name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                        <filter string="Status" name="status" domain="[]" context="{'group_by': 'status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ygg_topup_form" model="ir.ui.view">
+            <field name="name">ygg.topup.form</field>
+            <field name="model">ygg.topup</field>
+            <field name="arch" type="xml">
+                <form string="Topups">
+                    <header>
+                        <button name="create_invoice" type="object" string="Create Invoice" class="oe_highlight"
+                                attrs="{'invisible': [('move_ids', '!=', [])]}"/>
+                        <button name="create_payment" type="object" string="Create Payment" class="oe_highlight"
+                                attrs="{'invisible': ['|', ('inv_on_topup', '!=', False), ('payment_id', '!=', False)]}"/>
+                        <button name="action_done" type="object" string="Mark As Done" class="oe_highlight"
+                                states="paid"/>
+                        <button name="action_reset" string="Reset" type="object"
+                                attrs="{'invisible': [('status', 'not in', ['paid', 'done'])]}"/>
+                        <button name="action_cancel" string="Cancel" type="object" states="done"/>
+                        <button name="action_draft" string="Reset" type="object" states="canceled"/>
+                        <field name="status" widget="statusbar" statusbar_visible="created,paid,done"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="view_payment"
+                                    icon="fa-list" string="Payment" attrs="{'invisible': [('payment_id', '=', False)]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_invoice"
+                                    icon="fa-list" string="Journal Entry"
+                                    attrs="{'invisible': [('move_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_proforma_inv"
+                                    attrs="{'invisible': [('proforma_id', '=', False)]}" icon="fa-list"
+                                    string="Pro-Forma">
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="ygg_record_id" readonly="1"/>
+                                <field name="corporate_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="selected" invisible="1"/>
+                                <field name="inv_on_topup" invisible="1"/>
+                                <field name="reference_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="amount" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="amount_payable" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="service_fee" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="service_fee_vat" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="currency_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="base_currency_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="payment_journal_id" required="1" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="mode_of_payment" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="topup_status" invisible="1"/>
+                                <field name="check_topup_status" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="balance_amount" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="invoice_number" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="current_balance" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="top_up_date" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="order_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="move_ids" invisible="1"/>
+                                <field name="payment_id" invisible="1"/>
+                                <field name="ygg_record_id" invisible="1"/>
+                                <field name="db_name" invisible="1"/>
+                                <label for="proforma_invoice"/>
+                                <div class="o_row">
+                                    <field name="proforma_invoice" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                    <button name="action_create_proforma" class="oe_highlight" type="object"
+                                            string="Create"
+                                            attrs="{'invisible': ['|', ('proforma_id', '!=', False),('proforma_invoice', '!=', 'create_proforma')], 'readonly': [('status', '=', 'done')]}"/>
+                                </div>
+                                <field name="proforma_id"
+                                       attrs="{'required': [('proforma_invoice', '=', 'link_proforma')],'invisible': [('proforma_invoice', '!=', 'link_proforma')], 'readonly': [('status', '=', 'done')]}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_topup" model="ir.actions.act_window">
+            <field name="name">Corporate Topup</field>
+            <field name="res_model">ygg.topup</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

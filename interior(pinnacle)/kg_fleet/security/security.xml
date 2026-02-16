@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Creating a new group to only see login user's data -->
+    <record id="fleet_group_user_own_vehicle" model="res.groups">
+        <field name="name">User : Own Vehicles</field>
+        <field name="category_id" ref="base.module_category_human_resources_fleet"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!--     overriding -->
+    <record id="fleet.fleet_group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('fleet_group_user_own_vehicle')), (4, ref('base.group_user'))]"/>
+    </record>
+
+    <data>
+        <!--   record rule setting for fleet users -->
+        <record id="fleet_vehicle_filter_access_users" model="ir.rule">
+            <field name="name">Fleet Vehicle Access Rule</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle"/>
+            <field name="domain_force">['|', ('driver_id','=',user.partner_id.id),
+                ('driver_employee_id.user_id','=',user.id)]
+            </field>
+            <field name="groups" eval="[(4, ref('kg_fleet.fleet_group_user_own_vehicle'))]"/>
+        </record>
+    </data>
+</odoo>

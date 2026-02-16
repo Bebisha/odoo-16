@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="property_cont_close_form">
+            <field name="name">property.contract.close.form</field>
+            <field name="model">property.contract</field>
+            <field name="arch" type="xml">
+                <form string="Property Contract" create="false">
+                    <header>
+                        <button type="object" states="progres" name="closure" string="Process" class="oe_highlight"
+                                groups="property_management.group_property_manager"/>
+                        <button type="object" states="progres" name="revert_process" string="Revert"
+                                class="oe_highlight" groups="property_management.group_property_manager"/>
+                        <button type="object" states="progres" name="closure_confirm" string="Confirm"
+                                class="oe_highlight" groups="property_management.group_property_admin"
+                                attrs="{'invisible':[('state','in',['done','cancel','legal_case', 'closed'])]}"/>
+                        <button type="object" string="Set To Draft" name="set_to_draft"
+                                attrs="{'invisible':[('state','not in',['done','cancel'])]}"/>
+                        <button type="object" states="legal_case" name="case_closed" string="close"
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="progres,done,cancel"/>
+
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="con_date" readonly="1"/>
+                                <field name="customer_id" readonly="1"/>
+                                <field name="date_start" readonly="1"/>
+                                <field name="date_stop" readonly="1"/>
+                                <field name="is_terminate"/>
+                                <field name="date_terminate"
+                                       attrs="{'invisible':[('is_terminate','=',False)],'readonly':[('state','in',['done','cancel'])]}"/>
+                                <field name="closure_generated" invisible="1"/>
+                                <field name="floor_id" invisible="1"/>
+                                <field name="month_count" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="contract_end_date"
+                                       attrs="{'required':[('state','in',['progres'])],'readonly':[('state','in',['close','done','cancel','legal_case'])]}"/>
+                                <field name="build_id" readonly="1"/>
+                                <field name="con_type" readonly="1"/>
+                                <field name="user_id" readonly="1"/>
+                                <field name="analytic_id" readonly="1"/>
+                                <field name="settlement_entry"
+                                       attrs="{'invisible':[('state','not in',['done','cancel'])]}" readonly="1"/>
+                                <field name="is_legal_case"/>
+                                <field name="legal_case_reason"
+                                       attrs="{'invisible':[('is_legal_case','=',False)],'readonly':[('state','in',['done','cancel','legal_case'])]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Units">
+                                <field name="unit_line"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"
+                                       context="{'default_build_id':build_id,'default_floor_id':floor_id,'default_date_from':date_start,'default_date_to':date_stop,'default_mth_count':month_count}">
+                                    <tree editable='bottom' decoration-danger="(is_terminated == True)" no_open="1"
+                                          create="0">
+                                        <field name="name" readonly="1" string="Sl.No" invisible="1"/>
+                                        <field name="build_id" invisible="1"/>
+                                        <field name="floor_id"/>
+                                        <field name="unit_id"
+                                               domain="['|',('property_id','=',build_id),('floor_id','=',floor_id),('state', 'in', ['draft', 'vacant'])]"/>
+                                        <field name="net_area"/>
+                                        <field name="unit_sqft"/>
+                                        <field name="list_rent"/>
+                                        <field name="duration" invisible="0"/>
+                                        <field name="unit_from"/>
+                                        <field name="unit_to"/>
+                                        <field name="mth_count" invisible="1"/>
+                                        <field name="percent"/>
+                                        <field name="free_unit_mth"/>
+                                        <field name="date_from" invisible="1"/>
+                                        <field name="date_to" invisible="1"/>
+                                        <field name="is_avail"/>
+                                        <field name="year_rent" required="1"/>
+                                        <field name="line_disc"/>
+                                        <field name="unit_rent" sum="unit_rent"/>
+                                        <field name="auto_line" invisible="1"/>
+                                        <field name="hide_terminate" invisible="1"/>
+                                        <field name="is_terminated" invisible="1"/>
+                                        <button string="Terminate" type="object" name="terminate_unit"
+                                                attrs="{'invisible':['|',('is_terminated', '=', True),('hide_terminate','=', False)]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Settlement">
+                                <field name="settle_ter_line"
+                                       attrs="{'readonly': [('state', 'in', ('done','cancel'))]}">
+                                    <tree editable='bottom'>
+                                        <field name="name" required="1"/>
+                                        <field name="account_id" required="1"/>
+                                        <field name="amount" sum="Total"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Account Settlement">
+                                <field name="closure_line" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}">
+                                    <tree editable='bottom'>
+                                        <field name="name"/>
+                                        <field name="account_id"/>
+                                        <field name="balance" readonly="1"/>
+
+                                        <field name="generate_balance" sum="total"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Collection">
+                                <field name="payment_line">
+                                    <tree editable='bottom'>
+                                        <field name="name"
+                                               attrs="{'readonly': ['|',('type', '!=', 'settlement'),('move_id', '!=', False)]}"/>
+                                        <field name="date"
+                                               attrs="{'readonly': ['|',('type', '!=', 'settlement'),('move_id', '!=', False)]}"/>
+                                        <field name="cust_bank_id"/>
+                                        <field name="ref"
+                                               attrs="{'readonly': ['|',('type', '!=', 'settlement'),('move_id', '!=', False)]}"/>
+                                        <field name="journal_id"
+                                               attrs="{'readonly': ['|',('type', '!=', 'settlement'),('move_id', '!=', False)]}"/>
+                                        <field name="state" invisible="1"/>
+                                        <field name="deposit" sum="deposit" invisible="1"/>
+                                        <field name="amount" sum="amount"
+                                               attrs="{'readonly': ['|',('type', '!=', 'settlement'),('move_id', '!=', False)]}"/>
+                                        <field name="type"
+                                               attrs="{'readonly': ['|',('type', '!=', 'settlement'),('move_id', '!=', False)]}"/>
+
+                                        <button type="object" name="payment_move" string="Post" class="oe_highlight"/>
+                                        <field name="move_id" readonly="1"
+                                               attrs="{'readonly': ['|',('type', '!=', 'settlement'),('move_id', '!=', False)]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Revenue">
+                                <field name="account_line"
+                                       attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}">
+                                    <tree editable='bottom'>
+                                        <field name="name" invisible="0"/>
+                                        <field name="date"/>
+                                        <field name="deffered_revenue" sum="Total"/>
+                                        <field name="revenue" sum="revenue"/>
+                                        <field name="move_id" readonly="1"/>
+                                        <field name="desc" invisible="1"/>
+                                        <field name="kg_state" invisible="0"/>
+                                        <button type="object" name="revenue_move" string="Post" class="oe_highlight"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_cont_close_tree">
+            <field name="name">property.contract.close.tree</field>
+            <field name="model">property.contract</field>
+            <field name="arch" type="xml">
+                <tree create="false">
+                    <field name="con_date"/>
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="date_start"/>
+                    <field name="date_stop"/>
+                    <field name="con_value"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Facility Contrct Closure menu action-->
+        <record id="property_cont_close_action" model="ir.actions.act_window">
+            <field name="name">Property Contract Close</field>
+            <field name="res_model">property.contract</field>
+            <field name="view_mode">tree,form</field>
+            <!--            <field name="search_view_id" ref="view_orchid_property_contract_search"/>-->
+            <field name="domain">[('state', 'not in', ('draft', 'post'))]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    No Record to Show
+                </p>
+            </field>
+        </record>
+        <record id="action_property_cont_close_tree_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="property_cont_close_tree"/>
+            <!--            <field name="search_view_id" ref="view_orchid_property_contract_search"/>-->
+            <field name="act_window_id" ref="property_cont_close_action"/>
+        </record>
+
+        <record id="action_property_cont_close_form_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="property_cont_close_form"/>
+            <!--            <field name="search_view_id" ref="view_orchid_property_contract_search"/>-->
+            <field name="act_window_id" ref="property_cont_close_action"/>
+        </record>
+
+
+        <menuitem id="property_cont_closure_menu" name="Contract Closure" parent="property_management_menu" sequence="5"
+                  action="property_cont_close_action"/>
+    </data>
+</odoo>

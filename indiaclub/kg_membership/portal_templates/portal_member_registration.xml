@@ -1,0 +1,1231 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="menu_member_registration_website" model="website.menu">
+            <field name="name">Member Registration</field>
+            <field name="url">/registration/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <!--            <field name="groups" eval="[(4, ref('base.group_public'))]"/>-->
+            <field name="sequence" type="int">15</field>
+        </record>
+
+
+        <template id="tmp_member_registration_form" name="Member Registration">
+            <t t-call="website.layout">
+                <div class="container">
+                    <section class="main-title" id='membership_registration_form'>
+                        <h1 class="title">Member Registration</h1>
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function () {
+                            document.getElementById("member_registration_submit").addEventListener("click", function ()
+                            {
+                            // Disable the button after a slight delay to allow form submission
+                            setTimeout(() => {
+                            this.disabled = true;
+                            }, 100);
+                            });
+                            });
+                        </script>
+                        <form class="contact-form row" id='registration_form'
+                              method="post"
+                              enctype="multipart/form-data" data-mark="*">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="avatar-upload">
+                                <!--                            <div class="profile-pic-wrapper">-->
+                                <!--                                <div class="pic-holder">-->
+                                <!--                                    &lt;!&ndash; uploaded pic shown here &ndash;&gt;-->
+                                <!--                                    <img id="profilePic" class="pic" src="https://source.unsplash.com/random/150x150"/>-->
+
+                                <!--                                        <label for="newProfilePhoto" class="upload-file-block">-->
+                                <!--                                            <div class="text-center">-->
+                                <!--                                                <div class="mb-2">-->
+                                <!--                                                    <i class="fa fa-camera fa-2x"></i>-->
+                                <!--                                                </div>-->
+                                <!--                                                <div class="text-uppercase">-->
+                                <!--                                                    Update-->
+                                <!--                                                    <br/>-->
+                                <!--                                                    Profile Photo-->
+                                <!--                                                </div>-->
+                                <!--                                            </div>-->
+                                <!--                                        </label>-->
+                                <!--                                        <Input class="uploadProfileInput" type="file" name="profile_pic"-->
+                                <!--                                               id="newProfilePhoto" accept="image/*" style="display: none;"/>-->
+                                <!--                                </div>-->
+
+                                <!--                                <div class="avatar-preview" style="padding-left:300px; position: relative;">-->
+                                <!--                                    <img src="/kg_membership/static/src/img/default_avatar.png" id="avatar-preview"-->
+                                <!--                                         class="avatar-preview-image"/>-->
+
+
+                                <div class="avatar-preview" style="padding-left:300px; position: relative;">
+                                    <img src="/kg_membership/static/src/img/default_avatar.jpeg" id="avatar-preview"
+                                         class="pic avatar-preview-image"/>
+                                    <div class="avatar-edit"
+                                         style="position: absolute; top: 75%; left: 49%; transform: translate(-50%, -50%);">
+                                        <label for="photo" class="upload-file-block">
+                                            <div class="text-center">
+                                                <div class="mb-2">
+                                                    <i class="fa fa-camera fa-2x"></i>
+                                                </div>
+                                                <div class="text-uppercase">
+
+                                                    <!--                                                    <br/>-->
+                                                    Upload Photo
+                                                </div>
+                                            </div>
+                                        </label>
+                                        <input type="file" id="photo" name="photo" accept=".png, .jpg, .jpeg"
+                                               style="display: none;"/>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+                            <!--                            <div class="form-field col-lg-12">-->
+                            <!--                                <label for="photo">Photo:</label>-->
+                            <!--                                <img id="preview" src="#" alt="Preview" style="display: none;"/>-->
+                            <!--                                <input type="file" id="photo" name="photo" accept="image/*"/>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <input id="member_name" name="member_name" class="input-text"
+                                       type="text"
+                                       required="required"/>
+                                <label class="label" for="member_name">First Name</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="surname" name="surname" class="input-text"
+                                       type="text"
+                                       required="required"/>
+                                <label class="label" for="surname">Last Name</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="street" name="street" class="input-text"
+                                       type="text"
+                                       required="required"/>
+                                <label class="label" for="street">Residence Address</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <input id="street2" name="street2" class="input-text"-->
+                            <!--                                       type="text"-->
+                            <!--                                       required="required"/>-->
+                            <!--                                <label class="label" for="street">Street2</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <input id="city" name="city" class="input-text"
+                                       type="text"
+                                       required="required"/>
+                                <label class="label" for="street">Area</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="zip" name="zip" class="input-text"
+                                       type="text"
+                                       required="required"/>
+                                <label class="label" for="zip">PO Box No</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="state_id" id="state_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option>Select</option>
+                                    <t t-foreach="states" t-as="state">
+                                        <option t-att-value="state.id">
+                                            <t t-esc="state.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="state_id">Emirates</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text d-none" name="country_id" id="country_id"
+                                        style="background: none;"
+                                >
+                                    <option value="" selected="selected"></option>
+                                    <t t-foreach="countries" t-as="country">
+                                        <option t-att-value="country.id"
+                                                t-att-selected="country.name == 'United Arab Emirates'">
+                                            <t t-esc="country.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <input id="country_name" name="country_name" class="input-text"
+                                       value='United Arab Emirates'
+                                       type="text"
+                                       required="required"/>
+                                <label class="label" for="country_id">Country</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="residence" name="residence" class="input-text" type="text"/>
+                                <label class="label" for="residence">Place of Birth</label>
+                            </div>
+
+
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" style="background: none;" id="country_code"
+                                        name="country_code">
+
+                                    <option value="+971">+971 (United Arab Emirates)</option>
+                                    <option value="+91">+91 (India)</option>
+                                    <option value="+974">+974 (Qatar)</option>
+                                    <option value="+965">+965 (Kuwait)</option>
+                                    <option value="+966">+966 (Saudi Arabia)</option>
+                                    <option value="+1">+1 (United States)</option>
+                                    <option value="+44">+44 (United Kingdom)</option>
+                                    <option value="+61">+61 (Australia)</option>
+                                    <option value="+86">+86 (China)</option>
+                                    <option value="+81">+81 (Japan)</option>
+                                    <option value="+33">+33 (France)</option>
+                                    <option value="+49">+49 (Germany)</option>
+                                </select>
+                                <label class="label" for="country_code">Country Code</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="whatsapp_no" name="whatsapp_no" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="whatsapp_no">Whatsapp Number</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="tel_no" name="tel_no" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="tel_no">Mobile</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="email" name="email" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="email">Email</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="nationality" id="nationality"-->
+                            <!--                                        style="background: none;"-->
+                            <!--                                        required="required">-->
+                            <!--                                    <option></option>-->
+                            <!--                                    <t t-foreach="countries" t-as="country">-->
+                            <!--                                        <option t-att-value="country.id">-->
+                            <!--                                            <t t-esc="country.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="nationality">Nationality</label>-->
+                            <!--                            </div>-->
+
+                            <div class="form-field col-lg-6">
+                                <input id="dob" name="dob" class="input-text" type="date"
+                                       required="required"/>
+                                <label class="label" for="dob">Date of Birth</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" style="background: none;" name="gender"
+                                        id="gender"
+                                        required="required">
+                                    <option></option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="others">Others</option>
+                                </select>
+                                <label class="label" for="gender">Gender</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="passport_no" name="passport_no" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="passport_no">Passport No</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="emirates_id" name="emirates_id" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="emirates_id">Emirates ID</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="passport_validity" name="passport_validity" class="input-text"
+                                       type="date"
+                                       required="required"/>
+                                <label class="label" for="passport_validity">Passport Validity</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="visa_validity" name="visa_validity" class="input-text" type="date"
+                                       required="required"/>
+                                <label class="label" for="visa_validity">Visa Validity</label>
+                            </div>
+
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="membership_type" id="membership_type"-->
+                            <!--                                        style="background: none;"-->
+                            <!--                                        required="required">-->
+                            <!--                                    <option></option>-->
+                            <!--                                    <t t-foreach="category" t-as="categ">-->
+                            <!--                                        <option t-att-value="categ.id">-->
+                            <!--                                            <t t-esc="categ.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="membership_type">Member Category</label>-->
+                            <!--                            </div>-->
+
+
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="membership_type" id="membership_type"-->
+                            <!--                                        style="background: none;"-->
+                            <!--                                        required="required">-->
+                            <!--                                    <option></option>-->
+                            <!--                                    <t t-foreach="category" t-as="categ">-->
+                            <!--                                        <option t-att-value="categ.id">-->
+                            <!--                                            <t t-esc="categ.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="membership_type">Member Category</label>-->
+                            <!--                            </div>-->
+
+
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="occupation_id" id="occupation_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="occupations" t-as="occupation">
+                                        <option t-att-value="occupation.id">
+                                            <t t-esc="occupation.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="occupation_id">Occupation</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="professions" id="professions"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="professions" t-as="profession">
+                                        <option t-att-value="profession.id">
+                                            <t t-esc="profession.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="professions">Profession</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="employer_id" id="employer_id"-->
+                            <!--                                        style="background: none;"-->
+                            <!--                                        required="required">-->
+                            <!--                                    <option></option>-->
+                            <!--                                    <t t-foreach="employers" t-as="employer">-->
+                            <!--                                        <option t-att-value="employer.id">-->
+                            <!--                                            <t t-esc="employer.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="employer_id">Employer</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="kg_industry_id" id="kg_industry_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="industries" t-as="industry">
+                                        <option t-att-value="industry.id">
+                                            <t t-esc="industry.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="kg_industry_id">Industry</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="employed_with" name="employed_with" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="employed_with">Employer</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <!--                                <input id="designation" name="designation" class="input-text" type="text"-->
+                                <!--                                       required="required"/>-->
+                                <select class="input-text" name="kg_designation_id" id="kg_designation_id"
+                                        style="background: none;"
+                                        required="required"
+                                >
+                                    <option></option>
+                                    <t t-foreach="designation_id" t-as="designation">
+                                        <option t-att-value="designation.id">
+                                            <t t-esc="designation.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="kg_designation_id">Designation</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <input id="residence" name="residence" class="input-text" type="text"-->
+                            <!--                                       required="required"/>-->
+                            <!--                                <label class="label" for="residence">Residence</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="religion_id" id="religion_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="religions" t-as="religion">
+                                        <option t-att-value="religion.id">
+                                            <t t-esc="religion.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="religion_id">Religion</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" style="background: none;" name="marital_status"
+                                        id="marital_status"
+                                        required="required">
+                                    <option></option>
+                                    <option value="single">Single</option>
+                                    <option value="married">Married</option>
+                                </select>
+                                <label class="label" for="marital_status">Marital Status</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="residence_location" name="residence_location" class="input-text"
+                                       type="text"/>
+                                <label class="label" for="residence_location">Residence in India</label>
+                            </div>
+
+
+                            <!--                           ADDING DOCUMENT -->
+                            <div class="col-md-12">
+                                <section class="s_faq_collapse pt48 pb32">
+                                    <div class="container">
+                                        <div class="row s_col_no_bgcolor">
+                                            <div class="col-lg-12 pt16 pb16">
+                                                <div id="myCollapse" class="accordion" role="tablist">
+                                                    <div class="card bg-white">
+                                                        <a href="#" role="tab" data-toggle="collapse"
+                                                           aria-expanded="true"
+                                                           class="card-header o_default_snippet_text"
+                                                           data-parent="#myCollapse"
+                                                           data-target="#myCollapseTab1549624727365">
+                                                            Documents[Please upload a document with a size of 1MB or
+                                                            less]
+                                                        </a>
+                                                        <div class="collapse show" role="tabpanel"
+                                                             id="my_documents_collapse">
+                                                            <div class="card-body">
+                                                                <div class="row mt32 mb32">
+                                                                    <div class="col-lg-12">
+                                                                        <div class="row ml-1" style="width:99%;">
+                                                                            <div class="form-group col-12 show_total_project"
+                                                                                 enctype="multipart/form-data">
+                                                                                <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                                    <table class="table table-bordered mt-3 member_registration_table_doc">
+                                                                                        <thead>
+                                                                                            <tr>
+
+                                                                                                <td>
+                                                                                                    <strong>
+                                                                                                        Document
+                                                                                                        Type
+                                                                                                        <span class="color_mark"
+                                                                                                              style="color:#F00">
+                                                                                                            *
+                                                                                                        </span>
+                                                                                                    </strong>
+                                                                                                </td>
+                                                                                                <td>
+                                                                                                    <strong>
+                                                                                                        Documents
+                                                                                                        <span class="color_mark"
+                                                                                                              style="color:#F00">
+                                                                                                            *
+                                                                                                        </span>
+                                                                                                    </strong>
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                        </thead>
+                                                                                        <div class="collapse">
+                                                                                            <tbody>
+                                                                                                <tr class="member_registration_doc_line"
+                                                                                                    t-foreach="documents.filtered(lambda d: d.show_in_portal)"
+                                                                                                    t-as="document">
+
+                                                                                                    <td>
+                                                                                                        <div class="d-flex">
+                                                                                                            <select class="form-control"
+                                                                                                                    name="document_type"
+                                                                                                                    id="document_type"
+                                                                                                                    style="background: none;"
+                                                                                                                    required="required">
+                                                                                                                <option></option>
+                                                                                                                <t t-foreach="documents"
+                                                                                                                   t-as="doc">
+                                                                                                                    <!--                                                                                                                    <t t-if="doc_type.show_in_portal">-->
+                                                                                                                    <option t-att-value="doc.id"
+                                                                                                                            t-att-selected="doc.id == document.id">
+                                                                                                                        <t t-esc="doc.name"/>
+                                                                                                                    </option>
+                                                                                                                    <!--                                                                                                                    </t>-->
+                                                                                                                </t>
+                                                                                                            </select>
+                                                                                                            <!--                                                                                                            <input type="hidden"-->
+                                                                                                            <!--                                                                                                                   name="expiry_bool"-->
+                                                                                                            <!--                                                                                                                   class="form-control"-->
+                                                                                                            <!--                                                                                                                   t-att-value=""-->
+                                                                                                            <!--                                                                                                                   id="expiry_bool"/>-->
+                                                                                                        </div>
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div class="d-flex">
+                                                                                                            <input type="file"
+                                                                                                                   id="documents_file"
+                                                                                                                   name="documents_file"
+                                                                                                                   required=""
+                                                                                                                   data-show-upload="true"
+                                                                                                                   data-show-caption="true"
+                                                                                                                   data-show-preview="true"
+                                                                                                                   accept="image/*,application/pdf,"/>
+                                                                                                        </div>
+                                                                                                    </td>
+                                                                                                </tr>
+                                                                                            </tbody>
+                                                                                        </div>
+                                                                                    </table>
+                                                                                </div>
+
+                                                                                <!--                                                                                <button type="button"-->
+                                                                                <!--                                                                                        class="btn btn-info add_total_line_doc button-color"-->
+                                                                                <!--                                                                                        style="float: right; margin-right: -15px;">-->
+                                                                                <!--                                                                                    <i class="fa fa-plus"/>-->
+                                                                                <!--                                                                                </button>-->
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                            <!--                            <div class="is_spouse_div" id="is_spouse_div" name="is_spouse">-->
+                            <!--                                <li class="list-inline-item mr-1">-->
+                            <!--                                    <label class="is_spouse" title="">-->
+                            <!--                                        <input type="checkbox" class="js_variant_change always"-->
+                            <!--                                               name="is_spouse" id="is_spouse"-->
+                            <!--                                               value="true" title="True" data-value_id="true"-->
+                            <!--                                               data-value_name="true" data-attribute_name="Spouse Member">-->
+                            <!--                                            <span>Please enable if you do not want to add your spouse as a dependent member.-->
+                            <!--                                            </span>-->
+                            <!--                                        </input>-->
+                            <!--                                    </label>-->
+                            <!--                                </li>-->
+                            <!--                            </div>-->
+
+                            <div class="is_agree_div" id="is_agree_div" name="is_agree">
+                                <li class="list-inline-item mr-1">
+                                    <label class="is_agree" title="">
+                                        <input type="checkbox" class="js_variant_change always"
+                                               name="is_agree" id="is_agree"
+                                               value="true" title="True" data-value_id="true"
+                                               data-value_name="true" data-attribute_name="Depend Member">
+                                            <span>Enable this checkbox if you want to add a dependent member without
+                                                adding a spouse.
+                                            </span>
+                                        </input>
+                                    </label>
+                                </li>
+                            </div>
+                            <div class="is_parents_div" id="is_parents_div" name="is_parents">
+                                <li class="list-inline-item mr-1">
+                                    <label class="is_parents" title="">
+                                        <input type="checkbox" class="js_variant_change always"
+                                               name="is_parents" id="is_parents"
+                                               value="true" title="True" data-value_id="true"
+                                               data-value_name="true" data-attribute_name="Depend Member Parents">
+                                            <span>If you have parents above 60 years of age to be added as a
+                                                dependent
+                                                member Please tick this check box to add a dependent member.
+                                            </span>
+                                        </input>
+                                    </label>
+                                </li>
+                            </div>
+                            <!--                            <script>-->
+                            <!--                                function disableButton() {-->
+                            <!--                                $("#member_registration_submit").prop("disabled", true);-->
+                            <!--                                }-->
+                            <!--                            </script>-->
+
+                            <div class="form-field col-lg-12" style="padding-left:300px;">
+                                <input class="submit-btn _memRegistrationSubmit" type="submit"
+                                       value="Submit"
+                                       id="member_registration_submit"/>
+                            </div>
+
+
+                        </form>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+
+        <template id="tmp_member_registration_form_edit" name="Member Registration">
+            <t t-call="website.layout">
+                <div class="container">
+                    <section class="main-title" id='membership_registration_form'>
+                        <h1 class="title">Member Registration</h1>
+                        <form class="contact-form row" action="/registration/form/update"
+                              method="post"
+                              enctype="multipart/form-data" data-mark="*">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="reg_id" id="reg_id" t-att-value="reg_id.id"/>
+                            <input type="hidden" name="page" t-att-value="page"/>
+                            <!--                            <input type="hidden" name="dependent_id" t-att-value="dependent_id.id"/>-->
+
+                            <!--                            <div class="avatar-upload">-->
+                            <!--                                <div class="avatar-preview" style="padding-left:300px;">-->
+                            <!--                                    <img src="/kg_membership/static/src/img/default_avatar.png" id="avatar-preview"-->
+                            <!--                                         class="avatar-preview-image"/>-->
+                            <!--                                    &lt;!&ndash;                                    <img src="#" id="avatar-preview" class="avatar-preview-image"/>&ndash;&gt;-->
+                            <!--                                </div>-->
+                            <!--                                <div class="avatar-edit" style="padding-left:300px;">-->
+                            <!--                                    <input type='file' id="photo" name="photo" accept=".png, .jpg, .jpeg" required="1"/>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                            <div class="avatar-preview" style="padding-left:300px; position: relative;">
+                                <img src="/kg_membership/static/src/img/default_avatar.jpeg" id="avatar-preview"
+                                     class="pic avatar-preview-image"/>
+                                <div class="avatar-edit"
+                                     style="position: absolute; top: 75%; left: 49%; transform: translate(-50%, -50%);">
+                                    <label for="photo" class="upload-file-block">
+                                        <div class="text-center">
+                                            <div class="mb-2">
+                                                <i class="fa fa-camera fa-2x"></i>
+                                            </div>
+                                            <div class="text-uppercase">
+
+                                                <!--                                                    <br/>-->
+                                                Profile Photo
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <input type="file" id="photo" name="photo" accept=".png, .jpg, .jpeg"
+                                           style="display: none;" required=""/>
+                                </div>
+                            </div>
+
+
+                            <!--                            <div class="form-field col-lg-12">-->
+                            <!--                                <label for="photo">Photo:</label>-->
+                            <!--                                <img id="preview" src="#" alt="Preview" style="display: none;"/>-->
+                            <!--                                <input type="file" id="photo" name="photo" accept="image/*"/>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <input id="member_name" name="member_name" class="input-text"
+                                       type="text" t-att-value="reg_id.member_name"
+                                       required="required"/>
+                                <label class="label" for="member_name">First Name</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="surname" name="surname" class="input-text"
+                                       type="text" t-att-value="reg_id.surname"
+                                       required="required"/>
+                                <label class="label" for="surname">Last Name</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="street" name="street" class="input-text"
+                                       type="text" t-att-value="reg_id.street"
+                                       required="required"/>
+                                <label class="label" for="street">Address</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <input id="street2" name="street2" class="input-text"-->
+                            <!--                                       type="text"-->
+                            <!--                                       required="required"/>-->
+                            <!--                                <label class="label" for="street">Street2</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <input id="city" name="city" class="input-text"
+                                       type="text" t-att-value="reg_id.city"
+                                       required="required"/>
+                                <label class="label" for="street">Area</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="zip" name="zip" class="input-text"
+                                       type="text" t-att-value="reg_id.zip"
+                                       required="required"/>
+                                <label class="label" for="zip">PO Box No</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="state_id" id="state_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option>Select</option>
+                                    <t t-foreach="states" t-as="state">
+                                        <option t-att-value="state.id"
+                                                t-att-selected="state.name == reg_id.state_id.name">
+                                            <t t-esc="state.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="state_id">Emirates</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="country_id" id="country_id" style="background: none;"-->
+                            <!--                                        disabled="1">-->
+                            <!--                                    <option value="" selected="selected"></option>-->
+                            <!--                                    <t t-foreach="countries" t-as="country">-->
+                            <!--                                        <option t-att-value="country.id"-->
+                            <!--                                                t-att-selected="country.name == 'United Arab Emirates'">-->
+                            <!--                                            <t t-esc="country.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="country_id">Country</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <select class="input-text d-none" name="country_id" id="country_id"
+                                        style="background: none;"
+                                >
+                                    <option value="" selected="selected"></option>
+                                    <t t-foreach="countries" t-as="country">
+                                        <option t-att-value="country.id"
+                                                t-att-selected="country.name == 'United Arab Emirates'">
+                                            <t t-esc="country.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <input id="country_name" name="country_name" class="input-text"
+                                       value='United Arab Emirates'
+                                       type="text"
+                                       required="required"/>
+                                <label class="label" for="country_id">Country</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="residence" name="residence" class="input-text" type="text"
+                                       required="required" t-att-value="reg_id.residence"/>
+                                <label class="label" for="residence">Place of Birth</label>
+                            </div>
+
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" style="background: none;" id="country_code"
+                                        name="country_code">
+
+                                    <option value="+971">+971 (United Arab Emirates)</option>
+                                    <option value="+91">+91 (India)</option>
+                                    <option value="+974">+974 (Qatar)</option>
+                                    <option value="+965">+965 (Kuwait)</option>
+                                    <option value="+966">+966 (Saudi Arabia)</option>
+                                    <option value="+1">+1 (United States)</option>
+                                    <option value="+44">+44 (United Kingdom)</option>
+                                    <option value="+61">+61 (Australia)</option>
+                                    <option value="+86">+86 (China)</option>
+                                    <option value="+81">+81 (Japan)</option>
+                                    <option value="+33">+33 (France)</option>
+                                    <option value="+49">+49 (Germany)</option>
+                                </select>
+                                <label class="label" for="country_code">Country Code</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="whatsapp_no" name="whatsapp_no" class="input-text" type="text"
+                                       required="required" t-att-value="reg_id.whatsapp_no"/>
+                                <label class="label" for="whatsapp_no">Whatsapp Number</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+
+                                <input id="tel_no" name="tel_no" class="input-text" type="text"
+                                       required="required" t-att-value="reg_id.tel_no"/>
+                                <label class="label" for="tel_no">Mobile</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="email" name="email" class="input-text" type="text"
+                                       required="required" t-att-value="reg_id.email"/>
+                                <label class="label" for="email">Email</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="nationality" id="nationality"-->
+                            <!--                                        style="background: none;"-->
+                            <!--                                        required="required">-->
+                            <!--                                    <option></option>-->
+                            <!--                                    <t t-foreach="countries" t-as="country">-->
+                            <!--                                        <option t-att-value="country.id">-->
+                            <!--                                            <t t-esc="country.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="nationality">Nationality</label>-->
+                            <!--                            </div>-->
+
+                            <div class="form-field col-lg-6">
+                                <input id="dob" name="dob" class="input-text" type="date"
+                                       required="required" t-att-value="reg_id.dob"/>
+                                <label class="label" for="dob">Date of Birth</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" style="background: none;" name="gender"
+                                        id="gender"
+                                        required="required">
+                                    <option></option>
+                                    <option value="male" t-att-selected="'male'==reg_id.gender">Male</option>
+                                    <option value="female" t-att-selected="'female'==reg_id.gender">Female</option>
+                                    <option value="others" t-att-selected="'others'==reg_id.gender">Others</option>
+                                </select>
+                                <label class="label" for="gender">Gender</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="passport_no" name="passport_no" class="input-text" type="text"
+                                       required="required" t-att-value="reg_id.passport_no"/>
+                                <label class="label" for="passport_no">Passport No</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="emirates_id" name="emirates_id" class="input-text" type="text"
+                                       required="required" t-att-value="reg_id.emirates_id"/>
+                                <label class="label" for="emirates_id">Emirates ID</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="passport_validity" name="passport_validity" class="input-text"
+                                       type="date" t-att-value="reg_id.passport_validity"
+                                       required="required"/>
+                                <label class="label" for="passport_validity">Passport Validity</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="visa_validity" name="visa_validity" class="input-text" type="date"
+                                       required="required" t-att-value="reg_id.visa_validity"/>
+                                <label class="label" for="visa_validity">Visa Validity</label>
+                            </div>
+
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="membership_type" id="membership_type"-->
+                            <!--                                        style="background: none;"-->
+                            <!--                                        required="required">-->
+                            <!--                                    <option></option>-->
+                            <!--                                    <t t-foreach="category" t-as="categ">-->
+                            <!--                                        <option t-att-value="categ.id"-->
+                            <!--                                                t-att-selected="categ.id == reg_id.membership_type.id">-->
+                            <!--                                            <t t-esc="categ.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="membership_type">Member Category</label>-->
+                            <!--                            </div>-->
+
+
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="occupation_id" id="occupation_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="occupations" t-as="occupation">
+                                        <option t-att-value="occupation.id"
+                                                t-att-selected="occupation.id == reg_id.occupation_id.id">
+                                            <t t-esc="occupation.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="occupation_id">Occupation</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="professions" id="professions"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="professions" t-as="profession">
+                                        <option t-att-value="profession.id"
+                                                t-att-selected="profession.id == reg_id.professions.id">
+                                            <t t-esc="profession.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="professions">Profession</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-6">-->
+                            <!--                                <select class="input-text" name="employer_id" id="employer_id"-->
+                            <!--                                        style="background: none;"-->
+                            <!--                                        required="required">-->
+                            <!--                                    <option></option>-->
+                            <!--                                    <t t-foreach="employers" t-as="employer">-->
+                            <!--                                        <option t-att-value="employer.id">-->
+                            <!--                                            <t t-esc="employer.name"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="employer_id">Employer</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="kg_industry_id" id="kg_industry_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="industries" t-as="industry">
+                                        <option t-att-value="industry.id"
+                                                t-att-selected="industry.id == reg_id.kg_industry_id.id">
+                                            <t t-esc="industry.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="kg_industry_id">Industry</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="employed_with" name="employed_with" class="input-text" type="text"
+                                       required="required" t-att-value="reg_id.employed_with"/>
+                                <label class="label" for="employed_with">Employer</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="kg_designation_id" id="kg_designation_id"
+                                        style="background: none;"
+                                        required="required"
+                                >
+                                    <option></option>
+                                    <t t-foreach="designation_id" t-as="designation">
+                                        <option t-att-value="designation.id"
+                                                t-att-selected="designation.id == reg_id.designation_id.id">
+
+                                            <t t-esc="designation.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="kg_designation_id">Designation</label>
+
+                                <!--                                <input id="designation" name="designation" class="input-text" type="text"-->
+                                <!--                                       required="required" t-att-value="reg_id.designation"/>-->
+                                <!--                                <label class="label" for="designation">Designation</label>-->
+                            </div>
+
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" name="religion_id" id="religion_id"
+                                        style="background: none;"
+                                        required="required">
+                                    <option></option>
+                                    <t t-foreach="religions" t-as="religion">
+                                        <option t-att-value="religion.id"
+                                                t-att-selected="religion.id == reg_id.religion_id.id">
+                                            <t t-esc="religion.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="religion_id">Religion</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select class="input-text" style="background: none;" name="marital_status"
+                                        id="marital_status"
+                                        required="required">
+                                    <option></option>
+                                    <option value="single" t-att-selected="'single'==reg_id.marital_status">Single
+                                    </option>
+                                    <option value="married" t-att-selected="'married'==reg_id.marital_status">Married
+                                    </option>
+                                </select>
+                                <label class="label" for="marital_status">Marital Status</label>
+                            </div>
+
+                            <!--                            <div>-->
+                            <!--                                <li class="list-inline-item mr-1">-->
+                            <!--                                    <label class="is_parents" title="">-->
+                            <!--                                        <input type="checkbox" class="js_variant_change always"-->
+                            <!--                                               name="is_parents" id="is_parents"-->
+                            <!--                                               value="true" title="True" data-value_id="true"-->
+                            <!--                                               data-value_name="true" data-attribute_name="Depend Member">-->
+                            <!--                                            <span>Please enable this checkbox and continue to add dependent member.-->
+                            <!--                                            </span>-->
+                            <!--                                        </input>-->
+                            <!--                                    </label>-->
+                            <!--                                </li>-->
+                            <!--                            </div>-->
+
+
+                            <!--                                                       ADDING DOCUMENT -->
+                            <!--                                                        <div class="col-md-12">-->
+                            <!--                                                            <section class="s_faq_collapse pt48 pb32">-->
+                            <!--                                                                <div class="container">-->
+                            <!--                                                                    <div class="row s_col_no_bgcolor">-->
+                            <!--                                                                        <div class="col-lg-12 pt16 pb16">-->
+                            <!--                                                                            <div id="myCollapse" class="accordion" role="tablist">-->
+                            <!--                                                                                <div class="card bg-white">-->
+                            <!--                                                                                    <a href="#" role="tab" data-toggle="collapse"-->
+                            <!--                                                                                       aria-expanded="true"-->
+                            <!--                                                                                       class="card-header o_default_snippet_text"-->
+                            <!--                                                                                       data-parent="#myCollapse"-->
+                            <!--                                                                                       data-target="#myCollapseTab1549624727365">Documents-->
+                            <!--                                                                                    </a>-->
+                            <!--                                                                                    <div class="collapse show" role="tabpanel"-->
+                            <!--                                                                                         id="my_documents_collapse">-->
+                            <!--                                                                                        <div class="card-body">-->
+                            <!--                                                                                            <div class="row mt32 mb32">-->
+                            <!--                                                                                                <div class="col-lg-12">-->
+                            <!--                                                                                                    <div class="row ml-1" style="width:99%;">-->
+                            <!--                                                                                                        <div class="form-group col-12 show_total_project"-->
+                            <!--                                                                                                             enctype="multipart/form-data">-->
+                            <!--                                                                                                            <div class="row s_col_no_resize s_col_no_bgcolor">-->
+                            <!--                                                                                                                <table class="table table-bordered mt-3 member_registration_table_doc">-->
+                            <!--                                                                                                                    <thead>-->
+                            <!--                                                                                                                        <tr>-->
+                            <!--                                                                                                                            <td>-->
+                            <!--                                                                                                                                <strong>-->
+                            <!--                                                                                                                                    Documents-->
+                            <!--                                                                                                                                    <span class="color_mark"-->
+                            <!--                                                                                                                                          style="color:#F00">-->
+                            <!--                                                                                                                                        *-->
+                            <!--                                                                                                                                    </span>-->
+                            <!--                                                                                                                                </strong>-->
+                            <!--                                                                                                                            </td>-->
+                            <!--                                                                                                                            <td>-->
+                            <!--                                                                                                                                <strong>-->
+                            <!--                                                                                                                                    Documents Name-->
+                            <!--                                                                                                                                    <span class="color_mark"-->
+                            <!--                                                                                                                                          style="color:#F00">-->
+                            <!--                                                                                                                                        *-->
+                            <!--                                                                                                                                    </span>-->
+                            <!--                                                                                                                                </strong>-->
+                            <!--                                                                                                                            </td>-->
+                            <!--                                                                                                                            <td>-->
+                            <!--                                                                                                                                <strong>-->
+                            <!--                                                                                                                                    Expiry Date-->
+                            <!--                                                                                                                                    <span class="color_mark"-->
+                            <!--                                                                                                                                          style="color:#F00">-->
+                            <!--                                                                                                                                        *-->
+                            <!--                                                                                                                                    </span>-->
+                            <!--                                                                                                                                </strong>-->
+                            <!--                                                                                                                            </td>-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                <td>&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                    <strong>&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                        Document Type&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                        <span class="color_mark"&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                              style="color:#F00">&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                            *&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                        </span>&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                    </strong>&ndash;&gt;-->
+                            <!--                                                                                                                            &lt;!&ndash;                                                                                                </td>&ndash;&gt;-->
+                            <!--                                                                                                                            <td width="5%"/>-->
+                            <!--                                                                                                                        </tr>-->
+                            <!--                                                                                                                    </thead>-->
+                            <!--                                                                                                                    <div class="collapse">-->
+                            <!--                                                                                                                        <tbody>-->
+                            <!--                                                                                                                            <tr class="member_registration_doc_line">-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <div class="d-flex">-->
+                            <!--                                                                                                                                        <input type="file"-->
+                            <!--                                                                                                                                               id="documents_file"-->
+                            <!--                                                                                                                                               name="documents_file"-->
+                            <!--                                                                                                                                               required=""-->
+                            <!--                                                                                                                                               data-show-upload="true"-->
+                            <!--                                                                                                                                               data-show-caption="true"-->
+                            <!--                                                                                                                                               data-show-preview="true"-->
+                            <!--                                                                                                                                               accept="image/*,application/pdf,"/>-->
+                            <!--                                                                                                                                    </div>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <div class="d-flex">-->
+                            <!--                                                                                                                                        <input type="text"-->
+                            <!--                                                                                                                                               name="document_name"-->
+                            <!--                                                                                                                                               class="form-control"-->
+                            <!--                                                                                                                                               id="document_name"/>-->
+                            <!--                                                                                                                                    </div>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <div class="d-flex">-->
+                            <!--                                                                                                                                        <input type="Date"-->
+                            <!--                                                                                                                                               class="form-control"-->
+                            <!--                                                                                                                                               name="expiry_date"-->
+                            <!--                                                                                                                                               id="expiry_date"-->
+                            <!--                                                                                                                                               t-att-value="expiry_date"-->
+                            <!--                                                                                                                                               required="1"/>-->
+                            <!--                                                                                                                                    </div>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                    <td>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                        <div class="d-flex">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                            <select class="form-control"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    name="document_type"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    id="document_type"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    style="background: none;"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    required="required">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                <option></option>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                <t t-foreach="documents"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                   t-as="document">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    <option t-att-value="document.id">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                        <t t-esc="document.name"/>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    </option>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                </t>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                            </select>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                        </div>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                    </td>&ndash;&gt;-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <button class="btn fa fa-trash-o remove_line_reg_doc"-->
+                            <!--                                                                                                                                            style="color: red; margin-left: -6px;"-->
+                            <!--                                                                                                                                            name="delete"-->
+                            <!--                                                                                                                                            aria-label="Delete row 1"/>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                            </tr>-->
+                            <!--                                                                                                                            <tr class="add_extra_member_doc d-none">-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <div class="d-flex">-->
+                            <!--                                                                                                                                        <input type="file"-->
+                            <!--                                                                                                                                               id="documents_file"-->
+                            <!--                                                                                                                                               name="documents_file"-->
+                            <!--                                                                                                                                               required=""-->
+                            <!--                                                                                                                                               data-show-upload="true"-->
+                            <!--                                                                                                                                               data-show-caption="true"-->
+                            <!--                                                                                                                                               data-show-preview="true"-->
+                            <!--                                                                                                                                               accept="image/*,application/pdf,"/>-->
+                            <!--                                                                                                                                    </div>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <div class="d-flex">-->
+                            <!--                                                                                                                                        <input type="text"-->
+                            <!--                                                                                                                                               name="document_name"-->
+                            <!--                                                                                                                                               class="form-control"-->
+                            <!--                                                                                                                                               id="document_name"-->
+                            <!--                                                                                                                                               required="1"/>-->
+                            <!--                                                                                                                                    </div>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <div class="d-flex">-->
+                            <!--                                                                                                                                        <input type="Date"-->
+                            <!--                                                                                                                                               class="form-control"-->
+                            <!--                                                                                                                                               name="expiry_date"-->
+                            <!--                                                                                                                                               id="expiry_date"-->
+                            <!--                                                                                                                                               t-att-value="expiry_date"-->
+                            <!--                                                                                                                                               required="1"/>-->
+                            <!--                                                                                                                                    </div>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                    <td>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                        <div class="d-flex">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                            <select class="form-control"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    name="document_type"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    id="document_type"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    style="background: none;"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    required="required">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                <option></option>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                <t t-foreach="documents"&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                   t-as="document">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    <option t-att-value="document.id">&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                        <t t-esc="document.name"/>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                    </option>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                                </t>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                            </select>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                        </div>&ndash;&gt;-->
+                            <!--                                                                                                                                &lt;!&ndash;                                                                                                    </td>&ndash;&gt;-->
+                            <!--                                                                                                                                <td>-->
+                            <!--                                                                                                                                    <button class="btn fa fa-trash-o remove_line_reg_doc"-->
+                            <!--                                                                                                                                            style="color: red; margin-left: -6px;"-->
+                            <!--                                                                                                                                            name="delete"-->
+                            <!--                                                                                                                                            aria-label="Delete row 1"/>-->
+                            <!--                                                                                                                                </td>-->
+                            <!--                                                                                                                            </tr>-->
+                            <!--                                                                                                                        </tbody>-->
+                            <!--                                                                                                                    </div>-->
+                            <!--                                                                                                                </table>-->
+                            <!--                                                                                                            </div>-->
+                            <!--                                                                                                            <button type="button"-->
+                            <!--                                                                                                                    class="btn btn-info add_total_line_doc button-color"-->
+                            <!--                                                                                                                    style="float: right; margin-right: -15px;">-->
+                            <!--                                                                                                                <i class="fa fa-plus"/>-->
+                            <!--                                                                                                            </button>-->
+                            <!--                                                                                                        </div>-->
+                            <!--                                                                                                    </div>-->
+                            <!--                                                                                                </div>-->
+                            <!--                                                                                            </div>-->
+                            <!--                                                                                        </div>-->
+                            <!--                                                                                    </div>-->
+                            <!--                                                                                </div>-->
+                            <!--                                                                            </div>-->
+                            <!--                                                                        </div>-->
+                            <!--                                                                    </div>-->
+                            <!--                                                                </div>-->
+                            <!--                                                            </section>-->
+                            <!--                                                        </div>-->
+
+
+                            <div class="is_agree_div" id="is_agree_div" name="is_agree">
+                                <li class="list-inline-item mr-1">
+                                    <label class="is_agree" title="">
+                                        <input type="checkbox" class="js_variant_change always"
+                                               name="is_agree" id="is_agree"
+                                               value="true" title="True" data-value_id="true"
+                                               data-value_name="true" data-attribute_name="Depend Member">
+                                            <span>Enable this checkbox if you want to add a dependent member
+                                            </span>
+                                        </input>
+                                    </label>
+                                </li>
+                            </div>
+                            <!--                            <div class="is_agree_spouse_div" id="is_agree_spouse_div" name="is_agree_spouse">-->
+                            <!--                                <li class="list-inline-item mr-1">-->
+                            <!--                                    <label class="is_agree_spouse" title="">-->
+                            <!--                                        <input type="checkbox" class="js_variant_change always"-->
+                            <!--                                               name="is_agree_spouse" id="is_agree_spouse"-->
+                            <!--                                               value="true" title="True" data-value_id="true"-->
+                            <!--                                               data-value_name="true" data-attribute_name="Spouse">-->
+                            <!--                                            <span>Enable this checkbox to continue adding spouse details-->
+                            <!--                                            </span>-->
+                            <!--                                        </input>-->
+                            <!--                                    </label>-->
+                            <!--                                </li>-->
+                            <!--                            </div>-->
+
+                            <div class="form-field col-lg-12" style="padding-left:300px;">
+                                <input class="submit-btn" type="submit" value="Update"
+                                />
+                            </div>
+
+
+                        </form>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+
+        <template id="tmp_member_registration_submit" name="Member Registration">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <p style="text-align:center;">
+                                    <img src="https://cdn.jotfor.ms/img/check-icon.png" alt="" width="128" height="128"
+                                         class="activeTyIcon"/>
+                                </p>
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Thank You !</h1>
+                                    <p style="text-align:center;">Your submission has been received.</p>
+                                    <span style="text-align:center;">Your Reference ID :
+                                        <t t-esc="registration_id" id="registration_id"/>
+                                    </span>
+                                    <div style="visibility: hidden"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <template id="kg_portal_my_home" inherit_id="portal.portal_my_home">
+            <xpath expr="//h3" position="replace"/>
+            <xpath expr="//div[hasclass('o_portal_docs')]" position="attributes">
+                <attribute name="class">o_portal_docs list-group kg_portal</attribute>
+            </xpath>
+        </template>
+
+        <template id="kg_portal_my_home_invoice" inherit_id="account.portal_my_home_invoice">
+            <xpath expr="//t[@t-set='title']" position="replace">
+                <t t-set="title" t-value="'Pro-Forma Invoice'"/>
+            </xpath>
+        </template>
+
+        <template id="kg_user_template">
+            <a href="/my/account" t-att-title="title"
+               class="list-group-item list-group-item-action align-items-center justify-content-between"
+               style="box-shadow: 0px 2px 10px #888888;">
+                <img t-attf-src="/web/image/res.partner/{{user_id.partner_id.id}}/image_128"
+                     alt="Image"
+                     style="width: 100%;object-fit: cover;"/>
+                <br/>
+                <div t-field="user_id.partner_id" style="overflow-wrap:break-word;"
+                     t-options='{"widget": "contact", "fields": ["email", "phone","mobile", "address", "name", "surname"]}'/>
+                <div>
+                    <i class="fa fa-calendar fa-fw" role="img" aria-label="Expiry Date" title="Expiry Date"></i>
+
+                    <span class="o_force_ltr" t-field="user_id.partner_id.expiry_date" t-options='{"widget": "date"}'/>
+                </div>
+                <br/>
+            </a>
+        </template>
+    </data>
+</odoo>

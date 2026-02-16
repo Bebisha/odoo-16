@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="employee_passport_withdrawal_tree" model="ir.ui.view">
+        <field name="name">hr.passport.withdrawal.tree</field>
+        <field name="model">hr.passport.withdrawal</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Passport Withdrawal">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="employee_designation_id"/>
+                <field name="employee_dept_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('validate')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_pp_drawal_form" model="ir.ui.view">
+        <field name="name">hr.passport.withdrawal.form</field>
+        <field name="model">hr.passport.withdrawal</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Passport Withdrawal">
+                <header>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', 'in', ('draft','cancel','reject'))]}"
+                            help="Request for Approval"/>
+                    <button string="Confirm" type="object" name="request_withdrawal" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_withdrawal" states='draft'/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <button string="Return" type="object" groups="hr.group_hr_user" name="return_withdrawal"
+                            states='validate'/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='validate'/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,validate"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="approval_id" invisible="1"/>
+                            <field name="address_id"
+                                   context="{'show_address': 1}"
+                                   options='{"always_reload": True, "highlight_first_line": True}'/>
+                            <field name="country_id"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="joining_date"/>
+                            <field name="date"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="passport_no"/>
+                            <field name="passport_type"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="passport_expiry_date"/>
+                            <field name="visa_expiry_date"/>
+                            <field name="resubmit_date"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="approved_officer"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="reason_for_withdrawal"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Notes" String="Notes">
+                            <field name="reason"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Passport Withdrawal -->
+    <record model="ir.actions.act_window" id="action_employee_withdrawal">
+        <field name="name">Employee Passport Withdrawal</field>
+        <field name="res_model">hr.passport.withdrawal</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Passport Withdrawal Form
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="employee_withdrawal_request" parent="menu_hr_services_request" name="Passport Withdrawal"
+              action="action_employee_withdrawal" groups="base.group_user" sequence="10"/>
+</odoo>

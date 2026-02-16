@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="action_employee_loan_summary" model="ir.actions.act_window">
+            <field name="name">Summary of Employees Loan</field>
+            <field name="res_model">loan.summary.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="action_employee_loan_summary_wizard_form" model="ir.ui.view">
+            <field name="name">Summary of Employees Loan</field>
+            <field name="model">loan.summary.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="company_id"
+                               options="{'no_create': True}"
+                               groups="base.group_multi_company"/>
+                    </group>
+                    <footer>
+                        <button
+                                name="print_emp_loan_summary"
+                                string="Print Report"
+                                class="oe_highlight"
+                                type="object"/>
+                        <button string="Cancel" class="oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <menuitem id="menu_summary_employee_loan_wizard"
+                  name="Summary of Employees Loan"
+                  parent="account_reports.account_reports_partners_reports_menu"
+                  action="action_employee_loan_summary"/>
+    </data>
+
+</odoo>

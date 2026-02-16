@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_corporate_membership_wizard_form" model="ir.ui.view">
+            <field name="name">corporate.membership.wizard.form</field>
+            <field name="model">corporate.membership.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Corporate Membership" version="7.0" class="o_form_sheet_bg">
+                    <sheet>
+                        <group>
+                            <separator string="Select corporate Type" colspan="2"/>
+                            <field name="action_type" widget="radio"/>
+                            <field name="child_ids_domain" widget="many2many_tags" invisible="1"/>
+
+                        </group>
+
+                        <group attrs="{'invisible':[('action_type','!=','replace')]}">
+                            <separator string="Replace Existing Member" colspan="2"/>
+                            <field name="replace_member_id" options="{'no_create': True}" placeholder="Select a member to replace"/>
+
+                        </group>
+                    </sheet>
+
+                    <footer>
+                        <button string="Confirm" type="object" name="action_confirm"
+                                class="btn btn-primary oe_highlight"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

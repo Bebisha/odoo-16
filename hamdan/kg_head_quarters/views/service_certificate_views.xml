@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="service_certificate_tree" model="ir.ui.view">
+        <field name="name">service.certificate.tree</field>
+        <field name="model">service.certificate</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Service Certificate">
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('approved')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="service_certificate_form" model="ir.ui.view">
+        <field name="name">service.certificate.form</field>
+        <field name="model">service.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Employee Service Certificate">
+                <header>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', 'in', ('draft','cancel','reject'))]}"
+                            help="Request for Approval"/>
+                    <button string="Confirm" type="object" name="request_certi" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_certi" states='draft'/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly':[('state','in',('approved'))]}"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="joining_date"/>
+                            <field name="date" attrs="{'readonly':[('state','in',('approved'))]}"/>
+                            <field name="last_wrking_date"/>
+                            <field name="total_yrs_work"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Promotion Request -->
+    <record model="ir.actions.act_window" id="action_hr_service">
+        <field name="name">Employee Service Certificate</field>
+        <field name="res_model">service.certificate</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Service Certificate
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Employee Service Certificate"
+              parent="menu_hr_services_request"
+              id="menu_hr_service"
+              action="action_hr_service"/>
+</odoo>

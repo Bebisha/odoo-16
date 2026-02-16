@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+    <record id="stock_hold_cron" model="ir.cron">
+        <field name="name">Stock Hold: Return the stock</field>
+        <field name="model_id" ref="model_stock_holding"/>
+        <field name="state">code</field>
+        <field name="code">model._update_stock_holding()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="True"/>
+    </record>
+
+    <record id="account_move_due_cron" model="ir.cron">
+        <field name="name">Due Date</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model.due_invoice()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="True"/>
+    </record>
+
+    <record id="cr_document_expiry_cron" model="ir.cron">
+        <field name="name">CR document expiry</field>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">model.cr_document_expiry_reminder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="True"/>
+    </record>
+
+    <record id="po_approved_mail_activity" model="mail.activity.type">
+        <field name="name">RFQ Confirmation Notification</field>
+        <field name="res_model">purchase.order</field>
+<!--        <field name="decoration_type">success</field>-->
+<!--        <field name="icon">fa-check</field>-->
+    </record>
+</odoo>

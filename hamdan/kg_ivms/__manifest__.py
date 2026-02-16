@@ -1,0 +1,20 @@
+{
+    'name': 'KG IVMS Connector',
+    'author': 'Klystron Global',
+    'category': '',
+    'version': '16.0.1.2.0',
+    'description': """ Hamdan IVMS Integration module """,
+    'summary': """Hamdan General Transportation IVMS Integration""",
+    'sequence': 1,
+    'website': 'https://www.klystronglobal.com/',
+    'depends': ['base', 'kg_transport_logistics'],
+    'license': 'LGPL-3',
+    'data': [
+        'security/ir.model.access.csv',
+        'views/ivms_connector.xml',
+        'views/res_company.xml',
+        'views/res_partner.xml',
+        'data/ir_cron_data.xml',
+    ],
+    "images": ['static/description/icon.png'],
+}

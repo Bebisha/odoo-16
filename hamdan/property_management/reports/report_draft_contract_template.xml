@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_draft_contract_template">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+                <style>
+                    .page_border{
+                    border: 5px solid #000;
+                    position: fixed;
+                    z-index: 9999;
+                    width:100%
+                </style>
+<!--                <div class="page">-->
+<!--                    <center>-->
+<!--                        <b>"BUILDING ICE By STREE ( JVT )"</b><br/>-->
+<!--                        <b>RESIDENTIAL TENANCY AGREEMENT</b><br/><br/>-->
+<!--                        <b>PLOT NO. <span t-field="doc.name"/></b>-->
+<!--                    </center>-->
+<!--                </div>-->
+                <div class="page">
+	        	<div class="oe_structure"/>
+				<div class="col-xs-12" >
+					<div style="align:center; width:100%;">
+						<h3><b>Property : <span t-field="doc.build_id"/></b></h3>
+						<h2>Tenancy Contract / عقد إيجار</h2>
+					</div>
+				</div>
+				<div>
+					<table class="table table-condensed" style="border:1px solid black; width: 100%;">
+						<tr>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:left;">
+								Reference Number
+							</td>
+							<td style="width: 58%; font-size: 12px; border:1px double #F9E79F; align:center;">
+								<span t-field="doc.name"/>
+							</td>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:right;">
+								رقم المرجع
+							</td>
+						</tr>
+						<tr>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:left;">
+								Date
+							</td>
+							<td style="width: 58%; font-size: 12px; border:1px double #F9E79F; align:center;">
+								<span t-field="doc.con_date"/>
+							</td>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:right;">
+								التاريخ
+							</td>
+						</tr>
+						<tr>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:left;">
+								Lessor
+							</td>
+							<td style="width: 58%; font-size: 12px; border:1px double #F9E79F; align:center;">
+								<span t-field="doc.company_id"/>
+							</td>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:right;">
+								المؤجر
+							</td>
+						</tr>
+						<tr>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:left;">
+								Plot No
+							</td>
+							<td style="width: 58%; font-size: 12px; border:1px double #F9E79F; align:center;">
+								<span t-field="doc.build_id.plot_no"/>
+							</td>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:right;">
+								رقم الأرض
+							</td>
+						</tr>
+						<tr>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:left;">
+								Address
+							</td>
+							<td style="width: 58%; font-size: 12px; border:1px double #F9E79F; align:center;">
+								<div name="invoice_address" class="col-xs-5 col-xs-offset-7">
+				                    <address t-field="doc.company_id.partner_id"
+				                        t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}' />
+				                </div>
+							</td>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:right;">
+								العنوان
+							</td>
+						</tr>
+						<tr>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:left;">
+								Leaser
+							</td>
+							<td style="width: 58%; font-size: 12px; border:1px double #F9E79F; align:center;">
+								<div name="invoice_address" class="col-xs-5 col-xs-offset-7">
+				                    <address t-field="doc.customer_id"
+				                        t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}' />
+				                </div>							</td>
+							<td style="width: 20%; font-size: 12px; border:1px double #F9E79F; align:right;">
+								المستأجر
+							</td>
+						</tr>
+					</table>
+					<div style="width:100%;">
+						<t t-if="doc.agree_print == 'both'">
+							<div style="align:left; border:1px solid #777777; width:50%; float: left;">
+								<span t-field="doc.agreement_l"/>
+							</div>
+							<div style="align:right; border:1px solid #777777; width:49%; float: right;">
+								<span t-field="doc.agreement_r"/>
+							</div>
+						</t>
+						<t t-if="doc.agree_print == 'left'">
+							<div style="align:left; border:1px solid #777777; width:100%;">
+								<span t-field="doc.agreement_l"/>
+							</div>
+						</t>
+						<t t-if="doc.agree_print == 'right'">
+							<div style="align:right; border:1px solid #777777; width:100%;">
+								<span t-field="doc.agreement_r"/>
+							</div>
+						</t>
+					</div>
+				</div>
+			</div>
+            </t>
+        </t>
+    </template>
+</odoo>

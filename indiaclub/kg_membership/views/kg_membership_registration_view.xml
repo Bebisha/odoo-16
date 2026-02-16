@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="membership_registration_tree">
+        <field name="name">membership.registration.tree</field>
+        <field name="model">member.registration</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <tree string="Membership" default_order="id desc">
+                <field name="name"/>
+                <field name="display_name"/>
+                <field name="membership_no" invisible="1"/>
+                <field name="membership_type"/>
+                <field name="email"/>
+                <field name="date_joining"/>
+                <field name="card_expiry"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_member_registration" model="ir.ui.view">
+        <field name="name">member.registration.form</field>
+        <field name="model">member.registration</field>
+        <field name="arch" type="xml">
+            <form string="Member Registration" duplicate="0">
+                <header>
+                    <button string="Submit to CEO" name="action_submit" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <button string="Approve" name="action_approve_ceo" type="object"
+                            attrs="{'invisible':[('state','not in',['ceo'])]}"
+                            class="oe_highlight" groups="kg_membership.group_ceo"/>
+                    <button string="Approve" name="action_approve_vice_chairman" type="object"
+                            attrs="{'invisible':[('state','not in',['vice'])]}"
+                            class="oe_highlight" groups="kg_membership.group_vice_chairman"/>
+                    <button string="Approve" name="action_approve_chairman" type="object"
+                            attrs="{'invisible':['|',('state','!=','chairman'),('chairman_approved','=',True)]}"
+                            class="oe_highlight" groups="kg_membership.group_chairman"/>
+                    <button string="Reject" name="action_reject_ceo" type="object"
+                            attrs="{'invisible':[('state','not in',['ceo'])]}"
+                            class="oe_highlight" groups="kg_membership.group_chairman"/>
+                    <button string="Reject" name="action_reject_vicechairman" type="object"
+                            attrs="{'invisible':[('state','not in',['vice'])]}"
+                            class="oe_highlight" groups="kg_membership.group_vice_chairman"/>
+                    <button string="Reject" name="action_reject_chairman" type="object"
+                            attrs="{'invisible':['|',('state','not in',['chairman']),('chairman_approved','=',True)]}"
+                            class="oe_highlight" groups="kg_membership.group_ceo"/>
+                    <button string="Confirm" name="action_confirm" type="object"
+                            attrs="{'invisible':['|',('state','not in',['chairman']),('chairman_approved','=',False)]}"
+                            class="oe_highlight" groups="kg_membership.group_ceo"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,ceo,vice,chairman,done"/>
+
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" icon="fa-pencil-square-o" name="get_member"
+                                string="Member"
+                                attrs="{'invisible': ['|',('state', 'not in', 'done'),('member_id','=',False)]}"/>
+                        <!--                        <button class="oe_stat_button" type="object" icon="fa-pencil-square-o" name="get_subscription"-->
+                        <!--                                string="Subscriptions"-->
+                        <!--                                attrs="{'invisible': ['|',('state', 'not in', 'done'),('subscript_id','=',False)]}"/>-->
+                        <button class="oe_stat_button" type="object" icon="fa-pencil-square-o" name="get_invoice"
+                                string="Invoice"
+                                attrs="{'invisible': [('move_id','=',False)]}"/>
+                        <button class="oe_stat_button" type="object" icon="fa-pencil-square-o" name="get_sale_order"
+                                string="Sale Order"
+                                attrs="{'invisible': [('sale_id','=',False)]}"/>
+                    </div>
+                    <group>
+                        <group>
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="name"/>
+                                </h1>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="user_check" invisible="1"/>
+                            <field name="photo" widget="image" class="oe_avatar"
+                                   attrs="{'readonly': [('user_check', '=', True)]}"/>
+                            <!--                        <field name="image_data" widget="image" class="oe_avatar"/>-->
+
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="member_id" invisible="1"/>
+                            <field name="chairman_approved" invisible="1"/>
+                            <field name="subscript_id" invisible="1"/>
+                            <field name="move_id" invisible="1"/>
+                            <field name="sale_id" invisible="1"/>
+                            <field name="member_name" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="surname" attrs="{'readonly':[('state','=','done')]}"/>
+
+
+                            <label for="street" string="Residence Address"/>
+
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Address..."
+                                       attrs="{'readonly':[('state','=','done')]}"/>
+                                <field name="street2" class="o_address_street"
+                                       attrs="{'readonly':[('state','=','done')]}"/>
+                                <field name="city" placeholder="Area" class="o_address_city"
+                                       attrs="{'readonly':[('state','=','done')]}"/>
+                                <field name="state_id" class="o_address_state" placeholder="Emirates"
+                                       options="{'no_open': True, 'no_quick_create': True}"
+                                       context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                                <field name="zip" placeholder="PO Box No" class="o_address_zip"
+                                       attrs="{'readonly':[('state','=','done')]}"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country"
+                                       options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"
+                                       attrs="{'readonly':[('state','=','done')]}"/>
+                            </div>
+
+                            <field name="tel_no" widget="mobile_number" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="country_code" attrs="{'readonly':[('state','=','done')]}" invisible="1"/>
+                            <field name="whatsapp_no" widget="mobile_number" invisible="1"
+                                   attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="telephone" widget="mobile_number"
+                                   attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="email" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="gender" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="dob" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="age" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="nationality" attrs="{'readonly':[('state','=','done')]}" invisible="1"/>
+                            <field name="marital_status" widget="radio" attrs="{'readonly':[('state','=','done')]}"
+                            />
+
+
+                            <field name="membership_no" attrs="{'readonly':[('state','=','done')]}" invisible="1"/>
+                            <field name="membership_type"
+                                   domain="[('name', 'not in', ('Absentee','Members Child','Members Sibling'))]"
+                                   options="{'no_create': True, 'no_create_edit':True}"
+                                   attrs="{'readonly':[('state','!=','draft')]}"/>
+                            <field name="care_of" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="corporate_action_type" readonly="1"/>
+                            <field name="replace_member_id" readonly="1"/>
+
+
+                            <field name="religion_id" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="residence" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="residence_location" attrs="{'readonly':[('state','=','done')]}"/>
+                        </group>
+
+                        <group>
+                            <field name="hide" invisible="1"/>
+
+                            <field name="occupation_id" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="occupation" attrs="{'readonly':[('state','=','done')]}" invisible="1"/>
+                            <field name="professions" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="employed_with" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="corporate_id" domain="[('corporate_type', '=', 'corporate')]"
+                                   attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="employer_partner_id" attrs="{'readonly':[('state','=','done')]}"
+                                   invisible="1"/>
+                            <field name="employer_id" attrs="{'readonly':[('state','=','done')]}" invisible="1"/>
+                            <field name="kg_industry_id" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="designation_id" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="designation" attrs="{'readonly':[('state','=','done')]}" invisible="1"/>
+                            <field name="passport_no" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="passport_validity" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="visa_validity" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="emirates_id" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="dependent_type"/>
+                            <field name="date_joining" attrs="{'required':[('chairman_approved','=',True)]}"/>
+                            <field name="anniversary_date" attrs="{'readonly':[('state','=','done')]}"/>
+                            <field name="card_expiry" attrs="{'invisible':[('hide', '=', True)],
+                                                                'readonly':[('state','=','done')]}"/>
+                            <field name="proposed_id" attrs="{'readonly':[('state','=','done')]}"
+                                   domain="['&amp;',('status','=','active'),('dependent_type', 'in', ('wife','husband','main'))]"/>
+
+
+                            <field name="dependent_parents" widget="radio" attrs="{'readonly':[('state','=','done')]}"
+                                   invisible="1"/>
+                            <field name="amount" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Dependents" name="dependent">
+                            <field name="line_ids" attrs="{'readonly': [('state','=', 'done')]}">
+                                <tree>
+                                    <field name="dependent_id" invisible="1"/>
+                                    <field name="firstname"/>
+                                    <field name="sur_name"/>
+                                    <field name="membership_no" invisible="1"/>
+                                    <field name="dob"/>
+                                    <field name="age"/>
+                                    <field name="age_year" invisible="1"/>
+                                    <field name="dependent_type"/>
+                                    <field name="marital_status"/>
+                                    <field name="fee" invisible="1"/>
+                                    <field name="image" widget="image" class="oe_avatar"/>
+                                </tree>
+                                <form string="Dependents>">
+                                    <sheet>
+                                        <div class="oe_title">
+                                            <h1>
+                                                <field name="firstname" placeholder="Name"/>
+                                            </h1>
+                                        </div>
+                                        <div>
+                                            <field name="user_check" invisible="1"/>
+                                            <field name="image" widget="image" class="oe_avatar"
+                                                   attrs="{'readonly': [('user_check', '=', True)]}"/>
+
+                                        </div>
+                                        <group>
+                                            <group>
+                                                <!--                                            <field name="firstname" attrs="{'readonly':[('state','=','done')]}"/>-->
+                                                <field name="sur_name"/>
+                                                <field name="tel_no"/>
+                                                <field name="country_code"
+                                                       invisible="1"/>
+                                                <field name="whatsapp_no" invisible="1"/>
+                                                <field name="telephone" widget="mobile_number" readonly="False"
+                                                />
+                                                <field name="dob"/>
+                                                <field name="age"/>
+                                                <field name="email"/>
+                                                <field name="gender"/>
+                                                <field name="dependent_type"/>
+                                                <field name="marital_status"/>
+                                                <field name="emirates_id"/>
+                                                <field name="card_expiry"/>
+                                                <field name="membership_type_id"/>
+                                                <field name="nationality" invisible="1"/>
+
+                                            </group>
+
+                                            <group>
+
+                                                <field name="occupation_id"/>
+                                                <field name="profession_id"/>
+                                                <!--                                                <field name="employer_id"/>-->
+                                                <field name="employed_with"/>
+                                                <field name="kg_industry_id"/>
+                                                <field name="designation_id"/>
+                                                <field name="passport_no"/>
+                                                <field name="passport_validity"/>
+                                                <field name="visa_validity"/>
+
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page string="Documents" name="kg_dep_documents">
+                                                <field name="doc_line_ids">
+                                                    <tree editable="bottom">
+                                                        <field name="documents_file" invisible="1"/>
+                                                        <!--                                                        <field name="documents_name"/>-->
+                                                        <!--                                                        <field name="expiry_date"/>-->
+                                                        <field name="document_type"/>
+                                                        <field name="documents_ids" widget="many2many_binary"/>
+                                                    </tree>
+                                                </field>
+                                            </page>
+
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+
+                        <page string="Documents" name="kg_reg_documents">
+                            <field name="doc_line_ids">
+                                <tree editable="bottom">
+                                    <field name="documents_file" invisible="1"/>
+                                    <!--                                    <field name="documents_name"/>-->
+                                    <!--                                    <field name="expiry_date"/>-->
+                                    <field name="document_type"/>
+                                    <field name="documents_ids" widget="many2many_binary"/>
+                                </tree>
+                            </field>
+                        </page>
+
+
+                    </notebook>
+                    <group>
+                        <field name="total_fee" invisible="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <!--Membership Category-->
+    <record model="ir.ui.view" id="membership_category_tree">
+        <field name="name">member.category.tree</field>
+        <field name="model">member.category</field>
+        <field name="arch" type="xml">
+            <tree string="Category">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_member_catergory_form" model="ir.ui.view">
+        <field name="name">member.category.form</field>
+        <field name="model">member.category</field>
+        <field name="arch" type="xml">
+            <form string="Category">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <!--                        <field name="product_id"/>-->
+                            <field name="prod_id"/>
+                            <field name="is_hon_guest"/>
+                            <field name="entrance_fee_prod"/>
+                            <field name="refundable_deposit_prod"/>
+                            <field name="is_family"/>
+                            <field name="is_single"/>
+                            <field name="is_corporate"/>
+
+                        </group>
+                        <group>
+
+                            <field name="annual_subs_prod"/>
+                            <field name="maid_prod"/>
+                            <field name="other_prod"/>
+                            <field name="cat_seq"/>
+                            <field name="is_adult"/>
+                            <field name="is_parent"/>
+                            <field name="is_maid"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Club Guest tree and form-->
+    <record model="ir.ui.view" id="club_guest_tree">
+        <field name="name">club.guest.tree</field>
+        <field name="model">club.guest</field>
+        <field name="arch" type="xml">
+            <tree string="Club Guests">
+                <field name="name"/>
+                <field name="id_type"/>
+                <field name="id_no"/>
+                <field name="guest_type"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_club_guest_form" model="ir.ui.view">
+        <field name="name">club.guest.form</field>
+        <field name="model">club.guest</field>
+        <field name="arch" type="xml">
+            <form string="Club Guests">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name"/>
+
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="id_type"/>
+                            <field name="id_no"/>
+                        </group>
+                        <group>
+                            <field name="guest_type"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--        Partner document types tree-->
+    <record model="ir.ui.view" id="kg_document_type_tree">
+        <field name="name">kg.document.types.tree</field>
+        <field name="model">kg.document.types</field>
+        <field name="arch" type="xml">
+            <tree string="Documents Types" editable="bottom">
+                <field name="name"/>
+                <field name="days"/>
+                <!--                <field name="is_expiry"/>-->
+                <field name="show_in_portal"/>
+                <field name="is_mandatory"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_document_types_forms" model="ir.ui.view">
+        <field name="name">kg.document.types.form</field>
+        <field name="model">kg.document.types</field>
+        <field name="arch" type="xml">
+            <form string="Document Types">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="days"/>
+                        <!--                        <field name="is_expiry"/>-->
+                        <field name="show_in_portal"/>
+                        <field name="is_mandatory"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Partner Document Types form and tree-->
+
+    <record model="ir.ui.view" id="partner_documents_tree">
+        <field name="name">partner.documents.tree</field>
+        <field name="model">partner.documents</field>
+        <field name="arch" type="xml">
+            <tree string="Partner Documents">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="document_type" invisible="1"/>
+                <field name="issue_date"/>
+                <field name="expiry_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_partner_documents_form" model="ir.ui.view">
+        <field name="name">partner.documents.form</field>
+        <field name="model">partner.documents</field>
+        <field name="arch" type="xml">
+            <form string="Partner Documents">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="document_type" invisible="1"/>
+                            <field name="docs_file" invisible="1"/>
+                            <field name="doc_attachment_ids" widget="many2many_binary"/>
+                        </group>
+                        <group>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="descript"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--Form Menu Action-->
+
+</odoo>
+

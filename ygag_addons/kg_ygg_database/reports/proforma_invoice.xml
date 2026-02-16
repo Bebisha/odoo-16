@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_topup_pro_forma_invoice">
+        <t t-call="ygg_report.custom_external_layout">
+            <div class="page" style="font-size:15px;">
+                <table class='table table-borderless table-condensed table-hover'>
+                    <tr width="100%" style="font-size:15px;">
+                        <td width="75%" align="right">
+                            <right>
+                                <br/>
+                                <br/>
+                                <h3>
+                                    <span>Pro-Forma Invoice</span>
+                                </h3>
+                                <br/>
+                                <span>Date:
+                                    <span t-field="doc.date" t-options='{"widget": "date"}'/>
+                                </span>
+                                <br/>
+                                <br/>
+                                <span>Ref #
+                                    <span t-field="doc.name"/>
+                                </span>
+                                <br/>
+                            </right>
+                        </td>
+                    </tr>
+                    <tr width="100%" style="font-size:15px;">
+                        <td width="75%" align="left">
+                            <t t-if="doc.customer_name">
+                                <span t-esc="doc.customer_name"/>
+                                <p class="mb-0">
+                                    <t t-if="doc.partner_id.street"><span t-esc="doc.partner_id.street"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.street2"><span t-esc="doc.partner_id.street2"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.city"><span t-esc="doc.partner_id.city"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.state_id.display_name"><span
+                                            t-esc="doc.partner_id.state_id.display_name"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.country_id.display_name">
+                                        <span t-esc="doc.partner_id.country_id.display_name"/>
+                                    </t>
+                                </p>
+                            </t>
+                            <t t-if="">
+                                <t t-if="doc.partner_id.alternate_name">
+                                    <span t-esc="doc.partner_id.alternate_name"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-esc="doc.partner_id.name"/>
+                                </t>
+                                <p class="mb-0">
+                                    <t t-if="doc.partner_id.street"><span t-esc="doc.partner_id.street"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.street2"><span t-esc="doc.partner_id.street2"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.city"><span t-esc="doc.partner_id.city"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.state_id.display_name"><span
+                                            t-esc="doc.partner_id.state_id.display_name"/>,
+                                    </t>
+                                    <t t-if="doc.partner_id.country_id.display_name">
+                                        <span t-esc="doc.partner_id.country_id.display_name"/>
+                                    </t>
+                                </p>
+                            </t>
+
+                        </td>
+                    </tr>
+                    <tr width="100%" style="font-size:15px;">
+                        <td width="75%" align="right">
+                        </td>
+                    </tr>
+                </table>
+                <table class='table table_cus'>
+                    <!-- Header -->
+                    <thead>
+                        <tr>
+                            <th style="border: 1pt solid black;color:white;background-color: #0099CC">Sr. No</th>
+                            <th style="border: 1pt solid black;color:white;background-color: #0099CC">Description</th>
+                            <th style="border: 1pt solid black;color:white;background-color: #0099CC">Total</th>
+                        </tr>
+                    </thead>
+                    <!-- Body -->
+                    <tbody style="border:1pt solid black;">
+                        <t t-set="sl" t-value="0"/>
+                        <t t-foreach="doc.proforma_line_ids" t-as="line">
+                            <tr>
+                                <t t-set="sl" t-value="sl+1"/>
+                                <td>
+                                    <span t-esc="sl"/>
+                                </td>
+                                <td width="40%">
+                                    <span t-field="line.name"/>
+                                </td>
+                                <td style="text-align:right;">
+                                    <span t-field="line.sub_total"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <!-- Total row -->
+                        <tr style="background-color: #f2f2f2;">
+                            <td colspan="2">Total</td>
+                            <td style="text-align:right;" class="total-amount">
+                                <span t-field="doc.amount_total"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <t t-set="bank_account"
+                           t-value="request.env['res.partner.bank'].search([('partner_id', '=', company.partner_id.id),
+                           ('currency_id', '=', partner.base_currency_id.id)], limit=1)"/>
+                <div class="row mb-1" t-if="bank_account or company_bank_accounts">
+                    <span>
+                        <u>
+                            <b>Bank Account Details</b>
+                        </u>
+                    </span>
+                    <br/>
+                </div>
+                <table t-if="bank_account" class='table table_cus' style="width:80%;border:1pt solid black;">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <b>Account Name</b>
+                            </td>
+                            <td>
+                                <span t-esc="bank_account.account_name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>Bank</b>
+                            </td>
+                            <td>
+                                <span t-esc="bank_account.bank_id.name"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>Swift Code</b>
+                            </td>
+                            <td>
+                                <span t-esc="bank_account.swift_code"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <b>Branch Code</b>
+                            </td>
+                            <td>
+                                <span t-esc="bank_account.branch_code"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="report_topup_pro_forma_inv">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="kg_ygg_database.report_topup_pro_forma_invoice" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

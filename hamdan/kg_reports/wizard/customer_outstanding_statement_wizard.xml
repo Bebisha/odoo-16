@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="outstanding_statement_wizard_action_1" model="ir.actions.act_window">
+        <field name="name">Outstanding Statement</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="res_model">customer.outstanding.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <!--        <field-->
+        <!--                name="groups_id"-->
+        <!--                eval="[(4, ref('partner_statement.group_outstanding_statement'))]"-->
+        <!--        />-->
+        <field name="target">new</field>
+    </record>
+    <!-- wizard view -->
+    <record id="outstanding_statement_common_view" model="ir.ui.view">
+        <field name="name">Statement Common Wizard View</field>
+        <field name="model">customer.outstanding.statement.wizard</field>
+        <field name="arch" type="xml">
+            <form name="Report Options">
+                <div style="text-align:justify" name="info">
+                    <span
+                            class="o_form_label"
+                    >The outstanding statement provides details of all partner's outstanding
+                        receivables and payables up to a particular date. This includes all unpaid invoices, unclaimed
+                        refunds and outstanding payments. The list is displayed in chronological order and is
+                        split by currencies.
+                    </span>
+                </div>
+                <hr/>
+
+                <group>
+                    <group name="main_info">
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+                        <field name="partners_ids" widget="many2many_tags"/>
+
+                        <label for="account_type"/>
+                        <field name="account_type" nolabel="1" widget="radio"/>
+                    </group>
+                    <group name="dates">
+                        <field name="is_as_on_date"/>
+                        <field name="date_start"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="date_end"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="date_end" string="As on Date"
+                               attrs="{'invisible':[('is_as_on_date','=',False)], 'required':[('is_as_on_date','=',True)]}"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button
+                            name="button_export_pdf"
+                            string="Export PDF"
+                            class="oe_highlight"
+                            type="object"
+                    />
+                    <button
+                            name="xlsx_print"
+                            string="Export XLSX"
+                            class="oe_highlight"
+                            type="object"
+                    />
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <menuitem id="outstanding_statement_wizard__menu_action_1"
+              name="Outstanding Payment Account"
+              action="outstanding_statement_wizard_action_1"
+              parent="account_reports.account_reports_partners_reports_menu"
+              sequence="2"/>
+
+</odoo>

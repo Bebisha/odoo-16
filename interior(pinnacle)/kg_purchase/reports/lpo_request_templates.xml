@@ -1,0 +1,308 @@
+<odoo>
+    <!-- MAIN TEMPLATE -->
+    <template id="report_lpo_requisition_document_template">
+        <div class="page">
+
+            <table class='table table-borderless'>
+                <tr>
+                    <td width="90%" style="border-collapse: collapse;">
+                        <h2 style="text-align:center; font-weight:bold;">
+                            L.P.O. REQUISITION FORM
+                        </h2>
+
+                    </td>
+                    <td width="10%" style="text-align: left;">
+                        <img t-attf-src="data:image/*;base64,{{o.company_id.logo}}" height="140px"
+                             width="140px"/>
+                    </td>
+                </tr>
+
+
+            </table>
+            <br/>
+            <br/>
+
+            <!-- BASIC INFORMATION -->
+            <table style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="30%" style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>DATE &amp; TIME:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.date_order"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>LPO NUMBER:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.name"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>PROJECT:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.project_rel_id.name"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>BOQ REF:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.estimation_name"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>LINE ITEM:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.lpo_line_item"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>VENDOR NAME:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.partner_id.name"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>DESCRIPTION:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.lpo_description"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>NET PRICE (AED):</strong>
+                    </td>
+                    <td>
+                        <t t-esc="'%.2f'% o.lpo_net_price"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>VAT:</strong>
+                    </td>
+                    <td>
+                        <t t-foreach="o.taxes_id" t-as="tax">
+                            <t t-esc="tax.name"/>
+                            <t t-if="not tax_loop">,</t>
+                        </t>
+
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>PRICE + VAT (AED):</strong>
+                    </td>
+                    <td>
+                        <t t-esc="'%.2f'% o.lpo_price_vat"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>PAYMENT TERMS:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="o.lpo_payment_terms"/>
+                    </td>
+                </tr>
+            </table>
+
+            <br/>
+
+            <!-- ADDITIONAL PRICE DETAILS -->
+            <table style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="30%" style="border-collapse: collapse; border: 1px solid black;">
+                        <strong>BALANCE:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="'%.2f'% o.lpo_balance"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse; border: 1px solid black;">
+                        <strong>BUDGETED COST:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="'%.2f'% o.lpo_budget_cost"/>
+                        [%<t t-esc="o.discount_perc"/>]
+                        <t t-esc="o.discount_amount"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>DISCOUNTED PRICE:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="'%.2f'% o.lpo_discounted_price"/>
+                        [%<t t-esc="o.discount_per"/>]
+                        <t t-esc="o.discount"/>
+                        <t t-esc="o.discount_description"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>SALES PRICE:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="'%.2f'%o.lpo_sales_price"/>
+                    </td>
+                </tr>
+
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>NEGOTIATION:</strong>
+                    </td>
+                    <td>
+                        <t t-esc="'%.2f'%o.lpo_negotiation"/>
+                    </td>
+                </tr>
+            </table>
+
+            <br/>
+
+            <!-- APPROVAL SECTIONS -->
+            <div class="row">
+                <div class="col-xs-12">
+                    <h3>
+                        <strong>Department Comments</strong>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Procurement Dept. Comment -->
+            <table class="table table-bordered"
+                   style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                <tr width="100%" style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="20%" class="text-center" style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>Department</strong>
+                    </td>
+                    <td width="80%" class="text-center">
+                        <strong>Comment</strong>
+                    </td>
+                </tr>
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="20%" style="border-collapse: collapse; border: 1px solid black;">
+                        <strong>Procurement Dept.</strong>
+                    </td>
+                    <td width="80%" t-esc="o.procurement_comment"/>
+                </tr>
+                <!-- Project Manager Comment -->
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="20%" style="border-collapse: collapse; border: 1px solid black;">
+                        <strong>Project Manager</strong>
+                    </td>
+                    <td width="80%" t-esc="o.project_manager_comment"/>
+                </tr>
+                <!-- Estimation Dept. Comment -->
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="20%" style="border-collapse: collapse;  border: 1px solid black;">
+                        <strong>Estimation Dept.</strong>
+                    </td>
+                    <td width="80%" t-esc="o.estimation_comment"/>
+                </tr>
+                <!-- Finance Dept. Comment -->
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="20%" style="border-collapse: collapse; border: 1px solid black;">
+                        <strong>Finance Dept.</strong>
+                    </td>
+                    <td width="80%" t-esc="o.finance_comment"/>
+                </tr>
+
+            </table>
+            <br/>
+            <br/>
+            <br/>
+
+
+            <table class="table table-bordered"
+                   style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                <tr width="100%" style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="100%" class="text-center" style="border-collapse: collapse;border: 1px solid black;">
+                        <strong>Remarks and notes:</strong>
+                    </td>
+                </tr>
+                <tr style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                    <td width="100%" t-esc="o.remarks"/>
+                </tr>
+
+
+            </table>
+
+        </div>
+    </template>
+
+    <!-- REUSABLE APPROVAL BLOCK -->
+    <!--    <template id="approval_block">-->
+    <!--        <table style="width:100%; border-collapse:collapse; text-align:center; margin-top:10px;">-->
+    <!--            <tr>-->
+    <!--                <td width="30%" style="border:1px solid #000; font-weight:bold; padding-bottom:10px;">-->
+    <!--                    <t t-esc="title"/>-->
+    <!--                </td>-->
+    <!--                <td width="70%" style="border:1px solid #000;">-->
+    <!--                    <input type="checkbox" t-if="approval" checked="checked" disabled="disabled"/>-->
+    <!--                    <input type="checkbox" t-if="not approval" disabled="disabled"/>-->
+
+    <!--                    <t t-esc="approval"/>-->
+    <!--                </td>-->
+    <!--            </tr>-->
+
+    <!--            <tr>-->
+    <!--                <td width="30%" style="border:1px solid #000; padding-bottom:10px;">Approved By</td>-->
+    <!--                <td width="70%" style="border:1px solid #000;">-->
+    <!--                    <t t-esc="approver.name"/>-->
+    <!--                </td>-->
+    <!--            </tr>-->
+
+    <!--            <tr>-->
+    <!--                <td width="30%" style="border:1px solid #000;">Signature</td>-->
+    <!--                <td width="70%" style="border:1px solid #000; height:60px;">-->
+    <!--                    <t t-if="sign">-->
+    <!--                        <img t-att-src="image_data_uri(sign)"-->
+    <!--                             style="max-height: 50px;"/>-->
+    <!--                    </t>-->
+
+    <!--                    <t t-else="">-->
+    <!--                        <span style="color:#999;">No Signature</span>-->
+    <!--                    </t>-->
+    <!--                </td>-->
+    <!--            </tr>-->
+    <!--        </table>-->
+    <!--    </template>-->
+
+    <!-- REPORT WRAPPER -->
+    <template id="report_lpo_requisition_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="kg_purchase.report_lpo_requisition_document_template" t-lang="o.partner_id.lang"/>
+            </t>
+
+
+        </t>
+    </template>
+
+</odoo>

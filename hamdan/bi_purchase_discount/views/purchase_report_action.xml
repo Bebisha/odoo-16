@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_purchase_report" model="report.paperformat">
+            <field name="name">Purchase Order</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">10</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">8</field>
+            <field name="margin_right">8</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">50</field>
+            <field name="dpi">80</field>
+        </record>
+        <record id="kg_paperformat_rfq_report" model="report.paperformat">
+            <field name="name">RFQ PaperFormat</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">10</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">8</field>
+            <field name="margin_right">8</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">50</field>
+            <field name="dpi">80</field>
+        </record>
+
+        <record id="purchase.action_report_purchase_order" model="ir.actions.report">
+            <field name="name">Order with discount</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">bi_purchase_discount.report_with_po_discount</field>
+            <field name="report_file">bi_purchase_discount.report_with_po_discount</field>
+            <field name="print_report_name">
+                ('PO With Discount- %s' % object.name)
+            </field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="bi_purchase_discount.paperformat_purchase_report"/>
+        </record>
+        <record id="action_report_quotation_order_with_discount" model="ir.actions.report">
+            <field name="name">RFQ With Discount</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">bi_purchase_discount.purchase_order_with_discount_template</field>
+            <field name="report_file">bi_purchase_discount.purchase_order_with_discount_template</field>
+            <field name="print_report_name">
+                ('RFQ With Discount- %s' % object.name)
+            </field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="bi_purchase_discount.kg_paperformat_rfq_report"/>
+        </record>
+
+
+        <template id="report_with_po_discount">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <!--                    <t t-if="o.state in ['draft','sent']">-->
+                    <!--                        <t t-call="bi_purchase_discount.purchase_order_with_discount_template" t-lang="o.partner_id.lang"/>-->
+                    <!--                    </t>-->
+                    <!--                    <t t-if="o.state not in ['draft','sent']">-->
+                    <t t-call="purchase.report_purchaseorder_document"/>
+                    <!--                    </t>-->
+                </t>
+            </t>
+        </template>
+
+        <record id="purchase.report_purchase_quotation" model="ir.actions.report">
+            <field name="name">RFQ without Discount</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">bi_purchase_discount.purchase_order_without_discount_template</field>
+            <field name="report_file">bi_purchase_discount.purchase_order_without_discount_template</field>
+            <field name="print_report_name">
+                ('RFQ Without Discount- %s' % object.name)
+            </field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="bi_purchase_discount.kg_paperformat_rfq_report"/>
+        </record>
+        <record id="report_purchase_order_without_disc" model="ir.actions.report">
+            <field name="name">Order without Discount</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">bi_purchase_discount.report_without_po_discount</field>
+            <field name="report_file">bi_purchase_discount.report_without_po_discount</field>
+            <field name="print_report_name">
+                ('PO Without Discount- %s' % object.name)
+            </field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="bi_purchase_discount.paperformat_purchase_report"/>
+        </record>
+
+        <template id="report_without_po_discount">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <!--                    <t t-if="o.state in ['draft','sent']">-->
+                    <!--                        <t t-call="bi_purchase_discount.purchase_order_without_discount_template" t-lang="o.partner_id.lang"/>-->
+                    <!--                    </t>-->
+                    <!--                    <t t-if="o.state not in ['draft','sent']">-->
+                    <t t-call="bi_purchase_discount.rfq_without_discount_template"/>
+                    <!--                    </t>-->
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

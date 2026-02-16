@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_extra" model="ir.ui.view">
+        <field name="name">account.move.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <button name="preview_invoice" position="after">
+                <button name="print_new_receipt" type="object" string="Receipt"/>
+            </button>
+            <xpath expr="//notebook/page/field[@name='invoice_line_ids']/tree/field[@name='product_id']"
+                   position="before">
+                <field name="seq_ref" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_dotmatrix_text" model="ir.actions.report">
+        <field name="name">Account Dotmatrix</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-text</field>
+        <field name="report_name">invoice_dotmatrix_printer.template_dotmatrix_ai_final</field>
+        <field name="report_file">invoice_dotmatrix_printer.template_dotmatrix_ai_final</field>
+    </record>
+
+    <record model="ir.ui.view" id="account_dotmatrix_receipt_form">
+        <field name="name">account.dotmatrix.receipt.form</field>
+        <field name="model">account.dotmatrix.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Account Dotmatrix Receipt">
+                <script>
+                    $(document).ready(function(){
+                    $(".print").click(function(){
+                    var url = "http://localhost:8000/dotmatrix/print";
+                    var esc = '\x1B';
+                    var newLine = '\x0A';
+                    var hor_tab_pos = esc + '\x44\x01\x07\x15\x25\x35\x45\x65\x75';
+                    var next_col = '\x09';
+                    var left_align = esc + '\x61' + '\x00';
+                    var center_align = esc + '\x61' + '\x01';
+                    var hor_tab_reset = esc + '\x44\x00';
+
+                    var printer_data = esc + "@";
+                    printer_data += esc + '!' + '\x04'; //Font small
+                    printer_data += $(".receipt_content div div pre").text().replace(/\$NL/g, newLine);
+                    if (!printer_data){
+                    alert('No data to print. Please click Update Printer Data');
+                    return;
+                    }
+                    console.log(printer_data,"1123324455");
+
+                    $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: {
+                    printer_data : printer_data
+                    },
+
+                    success: function(data) {
+                    alert('Success');
+                    console.log(data);
+                    },
+                    error: function(data) {
+                    alert('Failed');
+                    },
+                    });
+                    });
+                    });
+                </script>
+                <div class="button print">
+                    <i class="fa fa-print"></i>
+                    Print Receipt
+                </div>
+                <div>
+                    <style>
+                        .print {
+                        line-height: 40px;
+                        padding: 3px 13px;
+                        font-size: 15px;
+                        text-align: center;
+                        background: rgb(230, 230, 230);
+                        margin-bottom: 0px;
+                        border-radius: 3px;
+                        border: solid 1px rgb(209, 209, 209);
+                        cursor: pointer;
+                        }
+
+                    </style>
+                    <div style="float:center;font-size: 8px;" class="receipt_content">
+                        <field name="name" nolabel="1" readonly="1" widget="html"/>
+                    </div>
+                </div>
+                <footer>
+                    <button special="cancel" string="Cancel" class="btn-default"/>
+                    <button name="print_new_receipt1" string="Print" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <template id="template_dotmatrix_ai" name="Dot Matrix AI">
+        <pre style="font-size: 8px;">
+            <t t-foreach="object.get_lines_items()" t-as="obj">
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<t t-set="addr" t-value="object.get_partner_address()"/>
+<t t-esc="addr[0]"/>
+<t t-esc="addr[1]"/>
+<t t-esc="addr[2]"/>
+<t t-esc="addr[3]"/>
+<t t-esc="addr[4]"/>
+<!--<t t-esc="object.set_header_line('header_line_0')"/>-->
+<!--<t t-esc="object.set_header_line('header_line_1')"/>-->
+<!--<t t-esc="object.set_header_line('header_line_2')"/>-->
+<!--<t t-esc="object.set_header_line('header_line_3')"/>-->
+<!--<t t-esc="object.set_header_line('header_line_4')"/>-->
+<br/>
+<br/>
+<br/>
+<br/>
+<t t-esc="object.set_data_header('header_line_1')"/>
+<br/>
+<br/>
+<br/>
+<t t-set="i" t-value="1"/>
+<t t-foreach="obj['lines']" t-as="line">
+<t t-esc="line.set_product_line()"/>
+</t>
+
+<t t-if="obj['last'] == true">
+<br/>
+<br/>
+<br/>
+<t t-foreach="range(25-(obj['last_lines']))" t-as="ll">
+    <br/>
+</t>
+</t>
+
+<t t-if="obj['last'] != true">
+    <t t-foreach="range(16)" t-as="ll">
+        <br/>
+    </t>
+</t>
+
+<t  t-if="obj['last'] == true">
+    <t t-esc="'{:,.2f}'.format(obj['freight']).rjust(125)"/>
+    <t t-esc="'{:,.2f}'.format(obj['discount']).rjust(125)"/>
+    <t t-esc="object.set_header_line('header_line_5')"/>
+    <t t-esc="'{:,.2f}'.format(object.amount_total).rjust(125)"/>
+</t>
+
+<t t-if="obj['last'] != true">
+                <br/>
+</t>
+<br/>
+            </t>
+        </pre>
+    </template>
+</odoo>

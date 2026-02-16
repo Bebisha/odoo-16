@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_field_view_form" model="ir.ui.view">
+        <field name="name">sale.field.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="active_limit_amount" invisible="1"/>
+            </xpath>
+            <xpath expr="//header" position="after">
+                <div class="alert alert-warning text-center o_form_header" role="status"
+                     attrs="{'invisible': [('active_limit_amount','=', False)]}">
+                    <div>
+                        <strong>
+                            Customer Due Limit is
+                            <field name="due_amounts"/>
+                        </strong>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="project"/>
+                <field name="contract_number"/>
+            </xpath>
+
+
+        </field>
+    </record>
+
+
+    <record id="sale_field_view_tabs" model="ir.ui.view">
+        <field name="name">sale.field.tabs.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='other_information']" position="after">
+                <page string="Related Purchase Orders">
+                    <field name="related_sales_order_ids">
+                        <tree create="False">
+                            <field name="related_sales_order_id"/>
+                            <field name="name"/>
+                            <field name="date_approve"/>
+                            <field name="partner_id"/>
+                            <field name="company_id"/>
+                            <field name="user_id"/>
+                            <field name="activity_ids"/>
+                            <field name="origin"/>
+                            <field name="amount_total"/>
+                            <field name="invoice_status"/>
+                            <field name="date_planned"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_field_view_tree" model="ir.ui.view">
+        <field name="name">sale.field.tree.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="project"/>
+                <field name="contract_number"/>
+            </xpath>
+        </field>
+    </record>
+
+
+
+</odoo>

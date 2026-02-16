@@ -1,0 +1,1176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_audit_report_menu" name="Portal layout : CAPA Report" inherit_id="portal.portal_breadcrumbs"
+              priority="25">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'audit'" t-attf-class="breadcrumb-item #{'active ' if not audit else ''}">
+                <a t-if="capa" t-attf-href="/audit/audit?{{ keep_query() }}">Audit</a>
+                <t t-else="">Audits</t>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_audit_report" name="Show Audits" customize_show="True" inherit_id="portal.portal_my_home"
+              priority="25">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Audit</t>
+                <t t-set="url" t-value="'/audit/audit'"/>
+                <t t-set="placeholder_count" t-value="'audit_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_audit_template" name="Audit Report">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Audits</t>
+            </t>
+            <t t-if="not audit">
+                <p>There are currently no audits for your account.</p>
+            </t>
+            <t t-if="audit" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-left">Name</th>
+                        <th class="text-left">Score</th>
+                        <th class="text-left">Final Assessment</th>
+                    </tr>
+                </thead>
+                <t t-foreach="audit" t-as="c">
+                    <tr>
+                        <td>
+                            <a t-attf-href="/audit/capa?access_token=#{c.access_token}">
+                                <t t-esc="c.name"/>
+                            </a>
+                        </td>
+                        <td>
+                            <t t-esc="c.score_out_of_100"/>
+                        </td>
+                        <td>
+                            <t t-if="c.pass_mark &lt; c.score_out_of_100">
+                                <span>PASS</span>
+                            </t>
+                            <t t-else="">
+                                <span>FAIL</span>
+                            </t>
+                        </td>
+
+                    </tr>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <template id="portal_supplier_audit_template" name="Supplier Audit Report">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Audits</t>
+            </t>
+            <t t-if="not audit">
+                <p>There are currently no audits for your account.</p>
+            </t>
+            <t t-if="audit" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-left">Name</th>
+                    </tr>
+                </thead>
+                <t t-foreach="audit" t-as="c">
+                    <tr>
+                        <td>
+                            <a t-attf-href="/audit/capa/supplier?access_token=#{c.access_token}">
+                                <t t-esc="c.name"/>
+                            </a>
+                        </td>
+                    </tr>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_supplier_capa_template" name="Supplier CAPA Report">
+        <t t-call="portal.portal_layout" style="max-width: 1752px;">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">CAPA</t>
+            </t>
+            <t t-if="not capa">
+                <p>There are currently no capa report for your account.</p>
+            </t>
+            <div id="supplier_capa_template">
+                <t t-if="capa" t-call="portal.portal_table">
+                    <h4 t-esc="audit"/>
+                    <thead>
+                        <tr class="active">
+                            <th class="text-left" style="font-size: 13px;">Req.No#</th>
+                            <th class="text-left" style="font-size: 13px;">Requirement</th>
+                            <th class="text-center" style="font-size: 13px;">Rating</th>
+                            <th class="text-left" style="font-size: 13px;">Non Conformity</th>
+                            <th class="text-left" style="font-size: 13px;">Root Cause</th>
+                            <th class="text-left" style="font-size: 13px;">Corrective Action</th>
+                            <th class="text-left" style="font-size: 13px;">Responsibility</th>
+                            <th class="text-left" style="font-size: 13px;">Implementation Date</th>
+                            <th class="text-left" style="font-size: 13px;">Auditor Review</th>
+                            <th class="text-left" style="font-size: 13px;">Auditor Status</th>
+                            <th class="text-left" style="font-size: 13px;">Technical Review</th>
+                            <th class="text-left" style="font-size: 13px;">Technical Reviewer Status</th>
+                            <th class="text-left" style="font-size: 13px;">Document</th>
+                            <th class="text-center"/>
+
+                        </tr>
+                    </thead>
+                    <t t-foreach="capa" t-as="c">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <tr>
+                            <t t-if="c.meet_requirement == 'B'">
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span style="font-size: 12px;" t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-elif="c.meet_requirement == 'C'">
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span style="font-size: 12px;" t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-elif="c.meet_requirement == 'D'">
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span style="font-size: 12px;" t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-elif="c.meet_requirement == 'Major'">
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span style="font-size: 12px;" t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-else="">
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span style="font-size: 12px;" t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+
+                            <td class="text-left" style="color:grey;">
+                                <button type="button" id="hidden_box_btn" class="btn" t-att-line="c.id">
+                                    <i class="fa fa-arrow-circle-right fa-lg"/>
+                                </button>
+                                <button class="btn" t-if="c.document_ids" string="Uploaded">
+                                    <i class="fa fa-solid fa-circle" style="color: #4e9a06;"/>
+                                </button>
+                                <!--                                  <a  id="hidden_box_btn"  class="btn btn-primary btn-lg o_default_snippet_text">edit</a>-->
+
+                            </td>
+                        </tr>
+                        <div t-att-id="'hidden_box%s' % (c.id)" class="modal fade" style="height:75%;">
+                            <div class="modal-dialog modal-content">
+                                <main class="modal-body" id="sign-dialog" style="background-color:white;">
+                                    <form t-att-id="'supplier_capa_form_%s' % (c.id)" method="post"
+                                          action="/popup/save">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="mb-3">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">REQ NO#:
+                                                    </strong>
+                                                    <span class="form-control"
+                                                          style="background-color:#b9daf0;font-size: 12px;"
+                                                          t-field="c.item"/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">RATING:
+                                                    </strong>
+                                                    <br/>
+                                                    <span class="form-control"
+                                                          style="background-color:#b9daf0;font-size: 12px;"
+                                                          t-field="c.meet_requirement"/>
+                                                    <br/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <strong class="website_form" style="font-size: 12px;">REQUIREMENT:</strong>
+                                        <br/>
+                                        <textarea id="name" name="name"
+                                                  style="background-color:#b9daf0;border-radius: 0.25rem;font-size: 12px;"
+                                                  rows="3" cols="80" readonly="readonly">
+                                            <t t-esc="c.name"/>
+                                        </textarea>
+                                        <br/>
+
+                                        <!-- <textarea id="name" name="name" style="background-color:#b9daf0;border-radius: 0.25rem;" rows="5" cols="50" t-att-value="c.name"/><br/>-->
+                                        <t t-if="c.non_conformity">
+                                            <strong class="website_form" style="font-size: 12px;">NON CONFORMITY:
+                                            </strong>
+                                            <br/>
+                                            <span style="background-color:#b9daf0;font-size: 12px;"
+                                                  class="form-control" t-field="c.non_conformity"/>
+                                            <br/>
+                                        </t>
+
+                                        <strong class="website_form" style="font-size: 12px;">ROOT CAUSE:</strong>
+                                        <br/>
+                                        <textarea id="root_cause" name="root_cause"
+                                                  style="background-color:#b9daf0;border-radius: 0.25rem;font-size: 12px;"
+                                                  rows="5" cols="80">
+                                            <t t-esc="c.root_cause"/>
+                                        </textarea>
+                                        <br/>
+                                        <strong class="website_form" style="font-size: 12px;">CORRECTIVE ACTION:
+                                        </strong>
+                                        <br/>
+                                        <textarea id="corrective_action" name="corrective_action"
+                                                  style="background-color:#b9daf0;border-radius: 0.25rem;font-size: 12px;"
+                                                  rows="5" cols="80">
+                                            <t t-esc="c.corrective_action"/>
+                                        </textarea>
+                                        <br/>
+                                        <div class="mb-3">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">
+                                                        RESPONSIBILITY:
+                                                    </strong>
+                                                    <br/>
+                                                    <input type="text" id="responsibility" name="responsibility"
+                                                           style="background-color:#b9daf0;font-size: 12px;"
+                                                           t-att-value="c.responsibility" class="form-control"
+                                                           required="1"/>
+                                                    <br/>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">IMPLEMENTATION
+                                                        DATE:
+                                                    </strong>
+                                                    <br/>
+                                                    <input type="date" class="form-control" name="date_implementation"
+                                                           style="background-color:#b9daf0;font-size: 12px;"
+                                                           id="date_implementation"
+                                                           t-att-value="c.date_implementation"/>
+                                                    <br/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <strong class="website_form" style="font-size: 12px;">DOCUMENT:</strong>
+                                        <br/>
+                                        <input type="hidden" name="capa_line_id" id="capa_line_id" t-att-value="c.id"/>
+                                        <input type="file" id="supplier_doc" name="supplier_doc" t-att-line="c.id"
+                                               accept="image/*,application/pdf,video/*" multiple="1"
+                                               style="background-color: #b9daf0;font-size: 12px;"/>
+                                        <span t-if="c.document_ids" style="color:green">
+                                            Uploaded
+                                        </span>
+                                        <span t-if="not c.document_ids" style="color:red">
+                                            Upload Your Document
+                                        </span>
+                                        <br/>
+                                        <footer class="modal-footer justify-content-center">
+                                            <button class="btn btn-primary submit_capa_line" t-att-line="c.id">Save
+                                            </button>
+                                            <button class="btn btn-primary close_capa_line" t-att-line="c.id">Close
+                                            </button>
+                                        </footer>
+                                    </form>
+                                </main>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-if="state == 'submission'">
+                        <button class="btn btn-primary capa_final_submit" t-att-audit="audit_id" style="float: right;">
+                            Final Submit
+                        </button>
+                        <br/>
+                        <br/>
+                    </t>
+
+
+                </t>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_customer_capa_template" name="Customer CAPA Report">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">CAPA</t>
+            </t>
+            <t t-if="not capa">
+                <p>There are currently no capa report for your account.</p>
+            </t>
+            <div id="customer_capa_template">
+                <t t-if="capa" t-call="portal.portal_table">
+                    <h4 t-esc="audit"/>
+                    <thead style="font-size: 13px;">
+                        <tr class="active">
+                            <th class="text-left">Req.No#</th>
+                            <th class="text-left">Requirement</th>
+                            <th class="text-center">Rating</th>
+                            <th class="text-left">Non Conformity</th>
+                            <th class="text-left">Root Cause</th>
+                            <th class="text-left">Corrective Action</th>
+                            <th class="text-left">Responsibility</th>
+                            <th class="text-left">Implementation Date</th>
+                            <th class="text-left">Auditor Review</th>
+                            <th class="text-left">Auditor Status</th>
+                            <th class="text-left">Technical Review</th>
+                            <th class="text-left">Technical Reviewer Status</th>
+                            <th class="text-left">Document</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="capa" t-as="c">
+                        <tr style="font-size: 13px;" id="hidden_box_btn" t-att-line="c.id">
+                            <t t-if="c.meet_requirement == 'A'">
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <span t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:green;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-elif="c.meet_requirement == 'B'">
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.responsibility"/>
+                                </td>
+                                <!--                          <td class="text-left" style="color:#DAA520;"><span t-field="c.warnings"/></td>-->
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <span t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:#DAA520;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-elif="c.meet_requirement == 'C'">
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <span t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:blue;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-elif="c.meet_requirement == 'D'">
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <span t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:Red;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-elif="c.meet_requirement == 'Major'">
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <span t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:black;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+                            <t t-else="">
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.item"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.name"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.meet_requirement"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.non_conformity"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.root_cause"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.corrective_action"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.responsibility"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.date_implementation"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.review_acceptance"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.capa_status"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.warnings"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <span t-field="c.technical_status"/>
+                                </td>
+                                <td class="text-left" style="color:grey;">
+                                    <t t-if="c.document_ids">
+                                        <a t-attf-href="/download_documents?capa=#{c.id}">
+                                            <i class="fa fa-download"/>
+                                        </a>
+                                    </t>
+                                </td>
+                            </t>
+
+                        </tr>
+                        <div t-att-id="'hidden_box%s' % (c.id)" class="modal fade" style="height:75%;">
+                            <div class="modal-dialog modal-content">
+                                <main class="modal-body" id="sign-dialog" style="background-color:white;">
+                                    <form t-att-id="'supplier_capa_form_%s' % (c.id)" method="post"
+                                          action="/popup/save">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="mb-3">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">REQ NO#:
+                                                    </strong>
+                                                    <t t-if="c.item">
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.item"/>
+                                                    </t>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">RATING:
+                                                    </strong>
+                                                    <t t-if="c.meet_requirement">
+                                                        <br/>
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.meet_requirement"/>
+                                                    </t>
+                                                    <br/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <strong class="website_form" style="font-size: 12px;">REQUIREMENT:</strong>
+                                        <t t-if="c.name">
+                                            <br/>
+                                            <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.name"/>
+                                        </t>
+                                        <br/>
+
+                                        <!-- <textarea id="name" name="name" style="background-color:#b9daf0;border-radius: 0.25rem;" rows="5" cols="50" t-att-value="c.name"/><br/>-->
+                                        <t t-if="c.non_conformity">
+                                            <strong class="website_form" style="font-size: 12px;">NON CONFORMITY:
+                                            </strong>
+                                            <br/>
+                                            <span style="background-color:#b9daf0;font-size: 12px;"
+                                                  class="form-control" t-field="c.non_conformity"/>
+                                            <br/>
+                                        </t>
+
+                                        <strong class="website_form" style="font-size: 12px;">ROOT CAUSE:</strong>
+                                        <br/>
+                                        <t t-if="c.root_cause">
+                                            <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.root_cause"/>
+                                            <br/>
+                                        </t>
+                                        <strong class="website_form" style="font-size: 12px;">CORRECTIVE ACTION:
+                                        </strong>
+                                        <br/>
+                                        <t t-if="c.corrective_action">
+                                            <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.corrective_action"/>
+                                            <br/>
+                                        </t>
+                                        <div class="mb-3">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">
+                                                        RESPONSIBILITY:
+                                                    </strong>
+                                                    <br/>
+                                                    <t t-if="c.responsibility">
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.responsibility"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">IMPLEMENTATION
+                                                        DATE:
+                                                    </strong>
+                                                    <br/>
+                                                    <t t-if="c.date_implementation">
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.date_implementation"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">
+                                                        AUDITOR REVIEW:
+                                                    </strong>
+                                                    <br/>
+                                                    <t t-if="c.review_acceptance">
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.review_acceptance"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">AUDITOR
+                                                        STATUS:
+                                                    </strong>
+                                                    <br/>
+                                                    <t t-if="c.capa_status">
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.capa_status"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">
+                                                        TECHNICAL REVIEW:
+                                                    </strong>
+                                                    <br/>
+                                                    <t t-if="c.warnings">
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.warnings"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <strong class="website_form" style="font-size: 12px;">TECHNICAL REVIEW
+                                                        STATUS:
+                                                    </strong>
+                                                    <br/>
+                                                    <t t-if="c.technical_status">
+                                                        <span class="form-control"
+                                                              style="background-color:#b9daf0;font-size: 12px;"
+                                                              t-field="c.technical_status"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" name="capa_line_id" id="capa_line_id" t-att-value="c.id"/>
+                                        <strong class="website_form" style="font-size: 12px;">DOCUMENT:
+                                        </strong>
+                                        <t t-if="c.document_ids">
+                                            <a t-attf-href="/download_documents?capa=#{c.id}">
+                                                <i class="fa fa-download"/>
+                                            </a>
+                                        </t>
+                                        <footer class="modal-footer justify-content-center">
+                                            <button class="btn btn-primary close_capa_line" t-att-line="c.id">Close
+                                            </button>
+                                        </footer>
+                                    </form>
+                                </main>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-if="capa_line_status != 'approved'">
+                        <button class="btn btn-primary capa_approve_all" t-att-audit="audit_id" style="float: right;">
+                            Approve All
+                        </button>
+                        <br/>
+                        <br/>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="portal_capa_template" name="CAPA Report">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">CAPA</t>
+            </t>
+            <t t-if="not capa">
+                <p>There are currently no capa report for your account.</p>
+            </t>
+            <t t-if="capa" t-call="portal.portal_table">
+                <h4 t-esc="audit"/>
+                <thead>
+                    <tr class="active">
+                        <th class="text-left">Req.No#</th>
+                        <th class="text-left">Requirement</th>
+                        <th class="text-center">Rating</th>
+                        <th class="text-left">Non Conformity</th>
+                        <th class="text-left">Root Cause</th>
+                        <th class="text-left">Corrective Action</th>
+                        <th class="text-left">Responsibility</th>
+                        <!--                          <th class="text-left">Comments &amp; Warnings</th>-->
+                        <th class="text-left">Implementation Date</th>
+
+                    </tr>
+                </thead>
+                <t t-foreach="capa" t-as="c">
+                    <tr>
+                        <!--                      <td><a t-att-href="order.get_portal_url()"><t t-esc="order.name"/></a></td>-->
+                        <t t-if="c.meet_requirement == 'B'">
+                            <td class="text-left" style="color:#DAA520;">
+                                <span t-field="c.item"/>
+                            </td>
+                            <td class="text-left" style="color:#DAA520;">
+                                <span t-field="c.name"/>
+                            </td>
+                            <td class="text-left" style="color:#DAA520;">
+                                <span t-field="c.meet_requirement"/>
+                            </td>
+                            <td class="text-left" style="color:#DAA520;">
+                                <span t-field="c.non_conformity"/>
+                            </td>
+                            <td class="text-left" style="color:#DAA520;">
+                                <input type="text" class="form-control" name="root_cause" id="root_cause"
+                                       t-att-value="c.root_cause"/>
+                            </td>
+                            <td class="text-left" style="color:#DAA520;">
+                                <input type="text" class="form-control" name="corrective_action" id="corrective_action"
+                                       t-att-value="c.corrective_action"/>
+                            </td>
+                            <td class="text-left" style="color:#DAA520;">
+                                <input type="text" class="form-control" name="responsibility" id="responsibility"
+                                       t-att-value="c.responsibility"/>
+                            </td>
+                            <!--                                  <td class="text-left" style="color:#DAA520;"><input type="text" class="form-control" name="warnings" id="warnings" t-att-value="c.warnings"/></td>-->
+                            <td class="text-left" style="color:#DAA520;">
+                                <input type="date" class="form-control" name="date_implementation"
+                                       id="date_implementation" t-att-value="c.date_implementation"/>
+                            </td>
+                        </t>
+                        <t t-elif="c.meet_requirement == 'C'">
+                            <td class="text-left" style="color:blue;">
+                                <span t-field="c.item"/>
+                            </td>
+                            <td class="text-left" style="color:blue;">
+                                <span t-field="c.name"/>
+                            </td>
+                            <td class="text-left" style="color:blue;">
+                                <span t-field="c.meet_requirement"/>
+                            </td>
+                            <td class="text-left" style="color:blue;">
+                                <span t-field="c.non_conformity"/>
+                            </td>
+                            <td class="text-left" style="color:blue;">
+                                <input type="text" class="form-control" name="root_cause" id="root_cause"
+                                       t-att-value="c.root_cause"/>
+                            </td>
+                            <td class="text-left" style="color:blue;">
+                                <input type="text" class="form-control" name="corrective_action" id="corrective_action"
+                                       t-att-value="c.corrective_action"/>
+                            </td>
+                            <td class="text-left" style="color:blue;">
+                                <input type="text" class="form-control" name="responsibility" id="responsibility"
+                                       t-att-value="c.responsibility"/>
+                            </td>
+                            <!--                                  <td class="text-left" style="color:blue;"><input type="text" class="form-control" name="warnings" id="warnings" t-att-value="c.warnings"/></td>-->
+                            <td class="text-left" style="color:blue;">
+                                <input type="date" class="form-control" name="date_implementation"
+                                       id="date_implementation" t-att-value="c.date_implementation"/>
+                            </td>
+                        </t>
+                        <t t-elif="c.meet_requirement == 'D'">
+                            <td class="text-left" style="color:Red;">
+                                <span t-field="c.item"/>
+                            </td>
+                            <td class="text-left" style="color:Red;">
+                                <span t-field="c.name"/>
+                            </td>
+                            <td class="text-left" style="color:Red;">
+                                <span t-field="c.meet_requirement"/>
+                            </td>
+                            <td class="text-left" style="color:Red;">
+                                <span t-field="c.non_conformity"/>
+                            </td>
+                            <td class="text-left" style="color:Red;">
+                                <input type="text" class="form-control" name="root_cause" id="root_cause"
+                                       t-att-value="c.root_cause"/>
+                            </td>
+                            <td class="text-left" style="color:Red;">
+                                <input type="text" class="form-control" name="corrective_action" id="corrective_action"
+                                       t-att-value="c.corrective_action"/>
+                            </td>
+                            <td class="text-left" style="color:Red;">
+                                <input type="text" class="form-control" name="responsibility" id="responsibility"
+                                       t-att-value="c.responsibility"/>
+                            </td>
+                            <!--     <td class="text-left" style="color:Red;"><input type="text" class="form-control" name="warnings" id="warnings" t-att-value="c.warnings"/></td>-->
+                            <td class="text-left" style="color:Red;">
+                                <input type="date" class="form-control" name="date_implementation"
+                                       id="date_implementation" t-att-value="c.date_implementation"/>
+                            </td>
+                        </t>
+                        <t t-elif="c.meet_requirement == 'Major'">
+                            <td class="text-left" style="color:black;">
+                                <span t-field="c.item"/>
+                            </td>
+                            <td class="text-left" style="color:black;">
+                                <span t-field="c.name"/>
+                            </td>
+                            <td class="text-left" style="color:black;">
+                                <span t-field="c.meet_requirement"/>
+                            </td>
+                            <td class="text-left" style="color:black;">
+                                <span t-field="c.non_conformity"/>
+                            </td>
+                            <td class="text-left" style="color:black;">
+                                <input type="text" class="form-control" name="root_cause" id="root_cause"
+                                       t-att-value="c.root_cause"/>
+                            </td>
+                            <td class="text-left" style="color:black;">
+                                <input type="text" class="form-control" name="corrective_action" id="corrective_action"
+                                       t-att-value="c.corrective_action"/>
+                            </td>
+                            <td class="text-left" style="color:black;">
+                                <input type="text" class="form-control" name="responsibility" id="responsibility"
+                                       t-att-value="c.responsibility"/>
+                            </td>
+                            <!--                          <td class="text-left" style="color:black;"><input type="text" class="form-control" name="warnings" id="warnings" t-att-value="c.warnings"/></td>-->
+                            <td class="text-left" style="color:black;">
+                                <input type="date" class="form-control" name="date_implementation"
+                                       id="date_implementation" t-att-value="c.date_implementation"/>
+                            </td>
+
+                        </t>
+                        <t t-else="">
+                            <td class="text-left" style="color:grey;">
+                                <span t-field="c.item"/>
+                            </td>
+                            <td class="text-left" style="color:grey;">
+                                <span t-field="c.name"/>
+                            </td>
+                            <td class="text-left" style="color:grey;">
+                                <span t-field="c.meet_requirement"/>
+                            </td>
+                            <td class="text-left" style="color:grey;">
+                                <span t-field="c.non_conformity"/>
+                            </td>
+                            <td class="text-left" style="color:grey;">
+                                <input type="text" class="form-control" name="root_cause" id="root_cause"
+                                       t-att-value="c.root_cause"/>
+                            </td>
+                            <td class="text-left" style="color:grey;">
+                                <input type="text" class="form-control" name="corrective_action" id="corrective_action"
+                                       t-att-value="c.corrective_action"/>
+                            </td>
+                            <td class="text-left" style="color:grey;">
+                                <input type="text" class="form-control" name="responsibility" id="responsibility"
+                                       t-att-value="c.responsibility"/>
+                            </td>
+                            <!--                      <td class="text-left" style="color:grey;"><input type="text" class="form-control" name="warnings" id="warnings" t-att-value="c.warnings"/></td>-->
+                            <td class="text-left" style="color:grey;">
+                                <input type="date" class="form-control" name="date_implementation"
+                                       id="date_implementation" t-att-value="c.date_implementation"/>
+                            </td>
+                        </t>
+
+                    </tr>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

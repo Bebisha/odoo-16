@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale.action_quotations_with_onboarding" model="ir.actions.act_window">
+        <field name="domain">[('is_sale_return', '=', False)]</field>
+    </record>
+
+    <record id="sale.action_orders" model="ir.actions.act_window">
+        <field name="domain">[('state', 'not in', ('draft', 'sent', 'cancel')), ('is_sale_return', '=', False)]</field>
+    </record>
+
+    <record id="sale.action_quotations" model="ir.actions.act_window">
+        <field name="domain">[('is_sale_return', '=', False)]</field>
+    </record>
+
+    <record id="view_sale_order_form" model="ir.ui.view">
+        <field name="name">view.sale.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="is_credit_customer" invisible="1"/>
+                <field name="partner_credit_limit" widget="progressbar"
+                       attrs="{'invisible':[('is_credit_customer','=',False)]}"/>
+                <field name="is_sale_return" invisible="1"/>
+                <field name="show_req_credit" invisible="1"/>
+                <field name="customer_approved" invisible="1"/>
+                <field name="approval_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="after">
+                <!--                <field name="lpo"-->
+                <!--                       attrs="{'invisible':[('is_dunlop','=',False)],'readonly':[('is_gm_approved','=',True)]}"/>-->
+                <!--                <field name="lpo_date" attrs="{'invisible':[('is_dunlop','=',False)],'readonly':[('is_gm_approved','=',True)]}"/>-->
+                <field name="partner_vehicle_id"
+                       attrs="{'invisible':['|',('is_sale_return','=',True),('is_dunlop','=',False)],'readonly':[('is_gm_approved','=',True)]}"/>
+                <field name="odo_meter_val"
+                       attrs="{'invisible':['|',('is_sale_return','=',True),('is_dunlop','=',False)],'readonly':[('is_gm_approved','=',True)]}"/>
+                <field name="cr_expired"/>
+                <field name="discount_id" invisible="1"/>
+                <field name="is_ministry" invisible="1"/>
+
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="sale_sequence" string="Qtn Reference" readonly="1"
+                       attrs="{'invisible': [('state','!=','sale')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="requested_discount_limit" invisible="1"/>
+                <field invisible="1" name="is_limit_exceed"/>
+                <field name="sale_return_reason" attrs="{'invisible':[('is_sale_return','=',False)]}"/>
+                <field name="is_dunlop" invisible="1"/>
+                <field name="lpo_attachment_id"
+                       attrs="{'required': [('is_ministry', '=', True)],'invisible': [('is_dunlop','=',False)]}"/>
+                <field name="lpo"
+                       attrs="{'required': [('is_ministry', '=', True)],'invisible': [('is_dunlop','=',False)]}"/>
+                <field name="lpo_date"
+                       attrs="{'required': [('is_ministry', '=', True)],'invisible': [('is_dunlop','=',False)]}"/>
+                <field name="desc"/>
+                <!--                <field name="type_of_sale_id"/>-->
+
+            </xpath>
+
+            <xpath expr="//button[@name='action_quotation_send']" position="after">
+                <button name="request" string="Request For Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|', '|', ('state', 'not in', ['draft', 'sent']),('is_req_for_approval', '=', False), ('is_dunlop','=',False)]}"
+                        help="Request for Approval"/>
+                <button name="action_request_credit" string="Request Credit" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|', '|', '|', ('state', 'not in', ['draft', 'sent']), ('is_sale_return','=',True), ('show_req_credit','=', False), ('is_dunlop','=',False)]}"
+                        help="Request for credit if the customer does not have enough credit"/>
+                <button name="action_update_payment_term" string="Update Payment Term" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|','|',('state', '=', 'sale'),('is_dunlop','=',False), ('is_sale_return','=',True)]}"
+                        help="Request for payment term if the customer want to change payment Term"/>
+                <button name="action_update_discount" string="Update Discount" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|', '|','|',('state', '=', 'sale' ),('is_dunlop','=',False),('is_sale_return','=',True),('discount_id', '=',True)]}"
+                        help="Request for update discount"/>
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|','|','|', ('state', '!=', 'draft' ),('is_done','=',True), ('approval_state', '!=', 'request'),('is_req_for_approval', '=', True)]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|','|','|', ('state', '!=', 'draft' ), ('is_done','=',True), ('approval_state', '!=', 'request'),('is_req_for_approval', '=', True)]}"
+                        help="Reject the Approval"/>
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+                <field name="is_req_for_approval" invisible="1"/>
+                <field name="is_gm_approved" invisible="1"/>
+            </xpath>
+
+            <!--            <xpath expr="//button[@name='action_confirm']" position="attributes">-->
+            <!--&lt;!&ndash;                <attribute name="states"/> &lt;!&ndash; delete states attribute, it's influencing invisible behaviour &ndash;&gt;&ndash;&gt;-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+
+            <!--            <xpath expr="//button[@id='action_confirm']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//button[@name='action_confirm']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--&lt;!&ndash;                <attribute name="attrs">{'invisible':[('is_sale_return', '=', False)]}</attribute>&ndash;&gt;-->
+            <!--            </xpath>-->
+            <xpath expr="//header" position="after">
+                <div class="alert alert-warning mb-0" role="alert"
+                     attrs="{'invisible': [('is_limit_exceed', '=',False)]}">
+                    <field name="discount_limit_warning"/>
+                </div>
+            </xpath>
+            <!--            <xpath expr="//button[@name='action_confirm']" position="attributes">-->
+            <!--                <attribute name="attrs">{'invisible': [('state', 'not in', ['customer_approval'])]}</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//button[@name='action_confirm']" position="after">
+                <button name="action_customer_approval" string="Customer Approval" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|','|', ('customer_approved','=',True),('is_sale_return','=',True), ('is_gm_approved','=',False)]}"
+                        help="Change the state from sales order to customer approval"/>
+            </xpath>
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_id']"
+                   position="after">
+                <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+
+            </xpath>
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='price_unit']"
+                   position="after">
+                <field name="unit_price" invisible="1" readonly="1"/>
+            </xpath>
+            <!--            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='discount']"-->
+            <!--                   position="after">-->
+            <!--                <field name="discount_amt" optional="show"/>-->
+            <!--            </xpath>-->
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']" position="attributes">
+                <attribute name="attrs">{'readonly': ['|',('state', 'in', ['sale','done']),('approval_state','in',
+                    ['approve','reject','request'])]}
+                </attribute>
+            </xpath>
+
+
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='tax_id']"
+                   position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+
+
+        </field>
+    </record>
+
+    <record id="view_sale_order_tree_inherit" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_quotation']" position="after">
+                <filter string="Pending Approvals" name="pending_approvals"
+                        domain="[('next_approval_user_ids', 'in', uid), ('state', '=', 'draft')]"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="view_sale_order_tree_next_approval_user" model="ir.ui.view">
+        <field name="name">view.sale.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree//field[@name='company_id']" position="after">
+                <field name="next_approval_user_ids" widget="many2many_tags" optional="hide"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!--    Adding Groups (Sales margin View) for margins in Sale and order line-->
+    <record id="view_sale_order_margin_groups" model="ir.ui.view">
+        <field name="name">view.sale.order.margin.accounts</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_margin.sale_margin_sale_order"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='text-nowrap']" position="attributes">
+                <attribute name="groups">kg_dunlop.sales_margin_group</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_sale_order_line_margin_groups" model="ir.ui.view">
+        <field name="name">view.sale.order.line.margin.accounts</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_margin.sale_margin_sale_order_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='margin']" position="attributes">
+                <attribute name="groups">kg_dunlop.sales_margin_group</attribute>
+            </xpath>
+            <xpath expr="//field[@name='margin_percent']" position="attributes">
+                <attribute name="groups">kg_dunlop.sales_margin_group</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_view_business_group_form_so" model="ir.ui.view">
+        <field name="name">kg.business.group.so</field>
+        <field name="model">business.group</field>
+        <field name="inherit_id" ref="kg_base.kg_view_business_group_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="after">
+                <field name="is_ministry"/>
+                <field name="sales_revenue_acc_id"/>
+                <!--                <field name="type_of_sale_id"/>-->
+            </xpath>
+        </field>
+    </record>
+
+    <record id="so_credit_limit_mail_activity" model="mail.activity.type">
+        <field name="name">Credit limit Exceeded</field>
+        <field name="res_model">sale.order</field>
+    </record>
+
+</odoo>

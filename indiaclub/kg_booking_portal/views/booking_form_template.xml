@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="menu_court_booking" model="website.menu">
+        <field name="name">Court Booking</field>
+        <field name="url">/court/booking</field>
+        <field name="parent_id" ref="website.main_menu"/>
+    </record>
+
+    <template id="court_booking_portal_form" name="Court Booking Portal">
+        <t t-call="website.layout">
+            <div class="container sports-book" style="max-width: 1200px;">
+                <div class="col-md-12">
+                    <section id='court_booking_form'>
+                        <form id="court_form" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <br/>
+                            <div id="cid_1" class="form-input-wide" data-type="control_head">
+                                <div class="form-header-group  header-default">
+                                    <div class="header-text">
+                                        <h5 id="header_1" class="form-header" data-component="header"
+                                            style="color:white;">
+                                            <b>
+                                                Court Booking
+                                            </b>
+                                        </h5>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <group class="form-input-wide">
+                                <span style="color:white;">Select Sport:</span>
+                                <br/>
+                                <br/>
+                                <div class="row col-12" style="display: flex; flex-wrap: wrap;">
+                                    <!--                                    <div class="card-activity col-2 data_activity" t-foreach="activities"-->
+                                    <div class="card-activity" t-foreach="activities"
+                                         t-as="activity">
+                                        <!--                                        <img t-att-src="image_data_uri(activity.image_1920)" class="card-img"-->
+                                        <img t-att-src="image_data_uri(activity.image_1920)"
+                                             class="card-img data_activity" t-att-data-activity="activity.id"
+                                             alt="Card Image"/>
+                                        <div class="card-name">
+                                            <strong>
+                                                <p t-field="activity.activity"
+                                                   class="w-100 text-truncate card-text font-bold"
+                                                   style="font-size: 15px;"/>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="activity_id" id="activity_id"/>
+                                </div>
+                                <br/>
+                                <div class="contact-form row">
+                                    <div class="col-md-6">
+                                        <div>
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="color:white;">
+                                                Select Date of Play
+                                            </label>
+                                            <div class="col-sm">
+                                                <!--                                                <input id="date" type="date" class="form-control s_website_form_input"-->
+                                                <!--                                                       name="date" required="" t-att-min="today"-->
+                                                <!--                                                       t-att-max="max_date"/>-->
+                                                <input type="date" class="w-100"
+                                                       name="date" t-att-value="date" t-att-min="today"
+                                                       t-att-max="max_date"
+                                                       id="date"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br/>
+                                <br/>
+                                <t t-if="pending_invoices">
+                                    <div class="alert alert-info" role="alert" style="text-align: center;">
+                                        Please settle any outstanding fines for canceled bookings before making a new
+                                        booking!!!
+                                        <span t-esc="is_need_warning"/>
+                                    </div>
+                                </t>
+
+                                <t t-else="">
+                                    <div class="contact-form row">
+                                        <div class="col-md-6">
+                                            <div>
+                                                <button type="button"
+                                                        class="btn btn-fill-primary show_timeslot_availability">
+                                                    Show Timeslot Availability
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                            </group>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="court_pending_invoices" name="Pending Invoices">
+        <t t-call="website.layout">
+            <div class="container">
+                <div class="alert alert-info" role="alert"
+                     style="text-align: center; margin-top: 60px; margin-bottom: 60px;">
+                    Please settle any outstanding fines for canceled bookings before making a new
+                    booking!!!
+                    <span t-esc="is_need_warning"/>
+                </div>
+            </div>
+            <t t-if="warning_message">
+                <div class="alert alert-warning" style="text-align: center; margin-top: 60px; margin-bottom: 60px;">
+                    <t t-esc="warning_message"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <template id="court_renewal_no" name="Pending Invoices">
+        <t t-call="website.layout">
+            <div class="container">
+                <t t-if="warning_message">
+                    <div class="alert alert-warning" style="text-align: center; margin-top: 60px; margin-bottom: 60px;">
+                        <t t-esc="warning_message"/>
+                    </div>
+                </t>
+            </div>
+
+        </t>
+    </template>
+
+
+    <template id="court_availability_form" name="Availability of Court">
+        <t t-call="website.layout">
+            <div class="container">
+                <div class="col-md-12">
+                    <section id='court_booking_availability_form' name="Court Availability">
+                        <div>
+                            <form class="court-submit" id="check_availability" method="post"
+                                  action="/court/booking/confirm">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="court_selected" value=""/>
+                                <input type="hidden" name="slot_selected" value=""/>
+                                <input type="hidden" name="booking_date" t-att-value="date"/>
+                                <input type="hidden" name="activity" t-att-value="activity.id"/>
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <br/>
+                                <!--                                <group class="form-input-wide">-->
+
+
+                                <span style="color:white;">Activity:</span>
+                                <span style="color:white;" t-esc="activity.activity"/>
+                                <section class="ts-head">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <h1 class="title">COURT BOOKING -
+                                        <t t-esc="activity.activity" style="text-transform: uppercase;"/>
+                                    </h1>
+                                </section>
+                                <br/>
+                                <br/>
+                                <form class="" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="ts-filter d-md-flex justify-content-md-center m-3 text-center">
+                                        <div class="option submit-options w-md-auto w-sm-100 mb-0 mb-sm-2">
+                                            <a href="/booking/booking" class="btn btn-link w-100" id="">
+                                                <i class="fa fa-history"/>
+                                                Goto Previous Bookings
+                                            </a>
+                                        </div>
+
+                                        <div class="option w-md-50 mr-md-3 ml-md-3" style="height: 2rem;">
+                                            <input type="date" class="w-100 h-100"
+                                                   name="date" t-att-value="date" t-att-min="today"
+                                                   t-att-max="max_date"
+                                                   id="date"/>
+                                        </div>
+                                        <div class="option submit-options w-md-auto w-sm-100">
+                                            <button type="submit"
+                                                    class="submit update_time_slot_availability btn btn-danger w-100"
+                                                    id="update_form">
+                                                <i class="fa fa-search"/>
+                                                Check Availability
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <br/>
+                                <t t-if="is_need_warning">
+                                    <div class="alert alert-info" role="alert" style="text-align:center;">
+                                        You cannot select an available slot before completing a previously booked one.
+                                        <!--                                        <span t-esc="is_need_warning"/>-->
+                                    </div>
+                                </t>
+                                <table class="table table-bordered ts-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="ts-head-slot" scope="col" style="background: #b4bbc4;"></th>
+                                            <t t-if="court_val">
+                                                <th t-foreach="court_val" t-as="court" t-att-data-label="court"
+                                                    class="ts-head-court" style="background: #697d95; color: #fff;">
+                                                    <t t-esc="court"/>
+                                                </th>
+                                            </t>
+                                            <t t-else="">
+                                                <h1>
+                                                    <p class="tip_content" style="text-align:center;">There is no Court
+                                                        Available for booking
+                                                    </p>
+                                                </h1>
+                                            </t>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="booking_data" t-as="book" id="bbb">
+                                            <tr>
+                                                <th scope="row" class="ts-head-slot"
+                                                    style="width: 1%; background: #697d95; color: #fff;">
+                                                    <t t-esc="book"/>
+                                                </th>
+                                                <t t-foreach="booking_data[book]" t-as="data">
+                                                    <td t-att-class="data['class']"
+                                                        t-att-data-label="data['court'].name"
+                                                        t-att-data-court="data['court'].name"
+                                                        t-att-data-court-id="data['court'].id"
+                                                        t-att-data-slot-id="data['slot'].id"
+                                                        t-att-data-slot="data['slot'].name">
+                                                        <t t-esc="data['content']"/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                                <div class="row col-12">
+                                    <div class="col-4"></div>
+                                    <div class="col-4">
+                                        <div class="col-md-12 text-center">
+                                            <a t-att-href="'/court/booking'"
+                                               class="btn btn-link w-100" style="" id="booking_home_back">
+                                                <i class=" fa fa-thin fa-rotate-left"></i>
+                                                Back
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-4"></div>
+                                </div>
+                                <br/>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="court_booking_confirm_form" name="Court Booking">
+        <t t-call="website.layout">
+            <div class="container ts-confirm">
+                <div class="container mt-4">
+                    <section id='confirm_court_booking'>
+                        <div>
+                            <form class="court-final-submit" id="court_final_submit" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="card-summary mb-4" style="box-shadow: 0 4px 7px rgb(0 0 0 / 13%);">
+                                    <div class="card-body p-0">
+                                        <div class="row mb-3">
+                                            <div class="col-md-12 p-0">
+                                                <h2 class="p-0 pb-2 pt-2 m-o text-center font-bold font-up deep-purple-text"
+                                                    style="background: #4c5661; color: #fff;">
+                                                    Booking Summary
+                                                </h2>
+                                            </div>
+                                        </div>
+                                        <form class="" method="post">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <div class="ts-filter d-md-flex justify-content-md-center m-3 text-center">
+                                                <table class="table table-bordered">
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Booking Number</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="today"/>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <strong>Date of Booking</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="booking_date"
+                                                                  t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </form>
+                                        <div class="p-4">
+                                            <div class="booking-summary mb-4">
+                                                <h4>Member Details</h4>
+                                                <table class="table table-bordered">
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Member Name</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="user.partner_id.member_name"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Membership No</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="user.partner_id.membership_no"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Email</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="user.partner_id.email"/>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="p-4">
+                                            <div class="booking-summary mb-4">
+                                                <h4>Booking Information</h4>
+                                                <table class="table table-bordered">
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Sports</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="activity.activity"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Booking Date of Play</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="date_from"
+                                                                  t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Slot</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="slot.slot"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Court</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="court.name"/>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="4">
+                                                            <strong>Booked By</strong>
+                                                        </td>
+                                                        <td colspan="4">
+                                                            <span t-esc="user.partner_id.name"/>
+                                                            <input type="hidden" id="date_from" name="date_from"
+                                                                   t-att-value="date_from"/>
+                                                            <input type="hidden" id="date_to" name="date_to"
+                                                                   t-att-value="date_to"/>
+                                                            <input type="hidden" id="slot_id" name="slot_id"
+                                                                   t-att-value="slot.id"/>
+                                                            <input type="hidden" id="court_id" name="court_id"
+                                                                   t-att-value="court.id"/>
+                                                            <input type="hidden" id="activity_id" name="activity_id"
+                                                                   t-att-value="activity.id"/>
+                                                            <input type="hidden" id="booking_date" name="booking_date"
+                                                                   t-att-value="booking_date"/>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-12">
+                                    <div class="col-4">
+                                        <div class="col-md-12 text-center">
+                                            <a t-att-href="'/court/booking/submit?activity=%s&amp;booking_date=%s' % (activity.id,booking_date)"
+                                               class="btn btn-link w-100" d="booking_submit_back">
+                                                <i class="fa fa-close"/>
+                                                Cancel
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-4"/>
+                                    <div class="col-4">
+                                        <div class="col-md-12 text-center">
+                                            <button type="submit" class="btn btn-success w-100 w-md-50 submit_booking"
+                                                    id="submit_booking">
+                                                Book
+                                                Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br/>
+                                <br/>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id='booking_footer'>
+        <section class="s_banner">
+            <div class="oe_structure oe_empty"/>
+        </section>
+    </template>
+
+
+    <template id="court_booking_thank_you" name="Booking Successful">
+        <t t-call="website.layout">
+            <div class="jumbotron text-center">
+                <h1 class="display-3">Thank You!</h1>
+                <p class="lead">
+                    <strong>
+                        Your Booking has been registered successfully.
+                    </strong>
+                </p>
+                <hr/>
+                <p class="lead" t-if="booking">
+                    Booking Reference:
+                    <strong>
+                        <t t-esc="booking.name"/>
+                    </strong>
+                    <br/>
+                    <span style="color: #969696 !important;">Please keep this reference for enquiry regarding this
+                        booking.
+                    </span>
+                </p>
+                <p class="lead">
+                    <div>
+                        <a href="/booking/booking" class="btn btn-primary">Goto Bookings</a>
+                    </div>
+                </p>
+            </div>
+        </t>
+    </template>
+    <template id="court_booking_canceled" name="Booking Cancel Successful">
+        <t t-call="website.layout">
+            <div class="jumbotron text-center">
+                <h1 class="display-3">Booking Canceled Successfully!</h1>
+                <p class="lead">
+                    <strong>
+                        Your Booking has been cancelled successfully.
+                    </strong>
+                </p>
+                <hr/>
+                <p class="lead" t-if="booking">
+                    Booking Reference:
+                    <strong>
+                        <t t-esc="booking.name"/>
+                    </strong>
+                    <br/>
+                    <span style="color: #969696 !important;">Please keep this reference for enquiry regarding this
+                        booking.
+                    </span>
+                </p>
+                <p class="lead">
+                    <div>
+                        <a href="/booking/booking" class="btn btn-primary">Goto Bookings</a>
+                    </div>
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="court_booking_failed" name="Booking Failed">
+        <t t-call="website.layout">
+            <div class="jumbotron text-center">
+                <h1 class="display-3">Sorry!</h1>
+                <p class="lead">
+                    <strong>
+                        Your Booking is failed due to the following reason.
+                    </strong>
+                </p>
+                <hr/>
+                <p class="lead" t-if="error">
+                    <strong t-esc="error"></strong>
+                </p>
+                <p class="lead" t-if="reason">
+                    <strong t-esc="reason"></strong>
+                </p>
+                <p class="lead">
+                    <div>
+                        <a href="/court/booking/" class="btn btn-primary">Goto Bookings</a>
+                    </div>
+                </p>
+            </div>
+        </t>
+    </template>
+    <template id="court_booking_not_found" name="Booking already Cancelled">
+        <t t-call="website.layout">
+            <div class="jumbotron text-center">
+                <h1 class="display-3">Sorry!</h1>
+                <p class="lead">
+                    <strong>
+                        You cannot cancel this booking.Please contact the administrator.
+                    </strong>
+                </p>
+                <hr/>
+                <p class="lead" t-if="error">
+                    <strong t-esc="error"></strong>
+                </p>
+                <p class="lead" t-if="reason">
+                    <strong t-esc="reason"></strong>
+                </p>
+                <p class="lead">
+                    <div>
+                        <a href="/court/booking/" class="btn btn-primary">Goto Bookings</a>
+                    </div>
+                </p>
+            </div>
+        </t>
+    </template>
+
+
+</odoo>

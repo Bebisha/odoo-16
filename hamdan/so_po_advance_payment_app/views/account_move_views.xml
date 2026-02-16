@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="account_move_line_inherited_so_po_advance" model="ir.ui.view">
+        <field name="name">account.move.form.so_po_advance</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_draft']" position="before">
+                <button name="add_allocation" string="Add Allocation" type="object"
+                        attrs="{'invisible': ['|','|',('move_type', '!=', 'in_invoice'),('is_advance_paid', '!=', True),('state', '!=', 'posted')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="is_advance_paid" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

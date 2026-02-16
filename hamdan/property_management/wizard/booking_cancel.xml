@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="booking_cancel_wizard_form" model="ir.ui.view">
+            <field name="name">booking.cancel.wizard.form</field>
+            <field name="model">booking.cancel</field>
+            <field name="arch" type="xml">
+                <form string="Cash Flow Wizard">
+                    <group>
+                        <group>
+                            <field name="booking_id"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Confirm" name="confirm" type="object" class="btn-primary"/>
+                        <button string="Cancel" special="cancel" class="btn-primary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_booking_cancel" model="ir.actions.act_window">
+            <field name="name">Booking Cancel</field>
+            <field name="res_model">booking.cancel</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="booking_cancel_wizard_form"/>
+            <field name="target">new</field>
+            <field name="context">{
+                'default_booking_id': active_id}
+            </field>
+        </record>
+
+        <!--        <menuitem id="action_wizard_new_property_cashflownewid" name="Cash Flow Report" parent="account.account_reports_business_intelligence_menu" sequence="6" action="action_wizard_new_property_cashflownew"/>-->
+
+    </data>
+</odoo>
+

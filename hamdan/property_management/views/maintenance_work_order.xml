@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="maintenance_work_order_form">
+            <field name="name">maintenance.work.order.form</field>
+            <field name="model">maintenance.work.order</field>
+            <field name="arch" type="xml">
+                <form string="Maintenance Work Order">
+                    <header>
+                        <button type="object" name="confirm" string="Confirm" class="oe_highlight"
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                        <button type="object" name="done" string="Done"
+                                class="oe_highlight" attrs="{'invisible': [('state', 'not in', ['assigned','hold'])]}"/>
+                        <!--                        <button type="object" name="create_material_request" string="Create Material Request"-->
+                        <!--                                class="oe_highlight"-->
+                        <!--                                attrs="{'invisible': ['|', ('material_required', '!=', True),('requisition_count', '!=', 0)]}"/>-->
+                        <button id="cancel" name="cancel" string="Cancel"
+                                type="object" class="oe_highlight"
+                                attrs="{'invisible': [('state', 'in', ['done', 'rejected'])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,assigned,hold,done,rejected"
+                               options="{'clickable': '1'}"/>/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_mr" type="object" string="MR"
+                                    attrs="{'invisible': [('requisition_count', '=', 0)]}"
+                                    class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo">
+                                <field name="requisition_count" widget="statinfo" string="MR"/>
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" default_focus="1" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="user_id"/>
+                                <field name="complaint"/>
+                                <field name="technician" invisible="1"/>
+                                <field name="emp_technician_id" required="1"
+                                       options="{'no_create_edit': True,'no_create':True}"/>
+                                <field name="material_required"/>
+                                <!--                                <field name="department_id"-->
+                                <!--                                       attrs="{'required':[('material_required', '=', True)],'invisible':[('material_required', '=', False)]}"/>-->
+                                <field name="currency_id" invisible="1"/>
+                                <field name="mr_created" invisible="1"/>
+                                <field name="mr_id" invisible="1"/>
+                                <field name="material_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="schedule_date"/>
+                                <field name="maintenance_id"/>
+                                <field name="date_of_completion" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                                <field name="duration" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                                <field name="company_id"/>
+                                <!--                                <field name="description"-->
+                                <!--                                       attrs="{'required':[('material_required', '=', True)],'invisible':[('material_required', '=', False)]}"/>-->
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Material Requisition"
+                                  attrs="{'invisible':[('material_required', '=', False)]}">
+                                <field name="requisition_line_ids"
+                                       context="{'default_currency_id':currency_id}">
+                                    <tree string="Material Lines" editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="description"/>
+                                        <field name="qty"/>
+                                        <field name="uom_id"/>
+                                        <field name="requisition_line_id" invisible="1"/>
+                                        <!--                                        <field name="vendor_id" optional="hide" />-->
+                                        <field name="price_unit" invisible="1"/>
+                                        <!--                                        <field name="currency_id" optional="hide"/>-->
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                        <field name="activity_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="maintenance_work_order_tree">
+            <field name="name">maintenance.work.order.tree</field>
+            <field name="model">maintenance.work.order</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="complaint" optional="hide"/>
+                    <field name="technician" invisible="1"/>
+                    <field name="emp_technician_id"/>
+                    <field name="schedule_date"/>
+                    <field name="maintenance_id"/>
+                    <field name="duration" optional="hide"/>
+                    <field name="state" widget="badge" decoration-success="state == 'done'"
+                           decoration-warning="state == 'draft'"
+                           decoration-muted="state == 'hold'"
+                           decoration-danger="state == 'rejected'"
+                           decoration-info="state == 'assigned'"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="maintenance_workorder_action" model="ir.actions.act_window">
+            <field name="name">Work Orders</field>
+            <field name="res_model">maintenance.work.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Maintenance Work Order.
+                </p>
+            </field>
+        </record>
+        <menuitem id="maintenance_workorder_menu" name="Work Orders" parent="maintenance.menu_m_request" sequence="2"
+                  action="maintenance_workorder_action"/>
+    </data>
+</odoo>

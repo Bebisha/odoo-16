@@ -1,0 +1,63 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_ygg_gift_report_view_tree">
+            <field name="name">ygg.gift.report.tree</field>
+            <field name="model">ygg.gift.report</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date"/>
+                    <field name="brand_id"/>
+                    <field name="retailer_id"/>
+                    <field name="core_product_id"/>
+                    <field name="gift_id"/>
+                    <field name="order_id"/>
+                    <field name="order_line_id"/>
+                    <field name="amount"/>
+                    <field name="commission_amount"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="view_ygg_gift_report_search" model="ir.ui.view">
+            <field name="name">ygg.gift.report.filter</field>
+            <field name="model">ygg.gift.report</field>
+            <field name="arch" type="xml">
+                <search string="Gift Analysis Report">
+                    <field name="brand_id"/>
+                    <field name="retailer_id"/>
+                    <group expand="1" string="Group By...">
+                        <filter string="Brand" name="groupby_brand_id" domain="[]"
+                                context="{'group_by': 'brand_id'}"/>
+                        <filter string="Retailer" name="groupby_retailer_id" domain="[]"
+                                context="{'group_by': 'retailer_id'}"/>
+                        <filter string="Core Product" name="groupby_core_product_id" domain="[]"
+                                context="{'group_by': 'core_product_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_ygg_gift_report_pivot" model="ir.ui.view">
+            <field name="name">ygg.gift.report.pivot</field>
+            <field name="model">ygg.gift.report</field>
+            <field name="arch" type="xml">
+                <pivot string="Gift Analysis Report" sample="1">
+                    <field name="core_product_id" type="row"/>
+                    <field name="brand_id" type="row"/>
+                    <field name="amount" type="measure"/>
+                    <field name="commission_amount" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_ygg_gift_report" model="ir.actions.server">
+            <field name="name">Gift Analysis Report</field>
+            <field name="model_id" ref="model_ygg_gift_report"/>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.load_gift_report_details()
+            </field>
+        </record>
+
+    </data>
+</odoo>

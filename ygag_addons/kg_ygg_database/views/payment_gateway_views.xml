@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_payment_gateway_filter" model="ir.ui.view">
+            <field name="name">payment.gateway.filter</field>
+            <field name="model">payment.gateway</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Payment Gateway">
+                    <field name="group_gift_order_id"/>
+                    <field name="partner_id" string="Gateway Partner"/>
+                    <field name="currency_id"/>
+                    <field name="payment_method"/>
+                    <field name="payment_status"/>
+                    <field name="payment_reference"/>
+                    <field name="company_id"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Record Created Date" name="create_date" domain="[]"
+                                context="{'group_by': 'create_date'}"/>
+                        <filter string="Gateway Partner" name="partner_id" domain="[]" context="{'group_by': 'partner_id'}"/>
+                        <filter string="Company" name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                        <filter string="Payment Status" name="payment_status" domain="[]" context="{'group_by': 'payment_status'}"/>
+                        <filter string="Payment Reference" name="payment_reference" domain="[]" context="{'group_by': 'payment_reference'}"/>
+                        <filter string="Payment Method" name="payment_method" domain="[]" context="{'group_by': 'payment_method'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <record id="payment_gateway_tree" model="ir.ui.view">
+            <field name="name">payment.gateway.tree</field>
+            <field name="model">payment.gateway</field>
+            <field name="arch" type="xml">
+                <tree string="Payment Gateway Tree">
+                    <field name="create_date" string="Fetching Time" optional="hide"/>
+                    <field name="group_gift_order_id"/>
+                    <field name="order_create_date"/>
+                    <field name="partner_id"/>
+                    <field name="customer_name"/>
+                    <field name="payment_reference" optional="hide"/>
+                    <field name="currency_id" optional="show"/>
+                    <field name="amount"/>
+                    <field name="amount_by_point"/>
+                    <field name="amount_by_card"/>
+                    <field name="gateway_charge"/>
+                    <field name="revenue_processing_fee"/>
+                    <field name="vat_amount"/>
+                    <field name="paid_amount"/>
+                    <field name="payment_method"/>
+                    <field name="payment_status"/>
+                    <field name="payment_method_id" invisible="1"/>
+                    <field name="company_id"/>
+                    <field name="check_company" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="payment_gateway_form" model="ir.ui.view">
+            <field name="name">payment.gateway.form</field>
+            <field name="model">payment.gateway</field>
+            <field name="arch" type="xml">
+                <form string="Payment Gateway">
+                    <header>
+                        <field name="payment_status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="group_gift_order_id"/>
+                                <field name="order_create_date"/>
+                                <field name="partner_id" readonly="1"/>
+                                <field name="currency"/>
+                                <field name="currency_id" options='{"no_open": True}' invisible="1"/>
+                                <field name="company_id" options='{"no_open": True}'/>
+                                <field name="company_id" invisible="1" options='{"no_open": True}'/>
+                                <field name="payment_method" invisible="1"/>
+                                <field name="payment_method_id"/>
+                                <field name="customer_name"/>
+                                <field name="customer_email"/>
+                                <field name="order_reference"/>
+                                <field name="payment_reference"/>
+                                <field name="settlement_id"/>
+                            </group>
+                            <group>
+                                <field name="gateway_charge"/>
+                                <field name="vat_gateway_charge"/>
+                                <field name="receivable_amount"/>
+                                <field name="amount"/>
+                                <field name="amount_by_point"/>
+                                <field name="amount_by_card"/>
+                                <field name="revenue_processing_fee"/>
+                                <field name="tax_id"/>
+                                <field name="vat_amount"/>
+                                <field name="paid_amount"/>
+                                <field name="gateway_fee"/>
+                                <field name="authorisation_fee"/>
+                                <field name="capture_fee"/>
+                                <field name="void_fee"/>
+                                <field name="blended_fee"/>
+                                <field name="refund_fee"/>
+                                <field name="charge_back_fee"/>
+                                <field name="check_company" invisible="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Accounting Info">
+                                <group>
+                                    <group string="Group Gift">
+                                        <field name="checkout_account_id" options='{"no_open": True}'/>
+                                        <field name="tax_account_id" options='{"no_open": True}'/>
+                                        <field name="advance_checkout_ac_id" options='{"no_open": True}'/>
+                                        <field name="group_gift_journal_id" options='{"no_open": True}'/>
+                                        <field name="group_gift_gateway_fee_ac_id" options='{"no_open": True}'/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Inter-Company">
+                                <group>
+                                    <group string="Group Gift">
+                                        <field name="sale_journal" options='{"no_open": True}'/>
+                                        <field name="intercompany_checkout_ac_id" options='{"no_open": True}'/>
+                                        <field name="revenue_processing_fee_account_id" options='{"no_open": True}'/>
+                                        <field name="deferred_receivable_id" options='{"no_open": True}'/>
+                                        <field name="deferred_journal_id" options='{"no_open": True}'/>
+                                        <field name="sales_journal_id" options='{"no_open": True}'/>
+                                        <field name="inter_company_journal_id" options='{"no_open": True}'/>
+                                        <field name="inter_company_account_id" options='{"no_open": True}'/>
+                                        <field name="inter_tax_account_id" options='{"no_open": True}'/>
+                                        <field name="receivable_journal_id" options='{"no_open": True}'/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_payment_gateway" model="ir.actions.act_window">
+            <field name="name">Payment Gateway</field>
+            <field name="res_model">payment.gateway</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="payment_gateway_method_tree" model="ir.ui.view">
+            <field name="name">payment.gateway.method.tree</field>
+            <field name="model">payment.gateway.method</field>
+            <field name="arch" type="xml">
+                <tree string="Payment Method Tree">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="points_partner_id"/>
+                    <field name="currency_id"/>
+                    <field name="company_id"/>
+                    <field name="check_company" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="payment_gateway_method_form" model="ir.ui.view">
+            <field name="name">payment.gateway.method.form</field>
+            <field name="model">payment.gateway.method</field>
+            <field name="arch" type="xml">
+                <form string="Payment Method">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"
+                                       context="{'default_is_gateway': True, 'default_base_currency_id': currency_id, 'default_customer_rank': 1}"/>
+                                <field name="points_partner_id"
+                                       context="{'default_is_gateway': True, 'default_base_currency_id': currency_id, 'default_customer_rank': 1}"/>
+                                <field name="currency_id"/>
+                                <field name="check_company" invisible="1"/>
+                                <field name="points_only_supported"/>
+                            </group>
+                            <group>
+                                <field name="company_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_payment_gateway_method" model="ir.actions.act_window">
+            <field name="name">Payment Method</field>
+            <field name="res_model">payment.gateway.method</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

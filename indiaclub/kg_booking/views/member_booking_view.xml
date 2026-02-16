@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record model="ir.ui.view" id="booking_approval_trees">
+        <field name="name">booking.approval.tree</field>
+        <field name="model">member.approval</field>
+        <field name="arch" type="xml">
+            <tree string="Booking" default_order="id desc">
+                <field name="name"/>
+                <field name="member_id"/>
+                <field name="membership_no"/>
+                <field name="sports_activity"/>
+                <field name="date_from"/>
+                <field name="slot_id"/>
+                <field name="court_id"/>
+                <field name="datetime_from"/>
+                <field name="datetime_to"/>
+                <field name="state"/>
+                <field name="waived_date" optional="hide"/>
+
+            </tree>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="booking_approval_tree_penality">
+        <field name="name">booking.approval.tree</field>
+        <field name="model">member.approval</field>
+        <field name="arch" type="xml">
+            <tree string="Booking">
+                <field name="name"/>
+                <field name="member_id"/>
+                <field name="email"/>
+                <field name="penality_amount"/>
+                <field name="waived_date" optional="hide"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_booking_approval_form1" model="ir.ui.view">
+        <field name="name">booking.approval.form</field>
+        <field name="model">member.approval</field>
+        <field name="arch" type="xml">
+            <form string="Booking Approval">
+                <header>
+                    <button string="Schedule Activity" name="action_schedule_activity" type="object"
+                            attrs="{'invisible':[('state','not in',['pending'])]}"
+                            class="oe_highlight"/>
+                    <button string="Restore" name="action_restore" type="object"
+                            attrs="{'invisible':[('state','not in',['cancel'])]}"
+                            class="oe_highlight"/>
+
+                    <button string="Mark as Not Show" name="action_not_show" type="object"
+                            attrs="{'invisible':[('state','not in',['approve'])]}"
+                            class="oe_highlight"/>
+<!--                    <button string="Waive Fine" name="action_waive_fine" type="object"-->
+<!--                            class="oe_highlight" attrs="{'invisible':[('sale_count','=',0)]}"/>-->
+
+
+                    <button name="action_waive_fine"
+                            string="Waive Fine "
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('sale_count', '=', 0)]}"/>
+                    <button string="Cancel" name="action_cancel" type="object"
+                            attrs="{'invisible':[('state','not in',['approve','pending'])]}"
+                            class="oe_highlight" groups="kg_booking.group_sports_supervisor"/>
+                    <button string="Go Back" name="action_previous" type="object"
+                            invisible="1"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,approve"/>
+                </header>
+                <!--                <div class="oe_title oe_clear"-->
+                <!--                     style="background-color: rgba(40, 167, 69, 0.3); color: white; padding: 8px 15px;-->
+                <!--                        margin-bottom: 10px; font-weight: bold; border-radius: 4px; width: 100%;"-->
+                <!--                     attrs="{'invisible': [('is_fine_waived', '=', False)]}">-->
+                <!--                    ✅ Fine Waived-->
+                <!--                </div>-->
+                <div class="alert alert-success o_form_header mt-2" colspan="2"
+                     attrs="{'invisible': [('is_fine_waived', '=', False)]}" role="status"
+                     style="text-align: center; font-size: 1.5rem; padding: 10px;">
+                    <p>
+                        <strong>✅ Fine Waived</strong>
+                    </p>
+                </div>
+                <sheet>
+
+
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" icon="fa-tasks" name="get_schedules"
+                                attrs="{'invisible':[('schedule_count','=',0)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="schedule_count" widget="statinfo" nolabel="1" class="mr4"/>
+                                </span>
+                                <span class="o_stat_text">Schedules</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object" icon="fa-file" name="get_sale_order"
+                                attrs="{'invisible':[('sale_count','=',0)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="sale_count" widget="statinfo" nolabel="1" class="mr4"/>
+                                </span>
+                                <span class="o_stat_text">Sale Order</span>
+                            </div>
+                        </button>
+
+                    </div>
+                    <widget name="web_ribbon" title="Not Show" bg_color="bg-danger"
+                            attrs="{'invisible': [('state', '!=', 'show')]}"/>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+                    <br/>
+                    <br/>
+                    <group>
+                        <group>
+                            <field name="schedule_count" invisible="1"/>
+                            <field name="member_id" domain="[('free_member','=',True)]" options="{'no_create': True}"/>
+                            <field name="email"/>
+                            <field name="company_id"/>
+                            <field name="penality_amount" attrs="{'invisible':[('penality_amount','&lt;',1)]}"/>
+                        </group>
+                        <group>
+                            <field name="sports_activity" options="{'no_create_edit': True, 'no_create': True}"/>
+                            <field name="court_id" options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="gender"/>
+                            <field name="gsm"/>
+                            <field name="show_waive_fine_button" invisible="1"/>
+                            <field name="is_fine_waived" invisible="1"/>
+                            <field name="waived_date" readonly="1"/>
+                            <field name="sale_count" invisible="0"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Booking Info" name="booking">
+                            <group>
+                                <group>
+                                    <field name="date_from" string="Date of Play"/>
+                                    <field name="date_to" invisible="1"/>
+                                    <field name="slot_id" options="{'no_create': True, 'no_create_edit':True}"/>
+                                </group>
+                                <group>
+                                    <field name="booking_date" invisible="0"/>
+                                    <field name="datetime_from"/>
+                                    <field name="datetime_to"/>
+                                </group>
+                                <group string="Members and Guests">
+                                    <field name="membership_no"/>
+                                    <field name="no_members"/>
+                                    <field name="no_guests"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="sports_activity_view_kanban1" model="ir.ui.view">
+        <field name="name">sports.activity.views.kanban</field>
+        <field name="model">sports.activity</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="o_modules_kanban">
+                <field name="activity"/>
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_module_vignette">
+                            <t t-if="record.id">
+                                <img t-att-src="kanban_image('sports.activity', 'image_1920', record.id.raw_value)"
+                                     alt="Activity Image"
+                                     class="oe_kanban_avatar float-left mr-3" width="64" height="64"/>
+                            </t>
+                            <div class="oe_module_desc">
+                                <h4 class="o_kanban_record_title">
+                                    <field name="activity"/>
+                                </h4>
+                                <p class="oe_module_name">
+                                    <field name="court_ids" widget="many2many_tags"/>
+                                </p>
+
+                                <div class="oe_module_action" style="display:flex;justify-content:space-between; ">
+                                    <div class="row">
+                                        <div class="col-6 o_kanban_card_manage_section o_kanban_manage_view">
+                                            <div role="menuitem">
+                                                <a name="view_booking" type="object">Bookings</a>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 o_kanban_card_manage_section o_kanban_manage_view">
+                                            <div role="menuitem">
+                                                <a name="view_schedules" type="object">Schedules</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sports_activity_tree">
+        <field name="name">sports.activity.tree</field>
+        <field name="model">sports.activity</field>
+        <field name="arch" type="xml">
+            <tree string="Sports Activity">
+                <field name="handle_seq" widget="handle"/>
+                <field name="sequence"/>
+                <field name="activity"/>
+                <field name="activity_type"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_sports_activity_form" model="ir.ui.view">
+        <field name="name">sports.activity.form</field>
+        <field name="model">sports.activity</field>
+        <field name="arch" type="xml">
+            <form string="Games">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                            attrs="{'invisible': [('active', '=', True)]}"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" required="1"/>
+                    <group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                            <field name="activity"/>
+                            <field name="activity_type"/>
+                            <field name="court_ids" widget="many2many_tags"/>
+                            <field name="company_id"/>
+                            <field name="show_in_booking_portal"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="slot_details" string="Slot Booked">
+                            <field name="slot_ids">
+                                <tree create="0" edit="0" editable="bottom">
+                                    <field name="sports_id"/>
+                                    <field name="court_id"/>
+                                    <field name="slot"/>
+                                    <field name="from_time"/>
+                                    <field name="to_time"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="sports_court_tree">
+        <field name="name">sports.court.tree</field>
+        <field name="model">sports.court</field>
+        <field name="arch" type="xml">
+            <tree string="Court">
+                <field name="handle_seq" widget="handle"/>
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_sports_court_form" model="ir.ui.view">
+        <field name="name">sports.court.form</field>
+        <field name="model">sports.court</field>
+        <field name="arch" type="xml">
+            <form string="Court">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                            attrs="{'invisible': [('active', '=', True)]}"/>
+                    <group>
+                        <field name="sequence" readonly="1" force_save="1"/>
+                        <field name="active" invisible="1"/>
+                        <field name="name"/>
+                        <field name="company_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_booking_approval_filter_kg" model="ir.ui.view">
+        <field name="name">member.approval.select</field>
+        <field name="model">member.approval</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search string="Booking approval">
+                <field name="membership_no"/>
+                <field name="member_id" filter_domain="[('member_id.name', 'ilike', self)]"/>
+                <field name="name"
+                       filter_domain="[('name', 'ilike', self)]"/>
+
+                <filter string="Today" name="Today" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d')))]"
+
+                        help="Today"/>
+
+                <filter string="Yesterday" name="Yesterday" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=-1)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=-1)).strftime('%Y-%m-%d')))]"
+
+                        help="Yesterday"/>
+                <filter string="Tomorrow" name="Tomorrow" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=1)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=1)).strftime('%Y-%m-%d')))]"
+
+                        help="Tomorrow"/>
+                <separator/>
+                <filter string="This Week" name="This Week" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=7)).strftime('%Y-%m-%d')))]"
+
+                        help="This Week"/>
+                <filter string="Last Week" name="Last Week" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=-7)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()).strftime('%Y-%m-%d')))]"
+
+                        help="This Week"/>
+
+
+                <separator/>
+                <filter string="Current Month" name="current_month"
+                        domain="[('date_from','&lt;',(context_today()+relativedelta(months=1)).strftime('%Y-%m-01')), ('date_from','&gt;=',time.strftime('%Y-%m-01'))]"/>
+                <filter name="last_month" string="Last Month"
+
+                        domain="[('date_from','&lt;=', (context_today()-relativedelta(day=31, months=1)).strftime('%Y-%m-%d')),
+
+                      ('date_from','&gt;=',(context_today()-relativedelta(day=1,months=1)).strftime('%Y-%m-%d'))]"
+
+                        help="last month"/>
+                <separator/>
+                <filter name="last_year" string="Last Year"
+
+                        domain="[('date_from', '&gt;=' ,(context_today()-relativedelta(years=1)).strftime('%Y-01-01')),('date_from','&lt;=',time.strftime('%Y-01-01'))]"
+                        help="last year"/>
+                <filter name="current_year" string=" This Year"
+
+                        domain="[('date_from','&lt;=', time.strftime('%Y-%m-%d')),('date_from','&gt;=',time.strftime('%Y-01-01'))]"
+
+                        help="Current Year"/>
+                <filter name="is_fine_waived" string="Waived"
+
+                        domain="[('is_fine_waived', '=', True)]"
+
+                />
+                <group expand="0" string="Group By" colspan="10" col="8">
+                    <filter string="Activity" name="sports_activity" domain="[]"
+                            context="{'group_by': 'sports_activity'}"/>
+                    <filter name="court_id" string="Court"
+                            context="{'group_by': 'court_id'}"/>
+                    <filter name="slot_id" string="Slots"
+                            context="{'group_by': 'slot_id'}"/>
+                    <filter name="booking_date" string="Booking Date"
+                            context="{'group_by': 'booking_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

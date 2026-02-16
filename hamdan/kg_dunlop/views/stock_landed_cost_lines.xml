@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="stock_valuation_adjustment_lines">
+        <field name="name">stock.landed.cost.valuation</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='valuation_adjustment_lines']/tree/field[@name='quantity']" position="after">
+                <field name="charge_unit_cost"/>
+            </xpath>
+            <xpath expr="//field[@name='picking_ids']" position="attributes">
+                <attribute name="domain">
+                    [('picking_type_code', '=', 'incoming'), ('state', '=', 'done')]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="kg_stock_valuation_list_view">
+        <field name="name">stock.landed.cost.valuation</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="target_model"/>
+                <field name="picking_ids" widget="many2many_tags" attrs="{'invisible': [('target_model','!=', 'picking')]}"/>
+<!--                <field name="mrp_production_ids" widget="many2many_tags" attrs="{'invisible': [('target_model','!=', 'manufacturing')]}"/>-->
+            </xpath>
+            <xpath expr="//field[@name='date']" position="after">
+                <field name="account_journal_id"/>
+                <field name="vendor_bill_id"/>
+            </xpath>
+
+            <!--            <xpath expr="//field[@name='picking_ids']" position="attributes">-->
+            <!--                <attribute name="domain">-->
+            <!--                    [('picking_type_code', '=', 'incoming'), ('state', '=', 'done')]-->
+            <!--                </attribute>-->
+            <!--            </xpath>-->
+        </field>
+    </record>
+</odoo>

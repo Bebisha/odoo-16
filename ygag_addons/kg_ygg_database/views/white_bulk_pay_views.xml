@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="white_bulk_pay_tree" model="ir.ui.view">
+            <field name="name">white.bulk.pay.tree</field>
+            <field name="model">white.bulk.pay</field>
+            <field name="arch" type="xml">
+                <tree string="Bulk Pay">
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="amount_total"/>
+                    <field name="amount_tax"/>
+                    <field name="amount_handling_fee"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="state" widget="badge" decoration-info="state == 'draft'"
+                           decoration-success="state == 'posted'" decoration-danger="state == 'canceled'"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="white_bulk_pay_form" model="ir.ui.view">
+            <field name="name">white.bulk.pay.form</field>
+            <field name="model">white.bulk.pay</field>
+            <field name="arch" type="xml">
+                <form string="white Bulk Pay">
+                    <header>
+                        <button name="compute_orders" string="Compute" type="object" class="oe_highlight" states="draft"/>
+                        <button name="action_payment_received" string="Payment Received" type="object" class="oe_highlight" states="draft"/>
+                        <button name="action_cancel" string="Cancel" type="object" states="posted"/>
+                        <button name="action_reset" string="Reset" type="object" states="canceled"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_journal_entries"
+                                    class="oe_stat_button" type="object" string="Journal Entries"
+                                    icon="fa-balance-scale" states="posted"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date_from" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="payment_journal_id"/>
+                            </group>
+                            <group>
+                                <field name="date_to" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="payment_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="Orders">
+                                <field name="white_order_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                                    <tree editable="bottom">
+                                        <field name="sold_on"/>
+                                        <field name="ygg_record_id"/>
+                                        <field name="date_created"/>
+                                        <field name="amount_total"/>
+                                        <field name="amount_tax"/>
+                                        <field name="amount_handling_fee"/>
+                                        <field name="total_all_amount"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right">
+                                    <field name="amount_total" string="Total Amount" colspan="2"/>
+                                    <field name="amount_tax" string="Total VAT" colspan="2"/>
+                                    <field name="amount_handling_fee" string="Total Handling Fee" colspan="2"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_white_bulk_pay" model="ir.actions.act_window">
+            <field name="name">White Bulk Pay</field>
+            <field name="res_model">white.bulk.pay</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

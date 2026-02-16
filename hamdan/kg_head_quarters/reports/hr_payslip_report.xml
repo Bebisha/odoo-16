@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_payslip_inherited" inherit_id="hr_payroll.report_payslip">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-call="web.basic_layout">
+                <table class="table table-borderless m-0" width="100%">
+                    <tr style="border: 1px solid black;font-size:14px ">
+                        <td align="center" valign="center" width="13%">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)"
+                                 style="max-height:45pt;max-width:90%" alt="Company Logo"/>
+                        </td>
+                        <td style="border-left: 1px solid black;" align="center" valign="center" width="60%">
+                            <h4 class="text-center">Pay Slip for the Month of
+                                <t t-esc="o.date_to.strftime('%b-%y')"/>
+                            </h4>
+                        </td>
+                        <td width="15%"></td>
+                    </tr>
+                    <tr style="height:70%;"></tr>
+                </table>
+                <br/>
+
+
+                <table class="table table-bordered" style="border: 1px solid black;font-size:14px ">
+                    <tr style="border: none;">
+                        <td style="border: none;">
+                            <strong>Emp. Code/Name:</strong>
+                        </td>
+                        <td colspan="3" style="border: none;">
+                            <span t-esc="o.employee_id.employee_code"/>
+                            -
+                            <span t-field="o.employee_id.name"/>
+                        </td>
+                        <td style="border: none;">
+                            <strong>Division:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <span t-field="o.employee_id.department_id.name"/>
+                        </td>
+                    </tr>
+                    <tr style="border: none;">
+                        <td style="border: none;">
+                            <strong>Job Title:</strong>
+                        </td>
+                        <td colspan="3" style="border: none;">
+                            <span t-field="o.employee_id.job_title"/>
+                        </td>
+                        <td style="border: none;">
+                            <strong>Location:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <span t-field="o.employee_id.address_id.city"/>
+                        </td>
+                    </tr>
+                    <tr style="border: none;">
+                        <td style="border: none;">
+                            <strong>Date of Joining:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <span t-field="o.employee_id.contract_id.date_start"/>
+                        </td>
+                        <td style="border: none;">
+                            <strong>Gross Salary:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <span t-field="o.contract_id.wage"
+                                  t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                        </td>
+                        <td style="border: none;">
+                            <strong>Days Present:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <t t-esc="o.unpaid_leaves"/>
+                        </td>
+                    </tr>
+                    <tr style="border: none;">
+                        <td style="border: none;">
+                            <strong>Bank AC/No:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <span t-field="o.employee_id.bank_account_id.acc_number"/>
+                        </td>
+                        <td style="border: none;">
+                            <strong>Bank Name:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <span t-field="o.employee_id.bank_account_id.bank_id.name"/>
+                        </td>
+                        <td style="border: none;">
+                            <strong>Branch:</strong>
+                        </td>
+                        <td style="border: none;">
+                            <span t-field="o.employee_id.branch_id.name"/>
+                        </td>
+                    </tr>
+                </table>
+
+
+                <table class="table table-bordered p-0" style="border: 1px solid black;">
+                    <tr>
+                        <th colspan="6" class="text-center">Earnings</th>
+                        <th colspan="6" class="text-center">Deductions</th>
+                    </tr>
+                    <tr class="m-0 p-1">
+                        <t t-set="ot_id" t-value="o.get_ot_ids()"/>
+                        <td colspan="6" style="padding: 0px; margin:0px; width:50%;">
+                            <table class="table table-borderless m-0 p-1"
+                                   style="border-collapse: collapse;">
+                                <tr style="border-bottom: 1px solid black;">
+                                    <th style="border-right: 1px solid black;" colspan="3">Payment Type</th>
+                                    <th style="border-right: 1px solid black;">Days/Hrs.</th>
+                                    <th colspan="2">Amount</th>
+                                </tr>
+                                <tr t-foreach="o.line_ids.filtered(lambda l: l.salary_rule_id.category_id.code in ['BASIC', 'ALW'])"
+                                    t-as="line" style="font-size:12px; border-bottom: 1px solid black;">
+                                    <td colspan="3" style="border-right: 1px solid black;">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td style="border-right: 1px solid black; text-align: center">
+                                        <t t-if="line.salary_rule_id in ot_id">
+                                            <t t-set="ot_hrs"
+                                               t-value="o.get_ot_hrs(line.salary_rule_id, o.employee_id, o.date_from, o.date_to, o.company_id)"/>
+                                            <span t-esc="ot_hrs"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="''"/>
+                                        </t>
+
+                                    </td>
+                                    <td colspan="2" style="text-align:right">
+                                        <span t-field="line.total"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <td colspan="6" style="padding: 0px; margin:0px;width:50%">
+
+                            <table class="table table-borderless m-0 p-1"
+                                   style="border-collapse: collapse;">
+                                <tr style="border-bottom: 1px solid black;">
+                                    <th style="border-right: 1px solid black;" colspan="3">Payment Type</th>
+                                    <th style="border-right: 1px solid black;">Days/Hrs.</th>
+                                    <th colspan="2">Amount</th>
+
+                                </tr>
+                                <tr t-foreach="o.line_ids.filtered(lambda l: l.salary_rule_id.category_id.code in ['DED'])"
+                                    t-as="line" style="font-size:12px; border-bottom: 1px solid black;">
+                                    <td colspan="3" style="border-right: 1px solid black;">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td style="border-right: 1px solid black;">
+                                        <span t-esc="''"/>
+                                    </td>
+                                    <td colspan="2" style="text-align:right">
+                                        <span t-field="line.total"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr class="m-0 p-1">
+                        <td colspan="6" style="padding: 0px; margin:0px; width:50%;">
+                            <table class="table table-borderless m-0 p-1" style="font-size:14px">
+                                <tr>
+                                    <th colspan="3">Total Earnings</th>
+                                    <th/>
+                                    <th colspan="2" style="text-align:right">
+                                        <t t-esc="sum(o.line_ids.filtered(lambda l: l.salary_rule_id.category_id.code in ['BASIC', 'ALW']).mapped('total'))"
+                                           t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                                    </th>
+                                </tr>
+
+                            </table>
+                        </td>
+
+                        <td colspan="6" style="padding: 0px; margin:0px;width:50%">
+                            <table class="table table-borderless m-0 p-1" style="font-size:14px">
+                                <tr>
+                                    <th colspan="3">Total Deduction</th>
+                                    <th/>
+                                    <th colspan="2" style="text-align:right">
+                                        <t t-esc="sum(o.line_ids.filtered(lambda l: l.salary_rule_id.category_id.code in ['DED']).mapped('total'))"
+                                           t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                                    </th>
+                                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr class="m-0 p-1" style="font-size:14px; border: none;">
+                        <th colspan="12">
+                            <span style="float: left;">Net Pay:</span>
+                            <span style="float: right;">
+                                <t t-esc="o.net_wage"
+                                   t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                            </span>
+                        </th>
+                    </tr>
+
+                    <tr class="m-0 p-1" width="100%">
+                        <td colspan="2" style="font-size:12px; width: 20%; border-right: none">
+                            <span>Amount in words:</span>
+                        </td>
+                        <td colspan="10" style="font-size:12px; width: 80%; text-align: left; border-left: none">
+                            <strong>
+                                <t t-esc="o.currency_id.full_name"/>
+                                <t t-esc="o.amount_to_text_no_label(o.net_wage)"/>
+                                ONLY
+                            </strong>
+                        </td>
+                    </tr>
+
+
+                </table>
+
+                <p class="text-left" style="font-size:13px">
+                    <i>SYSTEM GENERATED. NO AUTHORIZED SIGNATORY REQUIRED.</i>
+                </p>
+            </t>
+        </xpath>
+    </template>
+
+    <record id="paperformat_payslip_report" model="report.paperformat">
+        <field name="name">Payslip</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="hr_payroll.action_report_payslip" model="ir.actions.report">
+        <field name="paperformat_id" ref="kg_head_quarters.paperformat_payslip_report"/>
+    </record>
+
+</odoo>

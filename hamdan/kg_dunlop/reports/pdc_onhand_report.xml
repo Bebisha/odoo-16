@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template id="pdc_onhand_report">
+        <t t-call="web.html_container">
+<!--                        <t t-foreach="docs" t-as="o">-->
+            <!--                <t t-foreach="get_employee(data['form'])" t-as="employee">-->
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <h1 style="font-size:25px;text-align:center;padding:0;margin-top: 0; margin-bottom: 0;">
+                        <strong>HTG-
+                            <t t-esc="form.get('company_id')[1]"/>
+                        </strong>
+                    </h1>
+                    <h2 style="font-size:20px;text-align:center;margin:0;margin-top: 0; margin-bottom: 0;">
+                        <strong>
+                            Customer PDC's on hand Report
+                        </strong>
+                    </h2>
+
+                        <h3 style="text-align:center;">
+                           <t t-if="not is_as_on_date">
+                            <strong>
+                                From
+                                <t t-esc="form.get('date_from')"
+                                   t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                                To:
+                                <t t-esc="form.get('date_to')"
+                                   t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                            </strong>
+                            </t>
+                            <t t-else="">
+                                <strong>
+                                     Date:
+                                <t t-esc="form.get('date_to')"
+                                   t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+
+                                </strong>
+
+                            </t>
+                        </h3>
+
+                    <h5 style="text-align:right; margin-top: 0; margin-bottom: 0;">Currency:
+                        <t t-esc="currency"/>
+                    </h5>
+                    <style>
+                        table, td ,th{
+                        border: 1px solid;
+                        }
+
+                    </style>
+                    <table style="width:100%;border-collapse: collapse;" class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <b>
+                                    <th style="text-align:center;">S/N</th>
+                                    <th style="text-align:center;">Doc No.</th>
+                                    <th style="text-align:center;">Doc Date</th>
+                                    <th style="text-align:center;">Chq No.</th>
+                                    <th style="text-align:center;">PDC Date</th>
+                                    <th style="text-align:center;">Customer Name</th>
+                                    <th style="text-align:center;">Description</th>
+                                    <th style="text-align:center;">Amount</th>
+                                    <th style="text-align:center;">State</th>
+
+                                </b>
+                            </tr>
+                        </thead>
+                        <t t-set="i" t-value="1"/>
+                        <tbody>
+                            <tr t-foreach="pdc_vals" t-as="pdc" style="border: 1px solid black;padding:10px;">
+                                <td style="text-align:center;">
+                                    <span t-esc="i"/>
+                                    <t t-set="i" t-value="i+1"/>
+                                </td>
+                                <td style="text-align:center;">
+
+                                    <span t-esc="pdc['doc_no']"/>
+                                </td>
+                                <td style="text-align:center;">
+                                    <span t-esc="pdc['doc_date']"
+                                          t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                                </td>
+                                <td style="text-align:center;">
+                                    <span t-esc="pdc['cheque_no']"/>
+                                </td>
+                                <td style="text-align:center;">
+                                    <span t-esc="pdc['pdc_date']"
+                                          t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                                </td>
+                                <td>
+                                    <span t-esc="pdc['partner_id']"/>
+                                </td>
+                                <td>
+                                    <span t-esc="pdc['description']"/>
+                                </td>
+                                <td style="text-align:right;">
+                                    <span t-esc="'{:,.3f}'.format(pdc['amount'])"/>
+                                    <!--                                <span t-esc="pdc['amount']"/>-->
+                                </td>
+                                <td style="text-align:center;">
+                                    <span t-esc="pdc['state']"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="footer">
+                    <div class="row">
+                        <div class="col col-md-auto" align="left">
+                            <small>
+                                Print Date:
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y')"
+                                      align="left"/>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col col-md-auto" align="right">
+                        <small align="right">
+                            <span>Page</span>
+                            <span class="page"/>
+                            of
+                            <span class="topage"/>
+                        </small>
+                    </div>
+                </div>
+                <!--            <t t-foreach="pdc_list" t-as="pdc">-->
+                <!--                -->
+            </t>
+        </t>
+        <!--            </t>-->
+        <!--        </t>-->
+    </template>
+    <record id="paperformat_pdcsummary" model="report.paperformat">
+        <field name="name">PDC Summary</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">297</field>
+        <field name="page_width">210</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">90</field>
+        <field name="margin_bottom">23</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">75</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_print_pdc_onhand" model="ir.actions.report">
+        <field name="name">PDC Report</field>
+        <field name="model">res.partner</field>
+        <field name="report_name">kg_dunlop.pdc_onhand_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_dunlop.pdc_onhand_report</field>
+        <field name="paperformat_id" ref="kg_dunlop.paperformat_pdcsummary"/>
+
+    </record>
+
+</odoo>

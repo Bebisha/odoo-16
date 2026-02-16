@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_form_view_inherit" model="ir.ui.view">
+        <field name="name">hr.contract.view.form.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="replace">
+                <header>
+                    <field name="state" groups="!hr_contract.group_hr_contract_manager"
+                           statusbar_visible="draft,open,close,cancel" widget="statusbar"/>
+                    <field name="state" groups="hr_contract.group_hr_contract_manager"
+                           statusbar_visible="draft,open,close,cancel" widget="statusbar" options="{'clickable': '1'}"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <button name="probation" string="Probation" type="object"
+                            attrs="{'invisible':['|', ('state', '!=', 'draft'), ('does_probation', '=', False)]}"
+                            help="Move to Probation State" class="oe_highlight"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="approval_id" invisible="1"/>
+                </header>
+            </xpath>
+
+
+            <group name="top_info_left" position="replace">
+                <group name="top_info_left">
+                    <field name="active" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="employee_id" attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="date_start" string="Contract Start Date"
+                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="date_end" string="Contract End Date"
+                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="company_country_id" invisible="1"/>
+                    <field name="country_code" invisible="1"/>
+                    <field name="is_probation" invisible="1"/>
+                    <field name="structure_type_id" attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="calendar_mismatch" invisible="1"/>
+                    <label for="resource_calendar_id"/>
+                    <div id="resource_calendar_warning">
+                        <field name="resource_calendar_id" required="1" readonly="1"
+
+                               nolabel="1"/>
+                        <span attrs="{'invisible': ['|', ('calendar_mismatch', '=', False), ('state', '!=', 'open')]}"
+                              class="fa fa-exclamation-triangle text-danger o_calendar_warning ms-3"
+                              data-tooltip-template="hr_contract.CalendarMismatch"
+                              data-tooltip-info='{
+                                                "text":"Calendar Mismatch : The employee&apos;s calendar does not match this contract&apos;s calendar. This could lead to unexpected behaviors."
+                                            }'>
+                        </span>
+                    </div>
+                    <field name="work_entry_source" widget="radio" invisible="1"
+                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+
+                </group>
+            </group>
+
+            <group name="top_info_right" position="replace">
+                <group name="top_info_right">
+                    <field name="department_id" required='1'
+                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="job_id" required='1' attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="contract_type_id" attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="hr_responsible_id" required='1'
+                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <field name="company_id" attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                </group>
+            </group>
+
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="attrs">{'readonly': [('approval_state', '=', 'approve')]}</attribute>
+            </xpath>
+
+
+            <xpath expr="//field[@name='date_end']" position="after">
+                <label for="probation_period"/>
+                <div class="o_row">
+                    <field name="probation_period" attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <span>days</span>
+                </div>
+                <label for="notice_days"/>
+                <div class="o_row">
+                    <field name="notice_days" attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                    <span>days</span>
+                </div>
+
+            </xpath>
+            <field name="wage" position="attributes">
+                <attribute name="attrs">{'readonly': [('approval_state', '=', 'approve')]}</attribute>
+            </field>
+            <xpath expr="//label[@for='wage']" position="attributes">
+                <attribute name="string">Wage</attribute>
+            </xpath>
+            <!--            <field name="analytic_account_id" position="after">-->
+            <!--                <field name="probation_period"/>-->
+            <!--            </field>-->
+            <field name="notes" position="attributes">
+                <attribute name="attrs">{'readonly': [('approval_state', '=', 'approve')]}</attribute>
+            </field>
+            <field name="time_credit" position="attributes">
+                <attribute name="attrs">{'readonly': [('approval_state', '=', 'approve')]}</attribute>
+            </field>
+            <xpath expr="//group[@name='salary']" position="after">
+                <group name="gratuity">
+                    <field name="gratuity_allowance" invisible="1"/>
+                </group>
+
+            </xpath>
+            <xpath expr="//group[@name='salary']" position="after">
+                <!--                <group name="ot_info">-->
+                <!--                    <label for="overtime_pay"/>-->
+                <!--                    <div class="o_row mw-50" name="overtime_pay">-->
+                <!--                        <field name="overtime_pay" class="oe_inline o_hr_narrow_field" nolabel="1"-->
+                <!--                               attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>-->
+                <!--                        <div class="mb-3">/ Hour</div>-->
+                <!--                    </div>-->
+                <!--                    <label for="ot_week_day"/>-->
+                <!--                    <div class="o_row mw-50" name="ot_week">-->
+                <!--                        <field name="ot_week_day" class="oe_inline o_hr_narrow_field" nolabel="1"/>-->
+                <!--                        <div class="mb-3">/ Hour</div>-->
+                <!--                    </div>-->
+                <!--                    <label for="ot_leave_day"/>-->
+                <!--                    <div class="o_row mw-50" name="ot_week">-->
+                <!--                        <field name="ot_leave_day" class="oe_inline o_hr_narrow_field" nolabel="1"/>-->
+                <!--                        <div class="mb-3">/ Hour</div>-->
+                <!--                    </div>-->
+                <!--                </group>-->
+                <!--                <label for="housing_allowance"/>-->
+                <!--                <div class="o_row mw-50" name="housing_allowance">-->
+                <!--                    <field name="housing_allowance" class="oe_inline o_hr_narrow_field" nolabel="1"-->
+                <!--                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>-->
+                <!--                    &lt;!&ndash;                    <div class="mb-3">/ Hour</div>&ndash;&gt;-->
+                <!--                </div>-->
+                <!--                <label for="transportation_allowance"/>-->
+                <!--                <div class="o_row mw-50" name="transportation_allowance">-->
+                <!--                    <field name="transportation_allowance" class="oe_inline o_hr_narrow_field" nolabel="1"-->
+                <!--                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>-->
+                <!--                    &lt;!&ndash;                    <div class="mb-3">/ Hour</div>&ndash;&gt;-->
+                <!--                </div>-->
+                <!--                <label for="other_allowance"/>-->
+                <!--                <div class="o_row mw-50" name="other_allowance">-->
+                <!--                    <field name="other_allowance" class="oe_inline o_hr_narrow_field" nolabel="1"-->
+                <!--                           attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>-->
+                <!--                    &lt;!&ndash;                    <div class="mb-3">/ Hour</div>&ndash;&gt;-->
+                <!--                </div>-->
+                <field name="alw_ded_rule" widget="many2many_tags" invisible="1"/>
+
+
+            </xpath>
+            <xpath expr="//group[@name='salary_info']" position="after">
+                <group name="salary_rule_ids" colspan="4" string="Salary Structure">
+                    <field name="salary_rule_ids">
+                        <tree editable="bottom">
+                            <field name="rule_type_id" string="Type" width="120" required="1"
+                                   domain="[('id', 'in', alw_ded_ids)]"/>
+                            <!--                            <field name="rule_type_id" string="Type" width="120" required="1"/>-->
+                            <field name="alw_ded_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" width="150" sum="Total"/>
+                        </tree>
+                    </field>
+                </group>
+            </xpath>
+            <!--            <xpath expr="//sheet" position="attributes">-->
+            <!--                <attribute name="attrs">{'readonly': [('approval_state', '=', 'approve')]}</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//page[@name='information']" position="after">
+                <page name="ministry_details" string="Ministry Contract">
+                    <group>
+                        <group>
+                            <field name="ministry_contract" attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                            <field name="ministry_attachment_id" groups="hr.group_hr_user" widget="many2many_binary"
+                                   class="oe_inline"
+                                   attrs="{'invisible': [('ministry_attachment_id', 'in', [None,False])],'readonly': [('approval_state', '=', 'approve')]}"/>
+                        </group>
+
+                    </group>
+                </page>
+                <page name="travel" string="Travel Detail">
+                    <group>
+                        <group>
+                            <!--                            readonly add on client request-->
+                            <field name="travel_medium"
+                                   attrs="{'readonly': [('approval_state', '=', 'approve')],'required': [('is_omani', '=', False)]}"/>
+                            <field name="from_location"
+                                   attrs="{'readonly': [('approval_state', '=', 'approve')],'required': [('is_omani', '=', False)]}"/>
+                            <field name="to_location"
+                                   attrs="{'readonly': [('approval_state', '=', 'approve')],'required': [('is_omani', '=', False)]}"/>
+                            <field name="is_omani" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="travel_allowance"
+                                   attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                            <field name="business_allowance"
+                                   attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                            <field name="bus_ticket_eligibility"
+                                   attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                            <field name="air_ticket_eligibility"
+                                   attrs="{'readonly': [('approval_state', '=', 'approve')]}"/>
+                        </group>
+                    </group>
+                </page>
+
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="does_probation" invisible="1"/>
+            </xpath>
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+        </field>
+    </record>
+</odoo>

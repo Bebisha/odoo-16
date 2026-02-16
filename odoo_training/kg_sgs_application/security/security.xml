@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record model="ir.module.category" id="application_module_management">
+        <field name="name">Application</field>
+        <field name="description">User access levels for Application module</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="application_engineer_access" model="res.groups">
+        <field name="name">Conformity Engineer</field>
+        <field name="category_id" ref="application_module_management"/>
+    </record>
+    <record id="application_senior_engineer_access" model="res.groups">
+        <field name="name">Senior Conformity Engineer</field>
+        <field name="category_id" ref="application_module_management"/>
+        <field name="implied_ids" eval="[(4, ref('kg_sgs_application.application_engineer_access'))]"/>
+    </record>
+</odoo>

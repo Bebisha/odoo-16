@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ecom_bulk_pay_tree" model="ir.ui.view">
+            <field name="name">ecom.bulk.pay.tree</field>
+            <field name="model">ecom.bulk.pay</field>
+            <field name="arch" type="xml">
+                <tree string="Bulk Pay">
+                    <field name="name"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'posted'" decoration-danger="state == 'canceled'"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ecom_bulk_pay_form" model="ir.ui.view">
+            <field name="name">ecom.bulk.pay.form</field>
+            <field name="model">ecom.bulk.pay</field>
+            <field name="arch" type="xml">
+                <form string="ECOM Bulk Pay">
+                    <header>
+                        <button name="action_select_order" type="object" class="btn-primary" string="Select Orders" states="draft"/>
+                        <button name="action_payment_received" string="Payment Received" type="object" class="oe_highlight" states="draft"/>
+                        <button name="action_cancel" string="Cancel" type="object" states="posted"/>
+                        <button name="action_reset" string="Reset" type="object" states="canceled"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_journal_entries"
+                                    class="oe_stat_button" type="object" string="Journal Entries"
+                                    icon="fa-balance-scale" states="posted"/>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date_from" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="payment_journal_id"/>
+                            </group>
+                            <group>
+                                <field name="date_to" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="payment_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="ECOM Orders">
+                                <field name="ecom_order_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                            <tree editable="bottom">
+                                <field name="name"/>
+                                <field name="number"/>
+                                <field name="date_placed"/>
+                                <field name="ecom_payment_gateway_id"/>
+                                <field name="currency_id" invisible="0"/>
+                                <field name="total_incl_tax" sum="Total"/>
+                                <field name="receivable_amount" sum="Total Receivable"/>
+                            </tree>
+                        </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ecom_bulk_pay" model="ir.actions.act_window">
+            <field name="name">Ecom Bulk Pay</field>
+            <field name="res_model">ecom.bulk.pay</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

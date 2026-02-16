@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="CustomReceiptScreen" owl="1">
+        <div class="receipt-screen screen">
+            <div class="screen-content">
+                <div class="top-content">
+                    <div class="button back"
+                         t-on-click="back">
+                        <i class="fa fa-angle-double-left fa-fw"></i>
+                        <span class="back_text">Back</span>
+                    </div>
+                </div>
+                <div class="default-view">
+                    <div class="actions">
+                        <div class="buttons">
+                            <div class="button print" t-on-click="printReceipt">
+                                <i class="fa fa-print"></i>
+                                Print Receipt
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pos-receipt-container" t-ref="order-receipt">
+                        <div class="pos-receipt">
+                            <t t-if="order.company_logo">
+                                <img class="pos-receipt-logo" t-att-src="order.company_logo" alt="Logo"/>
+                                <br/>
+                            </t>
+                            <t t-if="!order.company_logo">
+                                <h2 class="pos-receipt-center-align">
+                                    <t t-esc="order.company_name"/>
+                                </h2>
+                                <br/>
+                            </t>
+                            <div style='text-align:center;border-bottom: 1px solid black;'>
+                                <h2 class="pos-receipt-center-align">
+                                    <span t-esc="order.company_name" style="text-transform: uppercase;"/>
+                                </h2>
+                                <t t-if="order.company_street">
+                                    <div><t t-esc="order.company_street" style="text-transform: uppercase;"/></div>
+                                </t>
+                                <div>
+                                    <t t-if="order.company_street2">
+                                        <t t-esc="order.company_street2" style="text-transform: uppercase;"/>,
+                                    </t>
+                                    <t t-if="order.company_city">
+                                        <t t-esc="order.company_city" style="text-transform: uppercase;"/>
+                                    </t>
+                                </div>
+                                <div>
+                                    <t t-if="order.company_state">
+                                        <span t-esc="order.company_state" style="text-transform: uppercase;"/>,
+                                    </t>
+                                    <t t-if="order.company_country">
+                                        <span t-esc="order.company_country" style="text-transform: uppercase;"/>
+                                    </t>
+                                </div>
+                                <t t-if="order.company_phone">
+                                    <div style="padding-top:30px;">Telephone No:<t t-esc="order.company_phone"/></div>
+                                </t>
+                                <span t-esc="order.outlet"/>
+                            </div>
+                            <div style='text-align:center;border-bottom: 1px solid black; padding-top: 5px; padding-bottom: 5px;'>
+                                <strong> TAX INVOICE </strong>
+                                <div>
+                                    <t t-if="order.vat">
+                                        <strong>TRN No
+                                            <t t-esc="order.vat"/>
+                                        </strong>
+                                    </t>
+                                </div>
+                            </div>
+                            <div>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <t t-if="order.pos_reference">
+                                            <td width="35%"><b>Tax Invoice No</b></td>
+                                            <td><b>: <t t-esc="order.pos_reference"/></b></td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <td width="30%"><b>Date</b></td>
+                                        <td><b>: <t t-esc="order.date_order"/></b></td>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="order.partner_name">
+                                            <td width="30%"><b>Customer</b></td>
+                                            <td><b>: <t t-esc="order.partner_name"/>
+                                                [<t t-esc="order.partner_membership_no"/>]
+                                            </b></td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="order.table">
+                                            <td width="30%"><b>Table</b></td>
+                                            <td><b>: <t t-esc="order.table"/></b></td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="order.customer_count">
+                                            <td width="30%"><b>Covers</b></td>
+                                            <td><b>: <t t-esc="order.customer_count"/></b></td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="order.cashier">
+                                            <td width="30%"><b>Opened By </b></td>
+                                            <td><b>: <t t-esc="order.cashier"  style="text-transform: uppercase;"/></b></td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <t t-if="order.cashier">
+                                            <td width="30%"><b>Closed By </b></td>
+                                            <td><b>: <t t-esc="order.cashier"  style="text-transform: uppercase;"/></b></td>
+                                        </t>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div width="100%" class="orderlines">
+                                <table width="100%" class='receipt-orderlines' style="border-radius: 5px 5px 5px 5px;width:100%;border-bottom: 1px solid black;">
+                                    <tr style="border-radius: 5px 5px 5px 5px;width:100%;margin:5pt;border-bottom: 1px solid black;border-top: 1px solid black;border-left: 1px solid black;border-right: 1px solid black; width:100%">
+                                        <td style="width:20%"><b>Qty</b></td>
+                                        <td style="width:40%"><b>Item</b></td>
+                                        <td style="width:20%"><b>Rate</b></td>
+                                        <td style="width:20%"><b>Amount</b></td>
+                                    </tr>
+                                    <t style="width:100%" t-foreach="order.lines" t-as="orderline" t-key="orderline.id" line="line">
+                                        <tr>
+                                            <td><t t-esc="orderline.qty + ' ' + orderline.product_uom"/></td>
+                                            <td><t t-esc="orderline.product"/></td>
+                                            <td><t t-esc="orderline.price_unit"/></td>
+                                            <td style="text-align:right;"><t t-esc="orderline.price_subtotal" class="pos-receipt-right-align"/></td>
+                                        </tr>
+                                        <t t-if="orderline.customer_note">
+                                            <tr>
+                                                <td colspan="4">
+                                                    <span>Note:</span> <t t-esc="orderline.customer_note"/>
+                                                    <br/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <br/>
+                                    <tr>
+                                        <td/>
+                                        <td colspan="2" align="right"><div><b>Subtotal</b></div></td>
+                                        <td align="right"><b><span t-esc="env.pos.format_currency_no_symbol(order.amount_total)" class="pos-receipt-right-align"/></b></td>
+                                    </tr>
+                                    <tr>
+                                        <td/>
+                                        <td colspan="2" align="right">
+                                            <t id="tax-details_name" t-foreach="order.tax_details" t-as="tax" t-key="tax.tax.id">
+                                                <div>
+                                                    <b><t t-esc="tax.name" /></b>
+                                                </div>
+                                            </t>
+                                        </td>
+                                        <td>
+                                            <t id="tax-details_amount" t-foreach="order.tax_details" t-as="tax" t-key="tax.tax.id">
+                                                <div>
+                                                    <b><span t-esc="env.pos.format_currency_no_symbol(tax.amount)" class="pos-receipt-right-align"/></b>
+                                                </div>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="pos-receipt-amount" style="font-size:15px;">
+                                <b>Total
+                                <span t-esc="env.pos.format_currency(order.amount_total)" class="pos-receipt-right-align"/>
+                                </b>
+                            </div>
+                            <t t-foreach="order.paymentlines" t-as="line" t-key="line.cid">
+                                <div>
+                                    <span style="margin-left:90px;"><b><t t-esc="line.name"/></b></span>
+                                    <span t-esc="env.pos.format_currency_no_symbol(line.amount)" class="pos-receipt-right-align"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+                <div class="button next validation" t-att-class="{ highlight: !locked }"
+                     t-on-click="orderDone">
+                    <div class="pay-circle">
+                        <i class="fa fa-chevron-right" role="img" aria-label="Pay" title="Pay"/>
+                    </div>
+                    New Order
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

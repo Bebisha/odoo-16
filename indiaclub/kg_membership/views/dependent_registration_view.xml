@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="dependent_registration_tree">
+        <field name="name">dependent.registration.tree</field>
+        <field name="model">dependent.registration</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <tree string="Dependents" default_order="id desc">
+                <field name="name"/>
+                <field name="dependent_name"/>
+                <!--                <field name="membership_type"/>-->
+                <field name="email"/>
+                <field name="date_joining"/>
+                <field name="card_expiry"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dependent_registration" model="ir.ui.view">
+        <field name="name">dependent.registration.form</field>
+        <field name="model">dependent.registration</field>
+        <field name="arch" type="xml">
+            <form string="Dependent Registration">
+                <header>
+                    <button string="Submit to CEO" name="action_submit" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <button string="Approve" name="action_approve_ceo" type="object"
+                            attrs="{'invisible':[('state','not in',['ceo'])]}"
+                            class="oe_highlight" groups="kg_membership.group_ceo"/>
+                    <button string="Approve" name="action_approve_vice_chairman" type="object"
+                            attrs="{'invisible':[('state','not in',['vice'])]}"
+                            class="oe_highlight" groups="kg_membership.group_vice_chairman"/>
+                    <button string="Approve" name="action_approve_chairman" type="object"
+                            attrs="{'invisible':['|',('state','!=','chairman'),('chairman_approved','=',True)]}"
+                            class="oe_highlight" groups="kg_membership.group_chairman"/>
+                    <button string="Reject" name="action_reject_ceo" type="object"
+                            attrs="{'invisible':[('state','not in',['ceo'])]}"
+                            class="oe_highlight" groups="kg_membership.group_chairman"/>
+                    <button string="Reject" name="action_reject_vicechairman" type="object"
+                            attrs="{'invisible':[('state','not in',['vice'])]}"
+                            class="oe_highlight" groups="kg_membership.group_vice_chairman"/>
+                    <button string="Reject" name="action_reject_chairman" type="object"
+                            attrs="{'invisible':['|',('state','not in',['chairman']),('chairman_approved','=',True)]}"
+                            class="oe_highlight" groups="kg_membership.group_ceo"/>
+                    <button string="Confirm" name="action_confirm" type="object"
+                            attrs="{'invisible':['|',('state','not in',['chairman']),('chairman_approved','=',False)]}"
+                            class="oe_highlight" groups="kg_membership.group_ceo"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,ceo,vice,chairman,done'"/>
+
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="name"/>
+                                </h1>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="image" widget="image" class="oe_avatar"/>
+                            <!--                        <field name="image_data" widget="image" class="oe_avatar"/>-->
+
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="chairman_approved" invisible="1"/>
+
+                            <field name="dependent_name"/>
+                            <field name="dep_surname"/>
+                            <field name="member_id"
+                                   domain="[('dependent_type', '=', 'main'),('free_member','=',True)]" options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="tel_no"/>
+                            <field name="country_code"
+                                   invisible="1"/>
+                            <field name="whatsapp_no" invisible="1"/>
+                            <field name="telephone" widget="mobile_number" readonly="False"
+                            />
+                            <field name="dob"/>
+                            <field name="age"/>
+                            <field name="email"/>
+                            <field name="gender"/>
+                            <field name="dependent_type"/>
+                            <field name="marital_status"/>
+                            <field name="emirates_id"/>
+                            <field name="card_expiry"/>
+                            <field name="membership_type_id"/>
+                            <field name="nationality" invisible="1"/>
+
+                        </group>
+
+                        <group>
+
+                            <field name="occupation_id"/>
+                            <field name="profession_id"/>
+                            <!--                                                <field name="employer_id"/>-->
+                            <field name="employed_with"/>
+                            <field name="kg_industry_id"/>
+                            <field name="designation"/>
+                            <field name="passport_no"/>
+                            <field name="passport_validity"/>
+                            <field name="visa_validity"/>
+                            <field name="date_joining"/>
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Documents" name="kg_dep_documents">
+                            <field name="doc_line_ids">
+                                <tree editable="bottom">
+                                    <field name="documents_file" invisible="1"/>
+                                    <!--                                                        <field name="documents_name"/>-->
+                                    <!--                                                        <field name="expiry_date"/>-->
+                                    <field name="document_type"/>
+                                    <field name="documents_ids" widget="many2many_binary"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="item_wise_stock_ledger_pdf_report" model="ir.actions.report">
+        <field name="name">Item wise Stock Ledger</field>
+        <field name="model">stock.ledger.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_dunlop.item_wise_sl_template_id</field>
+        <field name="report_file">kg_dunlop.item_wise_sl_template_id</field>
+    </record>
+
+    <template id="item_wise_sl_template_id">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="kg_dunlop.item_wise_sl_template_body"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="item_wise_sl_template_body">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="width: 100%;height: 100%;">
+                        <div style="text-align:centre;left:50%;" class="row">
+                            <div class="col-3">
+                                <img t-att-src="image_data_uri(o.company_id.logo)"
+                                     style="width:100px;height:100px"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <h3 align="center">
+                            <strong>Item Wise Stock Ledger</strong>
+                        </h3>
+                        <br/>
+                        <div>
+                            <span>From Date :</span>
+                            <span t-esc="o.date_from"/>
+                            <br/>
+                            <span>To Date :</span>
+                            <span t-esc="o.date_to"/>
+                            <br/>
+                            <span>Company :</span>
+                            <span t-esc="o.company_id.name"/>
+                            <br/>
+                        </div>
+                        <br/>
+                        <div class="row">
+                            <div class="col-12">
+                                <t t-set="product_values" t-value="get_products(o)"/>
+                                <t t-set="table_values" t-value="create_table_values(o,res,product_values)"/>
+                                <t t-if="table_values">
+                                    <table class="my_table" width="100%">
+                                        <thead>
+                                            <tr>
+                                                <th width="25%" rowspan="2"
+                                                    style="background:#d6d6d6;border:1px solid black;vertical-align:middle;">
+                                                    <span>Sl No</span>
+                                                </th>
+                                                <th width="25%" rowspan="2"
+                                                    style="background:#d6d6d6;border:1px solid black;vertical-align:middle;">
+                                                    <span>Item Code</span>
+                                                </th>
+                                                <th width="25%" rowspan="2"
+                                                    style="background:#d6d6d6;border:1px solid black;vertical-align:middle;">
+                                                    <span>Item Desc</span>
+                                                </th>
+                                                <th width="9%" colspan="2"
+                                                    style="background:#d6d6d6;border:1px solid black;text-align:center;vertical-align:middle;">
+                                                    <span>Opening Stock</span>
+                                                </th>
+                                                <th width="9%" colspan="2"
+                                                    style="background:#d6d6d6;border:1px solid black;text-align:center;vertical-align:middle;">
+                                                    <span>Purchase</span>
+                                                </th>
+                                                <th width="9%" colspan="2"
+                                                    style="background:#d6d6d6;border:1px solid black;text-align:center;vertical-align:middle;">
+                                                    <span>Sales/Consumption</span>
+                                                </th>
+                                                <th width="9%" colspan="2"
+                                                    style="background:#d6d6d6;border:1px solid black;text-align:center;vertical-align:middle;">
+                                                    <span>Closing Stock</span>
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Qty</span>
+                                                </th>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Amount(OMR)</span>
+                                                </th>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Qty</span>
+                                                </th>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Amount(OMR)</span>
+                                                </th>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Qty</span>
+                                                </th>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Amount(OMR)</span>
+                                                </th>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Qty</span>
+                                                </th>
+                                                <th width="9%" style="background:#d6d6d6;border:1px solid black">
+                                                    <span>Amount(OMR)</span>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-set="i" t-value="1"/>
+                                            <tr t-foreach="table_values" t-as="data">
+                                                <td style="border:1px solid black;text-align:center" width="9%">
+                                                    <span t-esc="i"/>
+                                                    <t t-set="i" t-value="i+1"/>
+                                                </td>
+                                                <td style="border:1px solid black;" width="9%">
+                                                    <t t-esc="data.get('code')"/>
+                                                </td>
+                                                <td style="border:1px solid black;" width="9%">
+                                                    <t t-esc="data.get('description')"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="center" width="9%">
+                                                    <t t-esc="data.get('open_stock')"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="right" width="9%">
+                                                    <t t-esc="'%.3f' % data.get('opn_stock_amt')"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="center" width="9%">
+                                                    <t t-esc="data.get('po_qty') or 0.0"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="right" width="9%">
+                                                    <t t-esc="'%.3f' % data.get('po_stock_amt')"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="center" width="9%">
+                                                    <t t-esc="data.get('sale_stock') or  0.0"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="right" width="9%">
+                                                    <t t-esc="'%.3f' % data.get('sale_stock_amt')"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="center" width="9%">
+                                                    <t t-esc="data.get('cl_stock')"/>
+                                                </td>
+                                                <td style="border:1px solid black;" align="right" width="9%">
+                                                    <t t-esc="'%.3f' % data.get('cl_stock_amt')"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <h4 align="center">
+                                        <strong>No stock found</strong>
+                                    </h4>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
+

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="menu_event_booking_portal" model="website.menu">
+            <field name="name">Event Booking</field>
+            <field name="url">/event_booking/form</field>
+            <field name="user_not_logged">False</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">20</field>
+        </record>
+
+        <template id="website_event_booking" name="Event Booking">
+            <t t-call="website.layout">
+                <div class="container">
+                    <section class="main-title">
+                        <h1 class="title">EVENT BOOKING</h1>
+                        <t t-if="not has_access">
+                            <div id="wrap" class="oe_structure oe_empty">
+                                <div class="alert alert-danger" role="alert" style="margin: 30px;">
+                                    <strong>You do not have permission to create an event. Please contact your
+                                        administrator.
+                                    </strong>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <form class="contact-form row" action="/event_booking/form/submit"
+                                  method="post"
+                                  enctype="multipart/form-data" data-mark="*">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <div class="form-field col-lg-12">
+                                    <input id="event_name" name="name" class="input-text" type="text"
+                                           required="required"/>
+                                    <label class="label" for="event_name">Event Name</label>
+                                </div>
+                                <div class="form-field col-lg-6">
+                                    <select class="input-text" name="event_type_id" id="event_type"
+                                            style="background: none;"
+                                            required="required">
+                                        <option></option>
+                                        <t t-foreach="types" t-as="type">
+                                            <option t-att-value="type.id">
+                                                <t t-esc="type.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                    <label class="label" for="event_type">Event Category</label>
+                                </div>
+                                <div class="form-field col-lg-6">
+                                    <select class="input-text" name="guest_event_type" id="guest_event_type"
+                                            style="background: none;" required="required">
+                                        <option value=""></option>
+                                        <option value="party">Party</option>
+                                        <option value="event">Event</option>
+                                        <option value="club_event">Club Event</option>
+                                    </select>
+                                    <label class="label" for="guest_event_type">Type of Event</label>
+                                </div>
+
+                                <div class="form-field col-lg-6">
+                                    <t t-set="today" t-value="datetime.datetime.now().isoformat()"/>
+                                    <input id="date_begin" name="date_begin" class="input-text" type="datetime-local"
+                                           t-att-min="today"
+                                           required="required"/>
+                                    <label class="label" for="date_begin">Start Date</label>
+                                </div>
+                                <div class="form-field col-lg-6">
+                                    <input id="date_end" name="date_end" class="input-text" type="datetime-local"
+                                           t-att-min="today"
+                                           required="required"/>
+                                    <label class="label" for="date_end">End Date</label>
+                                </div>
+                                <div class="form-field col-lg-6">
+                                    <select class="input-text" style="background: none;" name="preference"
+                                            id="preference_id"
+                                            required="required">
+                                        <option></option>
+                                        <option value="food">With Food</option>
+                                        <option value="non">Without Food</option>
+                                        <option value="beverage">Food With Beverages</option>
+                                    </select>
+                                    <label class="label" for="preference_id">Preference</label>
+                                </div>
+
+                                <div class="form-field col-lg-6">
+                                    <select class="input-text" name="package_id" id="package_id"
+                                            style="background: none;"
+                                            required="required">
+                                        <option></option>
+                                        <t t-foreach="packages" t-as="package">
+                                            <option t-att-value="package.id">
+                                                <t t-esc="package.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                    <label class="label" for="package_id">Package</label>
+                                </div>
+                                <div class="form-field col-lg-6">
+                                    <input type="checkbox" name="lunch" id="lunch"/><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                    <label for="lunch">Lunch(10:00AM - 04:00PM)</label>
+                                </div>
+                                <div class="form-field col-lg-6">
+                                    <input type="checkbox" name="dinner" id="dinner"/><![CDATA[&nbsp;]]>
+                                    <![CDATA[&nbsp;]]>
+                                    <label for="dinner">Dinner(06:00PM - 11:45PM)</label>
+                                </div>
+
+                                <div class="form-field col-lg-6">
+                                    <input id="pax" name="pax" class="input-text" type="int"
+                                    />
+                                    <label class="label" for="pax">Pax</label>
+                                </div>
+                                <div class="form-field col-lg-6">
+                                    <input id="contact_no" name="contact_no" class="input-text" type="text"
+                                    />
+                                    <label class="label" for="contact_no">Contact No</label>
+                                </div>
+
+
+                                <div class="form-field col-lg-12">
+                                    <label class="label1" for="hall_ids">Hall</label>
+                                    <br/>
+                                    <t t-foreach="halls" t-as="hall">
+                                        <input id="hall_ids_{{ hall.id }}" name="hall_ids" t-att-value="hall.id"
+                                               type="checkbox">
+                                            <t t-esc="hall.name"/>
+                                        </input>
+                                        <![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                    </t>
+
+                                </div>
+
+                                <div class="form-field col-lg-12">
+                                    <label for="terms_conditions" style="display: inline-block; margin-right: 10px;">
+                                        Terms
+                                        and Conditions
+                                    </label>
+                                    <input type="Char" name="terms_conditions" id="terms_conditions"
+                                           t-raw="terms_conditions"
+                                           style="display: inline; vertical-align: middle;border:white;"/>
+                                    <input type="checkbox" id="checkbox"/>
+                                    Please Read and Accept our terms
+                                    and conditions policy
+                                </div>
+
+
+                                <div class="form-field col-lg-6" style="padding-left:100px;">
+                                    <input class="submit-btn" type="submit" value="Submit"
+                                           id="event_venue_booking_submit"
+                                           name="submit_type"/>
+                                </div>
+                                <div class="form-field col-lg-6" style="padding-left:100px;">
+                                    <input class="submit-btn" type="submit" value="Submit and Pay"
+                                           id="event_booking_submit"
+                                           name="submit_type"/>
+                                </div>
+
+
+                            </form>
+                        </t>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <template id="tmp_event_booking_submit" name="Event Booking">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <p style="text-align:center;">
+                                    <img src="https://cdn.jotfor.ms/img/check-icon.png" alt="" width="128" height="128"
+                                         class="activeTyIcon"/>
+                                </p>
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Thank You !</h1>
+                                    <p style="text-align:center;">Your submission has been received.</p>
+                                    <div style="visibility: hidden"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

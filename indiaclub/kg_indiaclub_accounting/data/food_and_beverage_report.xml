@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="food_and_beverage_report" model="account.report">
+        <field name="name">Food and Beverage</field>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="column_ids">
+            <record id="fnb_this_month_column" model="account.report.column">
+                <field name="name">This Month</field>
+                <field name="expression_label">month</field>
+            </record>
+            <record id="fnb_this_year_column" model="account.report.column">
+                <field name="name">This Year</field>
+                <field name="expression_label">this_year</field>
+            </record>
+            <record id="fnb_ytd_column" model="account.report.column">
+                <field name="name">Last Year</field>
+                <field name="expression_label">last_year</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="account_financial_report_fnb_banq" model="account.report.line">
+                <field name="name">BANQIUET</field>
+                <field name="code">BAN</field>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="account_financial_report_fnb_banq_actual"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30155030','30155035','30155040','30155045','30155050'))]"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_fnb_banq_ty"
+                            model="account.report.expression">
+                        <field name="label">this_year</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30155030','30155035','30155040','30155045','30155050'))]"/>
+                        <field name="date_scope">from_fiscalyear</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_fnb_banq_ly"
+                            model="account.report.expression">
+                        <field name="label">last_year</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30155030','30155035','30155040','30155045','30155050'))]"/>
+                        <field name="date_scope">last_year_ytd</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_fnb_total_banq" model="account.report.line">
+                <field name="name">TOTAL BANQIUET</field>
+                <field name="code">TBAN</field>
+                <field name="expression_ids">
+                    <record id="account_financial_report_fnb_total_banq_actual"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">BAN.month</field>
+                        <field name="date_scope">strict_range</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_banq_ty"
+                            model="account.report.expression">
+                        <field name="label">this_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">BAN.this_year</field>
+                        <field name="date_scope">from_fiscalyear</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_banq_ly"
+                            model="account.report.expression">
+                        <field name="label">last_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">BAN.last_year</field>
+                        <field name="date_scope">last_year_ytd</field>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_fnb_rest" model="account.report.line">
+                <field name="name">RESTAURANT SALE</field>
+                <field name="code">REST</field>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="account_financial_report_fnb_rest_actual"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30154735','30154525','30154425','30154110','30155075','30155100','30155110','30155105'))]"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_fnb_rest_ty"
+                            model="account.report.expression">
+                        <field name="label">this_year</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30154735','30154525','30154425','30154110','30155075','30155100','30155110','30155105'))]"/>
+                        <field name="date_scope">from_fiscalyear</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_fnb_rest_ly"
+                            model="account.report.expression">
+                        <field name="label">last_year</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30154735','30154525','30154425','30154110','30155075','30155100','30155110','30155105'))]"/>
+                        <field name="date_scope">last_year_ytd</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_fnb_total_rest" model="account.report.line">
+                <field name="name">TOTAL RESTAURANT FOOD/SNACKS</field>
+                <field name="code">TREST</field>
+                <field name="expression_ids">
+                    <record id="account_financial_report_fnb_total_rest_actual"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">REST.month</field>
+                        <field name="date_scope">strict_range</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_rest_ty"
+                            model="account.report.expression">
+                        <field name="label">this_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">REST.this_year</field>
+                        <field name="date_scope">from_fiscalyear</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_rest_ly"
+                            model="account.report.expression">
+                        <field name="label">last_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">REST.last_year</field>
+                        <field name="date_scope">last_year_ytd</field>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_fnb_liq" model="account.report.line">
+                <field name="name">LIQUOR/SOFTDRINKS SALE</field>
+                <field name="code">LIQ</field>
+                <field name="groupby">account_id</field>
+                <field name="foldable" eval="True"/>
+                <field name="expression_ids">
+                    <record id="account_financial_report_fnb_liq_actual"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30154215','30154220','30155085','30155065','30155090','30154320','30154740','30154840','30154630','30155070','30154900','30155080','30155095','30155115','30155120', '30155125', '30155130'))]"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_fnb_liq_ty"
+                            model="account.report.expression">
+                        <field name="label">this_year</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30154215','30154220','30155085','30155065','30155090','30154320','30154740','30154840','30154630','30155070','30154900','30155080','30155095','30155115','30155120', '30155125', '30155130'))]"/>
+                        <field name="date_scope">from_fiscalyear</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_fnb_liq_ly"
+                            model="account.report.expression">
+                        <field name="label">last_year</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.code', 'in',('30154215','30154220','30155085','30155065','30155090','30154320','30154740','30154840','30154630','30155070','30154900','30155080','30155095','30155115','30155120', '30155125', '30155130'))]"/>
+                        <field name="date_scope">last_year_ytd</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_fnb_total_liq" model="account.report.line">
+                <field name="name">TOTAL LIQUOR/SOFTDRINKS SALE</field>
+                <field name="code">TLIQ</field>
+                <field name="expression_ids">
+                    <record id="account_financial_report_fnb_total_liq_actual"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">LIQ.month</field>
+                        <field name="date_scope">strict_range</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_liq_ty"
+                            model="account.report.expression">
+                        <field name="label">this_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">LIQ.this_year</field>
+                        <field name="date_scope">from_fiscalyear</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_liq_ly"
+                            model="account.report.expression">
+                        <field name="label">last_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">LIQ.last_year</field>
+                        <field name="date_scope">last_year_ytd</field>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_fnb_total" model="account.report.line">
+                <field name="name">TOTAL F&amp;B SALE</field>
+                <field name="code">TOTSALE</field>
+                <field name="expression_ids">
+                    <record id="account_financial_report_fnb_total_actual"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">BAN.month+REST.month+LIQ.month</field>
+                        <field name="date_scope">strict_range</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_ty"
+                            model="account.report.expression">
+                        <field name="label">this_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">BAN.this_year+REST.this_year+LIQ.this_year</field>
+                        <field name="date_scope">from_fiscalyear</field>
+                    </record>
+                    <record id="account_financial_report_fnb_total_ly"
+                            model="account.report.expression">
+                        <field name="label">last_year</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">BAN.last_year+REST.last_year+LIQ.last_year</field>
+                        <field name="date_scope">last_year_ytd</field>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

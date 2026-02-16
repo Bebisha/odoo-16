@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="property_payment_form">
+            <field name="name">property.agree.payment.form</field>
+            <field name="model">property.agree.payment</field>
+            <field name="arch" type="xml">
+                <form string="Property Payment" >
+             
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="date" readonly="1"/>
+                                <field name="agree_id" readonly="1"/>
+                                <field name="partner_id" readonly="1"/>
+                                <field name="journal_id" readonly="1"/>
+                                <field name="deposit" readonly="1"/>
+                                <field name="amount" readonly="1"/>
+                                <field name="submit" readonly="1"/>
+                                <field name="move_id" readonly="1"/>
+                                <field name="ret_date" readonly="1"/>
+                                <field name="ret_charge" readonly="1"/>
+                                <field name="rev_move_id" readonly="1"/>
+                                <field name="sub_date" readonly="1"/>
+                                <field name="sub_move_id" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_payment_tree">
+            <field name="name">property.agree.payment.tree</field>
+            <field name="model">property.agree.payment</field>
+            <field name="arch" type="xml">
+                    <tree editable='top'>
+                    <field name="property_id" />
+                        <field name="name" />
+                        <field name="date" />
+                        <field name="journal_id"/>
+                        <field name="deposit" invisible="1"/>
+                                                
+                        
+                        <field name="amount" />
+                        <field name="agree_id" string="Agreement"/>
+                        <field name="submit" />
+                        <field name="partner_id" readonly="1"/>
+                        <button type="object" name="payment_move" string="Post" class="oe_highlight" />
+                        <field name="move_id" readonly="1"/>
+                        <field name="ret_date"/>
+                        <field name="ret_charge"/>
+                        <button type="object" name="reverse_payment_move" string="Ret" class="oe_highlight" />
+                        <field name="rev_move_id" readonly="1"/>
+                        <field name="sub_date" />
+                        <button type="object" name="submit_payment_move" string="Sub" class="oe_highlight" />
+                        <field name="sub_move_id" readonly="1"/>
+                        
+                          <field name="kg_state" readonly="1"/>
+                        
+                        <button name="replace_cheque_entry" string="Replace Entry" type="object" attrs="{'invisible':[('kg_state','!=','replaced')]}"/>
+                        
+                        <field name="replaced_move_id" invisible="0" readonly="1"/>  
+                        
+                        
+                    </tree>
+            </field>
+        </record>
+
+        <!--Facility Building menu action-->
+        <record id="property_agree_payment_action" model="ir.actions.act_window">
+            <field name="name">Payment Register</field>
+            <field name="res_model">property.agree.payment</field>
+            <field name="view_mode">tree</field>
+<!--            <field name="search_view_id" ref="view_property_agree_search"/>-->
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    No Record to show.
+                </p>
+            </field>
+        </record>
+        
+        <record model="ir.actions.server" id="action_agree_replace_cheque">
+            <field name="name">Replace Agreement Check</field>
+            <field name="model_id" ref="model_property_agree_payment"/>
+            <field name="code">
+              action = model.od_agree_replace_cheque()
+            </field>
+        </record>
+        
+        
+        
+        
+
+    
+
+
+<!--        <menuitem id="property_agrre_cheque_menu" name="Payment Register" parent="property_transaction_menu" sequence="1" action="property_agree_payment_action"/>-->
+    </data>
+</odoo>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_payment_term_form" model="ir.ui.view">
+        <field name="name">view.payment.term</field>
+        <field name="model">update.payment.term</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|','|', ('is_done','=',False), ('approval_state', '!=', 'request'),('is_req_for_approval', '=', True)]}"
+                            help="Request for Approval"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"
+                            attrs="{'invisible':['|',('state', '=', 'done'),('approval_state', 'not in', ['approve','reject'])]}"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|','|', ('is_done','=',False), ('approval_state', '!=', 'request'),('is_req_for_approval', '=', True)]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" context="{'show_address': 1}" options='{"always_reload": True}'/>
+                            <field name="approval_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="sale_id" invisible="1"/>
+                            <field name="previous_payment_term_id" readonly="1"/>
+                            <field name="new_payment_term_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payment_term_tree" model="ir.ui.view">
+        <field name="name">view.payment.term.tree</field>
+        <field name="model">update.payment.term</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="update_payment_term_action" model="ir.actions.act_window">
+        <field name="name">Update Payment Term</field>
+        <field name="res_model">update.payment.term</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+            id="request_credit_action_menu"
+            name="Update Payment Term"
+            parent="kg_dunlop.sale_order_approvals"
+            action="kg_dunlop.update_payment_term_action"
+            sequence="2"/>
+</odoo>

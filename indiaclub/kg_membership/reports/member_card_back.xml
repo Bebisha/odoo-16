@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="member_card_back" model="ir.actions.report">
+        <field name="name">Member Card Back</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_membership.print_member_card_back</field>
+        <field name="report_file">kg_membership.print_member_card_back</field>
+        <field name="print_report_name">'Member Card Back- %s' % (object.name).replace('/', '')</field>
+        <field name="binding_model_id" ref="model_res_partner"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_membership.paperformat_member_card"/>
+
+    </record>
+
+    <template id="print_member_card_back">
+        <t t-call="web.basic_layout">
+
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+                    <div class="col-md-6">
+                        <table style="width:100%; height:153pt; border: 1pt solid black; border-collapse:separate; border-radius:8pt; margin:6pt">
+                            <tr>
+                                <td style="width:100%;" valign="center">
+                                    <table class="table table-borderless table-condensed table-hover">
+                                        <tr>
+                                            <td align="right" style="padding-top:3px;padding-left:45px;">
+                                                <img t-if="doc.company_id.logo"
+                                                     t-att-src="image_data_uri(doc.company_id.logo_web)"
+                                                     style="max-height:45pt;max-width:90%" alt="Company Logo"/>
+                                            </td>
+                                        </tr>
+                                        <tr style="height:70%;max-width:90%;margin-right:5pt;">
+                                            <td align="center" valign="center">
+                                                <span t-field="doc.card_print"/>
+
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr></tr>
+                            <!--                            <tr style="width:100%;">-->
+                            <!--                                <td width="100%" colspan="2">-->
+                            <!--                                    <table width="100%">-->
+                            <!--                                        <tr style="border-bottom: px solid black;;;width:100%">-->
+                            <!--                                            <td style="border-bottom: 3px solid green;" width="100%"/>-->
+                            <!--                                        </tr>-->
+                            <!--                                        <tr>-->
+                            <!--                                            <td style="font-size:16px;padding-left:2px;">-->
+                            <!--                                                <t t-if="doc.company_id.zip">PO Box #-->
+                            <!--                                                    <span t-field="doc.company_id.zip"/>-->
+                            <!--                                                    ,-->
+                            <!--                                                </t>-->
+                            <!--                                                &lt;!&ndash;                                            <t t-if="doc.company_id.street">&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                                <span t-field="doc.company_id.street"/>&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                            </t>&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                <br/>&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                            <t t-if="doc.company_id.street2">&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                                <span t-field="doc.company_id.street2"/>&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                                ,&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                            </t>&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                            <t t-if="doc.company_id.city">&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                                <span t-field="doc.company_id.city"/>,&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                            </t>&ndash;&gt;-->
+                            <!--                                                &lt;!&ndash;                                <br/>&ndash;&gt;-->
+                            <!--                                                <t t-if="doc.company_id.state_id">-->
+                            <!--                                                    <span t-field="doc.company_id.state_id.name"/>-->
+                            <!--                                                    ,-->
+                            <!--                                                </t>-->
+                            <!--                                                <t t-if="doc.company_id.country_id">-->
+                            <!--                                                    <span t-field="doc.company_id.country_id.name"/>-->
+                            <!--                                                </t>-->
+                            <!--                                                <br/>-->
+                            <!--                                                <t t-if="doc.company_id.email">-->
+                            <!--                                                    <span style="color:#900C3F;">-->
+                            <!--                                                        <i class="fa fa-envelope"/>-->
+                            <!--                                                    </span>-->
+                            <!--                                                    :-->
+                            <!--                                                    <span t-field="doc.company_id.email"/>,-->
+                            <!--                                                </t>-->
+
+                            <!--                                                <t t-if="doc.company_id.phone">-->
+                            <!--                                                    <span style="color:#900C3F;">-->
+                            <!--                                                        <i class="fa fa-phone"/>-->
+                            <!--                                                    </span>-->
+                            <!--                                                    :-->
+                            <!--                                                    <span t-field="doc.company_id.phone"/>-->
+                            <!--                                                </t>-->
+                            <!--                                                <br/>-->
+
+                            <!--                                            </td>-->
+                            <!--                                        </tr>-->
+                            <!--                                    </table>-->
+                            <!--                                </td>-->
+                            <!--                            </tr>-->
+
+                        </table>
+
+                    </div>
+                </div>
+
+                <p style="page-break-after:always"/>
+            </t>
+        </t>
+    </template>
+</odoo>

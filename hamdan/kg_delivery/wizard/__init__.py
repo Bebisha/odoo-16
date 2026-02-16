@@ -1,0 +1,1 @@
+from . import grn_details_wizard

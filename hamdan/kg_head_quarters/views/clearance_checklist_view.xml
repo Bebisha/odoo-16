@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_clearance_checklist_tree" model="ir.ui.view">
+        <field name="name">clearance.checklist.tree</field>
+        <field name="model">clearance.checklist</field>
+        <field name="arch" type="xml">
+            <tree string="Clearance Checklist" default_order="id">
+                <field name="name" string="Checklist"/>
+                <field name="heading"/>
+                <field name="sequence"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_clearance_checklist_form" model="ir.ui.view">
+        <field name="name">clearance.checklist.form</field>
+        <field name="model">clearance.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Clearance Checklist">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Checklist Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="heading"/>
+                            <field name="parent_id" attrs="{'invisible': [('heading', '=', True)]}"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                        </group>
+
+
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_clearance_checklist" model="ir.actions.act_window">
+        <field name="name">Clearance Checklist</field>
+        <field name="res_model">clearance.checklist</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_clearance_checklist" parent="hr.menu_human_resources_configuration"
+              action="action_clearance_checklist"
+              name="Clearance Checklists"/>
+</odoo>

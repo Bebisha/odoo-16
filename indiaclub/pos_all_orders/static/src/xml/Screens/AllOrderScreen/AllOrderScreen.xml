@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="AllOrderScreen" owl="1">
+       <div class="clientlist-screen screen">
+           <div class="screen-content">
+               <div class="top-content">
+                   <div class="button back" t-on-click="back">
+                       Back
+                   </div>
+               </div>
+               <section class="full-content">
+               </section>
+               <br/>
+               <section class="full-content">
+                    <div class="partner-window">
+                        <section class="list">
+                            <div class="container">
+                                <div t-if="!state.detailIsShown"
+                                     class="subwindow-container-fix scrollable-y">
+                                    <div class="scrollable-table-container"
+                                         style="max-height: 600px; overflow-y: auto;">
+                                        <table class="order-list">
+                                            <thead style="background-color: #a4a0c4; position: sticky; top: 0; z-index: 1;">
+                                                <tr>
+                                                    <th>Order Reference</th>
+                                                    <th>Receipt Reference</th>
+                                                    <th>Customer</th>
+                                                    <th>Order Date</th>
+                                                    <th>Order Session</th>
+                                                    <th>Order Outlet</th>
+                                                    <th>Order Total</th>
+                                                    <th>Status</th>
+                                                    <th/>
+                                                    <th/>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="partner-list-contents">
+                                                <tr t-foreach="this.state.order"
+                                                    t-as="order" t-key="order.id"
+                                                    t-att-data-id="order.id">
+                                                    <td t-esc="order.pos_reference"/>
+                                                    <td t-esc="order.name"/>
+                                                    <t t-if="order.session == 'current_session'">
+                                                        <td t-esc="order.partner_id or ''"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <td t-esc="order.partner_id or ''"/>
+                                                    </t>
+                                                    <td t-esc="order.date_order"/>
+                                                    <td t-esc="order.session"/>
+                                                    <td t-esc="order.config"/>
+                                                    <td t-esc="order.order_total"/>
+                                                    <td t-esc="order.state"/>
+                                                    <td>
+                                                        <i class="fa fa-money" aria-hidden="true"
+                                                           t-on-click="pay_pos_order"></i>
+                                                    </td>
+                                                    <td>
+                                                        <i class="fa fa-print print_order" aria-hidden="true"
+                                                           t-on-click="print_pos_order"></i>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </section>
+           </div>
+       </div>
+   </t>
+</templates>

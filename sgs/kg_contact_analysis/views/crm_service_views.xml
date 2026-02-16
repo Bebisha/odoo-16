@@ -1,0 +1,95 @@
+<odoo>
+    <data>
+        <record id="crm_service_menu_action" model="ir.actions.act_window">
+            <field name="name">Service</field>
+            <field name="res_model">crm.service</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="crm_service_menu_id"
+                  name="Service"
+                  action="crm_service_menu_action" sequence="2"
+                  parent="crm.crm_menu_config"/>
+
+
+        <record id="crm_subservice_menu_action" model="ir.actions.act_window">
+            <field name="name">Sub Service</field>
+            <field name="res_model">crm.subservice</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="crm_subservice_menu_id"
+                  name="Sub Service"
+                  action="crm_subservice_menu_action" sequence="3"
+                  parent="crm.crm_menu_config"/>
+
+        <record id="kg_crm_service_tree" model="ir.ui.view">
+            <field name="name">kg.crm.service.tree</field>
+            <field name="model">crm.service</field>
+            <field name="arch" type="xml">
+                <tree string="Service">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="kg_crm_service_form" model="ir.ui.view">
+            <field name="name">kg.crm.service.form</field>
+            <field name="model">crm.service</field>
+            <field name="arch" type="xml">
+                <form string="Service">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" required="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="kg_crm_subservice_tree" model="ir.ui.view">
+            <field name="name">kg.crm.subservice.tree</field>
+            <field name="model">crm.subservice</field>
+            <field name="arch" type="xml">
+                <tree string="Sub Service">
+                    <field name="name"/>
+                    <field name="service_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="kg_crm_subservice_form" model="ir.ui.view">
+            <field name="name">kg.crm.service.form</field>
+            <field name="model">crm.subservice</field>
+            <field name="arch" type="xml">
+                <form string="Sub Service">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" required="1"/>
+                            </group>
+                            <group>
+                                <field name="service_id" required="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

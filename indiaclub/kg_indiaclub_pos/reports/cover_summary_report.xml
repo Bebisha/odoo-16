@@ -1,0 +1,468 @@
+<odoo>
+    <data>
+        <template id="report_cover_summary">
+            <t t-call="web.html_container">
+                <div class="page">
+                    <div class="header">
+                        <table class='table table-borderless table-condensed table-hover'>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <span style="font-size:25px;">
+                                        <b>
+                                            MIS Covers Summary
+                                        </b>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <b>INDIA CLUB</b>
+                                </td>
+                            </tr>
+                            <td width="100%"
+                                style="border-bottom: 1px solid black;"/>
+                        </table>
+                    </div>
+                    <div>
+                        <table class='table table-borderless table-condensed table-hover' style="width:50%">
+                            <tr style="width:50%">
+                                <td>Date</td>
+                                <td>
+                                    <span t-esc="date"/>
+                                </td>
+                                <td>Department</td>
+                                <td>
+                                    <span t-esc="department_id"/>
+                                </td>
+                            </tr>
+                            <tr style="width:50%">
+                                <td>Outlets</td>
+                                <td>
+                                    <span t-esc="outlet_ids"/>
+                                </td>
+                                <td/>
+                                <td/>
+                            </tr>
+                        </table>
+                    </div>
+                    <div>
+                        <table style='border-collapse:collapse;width:100%;margin:5pt;border: 1px solid black;'>
+                            <thead style="border: 1px solid black;">
+                                <tr style="border: 1px solid black;height:30px;">
+                                    <th rowspan="2" style="text-align:left;padding-left:25px;">Meal</th>
+                                    <th rowspan="2">Time</th>
+                                    <th colspan="3" style="border: 1px solid black;">Covers</th>
+                                    <th colspan="3" style="border: 1px solid black;">Sales</th>
+                                    <th colspan="3" style="border: 1px solid black;">Average Per Cover</th>
+                                </tr>
+                                <tr style="border: 1px solid black;height:30px;">
+                                    <th style="border: 1px solid black;">Today</th>
+                                    <th style="border: 1px solid black;">MTD</th>
+                                    <th style="border: 1px solid black;">YTD</th>
+                                    <th style="border: 1px solid black;">Today</th>
+                                    <th style="border: 1px solid black;">MTD</th>
+                                    <th style="border: 1px solid black;">YTD</th>
+                                    <th style="border: 1px solid black;">Today</th>
+                                    <th style="border: 1px solid black;">MTD</th>
+                                    <th style="border: 1px solid black;">YTD</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="session_list" t-as="session">
+                                    <tr style="border: 1px solid black;height:30px;">
+                                        <td align="left" colspan="11"
+                                            style="background:#79b1f9;text-align:left;padding-left:25px">
+                                            <b>
+                                                <span t-esc="session" style="text-transform: uppercase;"/>
+                                            </b>
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="late_night" t-as="value">
+                                        <t t-if="session == value['outlet_name']">
+                                            <tr style="border: 1px solid black;height:30px;">
+                                                <td style="text-align:left;padding-left:25px;">
+                                                    <t t-esc="value['name']"/>
+                                                </td>
+                                                <td style="text-align:center;padding-right:5px;">00:00</td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_today_ln']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_mtd_ln']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_ytd_ln']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_today_ln'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_mtd_ln'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_ytd_ln'])"/>
+                                                </td>
+                                                <t t-if="value['guest_count_today_ln'] == 0">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_ln_today"
+                                                       t-value="value['sales_today_ln']/value['guest_count_today_ln']"/>
+                                                    <td style="text-align:left;padding-left:25px; border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_ln_today)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_mtd_ln'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_ln_mtd"
+                                                       t-value="value['sales_mtd_ln']/value['guest_count_mtd_ln']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_ln_mtd)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_ytd_ln'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_ln_ytd"
+                                                       t-value="value['sales_ytd_ln']/value['guest_count_ytd_ln']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_ln_ytd)"/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-foreach="breakfast" t-as="value">
+                                        <t t-if="session == value['outlet_name']">
+                                            <tr style="border: 1px solid black;height:30px;">
+                                                <td style="text-align:left;padding-left:25px;">
+                                                    <t t-esc="value['name']"/>
+                                                </td>
+                                                <td style="text-align:center;padding-right:5px;">07:00</td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_today_b']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_mtd_b']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_ytd_b']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_today_b'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_mtd_b'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_ytd_b'])"/>
+                                                </td>
+                                                <t t-if="value['guest_count_today_b'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_b_today"
+                                                       t-value="value['sales_today_b']/value['guest_count_today_b']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_b_today)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_mtd_b'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_b_mtd"
+                                                       t-value="value['sales_mtd_b']/value['guest_count_mtd_b']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_b_mtd)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_ytd_b'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_b_ytd"
+                                                       t-value="value['sales_ytd_b']/value['guest_count_ytd_b']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_b_ytd)"/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-foreach="lunch" t-as="value">
+                                        <t t-if="session == value['outlet_name']">
+                                            <tr style="border: 1px solid black;height:30px;">
+                                                <td style="text-align:left;padding-left:25px;">
+                                                    <t t-esc="value['name']"/>
+                                                </td>
+                                                <td style="text-align:center;padding-right:5px;">12:01</td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_today_l']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_mtd_l']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_ytd_l']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_today_l'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_mtd_l'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_ytd_l'])"/>
+                                                </td>
+                                                <t t-if="value['guest_count_today_l'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_l_today"
+                                                       t-value="value['sales_today_l']/value['guest_count_today_l']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_l_today)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_mtd_l'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_l_mtd"
+                                                       t-value="value['sales_mtd_l']/value['guest_count_mtd_l']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_l_mtd)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_ytd_l'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_l_ytd"
+                                                       t-value="value['sales_ytd_l']/value['guest_count_ytd_l']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_l_ytd)"/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-foreach="dinner" t-as="value">
+                                        <t t-if="session == value['outlet_name']">
+                                            <tr style="border: 1px solid black;height:30px;">
+                                                <td style="text-align:left;padding-left:25px;">
+                                                    <t t-esc="value['name']"/>
+                                                </td>
+                                                <td style="text-align:center;padding-right:5px;">18:01</td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_today_d']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_mtd_d']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_ytd_d']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_today_d'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_mtd_d'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_ytd_d'])"/>
+                                                </td>
+                                                <t t-if="value['guest_count_today_d'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_d_today"
+                                                       t-value="value['sales_today_d']/value['guest_count_today_d']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_d_today)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_mtd_d'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_d_mtd"
+                                                       t-value="value['sales_mtd_d']/value['guest_count_mtd_d']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_d_mtd)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_ytd_d'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_d_ytd"
+                                                       t-value="value['sales_ytd_d']/value['guest_count_ytd_d']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_d_ytd)"/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <t t-foreach="sub_total" t-as="value">
+                                        <t t-if="session == value['outlet_name']">
+                                            <tr style="border: 1px solid black;height:50px;">
+                                                <td colspan="2"
+                                                    style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['name']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_today']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_mtd']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="value['guest_count_ytd']"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_today'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_mtd'])"/>
+                                                </td>
+                                                <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                    <t t-esc="'{:,.2f}'.format(value['sales_ytd'])"/>
+                                                </td>
+                                                <t t-if="value['guest_count_today'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_today"
+                                                       t-value="value['sales_today']/value['guest_count_today']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_today)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_mtd'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_mtd"
+                                                       t-value="value['sales_mtd']/value['guest_count_mtd']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_mtd)"/>
+                                                    </td>
+                                                </t>
+                                                <t t-if="value['guest_count_ytd'] == 0 ">
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        0.00
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <t t-set="apc_ytd"
+                                                       t-value="value['sales_ytd']/value['guest_count_ytd']"/>
+                                                    <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                        <t t-esc="'{:,.2f}'.format(apc_ytd)"/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </t>
+                                <t t-foreach="total" t-as="tot">
+                                    <tr style="border: 1px solid black;height:80px;">
+                                        <td colspan="2"
+                                            style="text-align:left;padding-left:25px;border: 1px solid black;"/>
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <t t-esc="tot['total_cover_today']"/>
+                                        </td>
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <t t-esc="tot['total_cover_mtd']"/>
+                                        </td>
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <t t-esc="tot['total_cover_ytd']"/>
+                                        </td>
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['total_sales_today'])"/>
+                                        </td>
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['total_sales_mtd'])"/>
+                                        </td>
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['total_sales_ytd'])"/>
+                                        </td>
+                                        <t t-if="tot['total_cover_today'] == 0 ">
+                                            <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                0.00
+                                            </td>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-set="apc_t_today"
+                                               t-value="tot['total_sales_today']/tot['total_cover_today']"/>
+                                            <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                <t t-esc="'{:,.2f}'.format(apc_t_today)"/>
+                                            </td>
+                                        </t>
+                                        <t t-if="tot['total_cover_mtd'] == 0 ">
+                                            <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                0.00
+                                            </td>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-set="apc_t_mtd"
+                                               t-value="tot['total_sales_mtd']/tot['total_cover_mtd']"/>
+                                            <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                <t t-esc="'{:,.2f}'.format(apc_t_mtd)"/>
+                                            </td>
+                                        </t>
+                                        <t t-if="tot['total_cover_ytd'] == 0 ">
+                                            <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                0.00
+                                            </td>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-set="apc_t_ytd"
+                                               t-value="tot['total_sales_ytd']/tot['total_cover_ytd']"/>
+                                            <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                                <t t-esc="'{:,.2f}'.format(apc_t_ytd)"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

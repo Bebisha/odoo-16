@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="property_contract_form">
+            <field name="name">property.contract.form</field>
+            <field name="model">property.contract</field>
+            <field name="arch" type="xml">
+                <form string="Property Contract">
+                    <header>
+                        <button name="approve" string="Approve" type="object"
+                                class="btn-primary"
+                                attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Request for Approval"/>
+                        <button type="object" states="draft" name="generate_rent_lines" string="Rent"
+                                class="oe_highlight"/>
+                        <button type="object" states="draft" name="acc_lines" string="Payment" class="oe_highlight"/>
+                        <button type="object" states="draft" name="validate" string="Validate" class="oe_highlight"
+                                groups="property_management.group_property_admin"/>
+                        <button type="object" states='progres' name="create_legal_case" string="Legal Case"
+                                class="oe_highlight"/>
+
+                        <button type="object" states="post" name="post" string="Confirm" class="oe_highlight"
+                                groups="property_management.group_property_manager"/>
+                        <button name="reject" string="Reject" type="object"
+                                attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Reject the Approval"/>
+                        <button type="object" states="post" name="reset" string="Reset to Draft" class="oe_highlight"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,post,renew,progres,done,cancel"/>
+                        <field name="is_done" invisible="1"/>
+                        <field name="approval_state" invisible="1"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="get_collections"
+                                    icon="fa-dollar" string="Collections">
+                                <field string="Collections" name="collection_count" widget="statinfo"/>
+                            </button>
+                            <button class="oe_stat_button" type="object" name="get_invoices"
+                                    icon="fa-file-text-o" string="Invoices">
+                                <field string="Invoices" name="invoice_count" widget="statinfo"/>
+                            </button>
+
+                        </div>
+                        <div class="oe_button_box">
+                            <field name="approvals_json" readonly="1" widget="approval"/>
+                        </div>
+                        <div style="color: red; font-size:20px;">
+                            <field name="unit_avail" nolabel="1"/>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" placeholder="New"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="approval_id" invisible="1"/>
+                                <field name="con_date"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="date_start"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"
+                                />
+                                <field name="month_count" invisible="0" string="Contract Months"/>
+                                <field name="date_stop"/>
+                                <field name="booking_id"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="customer_id"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="phone"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="con_type"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="municipality"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="build_id"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="floor_id"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"
+                                       invisible="1"/>
+                                <field name="floor_name_id" invisible="1"/>
+                                <field name="parking_slot"/>
+
+                            </group>
+                            <group>
+                                <field name="company_id" readonly="1"/>
+                                <field name="renew_id" placeholder="Old Contract"
+                                       attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}"
+                                       domain="[('state','!=','draft')]"/>
+                                <field name="free_month"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"
+                                       invisible="1"/>
+                                <field name="con_value" invisible="1"/>
+                                <field name="dep_value"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="booking_amt"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="user_id"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"/>
+                                <field name="total_value" string="Contract Value" readonly="1"/>
+                                <field name="progress" widget="progressbar" readonly="1"/>
+                                <field name="renewed" attrs="{'invisible': [('renewed', '=', False)]}"/>
+                                <field name="no_of_units" readonly="1"/>
+                                <!--                                <field name="payment_method_line_id"/>-->
+                                <field name="contract_end_date" invisible="1"/>
+                                <field name="is_legal_case" invisible="1"/>
+                                <field name="legal_case_reason"
+                                       attrs="{'invisible':[('is_legal_case','=',False)],'readonly':[('state','in',['done','cancel','legal_case'])]}"/>
+                                <field name="installment" force_save="1" invisible="1"/>
+                                <field name="is_residential" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Units">
+                                <field name="unit_line"
+                                       attrs="{'readonly': [('state', 'in', ('post','progres','done','cancel'))]}"
+                                       context="{'default_build_id':build_id,'default_floor_id':floor_id,'default_date_from':date_start,'default_date_to':date_stop,'default_mth_count':month_count}">
+                                    <tree editable='bottom' decoration-danger="(is_terminated == True)">
+
+                                        <field name="name" readonly="1" string="Sl.No" invisible="1"/>
+                                        <field name="build_id" invisible="1"/>
+                                        <field name="unit_id" create="0"
+                                               domain="[('property_id','=',build_id),('state', 'in', ['vacant'])]"/>
+                                        <field name="floor_id" optional="False"/>
+                                        <field name="floor_name_id" optional="False"/>
+                                        <field name="unit_market_value"/>
+                                        <field name="net_area" optional="False"/>
+                                        <field name="unit_sqft" optional="False"/>
+                                        <field name="duration" invisible="0" string="Bill Period"/>
+                                        <field name="list_rent" string="Rent"/>
+                                        <field name="unit_from" optional="hide"/>
+                                        <field name="unit_to" optional="hide"/>
+                                        <field name="mth_count" invisible="1"/>
+                                        <field name="percent"
+                                               attrs="{'column_invisible': [('parent.renewed', '=', False)]}"/>
+                                        <field name="free_unit_mth" optional="hide"/>
+                                        <field name="date_from" invisible="1"/>
+                                        <field name="date_to" invisible="1"/>
+                                        <field name="is_avail" optional="False"/>
+                                        <field name="line_disc" optional="hide"/>
+                                        <field name="tax_ids" widget="many2many_tags"
+                                               attrs="{'column_invisible':[('parent.is_residential','=',True)]}"/>
+                                        <field name="tax_amount" optional="hide"
+                                               attrs="{'column_invisible':[('parent.is_residential','=',True)]}"/>
+                                        <field name="year_rent" required="1"/>
+                                        <field name="untaxed_rent" invisible="1"/>
+                                        <field name="unit_rent" optional="hide"/>
+                                        <field name="auto_line" invisible="1"/>
+                                        <field name="is_terminated" string="Terminated" readonly="1" optional="False"/>
+                                    </tree>
+                                </field>
+                                <group col="12" class="oe_invoice_lines_tab">
+                                    <group colspan="8">
+                                        <!--                                        <field name="narration" placeholder="Terms and Conditions" colspan="2"-->
+                                        <!--                                               nolabel="1"/>-->
+                                    </group>
+                                    <!-- Totals (only invoices / receipts) -->
+                                    <group colspan="4">
+                                        <group class="oe_subtotal_footer oe_right">
+
+                                            <field name="untaxed_amount"
+                                                   colspan="2"
+                                            />
+                                            <field name="tax_amount"
+                                                   colspan="2"
+                                            />
+                                            <field name="total_rent"
+                                                   colspan="2"
+                                            />
+                                            <field name="total_due"
+                                                   colspan="2"
+                                            />
+
+                                            <!--                                            <field name="invoice_payments_widget" colspan="2" nolabel="1"-->
+                                            <!--                                                   widget="payment"/>-->
+                                            <!--                                            <field name="amount_residual" class="oe_subtotal_footer_separator"-->
+                                            <!--                                                   attrs="{'invisible': [('state', '=', 'draft')]}"/>-->
+                                        </group>
+                                        <!--                                        <field name="invoice_outstanding_credits_debits_widget"-->
+                                        <!--                                               class="oe_invoice_outstanding_credits_debits" colspan="2" nolabel="1"-->
+                                        <!--                                               widget="payment" attrs="{'invisible': [('state', '!=', 'posted')]}"/>-->
+                                    </group>
+                                </group>
+                                <field name="rent_line"
+                                       attrs="{'readonly': [('state', 'in',('post','progres','done','cancel'))]}">
+                                    <tree editable='bottom' create="false" decoration-danger="(is_terminated == True)">
+                                        <field name="date_from" readonly="1"/>
+                                        <field name="date_to" readonly="1"/>
+                                        <field name="month_count" readonly="1" invisible="1"/>
+                                        <field name="percent" invisible="1"/>
+                                        <field name="con_value" invisible="1"/>
+                                        <field name="rent" sum="rent" required="True"/>
+                                        <field name="instal" required="True"/>
+                                        <field name="month_rent" invisible="1"/>
+                                        <field name="is_terminated" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Collection" invisible="1">
+                                <field name="payment_line"
+                                       attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}">
+                                    <tree editable='bottom'>
+                                        <field name="name"/>
+                                        <field name="date"/>
+                                        <field name="cust_bank_id"/>
+                                        <field name="ref"/>
+                                        <field name="journal_id"/>
+                                        <field name="state" invisible="1"/>
+                                        <field name="deposit" sum="deposit" invisible="1"/>
+                                        <field name="amount" sum="amount"/>
+                                        <field name="type"/>
+
+                                        <button type="object" name="payment_move" string="Post" class="oe_highlight"
+                                                attrs="{'invisible': [('kg_state', 'in', ('posted','cancel'))]}"/>
+                                        <!--                                        <field name="move_id" readonly="1"/>-->
+                                        <field name="payment_method_line_id"/>
+                                        <field name="available_payment_method_line_ids" invisible="1"/>
+                                        <field name="payment_id" readonly="1"/>
+
+                                        <field name="kg_state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Revenue">
+                                <field name="account_line"
+                                       attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}">
+                                    <tree editable='bottom'>
+                                        <field name="name" invisible="0"/>
+                                        <field name="date"/>
+                                        <field name="deffered_revenue" sum="Total"/>
+                                        <field name="revenue" sum="revenue"/>
+                                        <field name="tax_ids" widget="many2many_tags"/>
+                                        <field name="move_id" readonly="1"/>
+                                        <field name="desc" invisible="1"/>
+                                        <field name="kg_state" invisible="0"/>
+                                        <!--                                        <button type="object" name="revenue_move" string="Post" class="oe_highlight"/>-->
+                                    </tree>
+                                </field>
+
+                                <separtor string="Details" invisible="1"/>
+                                <field name="account_detail_line"
+                                       attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}"
+                                       invisible="1">
+                                    <tree editable='bottom'>
+                                        <field name="unit_id"/>
+                                        <field name="name" invisible="1"/>
+                                        <field name="date"/>
+                                        <field name="revenue" sum="revenue"/>
+                                        <field name="deffered_revenue" sum="Total"/>
+                                        <field name="desc" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Expense or Income">
+                                <field name="expense_line"
+                                       attrs="{'readonly': [('state', 'in',('post','progres','done','cancel'))]}">
+                                    <tree editable='top'>
+                                        <field name="date"/>
+                                        <field name="name"/>
+                                        <field name="type" widget="selection"/>
+                                        <!--                                        <field name="product_id" domain = "[('detailed_type', '=', 'service')]" required="1"/>-->
+                                        <field name="product_id"
+                                               required="1"/>
+                                        <field name="amount"/>
+                                        <button type="object" name="create_payment_move" string="Post"
+                                                class="oe_highlight"
+                                                attrs="{'invisible': [('kg_state', 'in', ('posted','cancel'))]}"/>
+                                        <field name="move_id" readonly="1"
+                                               attrs="{'invisible': [('kg_state', 'in',('draft','cancel'))]}"/>
+                                        <field name="kg_state"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Attachments">
+                                <field name="attachment_line">
+                                    <tree editable='top'>
+                                        <field name="attachment_type_id"/>
+                                        <field name="attachment"/>
+                                        <field name="name"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Summary" groups="property_management.group_property_manager,
+                                property_management.group_property_admin">
+                                <group>
+                                    <group>
+                                        <field name="comm_perc"
+                                               attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}"/>
+                                        <field name="comm_rcvd"
+                                               attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}"/>
+                                        <field name="agent_id"
+                                               attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}"/>
+                                        <field name="agent_perc"
+                                               attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}"/>
+                                        <field name="comm_paid"
+                                               attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))]}"/>
+                                        <field name="deposit_c_d"
+                                               attrs="{'readonly': [('state', 'in', ('progres','done','cancel'))],'invisible':[('deposit_c_d','=',False)]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="analytic_id" attrs="{'invisible':[('analytic_id','=',False)]}"
+                                               readonly="1"/>
+                                        <field name="move_id" readonly="1"/>
+                                        <field name="comm_rec_move_id" readonly="1"/>
+                                        <field name="comm_paid_move_id" readonly="1"/>
+                                        <field name="is_terminate" readonly="1"
+                                               attrs="{'invisible':[('is_terminate','=',False)]}"/>
+                                        <field name="date_terminate" readonly="1"
+                                               attrs="{'invisible':[('is_terminate','=',False)]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_contract_tree">
+            <field name="name">property.contract.tree</field>
+            <field name="model">property.contract</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="con_date"/>
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="build_id"/>
+                    <field name="date_start"/>
+                    <field name="date_stop"/>
+                    <field name="con_value"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--property contract search-->
+        <record id="view_orchid_property_contract_search" model="ir.ui.view">
+            <field name="name">orchid.property.contract.search</field>
+            <field name="model">property.contract</field>
+            <field name="arch" type="xml">
+                <search string="Property Contract">
+                    <field name="name" string="Contract" filter_domain="[('name','ilike',self)]"/>
+                    <field string="Customer" name="customer_id"/>
+                    <field string="Property" name="build_id"/>
+                    <field string="Type" name="con_type"/>
+                    <field string="Salesman" name="user_id"/>
+                    <field string="State" name="state"/>
+                    <!--                    <group expand="0" string="Group By">-->
+                    <!--                        <filter name="customer_id" string="Customer" context="{'group_by':'customer_id'}"/>-->
+                    <!--                        <filter name="build_id" string="Property" context="{'group_by':'build_id'}"/>-->
+                    <!--                        <separator/>-->
+                    <!--                        <filter string="Type" context="{'group_by':'con_type'}"/>-->
+                    <!--                        <filter string="Salesman" context="{'group_by':'user_id'}"/>-->
+                    <!--                        <filter string="State" context="{'group_by':'state'}"/>-->
+                    <!--                    </group>-->
+                </search>
+            </field>
+        </record>
+
+        <!--Property Contract menu action-->
+        <record id="property_contract_action" model="ir.actions.act_window">
+            <field name="name">Property Contract</field>
+            <field name="res_model">property.contract</field>
+            <field name="view_mode">tree,form</field>
+            <!--            <field name="search_view_id" ref="view_orchid_property_contract_search"/>-->
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Contract.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_property_contract_tree_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="property_contract_tree"/>
+            <!--            <field name="search_view_id" ref="view_orchid_property_contract_search"/>-->
+            <field name="act_window_id" ref="property_contract_action"/>
+        </record>
+
+        <record id="action_property_contract_form_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="property_contract_form"/>
+            <!--            <field name="search_view_id" ref="view_orchid_property_contract_search"/>-->
+            <field name="act_window_id" ref="property_contract_action"/>
+        </record>
+
+
+        <menuitem id="property_contract_menu" name="Contract" parent="property_management_menu" sequence="1"
+                  action="property_contract_action"/>
+    </data>
+</odoo>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="template_product_cogs_pdf_report" model="ir.actions.report">
+            <field name="name">Product COGS Report</field>
+            <field name="model">cogs.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">kg_reports.report_product_cogs</field>
+            <field name="report_file">kg_reports.report_product_cogs</field>
+            <!--            <field name="paperformat_id" ref="kg_reports.paperformat_cash_sale_journal_report"/>-->
+            <field name="binding_type">report</field>
+        </record>
+        <template id="report_product_cogs">
+            <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <div class="row">
+                            <h3 style="text-align:center;">
+                                <strong>Product On-Hand COGS Report</strong>
+                            </h3>
+                        </div>
+                        <br/>
+                        <!--                        <t t-foreach="values" t-as="val">-->
+                        <h6 style="text-align:center;">
+                            <strong>Sale During In This Period</strong >: <strong t-esc="form.get('start_date')"/> - <strong t-esc="form.get('end_date')"/>
+                        </h6>
+                        <table class="table table-sm"
+                               style="border:1px solid black;font-size:10px;padding:1%;">
+                            <tr style="background-color: #97c0d8;">
+
+                                <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;font-size:12px;width:30%;">
+                                    <span>
+                                        <b>Internal Reference
+                                        </b>
+                                    </span>
+                                </td>
+                                <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;font-size:12px;width:30%;">
+                                    <span>
+                                        <b>Product
+                                        </b>
+                                    </span>
+                                </td>
+                                <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;width:12%;font-size:12px;">
+                                    <span>
+                                        <b>Category</b>
+                                    </span>
+                                </td>
+                                <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;width:8%;font-size:12px;">
+                                    <span>
+                                        <b>Origin</b>
+                                    </span>
+                                </td>
+                                <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;width:8%;font-size:12px;">
+                                    <span>
+                                        <b>Unit Cogs</b>
+                                    </span>
+                                </td>
+                                <td style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;text-align:center;font-size:12px;">
+                                    <span>
+                                        <b>Total Available QTY</b>
+                                    </span>
+                                </td>
+                                <t t-foreach="header_lot" t-as="lot">
+                                    <td style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;text-align:center;font-size:12px;">
+                                        <span>
+                                            <b>
+                                                <t t-esc="lot"/>
+                                                Dot
+                                            </b>
+                                        </span>
+                                    </td>
+                                </t>
+                                <td style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;text-align:center;font-size:12px;">
+                                    <span>
+                                        <b>COGS</b>
+                                    </span>
+                                </td>
+                                <td style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;text-align:center;font-size:12px;">
+                                    <span>
+                                        <b>Six Month Sale QTY</b>
+                                    </span>
+                                </td>
+
+                            </tr>
+                            <!--                                <t t-foreach="val['lines']" t-as="dt">-->
+                            <tbody>
+                                <t t-foreach="values" t-as="val">
+                                    <tr>
+                                        <td style="text-align:left;">
+                                            <span t-esc="val['code']"/>
+                                        </td>
+                                        <td style="text-align:left;">
+                                            <span t-esc="val['size']"/>
+                                        </td>
+                                        <td style="text-align:left;">
+                                            <span t-esc="val['category']"/>
+
+                                        </td>
+                                        <td style="text-align:left;">
+                                            <span t-esc="val['origin_id']"/>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <span t-esc="'{0:,.3f}'.format(val['unit_cogs'])"/>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <span t-esc="val['total_avl_qty']"/>
+                                        </td>
+                                        <t t-foreach="header_lot" t-as="h_lot">
+                                            <td style="text-align:center;">
+                                                <t t-foreach="val['lots'].items()" t-as="lot">
+                                                    <t t-if="lot[0] == h_lot">
+                                                        <t t-esc="lot[1]"/>
+                                                    </t>
+                                                </t>
+                                                <!--                                            <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % dt['credit']"/>-->
+
+                                            </td>
+
+                                        </t>
+                                        <td style="text-align:center;">
+                                            <span t-esc="'{:,.3f}'.format(val['cogs'])"/>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <span t-esc="val['sold_qty']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <!--                                </t>-->
+                        </table>
+                        <br/>
+                        <!--                        </t>-->
+
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

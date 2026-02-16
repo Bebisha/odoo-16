@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kg_travel_purchase_requisition" model="ir.ui.view">
+        <field name="name">purchase.requisition.travel.inherit</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+<!--                <field name="approval_id" invisible="1"/>-->
+            </xpath>
+            <xpath expr="//button[@name='action_in_progress']" position="after">
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Reject the Approval"/>
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+        </field>
+    </record>
+</odoo>

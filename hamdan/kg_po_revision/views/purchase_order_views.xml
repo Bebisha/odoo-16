@@ -1,0 +1,31 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="po_revision_form">
+            <field name="name">po.form.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//button[@id='bid_confirm']" position="before">
+                     <field name="is_done" invisible="1"/>
+                    <button class="oe_highlight" type="object" name="custom_create_revision"
+                            string="Create Revision" icon="fa-tasks"
+                            attrs="{'invisible': ['|',('is_done','=',True),('state', '!=', 'cancel')]}"/>
+                </xpath>
+                <xpath expr="//page[@name='purchase_delivery_invoice']" position="after">
+                    <page string="Quotation Revision History" attrs="{'invisible': [('revised_custom_ids', '=', 'False')]}">
+                        <field name="revised_custom_ids" nolabel="1" readonly="True">
+                            <tree editable="bottom">
+                                <field name="revised_number"/>
+                                <field name="revised_line_ids"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button" type="object" string="Show Revised History" name="show_revisedline"
+                            icon="fa-tasks" attrs="{'invisible': [('revised_custom_ids', '=', 'False')]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

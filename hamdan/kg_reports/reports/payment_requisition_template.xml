@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="payment_requistion_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="width: 100%;height: 100%;">
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr>
+                                <td>
+                                    <img t-att-src="image_data_uri(o.company_id.logo)"
+                                         style="width:50px;height:50px"/>
+                                </td>
+                                <td>
+                                    <strong>Payment Requisition Form</strong>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <table style="width:100%">
+                            <tr>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span>To</span>
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span t-esc="o.department_to.name"/>
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span>From</span>
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span t-esc="o.department_from.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span>Payee Name</span>
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span t-esc="o.employee_id.name"/>
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span>A/C</span>
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span t-esc="o.account_id.name"/>
+                                </td>
+                            </tr>
+                            <tr style="border: 1px solid black;">
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    Payment Type
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <t t-if="o.payment_type == 'cash'">
+                                        <input type="checkbox" id="cash" name="cash" checked="checked"/>
+                                    </t>
+                                    <t t-else="">
+                                        <input type="checkbox" id="cash" name="cash"/>
+                                    </t>
+                                    <label for="cash">Cash</label>
+                                    <t t-if="o.payment_type == 'bank_transfer'">
+                                        <input type="checkbox" id="bank" name="bank" checked="checked"/>
+                                    </t>
+                                    <t t-else="">
+                                        <input type="checkbox" id="bank" name="bank"/>
+                                    </t>
+                                    <label for="bank">Bank Transfer</label>
+                                    <t t-if="o.payment_type == 'cheque'">
+                                        <input type="checkbox" id="cheque" name="cheque" checked="checked"/>
+                                    </t>
+                                    <t t-else="">
+                                        <input type="checkbox" id="cheque" name="cheque"/>
+                                    </t>
+                                    <label for="cheque">Cheque</label>
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    Division
+                                </td>
+                                <td style="padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <span t-esc="o.company_id.name"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <table style="width:100%;border-left: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;">
+                            <tr>
+                                <td style="width:10%;text-align:center;padding:5px;border-top: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;">
+                                    <strong>Sl. No.</strong>
+                                </td>
+                                <td style="width:50%;text-align:center;padding:5px;border-top: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;">
+                                    <strong>Particulars</strong>
+                                </td>
+                                <td style="width:10%;text-align:center;padding:5px;border-top: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;">
+                                    <strong>Unit</strong>
+                                </td>
+                                <td style="width:10%;text-align:center;padding:5px;border-top: 1px solid black;border-right: 1px solid black;border-bottom: 1px solid black;">
+                                    <strong>Rate</strong>
+                                </td>
+                                <td style="width:20%;text-align:center;padding:5px;border-top: 1px solid black;border-bottom: 1px solid black;">
+                                    <strong>Amount
+                                        (OMR)
+                                    </strong>
+                                </td>
+                            </tr>
+                            <t t-set="total" t-value="0"/>
+                            <t t-foreach="o.payment_req_ids" t-as="line">
+                                <tr>
+                                    <td style="text-align:center;padding:5px;border-right: 1px solid black;">
+                                        <span t-esc="line_index + 1"/>
+                                    </td>
+                                    <td style="text-align:left;padding:5px;border-right: 1px solid black;">
+                                        <span t-esc="line.product_id.name"/>
+                                    </td>
+                                    <td style="text-align:center;padding:5px;border-right: 1px solid black;">
+                                        <span t-esc="line.qty"/>
+                                    </td>
+                                    <td style="text-align:center;padding:5px;border-right: 1px solid black">
+                                        <span t-esc="'{0:,.2f}'.format(line.price_unit)"/>
+                                    </td>
+                                    <td style="text-align:center;padding:5px;">
+                                        <span t-esc="'{0:,.2f}'.format(line.sub_total)"/>
+                                        <t t-set="total" t-value="total + line.sub_total"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-if="len(o.payment_req_ids)&lt;15">
+                                <tr t-foreach="range(15-len(o.payment_req_ids))" t-as="k"
+                                    style="height: 17px">
+                                    <td style="border-right: 1px solid black"/>
+                                    <td style="border-right: 1px solid black"/>
+                                    <td style="border-right: 1px solid black"/>
+                                    <td style="border-right: 1px solid black"/>
+                                    <td/>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td style="padding-left:10px;border-top: 1px solid black;">
+                                    <strong>Total :</strong>
+                                </td>
+                                <td style="border-top: 1px solid black;"/>
+                                <td style="border-top: 1px solid black;"/>
+                                <td style="border-top: 1px solid black;"/>
+                                <td style="text-align:center;border-top: 1px solid black;border-left: 1px solid black;">
+                                    <span t-esc="'{0:,.2f}'.format(total)"/>
+                                </td>
+                            </tr>
+
+                        </table>
+                        <br/>
+                        <br/>
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%">
+                            <tr>
+                                <td style="width:25%">
+                                    Prepared By:
+                                </td>
+                                <td style="width:10%"/>
+                                <td style="width:25%">
+                                    Reviewed By:
+                                </td>
+                                <td style="width:20%"/>
+                                <td style="width:20%">
+                                    Approved By:
+                                </td>
+                            </tr>
+                            <tr style="height:50px">
+                                <td style="width:25%">
+                                </td>
+                                <td style="width:10%"/>
+                                <td style="width:25%">
+                                </td>
+                                <td style="width:20%"/>
+                                <td style="width:20%">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width:25%">
+                                </td>
+                                <td style="width:10%"/>
+                                <td style="width:25%">
+                                </td>
+                                <td style="width:20%"/>
+                                <td style="width:20%">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width:25%">
+                                    <hr style="color:#0c3a7d;padding-bottom:3px;"/>
+                                    HR Accountant/Officer
+                                </td>
+                                <td style="width:10%"/>
+                                <td style="width:25%">
+                                    <hr style="color:#0c3a7d;padding-bottom:3px;"/>
+                                    HR / Personnel Manager
+                                </td>
+                                <td style="width:20%"/>
+                                <td style="width:20%">
+                                    <hr style="color:#0c3a7d;padding-bottom:3px;"/>
+                                    CEO
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="payment_requisition_report" model="ir.actions.report">
+        <field name="name">Payment Requistion</field>
+        <field name="model">hr.payment.requisition</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_reports.payment_requistion_template</field>
+        <field name="report_file">kg_reports.payment_requistion_template</field>
+        <field name="binding_model_id" ref="kg_head_quarters.model_hr_payment_requisition"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

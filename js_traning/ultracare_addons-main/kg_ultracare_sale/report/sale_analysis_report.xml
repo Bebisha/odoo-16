@@ -1,0 +1,1379 @@
+<odoo>
+    <data>
+        <template id="sale_analysis_report_template">
+            <t t-call="web.html_container">
+                <div class="header">
+                    <table class='table table-borderless table-condensed table-hover'>
+                        <tr width="100%">
+                            <td width="75%" align="left">
+                                <b>
+                                    <span t-esc="company_name"/>
+                                </b>
+                            </td>
+                            <td width="25%" colspan="3"/>
+                        </tr>
+                        <tr width="100%" style="font-size:13px;">
+                            <td width="75%" align="left">
+                                <span>
+                                    <b>
+                                        P.O. BOX :
+                                    </b>
+                                </span>
+                                <b>
+                                    <span t-esc="company_zip"/>
+                                </b>
+                                <t t-if="company_state">
+                                    <b>
+                                        <span t-esc="company_state"/>,
+                                    </b>
+                                </t>
+                                <t t-if="company_country">
+                                    <b>
+                                        <span t-esc="company_country"/>
+                                    </b>
+                                </t>
+                            </td>
+                            <td width="5%" align="center"/>
+                            <td width="15%" align="right">
+                                <span>
+                                    Page
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </span>
+                            </td>
+                            <td width="5%"/>
+                        </tr>
+                    </table>
+                    <div class="oe_structure"/>
+                    <div class="row">
+                        <t t-if="not customer_wise and not group_wise and not category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Product</b>
+                            </center>
+                        </t>
+                    </div>
+                    <div class="row">
+                        <t t-if="customer_wise and not group_wise and not category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Party</b>
+                            </center>
+                        </t>
+                    </div>
+                    <div class="row">
+                        <t t-if="not customer_wise and group_wise and not category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Group</b>
+                            </center>
+                        </t>
+                    </div>
+                    <div class="row">
+                        <t t-if="not customer_wise and not group_wise and category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Category</b>
+                            </center>
+                        </t>
+                    </div>
+                    <div class="row">
+                        <t t-if="customer_wise and group_wise and not category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Party,Group</b>
+                            </center>
+                        </t>
+                    </div>
+                    <div class="row">
+                        <t t-if="customer_wise and not group_wise and category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Party,Category</b>
+                            </center>
+                        </t>
+                    </div>
+                    <div class="row">
+                        <t t-if="not customer_wise and group_wise and category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Group,Category</b>
+                            </center>
+                        </t>
+                    </div>
+                    <div class="row">
+                        <t t-if="customer_wise and group_wise and category_wise">
+                            <center style="color:#8A2BE2;font-size:13">
+                                <b>Party,Group,Category`</b>
+                            </center>
+                        </t>
+                    </div>
+                    <table class='table table-borderless table-condensed table-hover'>
+                        <tr width="100%">
+                            <td>
+                                <span style="color:#fc0307;">
+                                    ,*InvoiceDate Between*:
+                                </span>
+                                <span style="color:#fc0307;">
+                                    <span t-esc="date_from" t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                    and
+                                    <span t-esc="date_to" t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <table style='border-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;'>
+                    <thead>
+                        <tr width="100%">
+                            <td style="font-size:10" align="center" width="10%"/>
+                            <td style="font-size:10" align="center" width="20%"/>
+                            <td style="font-size:10" align="center" width="10%">
+                                <b>Sales Amount</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="15%">
+                                <b>Sales Return</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="15%">
+                                <b>Variance</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="10%">
+                                <b>Qty</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="20%">
+                                <b>Last Sale Date</b>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid black;;;width:100%">
+                            <td style="border-bottom: 1px solid black;" colspan="7"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="7" rowspan="5"/>
+                        </tr>
+                    </thead>
+                    <t t-if="not customer_wise and not group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="10%">
+                                    <t t-if="data['product_code']!='FALSE'">
+                                        <span t-esc="data['product_code']"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['product_name']!='FALSE'">
+                                        <span t-esc="data['product_name']"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <t t-if="data['sales_amount']">
+                                        <span t-esc="'{:,.2f}'.format(data['sales_amount'])"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="center" width="15%">
+                                </td>
+                                <td style="font-size:13" align="center" width="15%">
+                                    <t t-if="data['variance']">
+                                        <span t-esc="data['variance']"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <t t-if="data['quantity']">
+                                        <span t-esc="'{:,.2f}'.format(data['quantity'])"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="center" width="20%">
+                                    <t t-if="data['sale_date']">
+                                        <span t-esc="data['sale_date']"
+                                              t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                        </t>
+                    </t>
+                    <t t-if="customer_wise and not group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['customer_code']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" colspan="6" width="80%">
+                                    <t t-if="data['customer_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <t t-set="total_sale_amount" t-value="0"/>
+                            <t t-set="total_qty" t-value="0"/>
+                            <t t-foreach="data['list_vals']" t-as="vals">
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="10%">
+                                        <t t-if="vals['product_code']!='FALSE'">
+                                            <span t-esc="vals['product_code']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="left" width="20%">
+                                        <t t-if="vals['product_name']!='FALSE'">
+                                            <span t-esc="vals['product_name']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <t t-if="vals['sales_amount']">
+                                            <span t-esc="'{:,.2f}'.format(vals['sales_amount'])"/>
+                                            <t t-set="total_sale_amount"
+                                               t-value="total_sale_amount+vals['sales_amount']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%">
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%">
+                                        <t t-if="vals['variance']">
+                                            <span t-esc="vals['variance']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <t t-if="vals['quantity']">
+                                            <span t-esc="'{:,.2f}'.format(vals['quantity'])"/>
+                                            <t t-set="total_qty"
+                                               t-value="total_qty+vals['quantity']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="20%">
+                                        <t t-if="vals['sale_date']">
+                                            <span t-esc="vals['sale_date']"
+                                                  t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="10%"/>
+                                <td style="font-size:13" align="left" width="20%"/>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_sale_amount)" style="color: #0000ff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:13" align="center" width="15%"/>
+                                <td style="font-size:13" align="center" width="15%"/>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_qty)" style="color: #0000ff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:13" align="center" width="20%"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                        </t>
+                    </t>
+                    <t t-if="not customer_wise and group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['group_code']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['group_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" colspan="6" width="80%">
+                                    <t t-if="data['group_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['group_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <t t-set="total_sale_amount" t-value="0"/>
+                            <t t-set="total_qty" t-value="0"/>
+                            <t t-foreach="data['list_vals']" t-as="vals">
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="10%">
+                                        <t t-if="vals['product_code']!='FALSE'">
+                                            <span t-esc="vals['product_code']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="left" width="20%">
+                                        <t t-if="vals['product_name']!='FALSE'">
+                                            <span t-esc="vals['product_name']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <t t-if="vals['sales_amount']">
+                                            <span t-esc="'{:,.2f}'.format(vals['sales_amount'])"/>
+                                            <t t-set="total_sale_amount"
+                                               t-value="total_sale_amount+vals['sales_amount']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%">
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%">
+                                        <t t-if="vals['variance']">
+                                            <span t-esc="vals['variance']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <t t-if="vals['quantity']">
+                                            <span t-esc="'{:,.2f}'.format(vals['quantity'])"/>
+                                            <t t-set="total_qty"
+                                               t-value="total_qty+vals['quantity']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="20%">
+                                        <t t-if="vals['sale_date']">
+                                            <span t-esc="vals['sale_date']"
+                                                  t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="10%"/>
+                                <td style="font-size:13" align="left" width="20%"/>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_sale_amount)" style="color: #0000ff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:13" align="center" width="15%"/>
+                                <td style="font-size:13" align="center" width="15%"/>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_qty)" style="color: #0000ff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:13" align="center" width="20%"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                        </t>
+                    </t>
+                    <t t-if="not customer_wise and not group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['category_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['category_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" colspan="6" width="80%">
+                                    <t t-if="data['category_parent_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['category_parent_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <t t-set="total_sale_amount" t-value="0"/>
+                            <t t-set="total_qty" t-value="0"/>
+                            <t t-foreach="data['list_vals']" t-as="vals">
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="10%">
+                                        <t t-if="vals['product_code']!='FALSE'">
+                                            <span t-esc="vals['product_code']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="left" width="20%">
+                                        <t t-if="vals['product_name']!='FALSE'">
+                                            <span t-esc="vals['product_name']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <t t-if="vals['sales_amount']">
+                                            <span t-esc="'{:,.2f}'.format(vals['sales_amount'])"/>
+                                            <t t-set="total_sale_amount"
+                                               t-value="total_sale_amount+vals['sales_amount']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%">
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%">
+                                        <t t-if="vals['variance']">
+                                            <span t-esc="vals['variance']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <t t-if="vals['quantity']">
+                                            <span t-esc="'{:,.2f}'.format(vals['quantity'])"/>
+                                            <t t-set="total_qty"
+                                               t-value="total_qty+vals['quantity']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="20%">
+                                        <t t-if="vals['sale_date']">
+                                            <span t-esc="vals['sale_date']"
+                                                  t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="10%"/>
+                                <td style="font-size:13" align="left" width="20%"/>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_sale_amount)" style="color: #0000ff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:13" align="center" width="15%"/>
+                                <td style="font-size:13" align="center" width="15%"/>
+                                <td style="font-size:13" align="center" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_qty)" style="color: #0000ff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:13" align="center" width="20%"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                        </t>
+                    </t>
+                    <t t-if="customer_wise and group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['customer_code']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" colspan="6" width="80%">
+                                    <t t-if="data['customer_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <t t-foreach="data['group_vals']" t-as="gp">
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="20%">
+                                        <t t-if="gp['group_code']!='FALSE'">
+                                            <b>
+                                                <span t-esc="gp['group_code']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="left" colspan="6" width="80%">
+                                        <t t-if="gp['group_name']!='FALSE'">
+                                            <b>
+                                                <span t-esc="gp['group_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <t t-set="total_sale_amount" t-value="0"/>
+                                <t t-set="total_qty" t-value="0"/>
+                                <t t-foreach="gp['list_vals']" t-as="vals">
+                                    <tr width="100%">
+                                        <td style="font-size:13" align="left" width="10%">
+                                            <t t-if="vals['product_code']!='FALSE'">
+                                                <span t-esc="vals['product_code']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="left" width="20%">
+                                            <t t-if="vals['product_name']!='FALSE'">
+                                                <span t-esc="vals['product_name']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <t t-if="vals['sales_amount']">
+                                                <span t-esc="'{:,.2f}'.format(vals['sales_amount'])"/>
+                                                <t t-set="total_sale_amount"
+                                                   t-value="total_sale_amount+vals['sales_amount']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="15%">
+                                        </td>
+                                        <td style="font-size:13" align="center" width="15%">
+                                            <t t-if="vals['variance']">
+                                                <span t-esc="vals['variance']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <t t-if="vals['quantity']">
+                                                <span t-esc="'{:,.2f}'.format(vals['quantity'])"/>
+                                                <t t-set="total_qty"
+                                                   t-value="total_qty+vals['quantity']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="20%">
+                                            <t t-if="vals['sale_date']">
+                                                <span t-esc="vals['sale_date']"
+                                                      t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                </t>
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="10%"/>
+                                    <td style="font-size:13" align="left" width="20%"/>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_sale_amount)" style="color: #0000ff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%"/>
+                                    <td style="font-size:13" align="center" width="15%"/>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_qty)" style="color: #0000ff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="20%"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                    <t t-if="customer_wise and not group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['customer_code']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" colspan="6" width="80%">
+                                    <t t-if="data['customer_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <t t-foreach="data['categ_vals']" t-as="categ">
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="20%">
+                                        <t t-if="categ['category_name']!='FALSE'">
+                                            <b>
+                                                <span t-esc="categ['category_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="left" colspan="6" width="80%">
+                                        <t t-if="categ['category_parent_name']!='FALSE'">
+                                            <b>
+                                                <span t-esc="categ['category_parent_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <t t-set="total_sale_amount" t-value="0"/>
+                                <t t-set="total_qty" t-value="0"/>
+                                <t t-foreach="categ['list_vals']" t-as="vals">
+                                    <tr width="100%">
+                                        <td style="font-size:13" align="left" width="10%">
+                                            <t t-if="vals['product_code']!='FALSE'">
+                                                <span t-esc="vals['product_code']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="left" width="20%">
+                                            <t t-if="vals['product_name']!='FALSE'">
+                                                <span t-esc="vals['product_name']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <t t-if="vals['sales_amount']">
+                                                <span t-esc="'{:,.2f}'.format(vals['sales_amount'])"/>
+                                                <t t-set="total_sale_amount"
+                                                   t-value="total_sale_amount+vals['sales_amount']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="15%">
+                                        </td>
+                                        <td style="font-size:13" align="center" width="15%">
+                                            <t t-if="vals['variance']">
+                                                <span t-esc="vals['variance']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <t t-if="vals['quantity']">
+                                                <span t-esc="'{:,.2f}'.format(vals['quantity'])"/>
+                                                <t t-set="total_qty"
+                                                   t-value="total_qty+vals['quantity']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="20%">
+                                            <t t-if="vals['sale_date']">
+                                                <span t-esc="vals['sale_date']"
+                                                      t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                </t>
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="10%"/>
+                                    <td style="font-size:13" align="left" width="20%"/>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_sale_amount)" style="color: #0000ff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%"/>
+                                    <td style="font-size:13" align="center" width="15%"/>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_qty)" style="color: #0000ff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="20%"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                    <t t-if="not customer_wise and group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['group_code']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['group_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" colspan="6" width="80%">
+                                    <t t-if="data['group_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['group_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <t t-foreach="data['categ_vals']" t-as="categ">
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="20%">
+                                        <t t-if="categ['category_name']!='FALSE'">
+                                            <b>
+                                                <span t-esc="categ['category_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="left" colspan="6" width="80%">
+                                        <t t-if="categ['category_parent_name']!='FALSE'">
+                                            <b>
+                                                <span t-esc="categ['category_parent_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <t t-set="total_sale_amount" t-value="0"/>
+                                <t t-set="total_qty" t-value="0"/>
+                                <t t-foreach="categ['list_vals']" t-as="vals">
+                                    <tr width="100%">
+                                        <td style="font-size:13" align="left" width="10%">
+                                            <t t-if="vals['product_code']!='FALSE'">
+                                                <span t-esc="vals['product_code']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="left" width="20%">
+                                            <t t-if="vals['product_name']!='FALSE'">
+                                                <span t-esc="vals['product_name']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <t t-if="vals['sales_amount']">
+                                                <span t-esc="'{:,.2f}'.format(vals['sales_amount'])"/>
+                                                <t t-set="total_sale_amount"
+                                                   t-value="total_sale_amount+vals['sales_amount']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="15%">
+                                        </td>
+                                        <td style="font-size:13" align="center" width="15%">
+                                            <t t-if="vals['variance']">
+                                                <span t-esc="vals['variance']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <t t-if="vals['quantity']">
+                                                <span t-esc="'{:,.2f}'.format(vals['quantity'])"/>
+                                                <t t-set="total_qty"
+                                                   t-value="total_qty+vals['quantity']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="20%">
+                                            <t t-if="vals['sale_date']">
+                                                <span t-esc="vals['sale_date']"
+                                                      t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                </t>
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="10%"/>
+                                    <td style="font-size:13" align="left" width="20%"/>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_sale_amount)" style="color: #0000ff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="15%"/>
+                                    <td style="font-size:13" align="center" width="15%"/>
+                                    <td style="font-size:13" align="center" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_qty)" style="color: #0000ff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:13" align="center" width="20%"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                    <t t-if="customer_wise and group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13" align="left" width="20%">
+                                    <t t-if="data['customer_code']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:13" align="left" colspan="6" width="80%">
+                                    <t t-if="data['customer_name']!='FALSE'">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="7"/>
+                            </tr>
+                            <t t-foreach="data['group_vals']" t-as="gp">
+                                <tr width="100%">
+                                    <td style="font-size:13" align="left" width="20%">
+                                        <t t-if="gp['group_code']!='FALSE'">
+                                            <b>
+                                                <span t-esc="gp['group_code']" style="color:#001a66;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13" align="left" colspan="6" width="80%">
+                                        <t t-if="gp['group_name']!='FALSE'">
+                                            <b>
+                                                <span t-esc="gp['group_name']" style="color:#001a66;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="7"/>
+                                </tr>
+                                <t t-foreach="gp['categ_vals']" t-as="categ">
+                                    <tr width="100%">
+                                        <td style="font-size:13" align="left" width="20%">
+                                            <t t-if="categ['category_name']!='FALSE'">
+                                                <b>
+                                                    <span t-esc="categ['category_name']" style="color:#ff3300;"/>
+                                                </b>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13" align="left" colspan="6" width="80%">
+                                            <t t-if="categ['category_parent_name']!='FALSE'">
+                                                <b>
+                                                    <span t-esc="categ['category_parent_name']" style="color:#ff3300;"/>
+                                                </b>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <t t-set="total_sale_amount" t-value="0"/>
+                                    <t t-set="total_qty" t-value="0"/>
+                                    <t t-foreach="categ['list_vals']" t-as="vals">
+                                        <tr width="100%">
+                                            <td style="font-size:13" align="left" width="10%">
+                                                <t t-if="vals['product_code']!='FALSE'">
+                                                    <span t-esc="vals['product_code']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:13" align="left" width="20%">
+                                                <t t-if="vals['product_name']!='FALSE'">
+                                                    <span t-esc="vals['product_name']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:13" align="center" width="10%">
+                                                <t t-if="vals['sales_amount']">
+                                                    <span t-esc="'{:,.2f}'.format(vals['sales_amount'])"/>
+                                                    <t t-set="total_sale_amount"
+                                                       t-value="total_sale_amount+vals['sales_amount']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:13" align="center" width="15%">
+                                            </td>
+                                            <td style="font-size:13" align="center" width="15%">
+                                                <t t-if="vals['variance']">
+                                                    <span t-esc="vals['variance']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:13" align="center" width="10%">
+                                                <t t-if="vals['quantity']">
+                                                    <span t-esc="'{:,.2f}'.format(vals['quantity'])"/>
+                                                    <t t-set="total_qty"
+                                                       t-value="total_qty+vals['quantity']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:13" align="center" width="20%">
+                                                <t t-if="vals['sale_date']">
+                                                    <span t-esc="vals['sale_date']"
+                                                          t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="7"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="7"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="7"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="7"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="7"/>
+                                        </tr>
+                                    </t>
+                                    <tr width="100%">
+                                        <td style="font-size:13" align="left" width="10%"/>
+                                        <td style="font-size:13" align="left" width="20%"/>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <b>
+                                                <span t-esc="'%.2f'%(total_sale_amount)" style="color: #0000ff"/>
+                                            </b>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="15%"/>
+                                        <td style="font-size:13" align="center" width="15%"/>
+                                        <td style="font-size:13" align="center" width="10%">
+                                            <b>
+                                                <span t-esc="'%.2f'%(total_qty)" style="color: #0000ff"/>
+                                            </b>
+                                        </td>
+                                        <td style="font-size:13" align="center" width="20%"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="7"/>
+                                    </tr>
+                                </t>
+                            </t>
+                        </t>
+                    </t>
+                </table>
+            </t>
+        </template>
+    </data>
+</odoo>
+
+
+        <!--                    <t t-foreach="datas" t-as="data">-->
+        <!--                        <t t-if="data['type'] == 'customer'">-->
+        <!--                                            <tr width="100%">-->
+        <!--                                                <td style="font-size:13" align="left" width="20%">-->
+        <!--                                                    <t t-if="data['customer_code']!='FALSE'">-->
+        <!--                                                        <b>-->
+        <!--                                                            <span t-esc="data['customer_code']"/>-->
+        <!--                                                        </b>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                                <td style="font-size:13" align="left" colspan="6" width="80%">-->
+        <!--                                                    <t t-if="data['customer_name']!='FALSE'">-->
+        <!--                                                        <b>-->
+        <!--                                                            <span t-esc="data['customer_name']"/>-->
+        <!--                                                        </b>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                            </tr>-->
+        <!--                        </t>-->
+        <!--                        <t t-if="data['type'] == 'data'">-->
+        <!--                            <tr width="100%" style="color:#993333;">-->
+        <!--                                <td style="font-size:13;" align="left" width="20%">-->
+        <!--                                    <t t-if="data['product_group_code']!='FALSE'">-->
+        <!--                                        <span t-esc="data['product_group_code']"/>-->
+        <!--                                    </t>-->
+        <!--                                </td>-->
+        <!--                                <td style="font-size:13;" align="left" colspan="6" width="80%">-->
+        <!--                                    <t t-if="data['product_group']!='FALSE'">-->
+        <!--                                        <span t-esc="data['product_group']"/>-->
+        <!--                                    </t>-->
+        <!--                                </td>-->
+        <!--                            </tr>-->
+        <!--                            <tr width="100%" style="color:#000099;">-->
+        <!--                                <td style="font-size:13" align="left" width="20%">-->
+        <!--                                    <t t-if="data['product_category_code']!='FALSE'">-->
+        <!--                                        <span t-esc="data['product_category_code']"/>-->
+        <!--                                    </t>-->
+        <!--                                </td>-->
+        <!--                                <td style="font-size:13" align="left" colspan="6" width="80%">-->
+        <!--                                    <t t-if="data['product_category']!='FALSE'">-->
+        <!--                                        <span t-esc="data['product_category']"/>-->
+        <!--                                    </t>-->
+        <!--                                </td>-->
+        <!--                            </tr>-->
+
+        <!--                                            <tr width="100%">-->
+        <!--                                                <td style="font-size:13" align="left" width="10%">-->
+        <!--                                                    <t t-if="data['product_code']!='FALSE'">-->
+        <!--                                                        <span t-esc="data['product_code']"/>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                                <td style="font-size:13" align="left" width="20%">-->
+        <!--                                                    <t t-if="data['product_name']!='FALSE'">-->
+        <!--                                                        <span t-esc="data['product_name']"/>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                                <td style="font-size:13" align="center" width="10%">-->
+        <!--                                                    <t t-if="data['sales_amount']">-->
+        <!--                                                        <span t-esc="'{:,.2f}'.format(data['sales_amount'])"/>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                                <td style="font-size:13" align="center" width="15%">-->
+        <!--                                                    &lt;!&ndash;                                    <span t-esc="data['product_name']"/>&ndash;&gt;-->
+        <!--                                                </td>-->
+        <!--                                                <td style="font-size:13" align="center" width="15%">-->
+        <!--                                                    <t t-if="data['variance']">-->
+        <!--                                                        <span t-esc="data['variance']"/>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                                <td style="font-size:13" align="center" width="10%">-->
+        <!--                                                    <t t-if="data['quantity']">-->
+        <!--                                                        <span t-esc="'{:,.2f}'.format(data['quantity'])"/>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                                <td style="font-size:13" align="center" width="20%">-->
+        <!--                                                    <t t-if="data['sale_date']">-->
+        <!--                                                        <span t-esc="data['sale_date']"-->
+        <!--                                                              t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>-->
+        <!--                                                    </t>-->
+        <!--                                                </td>-->
+        <!--                                            </tr>-->
+        <!--                                        </t>-->
+
+        <!--                        <t t-if="data['type'] == 'amount'">-->
+        <!--                                            <tr width="100%" style="font-size:13">-->
+        <!--                                                <td width="30%" colspan="2"/>-->
+        <!--                                                <td width="10%" align="center">-->
+        <!--                                                    <b>-->
+        <!--                                                        <span t-esc="'{:,.2f}'.format(data['total_sale'])"/>-->
+        <!--                                                    </b>-->
+        <!--                                                </td>-->
+        <!--                                                <td width="30%" colspan="2"/>-->
+        <!--                                                <td width="10%" align="center">-->
+        <!--                                                    <b>-->
+        <!--                                                        <span t-esc="'{:,.2f}'.format(data['total_qty'])"/>-->
+        <!--                                                    </b>-->
+        <!--                                                </td>-->
+        <!--                                                <td width="20%" align="center"/>-->
+        <!--                                            </tr>-->
+        <!--                        </t>-->
+
+        <!--                        <t t-if="data['type'] == 'data'">-->
+        <!--                            <t t-if="data['product_category'] != 'FALSE'">-->
+        <!--                                <tr width="100%" style="font-size:13">-->
+        <!--                                    <td width="30%" colspan="2"/>-->
+        <!--                                    <td width="10%" align="center" style="color:#000099;">-->
+        <!--                                        <span t-esc="'{:,.2f}'.format(data['sales_amount'])"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="font-size:13" align="center" width="30%" colspan="2"/>-->
+        <!--                                    <td width="10%" align="center" style="color:#000099;">-->
+        <!--                                        <span t-esc="'{:,.2f}'.format(data['quantity'])"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="font-size:13" align="center" width="20%"/>-->
+        <!--                                </tr>-->
+        <!--                            </t>-->
+        <!--                            <t t-if="data['product_group'] != 'FALSE'">-->
+        <!--                                <tr width="100%" style="font-size:13">-->
+        <!--                                    <td width="30%" colspan="2"/>-->
+        <!--                                    <td width="10%" align="center" style="color:#993333;">-->
+        <!--                                        <span t-esc="'{:,.2f}'.format(data['sales_amount'])"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="font-size:13" align="center" width="30%" colspan="2"/>-->
+        <!--                                    <td width="10%" align="center" style="color:#993333;">-->
+        <!--                                        <span t-esc="'{:,.2f}'.format(data['quantity'])"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="font-size:13" align="center" width="20%"/>-->
+        <!--                                </tr>-->
+        <!--                            </t>-->
+        <!--                        </t>-->
+        <!--                    </t>-->
+        <!--                </table>-->

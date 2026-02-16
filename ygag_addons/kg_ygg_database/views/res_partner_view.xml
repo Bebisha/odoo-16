@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="set_receivable_acc_action" model="ir.actions.server">
+            <field name="name">Update Receivable/Payable Account</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">action = model.update_receivable_account()</field>
+        </record>
+
+        <record id="action_new_retailers" model="ir.actions.act_window">
+            <field name="name">New Retailers</field>
+            <field name="res_model">res.partner</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('supplier_rank','>', 0),('new_retailer','=', True)]</field>
+            <field name="context">{'search_default_supplier': 1,'res_partner_search_mode': 'supplier', 'default_is_company': True, 'default_supplier_rank': 1, 'default_new_retailer': True}</field>
+        </record>
+
+        <record id="view_res_partner_form" model="ir.ui.view">
+            <field name="name">res.partner</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_name']" position="before">
+                    <field name="alternate_name" placeholder="Alternate Name..."/>
+                </xpath>
+                <xpath expr="//div[hasclass('oe_title')]/h1/field[@id='individual']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+                <xpath expr="//div[hasclass('oe_title')]/h1/field[@id='company']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="supplier_rank" invisible="0"/>
+                    <field name="customer_rank" invisible="0"/>
+                    <field name="parent_customer_id" attrs="{'invisible': [('customer_rank', '&lt;', 1)]}"/>
+                    <field name="is_gateway" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='category_id']" position="after">
+                    <field name="display_name" invisible="1"/>
+                    <field name="customer_type"/>
+                    <field name="api_preset"/>
+                </xpath>
+                <xpath expr="//field[@name='property_account_payable_id']" position="after">
+                    <field name="adv_account_id"/>
+                    <field name="unrealised_comm_acc_id"/>
+                    <field name="add_commission"/>
+                    <field name="new_retailer"/>
+                    <field name="topup_account_id"/>
+                    <field name="comm_revenue_type"/>
+                    <label for="base_currency_id" string="Merchant Base Currency" attrs="{'invisible': [('supplier_rank', '!=', 1)]}"/>
+                    <label for="base_currency_id" string="Corporate Base Currency" attrs="{'invisible': [('supplier_rank', '=', 1)]}"/>
+                    <field name="base_currency_id" nolabel="1" />
+                </xpath>
+                <xpath expr="//group[@name='accounting_entries']" position="after">
+                    <group string="YGG Details">
+                        <field name="contact_code" readonly="1" force_save="1"/>
+                        <field name="inventory_category"/>
+                        <field name="corporate_region_id"/>
+                        <field name="business_level_categ_id" attrs="{'invisible': [('customer_rank', '&lt;', 1)]}"/>
+                        <field name="business_level_subcateg_id" attrs="{'invisible': [('customer_rank', '&lt;', 1)]}"/>
+                        <field name="corporate_categ_id" attrs="{'invisible': [('customer_rank', '&lt;', 1)]}"/>
+                    </group>
+                    <group>
+                        <field name="inv_on_topup" widget="boolean_toggle"/>
+                        <field name="is_gateway" widget="boolean_toggle"/>
+                    </group>
+                </xpath>
+                <xpath expr="//page" position="after">
+                    <page string="Discount">
+                        <field name="corp_discount_lines">
+                            <tree editable="bottom">
+                                <field name="corporate_id" invisible="1"/>
+                                <field name="brand_id"/>
+                                <field name="discount_fixed"/>
+                                <field name="discount_percentage"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+                <page name="sales_purchases" position="after">
+                    <page string="Payment Gateway Info" attrs="{'invisible': [('is_gateway', '=', False)]}">
+                        <group>
+                            <group string="ECOM">
+                                <field name="ecom_checkout_account_id" options='{"no_open": True}'/>
+                                <field name="payment_vat_input_ac" options='{"no_open": True}'/>
+                                <field name="payment_vat_output_ac" options='{"no_open": True}'/>
+                                <field name="normal_gift_adv_acc_id"/>
+                                <field name="journal_id" options='{"no_open": True}'/>
+                                <field name="gateway_fee_ac_id" options='{"no_open": True}'/>
+                            </group>
+                            <group string="Group Gift">
+                                <field name="checkout_account_id" options='{"no_open": True}'/>
+                                <field name="tax_account_id" options='{"no_open": True}'/>
+                                <field name="tax_output_account_id" options='{"no_open": True}'/>
+                                <field name="advance_checkout_ac_id" options='{"no_open": True}'/>
+                                <field name="group_gift_journal_id" options='{"no_open": True}'/>
+                                <field name="group_gift_gateway_fee_ac_id" options='{"no_open": True}'/>
+                            </group>
+                            <group string="White Label">
+                                <field name="white_checkout_account_id"/>
+                                <field name="white_gateway_fee_ac_id"/>
+                                <field name="white_label_adv_acc_id"/>
+                            </group>
+                        </group>
+                    </page>
+                </page>
+            </field>
+        </record>
+
+        <record id="res_partner_view_tree_inherit_ygg" model="ir.ui.view">
+            <field name="name">res.partner.view.tree.inherit.ygg</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='display_name']" position="after">
+                    <field name="display_name" invisible="1"/>
+                    <field name="contact_code" optional="show"/>
+                    <field name="customer_type" string="Type" optional="show"/>
+                    <field name="base_currency_id" string="Base Currency" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

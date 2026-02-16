@@ -1,0 +1,81 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="exit_interview_tree_view">
+            <field name="name">Exit Interview Tree</field>
+            <field name="model">exit.interview.form</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="contract_id"/>
+                    <field name="last_working_date"/>
+                    <field name="exit_type"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="exit_interview_form_view">
+            <field name="name">Exit Interview Form</field>
+            <field name="model">exit.interview.form</field>
+            <field name="arch" type="xml">
+                <form string="Exit Interview Form">
+                    <header>
+                        <button name="action_submit" string="Submit" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('is_submit','=',True)]}"/>
+                        <button name="action_approve" string="Approve" type="object" class="oe_highlight"
+                                attrs="{'invisible': ['|','|',('is_approve','=',True),('is_submit','=',False),('is_reject','=',True)]}"/>
+                        <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"
+                                attrs="{'invisible': ['|','|','|',('is_confirm','=',True),('is_submit','=',False),('is_approve','=',False),('is_reject','=',True)]}"/>
+                        <button name="action_reject" string="Reject" type="object" class="oe_highlight"
+                                attrs="{'invisible': ['|','|',('is_reject','=',True),('is_submit','=',False),('is_confirm','=',True)]}"/>
+                        <button name="action_cancel" string="Cancel" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('is_cancel','=',True)]}"/>
+                        <button string="Set to Draft" name="action_set_draft" type="object"
+                                class="oe_highlight"
+                                attrs="{'invisible':[('state','not in',['reject','cancel'])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,waiting"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_id" required="1" attrs="{'readonly': [('is_submit','=',True)]}"/>
+                                <field name="manager_id" readonly="1" force_save="1"/>
+                                <field name="contract_id" readonly="1" force_save="1"/>
+                                <field name="requestor_id" required="1" attrs="{'readonly': [('is_submit','=',True)]}"/>
+                                <field name="request_date" readonly="1" force_save="1"/>
+                                <field name="last_working_date" required="1"
+                                       attrs="{'readonly': [('is_submit','=',True)]}"/>
+                            </group>
+                            <group>
+                                <field name="department_id" readonly="1" force_save="1"/>
+                                <field name="position_id" readonly="1" force_save="1"/>
+                                <field name="company_id" required="1" attrs="{'readonly': [('is_submit','=',True)]}"/>
+                                <field name="exit_type" required="1" attrs="{'readonly': [('is_submit','=',True)]}"/>
+                                <field name="reason_for_exit" required="1"
+                                       attrs="{'readonly': [('is_submit','=',True)]}"/>
+                            </group>
+                            <group>
+                                <field name="is_submit" invisible="1"/>
+                                <field name="is_approve" invisible="1"/>
+                                <field name="is_confirm" invisible="1"/>
+                                <field name="is_reject" invisible="1"/>
+                                <field name="is_cancel" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

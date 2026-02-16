@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="report_invoice_document_dot_matrix">
+        <t t-call="web.html_container">
+            <t t-set="i" t-value="1"/>
+            <div class="page" t-foreach="o.get_line_items()" t-as="line">
+                <!--                <div style="position: absolute;margin-top:38.32mm;">-->
+                <table style="width:196mm; height: 36mm;margin-left:10mm;margin-right:10mm;font-size:13px">
+                    <tr>
+                        <td class="text-left" style="width:98mm;padding-left:5px;">
+                            <b>Bill To</b>
+                        </td>
+                        <td class="text-left" style="width:98mm;padding-left:5px;">
+                            <b>Ship To</b>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:98mm;padding-left:5px;">
+                            <span t-esc="o.partner_id"
+                                  t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                        </td>
+                        <td class="text-left" style="width:98mm;padding-left:5px;">
+                            <span t-field="o.partner_id"
+                                  t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                        </td>
+                    </tr>
+                </table>
+                <table style="width:196mm; height: 11.6mm;margin-left:10mm;margin-right:6mm; font-size:13px">
+                    <tr style="height:5.8mm">
+                        <td style="min-width:20.77mm;"/>
+                        <td style="min-width:19.1mm;"/>
+                        <td style="min-width:26.05mm;"/>
+                        <td style="min-width:37.54mm;"/>
+                        <td style="min-width:31.62mm;"/>
+                        <td style="min-width:18.27mm;"/>
+                        <td style="min-width:42.68mm;"/>
+                    </tr>
+                    <tr style="height:5.8mm">
+                        <td style="min-width:20.77mm;">
+                            <span t-field="o.name"/>
+                        </td>
+                        <td style="min-width:19.06mm;">
+                            <span t-field="o.invoice_date" t-options='{"format": "dd-MM-yyyy"}'/>
+                        </td>
+                        <td style="min-width:26.05mm;">
+                            <span t-field="o.invoice_date_due" t-options='{"format": "dd-MM-yyyy"}'/>
+                        </td>
+                        <td style="min-width:37.54mm;">
+                            <span t-field="o.payment_reference"/>
+                        </td>
+                        <td style="min-width:31.62mm;">
+                            <span t-field="o.invoice_payment_term_id.name"/>
+                        </td>
+                        <td style="min-width:18.27mm;">
+                            <span t-field="o.invoice_date_due" t-options='{"format": "dd-MM-yyyy"}'/>
+                        </td>
+                        <td style="min-width:42.68mm;">
+                            <span t-field="o.invoice_incoterm_id.name"/>
+                        </td>
+                    </tr>
+                </table>
+                <table style="width:196mm; height: 122.41mm;margin-left:10mm;margin-right:6mm; font-size:13px;margin-bottom:68.8mm;vertical-align: top;">
+                    <tr style="height:5.41mm; vertical-align: top;"/>
+                    <t t-foreach="line['lines']" t-as="l">
+                        <tr style="vertical-align: top;">
+                            <td style="width:6.57mm;">
+                                <span t-esc="i"/>
+                            </td>
+                            <t t-set="i" t-value="i+1"/>
+                            <td style="width:21.7mm;vertical-align: top;" align="center">
+                                <span t-esc="l.part_no"/>
+                            </td>
+                            <td style="width:57.01mm;vertical-align: top;" align="left">
+                                <span t-esc="l.name"/>
+                            </td>
+                            <td style="width:8.28mm;vertical-align: top;" align="center">
+                                <span t-esc="l.product_id.uom_id.name"/>
+                            </td>
+                            <td style="width:15.8mm;vertical-align: top;" align="center">
+                                <span t-esc="l.quantity"/>
+                            </td>
+                            <td style="width:15.89mm;" align="right">
+                                <span t-esc="l.price_unit"/>
+                            </td>
+                            <td style="width:20.18mm;vertical-align: top;" align="right">
+                                <span t-esc="l.price_subtotal"/>
+                            </td>
+                            <td style="width:10.84mm;vertical-align: top;" align="center">
+                                <span t-esc="','.join(map(lambda x: (str(x.amount or x.name)), l.tax_ids))"
+                                      id="line_tax_ids"/>
+                            </td>
+                            <td style="width:19.51mm;vertical-align: top;" align="right">
+                                <span t-esc="'{0:,.3f}'.format(float(l.price_total-l.price_subtotal))"/>
+                            </td>
+                            <td style="width:20.27mm;vertical-align: top;" align="right">
+                                <span t-esc="l.price_total"/>
+                            </td>
+                        </tr>
+                    </t>
+<!--                                                <t t-if="len(o.invoice_line_ids)&lt;12">-->
+<!--                                                    <tr t-foreach="range(12-len(o.invoice_line_ids))"-->
+<!--                                                        style="height:5.41mm;page-break-after: always;" t-as="k">-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                        <td/>-->
+<!--                                                    </tr>-->
+<!--                                                </t>-->
+                </table>
+
+            </div>
+            <div class="last-page">
+                <table style="position: absolute;width:196mm; height: 24.8mm;margin-left:10mm;margin-right:6mm; font-size:13px;bottom:24.8mm;">
+                    <tr style="height:6.57mm">
+                        <td rowspan="4" width="125.48mm"/>
+                        <td width="30.57mm"/>
+                        <td width="40.1mm"/>
+                    </tr>
+                    <tr style="height:5.66mm">
+                        <td/>
+                        <td align="right">0.00</td>
+                    </tr>
+                    <tr style="height:5.87mm">
+                        <td/>
+                        <td align="right">
+                            <span t-esc="'{0:,.2f}'.format(float(o.amount_discount))"/>
+                        </td>
+                    </tr>
+                    <tr style="height:6.7mm">
+                        <td/>
+                        <td align="right">
+                            <span t-esc="'{0:,.2f}'.format(float(o.amount_total))"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="report_invoiceslip_dot_matrix">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="kg_delivery_dotmatrix_new.report_invoice_document_dot_matrix" t-lang="o.partner_id.lang"/>
+        </t>
+    </template>
+</odoo>

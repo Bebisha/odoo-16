@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="profits_and_loss_summary" model="account.report">
+        <field name="name">Profit and Loss Summary</field>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_multi_company">selector</field>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="column_ids">
+            <record id="pl_summary_column_tm" model="account.report.column">
+                <field name="name">This Month</field>
+                <field name="expression_label">month</field>
+            </record>
+            <record id="pl_summary_column_ty" model="account.report.column">
+                <field name="name">This Year</field>
+                <field name="expression_label">ty</field>
+            </record>
+            <record id="pl_summary_column_ly" model="account.report.column">
+                <field name="name">Last Year</field>
+                <field name="expression_label">ly</field>
+            </record>
+        </field>
+        <field name="line_ids">
+            <record id="account_financial_report_pl_summary_total_income" model="account.report.line">
+                <field name="name">TOTAL REVENUE</field>
+                <field name="code">REV</field>
+                        <field name="groupby">group_id</field>
+                        <field name="foldable" eval="True"/>
+                        <field name="expression_ids">
+                            <record id="account_financial_report_pl_summary_income_cor_balance"
+                                    model="account.report.expression">
+                                <field name="label">month</field>
+                                <field name="engine">domain</field>
+                                <field name="formula" eval="[('account_id.group_id.name', 'in', ('REVENUE FROM MEMBERSHIP', 'REVENUE FROM FOOD&amp;BEVERAGES', 'REVENUE FROM SPORTS&amp;EVENTS', 'OTHER INCOME'))]"/>
+                                <field name="date_scope">strict_range</field>
+                                <field name="subformula">sum</field>
+                                <field name="green_on_positive" eval="False"/>
+                            </record>
+                            <record id="account_financial_report_pl_summary_income_cor_ty"
+                                    model="account.report.expression">
+                                <field name="label">ty</field>
+                                <field name="engine">domain</field>
+                                <field name="formula" eval="[('account_id.group_id.name', 'in', ('REVENUE FROM MEMBERSHIP', 'REVENUE FROM FOOD&amp;BEVERAGES', 'REVENUE FROM SPORTS&amp;EVENTS', 'OTHER INCOME'))]"/>
+                                <field name="date_scope">from_fiscalyear</field>
+                                <field name="subformula">sum</field>
+                                <field name="green_on_positive" eval="False"/>
+                            </record>
+                            <record id="account_financial_report_pl_summary_income_cor_ly"
+                                    model="account.report.expression">
+                                <field name="label">ly</field>
+                                <field name="engine">domain</field>
+                                <field name="formula" eval="[('account_id.group_id.name', 'in', ('REVENUE FROM MEMBERSHIP', 'REVENUE FROM FOOD&amp;BEVERAGES', 'REVENUE FROM SPORTS&amp;EVENTS', 'OTHER INCOME'))]"/>
+                                <field name="date_scope">last_year_ytd</field>
+                                <field name="subformula">sum</field>
+                                <field name="green_on_positive" eval="False"/>
+                            </record>
+                        </field>
+            </record>
+            <record id="account_financial_report_pl_summary_less_expenses" model="account.report.line">
+                <field name="name">TOTAL EXPENSE</field>
+                <field name="code">EXPN</field>
+                        <field name="groupby">group_id</field>
+                        <field name="foldable" eval="True"/>
+                        <field name="expression_ids">
+                            <record id="account_financial_report_pl_summary_expense_balance"
+                                    model="account.report.expression">
+                                <field name="label">month</field>
+                                <field name="engine">domain</field>
+                                <field name="formula" eval="[('account_id.group_id.name', 'in', ('FOOD AND BEVERAGE', 'SPORTS &amp; SOCIAL EVENTS', 'REPAIR &amp; MAINTENANCE', 'ADMINISTRATION &amp; STAFF EXPENSE', 'GENERAL EXPENSES'))]"/>
+                                <field name="date_scope">strict_range</field>
+                                <field name="subformula">sum</field>
+                                <field name="green_on_positive" eval="False"/>
+                            </record>
+                            <record id="account_financial_report_pl_summary_expense_ty"
+                                    model="account.report.expression">
+                                <field name="label">ty</field>
+                                <field name="engine">domain</field>
+                                <field name="formula" eval="[('account_id.group_id.name', 'in', ('FOOD AND BEVERAGE', 'SPORTS &amp; SOCIAL EVENTS', 'REPAIR &amp; MAINTENANCE', 'ADMINISTRATION &amp; STAFF EXPENSE', 'GENERAL EXPENSES'))]"/>
+                                <field name="date_scope">from_fiscalyear</field>
+                                <field name="subformula">sum</field>
+                                <field name="green_on_positive" eval="False"/>
+                            </record>
+                            <record id="account_financial_report_pl_summary_expense_ly"
+                                    model="account.report.expression">
+                                <field name="label">ly</field>
+                                <field name="engine">domain</field>
+                                <field name="formula" eval="[('account_id.group_id.name', 'in', ('FOOD AND BEVERAGE', 'SPORTS &amp; SOCIAL EVENTS', 'REPAIR &amp; MAINTENANCE', 'ADMINISTRATION &amp; STAFF EXPENSE', 'GENERAL EXPENSES'))]"/>
+                                <field name="date_scope">last_year_ytd</field>
+                                <field name="subformula">sum</field>
+                                <field name="green_on_positive" eval="False"/>
+                            </record>
+                        </field>
+            </record>
+            <record id="account_financial_report_pl_summary_operating_surplus" model="account.report.line">
+                <field name="name">OPERATING SURPLUS</field>
+                <field name="code">OPSR</field>
+                <field name="expression_ids">
+                    <record id="account_financial_report_pl_summary_operating_surplus_balance"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.group_id.name', '=', 'OPERATING SURPLUS')]"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_pl_summary_operating_surplus_ty"
+                            model="account.report.expression">
+                        <field name="label">ty</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.group_id.name', '=', 'OPERATING SURPLUS')]"/>
+                        <field name="date_scope">from_fiscalyear</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_pl_summary_operating_surplus_ly"
+                            model="account.report.expression">
+                        <field name="label">ly</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.group_id.name', '=', 'OPERATING SURPLUS')]"/>
+                        <field name="date_scope">last_year_ytd</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_pl_summary_depreciation" model="account.report.line">
+                <field name="name">DEPRECIATION</field>
+                <field name="code">DEPN</field>
+                <field name="expression_ids">
+                    <record id="account_financial_report_pl_summary_depreciation_balance"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.group_id.name', '=', 'DEPRECIATION')]"/>
+                        <field name="date_scope">strict_range</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_pl_summary_depreciation_ty"
+                            model="account.report.expression">
+                        <field name="label">ty</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.group_id.name', '=', 'DEPRECIATION')]"/>
+                        <field name="date_scope">from_fiscalyear</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                    <record id="account_financial_report_pl_summary_depreciation_ly"
+                            model="account.report.expression">
+                        <field name="label">ly</field>
+                        <field name="engine">domain</field>
+                        <field name="formula" eval="[('account_id.group_id.name', '=', 'DEPRECIATION')]"/>
+                        <field name="date_scope">last_year_ytd</field>
+                        <field name="subformula">sum</field>
+                        <field name="green_on_positive" eval="False"/>
+                    </record>
+                </field>
+            </record>
+            <record id="account_financial_report_pl_summary_net_profit_loss" model="account.report.line">
+                <field name="name">NET PROFIT/(LOSS)</field>
+                <field name="code">NEPTL</field>
+                <field name="expression_ids">
+                    <record id="account_financial_report_pl_summary_net_profit_month"
+                            model="account.report.expression">
+                        <field name="label">month</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">REV.month - EXPN.month - DEPN.month
+                        </field>
+                        <field name="date_scope">strict_range</field>
+                    </record>
+                    <record id="account_financial_report_pl_summary_net_profit_ty"
+                            model="account.report.expression">
+                        <field name="label">ty</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">REV.ty - EXPN.ty - DEPN.ty
+                        </field>
+                        <field name="date_scope">from_fiscalyear</field>
+                    </record>
+                    <record id="account_financial_report_pl_summary_net_profit_ly"
+                            model="account.report.expression">
+                        <field name="label">ly</field>
+                        <field name="engine">aggregation</field>
+                        <field name="formula">REV.ly - EXPN.ly - DEPN.ly
+                        </field>
+                        <field name="date_scope">last_year_ytd</field>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

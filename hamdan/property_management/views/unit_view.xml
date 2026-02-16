@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="property_unit_kanban">
+            <field name="name">property.unit.kanban</field>
+            <field name="model">property.unit</field>
+            <field name="arch" type="xml">
+                <kanban class="o_res_partner_kanban" sample="1">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                                <field name="image" class="o_kanban_image_fill_left d-block" preview_image="image_128"
+                                       widget="background_image" options="{'zoom': true, 'zoom_delay': 1000}"/>
+                                <div class="oe_kanban_details d-flex flex-column">
+                                    <strong class="o_kanban_record_title oe_partner_heading">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="mt-1">
+                                        <field name="property_id"/>
+                                    </div>
+                                    <div class="mt-1">
+                                        Market Value:
+                                        <field name="monthly_rent"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="property_unit_form">
+            <field name="name">property.unit.form</field>
+            <field name="model">property.unit</field>
+            <field name="arch" type="xml">
+                <form string="Property Unit" duplicate="0">
+                    <header>
+                        <button type="object" states="draft" name="button_confirm" string="Confirm"
+                                class="oe_highlight"/>
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,occupied,vacant,maintenance"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_show_contract" type="object" class="oe_stat_button" icon="fa-archive"
+                                    string="Contracts"
+                                    attrs="{'invisible':[('expiry_remarks','=','Not Used In Contracts')]}">
+                            </button>
+                        </div>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                                attrs="{'invisible': [('active', '=', True)]}"/>
+                        <field name="image" widget="image" class="oe_avatar" nolabel="1"/>
+                        <div class="oe_title">
+
+                            <field name="active" invisible="1"/>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label for="floor_name_id" string="Floor Name"/>
+
+                                </div>
+                                <div class="col-md-9">
+                                    <label for="name" class="oe_inline" sting="Unit Name"/>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <h1>
+                                        <field name="floor_name_id" class="me-2" placeholder="Floor Name" options="{'no_create_edit': True,'no_create':True}" required="1"/>
+
+                                    </h1>
+                                </div>
+                                <div class="col-md-8">
+                                    <h1>
+                                        <field name="name" default_focus="1" placeholder="Unit Name"/>
+
+                                    </h1>
+
+                                </div>
+                            </div>
+
+                            <!--                            <div class="form-row">-->
+                            <!--                                <div class="form-group col-md-3">-->
+                            <!--                                    <label for="floor_name_id" string="Floor Name"/>-->
+                            <!--                                    <h1>-->
+                            <!--                                        <field name="floor_name_id" class="me-2" placeholder="Floor Name"/>-->
+                            <!--                                    </h1>-->
+                            <!--                                </div>-->
+                            <!--                                &lt;!&ndash;                            </div>&ndash;&gt;-->
+                            <!--                                &lt;!&ndash;                            <div class="form-row">&ndash;&gt;-->
+                            <!--                                <div class="form-group col-md-8">-->
+                            <!--                                    <label for="name" string="Unit Name"/>-->
+                            <!--                                    <h1>-->
+                            <!--                                        <field name="name" default_focus="1" placeholder="Unit Name"/>-->
+                            <!--                                    </h1>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+                            <!--                            <span class="o_form_label" style="margin-right: 230px;">-->
+                            <!--                                Floor Name-->
+                            <!--                            </span>-->
+                            <!--                            <span class="o_form_label">Unit Name-->
+                            <!--                            </span>-->
+                            <!--                            <h1 class="d-flex">-->
+                            <!--                                <field name="floor_name_id" class="me-2" placeholder="Floor Name"/>-->
+                            <!--                                <field name="name" default_focus="1" placeholder="Unit Name"/>-->
+                            <!--                            </h1>-->
+                        </div>
+                        <!--                        <div class="oe_title">-->
+
+                        <!--                            <field name="active" invisible="1"/>-->
+                        <!--                            -->
+                        <!--                            <field name="floor_name_id"/>-->
+
+                        <!--                            <label for="name" string="Unit Name"/>-->
+
+                        <!--                            <h1>-->
+                        <!--                                <field name="name" default_focus="1" placeholder="Name"/>-->
+                        <!--                            </h1>-->
+                        <!--                        </div>-->
+                        <group>
+                            <group>
+                                <field name="property_id" placeholder="Property" required="1"/>
+                                <field name="project_id"/>
+                                <field name="land_id"/>
+                                <field name="constructed_date"/>
+                                <field name="company_id"/>
+                                <field name="unit_cat_id" required="1" string="Unit Category"/>
+                                <field name="unit_type_id" placeholder="Unit Type" required="1"
+                                       context="{'default_category_id': unit_cat_id}"
+                                       domain="[('category_id','=',unit_cat_id)]"/>
+                                <field name="room_type" string="Attributes"
+                                       context="{'default_unit_id': unit_type_id}"
+                                       domain="[('unit_id','=',unit_type_id)]"/>
+                                <field name="furnished"/>
+                                <field name="facility_ids" widget="many2many_tags"/>
+
+                            </group>
+                            <group string="VALUE">
+<!--                                <field name="market_value" string="Market Value"/>-->
+                                <field name="monthly_rent" string="Market Value"/>
+                                <field name="annual_rent"/>
+                                <field name="available_date"/>
+                                <field name="expiry_remarks"/>
+                                <separator string="Income Account"/>
+                                <field name="income_account_id"/>
+
+
+                            </group>
+                            <group string="AREA">
+                                <field name="gross_area"/>
+                                <field name="net_area"/>
+                                <field name="unit_view_id"/>
+                                <field name="destination_location_id" invisible="1"/>
+                                <field name="unit_location" readonly="1" groups="base.group_no_one"/>
+                            </group>
+                            <group invisible="1">
+                                <field name="property_id" placeholder="Property" required="1"/>
+                                <field name="project_id"/>
+                                <field name="land_id"/>
+                                <field name="unit_cat_id" required="1" string="Unit Category"/>
+                                <field name="unit_type_id" placeholder="Unit Type" required="1"
+                                       context="{'default_category_id': unit_cat_id}"
+                                       domain="[('category_id','=',unit_cat_id)]"/>
+                                <field name="unit_sub_type_id" placeholder="Unit Sub Type" required="0" invisible="1"/>
+                                <field name="room_type" placeholder="Room Type"
+                                       context="{'default_unit_id': unit_type_id}"
+                                       domain="[('unit_id','=',unit_type_id)]"/>
+                                <field name="gross_area" required="1"/>
+                                <field name="common_area"/>
+                                <field name="net_area" readonly="1" required="0"/>
+                                <field name="electricity_meter" invisible="1"/>
+                                <field name="water_meter_number" invisible="1"/>
+                                <field name="db_number_internet" invisible="1"/>
+                                <field name="municipality_num" invisible="1"/>
+                                <field name="product_id" attrs="{'invisible':[('product_id','=',False)]}" readonly="1"/>
+                                <field name="destination_location_id"/>
+                            </group>
+                            <group invisible="1">
+                                <field name="unit_view_id" placeholder="Unit View"/>
+                                <!--                                <field name="floor_id" context="{'default_property_id': property_id}"/>-->
+                                <!--                                <field name="municipality_num"/>-->
+                                <field name="product_id" attrs="{'invisible':[('product_id','=',False)]}" readonly="1"/>
+                            </group>
+                            <group invisible="1">
+                                <!--                                <field name="unit_view_id" placeholder="Unit View" required="1"/>-->
+                                <!--                                <field name="floor_id" required="1" context="{'default_property_id': property_id}"-->
+
+                                <!--                                       domain="[('property_id', '=', property_id)]"/>-->
+
+                                <field name="floor_name_id"/>
+                                <field name="sub_floor_ids" widget="many2many_tags" invisible="1"/>
+
+                                <field name="unit_usage_id" string="Sub Category" invisible="1"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="monthly_rent" string="Market Value"/>
+                                <field name="annual_rent"/>
+                                <field name="current_rent" attrs="{'invisible':[('current_rent','&lt;=', 0)]}"/>
+                                <field name="available_date"/>
+                                <field name="expiry_remarks"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Account Numbers">
+                                <field name="electricity_acc_no"/>
+                                <field name="water_acc_no"/>
+                                <field name="internet_acc_no"/>
+                                <!--                                                            <field name="facility_ids" widget="many2many_tags"/>-->
+
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Rent">
+                                <field name="rent_line" readonly="1" create="false">
+                                    <tree editable='top'>
+                                        <field name="cont_id"/>
+                                        <field name="customer_id"/>
+                                        <field name="date_from"/>
+                                        <field name="date_to"/>
+                                        <field name="total_amount"/>
+                                        <field name="payed_amount"/>
+                                        <field name="balance_amount"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Facility" invisible="1">
+                                <field name="facility_line">
+                                    <tree editable='top'>
+                                        <field name="facility_id"/>
+                                        <field name="name"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Assets">
+                                <field name="unit_asset_line">
+                                    <tree editable='bottom' delete="1">
+                                        <field name="is_assigned" invisible="1"/>
+                                        <field name="is_maintenance" invisible="1"/>
+                                        <field name="property_asset_id" string="Asset"/>
+                                        <field name="from_date" string="Assigned Date"/>
+                                        <field name="to_date" string="Release Date"/>
+                                        <button name="action_unassign" type="object" class="oe_highlight"
+                                                string="Unassign" attrs="{'invisible':[('is_assigned','=',False)]}"
+                                                confirm="Are you sure you want to Unassign this Asset from this Unit"/>
+                                        <button name="action_maintenance" type="object" class="oe_highlight"
+                                                string="Maintenance"
+                                                attrs="{'invisible':[('is_maintenance','=',False)]}"
+                                                confirm="Are you sure you want to add this Asset for Maintenance"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="History of Contract">
+                                <field name="contract_line" force_save="1">
+                                    <tree editable='bottom'>
+                                        <field name="contract_id"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Complaints">
+                                <field name="unit_complaint_line"
+                                       attrs="{'readonly': [('state', 'in', ['draft', 'vacant', 'occupied','maintenance','close'])]}">
+                                    <tree editable='bottom' no_create="1" no_open="1">
+                                        <field name="name"/>
+                                        <field name="request_date"/>
+                                        <field name="complaint_category_id"/>
+                                        <field name="fix_type"/>
+                                        <field name="technician_id"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Attachments">
+                                <field name="attachment_line">
+                                    <tree editable='top'>
+                                        <field name="attachment_type_id"/>
+                                        <field name="attachment"/>
+                                        <field name="name"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_unit_tree">
+            <field name="name">property.unit.tree</field>
+            <field name="model">property.unit</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="property_id"/>
+                    <field name="gross_area"/>
+                    <field name="unit_type_id"/>
+                    <!--                    <field name="unit_view_id"/>-->
+                    <field name="available_date"/>
+                    <field name="company_id" optional="hide"/>
+                    <field name="annual_rent" optional="hide"/>
+                    <field name="monthly_rent" optional="hide"/>
+                    <!--                    <field name="unit_sub_type_id" optional="hide"/>-->
+                    <field name="unit_manager_id"/>
+                    <field name="expiry_remarks" optional="hide"/>
+                    <field name="state" decoration-info="state == 'draft'" decoration-success="state == 'occupied'"
+                           decoration-warning="state == 'vacant'" decoration-danger="state == 'maintenance'"
+                           widget="badge"/>
+                    <button name="action_show_contract" type="object" string="Contracts"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Unit Search View-->
+        <record id="property_unit_search" model="ir.ui.view">
+            <field name="name">property.unit.search</field>
+            <field name="model">property.unit</field>
+            <field name="arch" type="xml">
+                <search string="Search Unit">
+                    <filter name="group_by_property" string="Property" icon="icon"
+                            context="{'group_by':'property_id'}"/>
+                    <field name="name" string="Unit" filter_domain="[('name','ilike',self)]"/>
+                    <field name="property_id"/>
+                    <separator/>
+                    <filter string="Occupied" name="occupied" domain="[('state', '=', 'occupied')]"/>
+                    <filter string="Vacant" name="vacant" domain="[('state', '=', 'vacant')]"/>
+                    <filter string="Under Maintenance" name="maintenance" domain="[('state', '=', 'maintenance')]"/>
+                    <separator/>
+                    <filter name="group_by_state" string="State" icon="icon" context="{'group_by':'state'}"/>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="view_property_unit_graph" model="ir.ui.view">
+            <field name="name">property.unit.graph</field>
+            <field name="model">property.unit</field>
+            <field name="arch" type="xml">
+                <graph string="Units" sample="1">
+                    <field name="name"/>
+                    <field name="property_id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_property_unit_pivot" model="ir.ui.view">
+            <field name="name">property.unit.pivot</field>
+            <field name="model">property.unit</field>
+            <field name="arch" type="xml">
+                <pivot string="Units" sample="1">
+                    <field name="name" type="row"/>
+                    <field name="property_id" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+
+        <!--Facility Building menu action-->
+        <record id="property_unit_action" model="ir.actions.act_window">
+            <field name="name">Units</field>
+            <field name="res_model">property.unit</field>
+            <field name="view_mode">kanban,tree,form,pivot,graph</field>
+            <field name="context">{'search_default_vacant':1,'search_default_group_by_property': 1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Unit.
+                </p>
+            </field>
+        </record>
+        <record model="ir.actions.server" id="action_create_property_unit_location">
+            <field name="name">Update Property Unit Location</field>
+            <field name="model_id" ref="property_management.model_property_unit"/>
+            <field name="binding_model_id" ref="property_management.model_property_unit"/>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                records.create_property_unit_location()
+            </field>
+        </record>
+        <menuitem id="property_unit_menu" name="Unit" parent="property_top_menu" sequence="3"
+                  action="property_unit_action"/>
+    </data>
+</odoo>

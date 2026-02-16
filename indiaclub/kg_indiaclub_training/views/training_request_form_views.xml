@@ -1,0 +1,104 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="kg_training_request_tree">
+            <field name="name">Training Request Tree</field>
+            <field name="model">kg.training.request.form</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="trainee_name"/>
+                    <field name="course"/>
+                    <field name="trainer_name"/>
+                    <field name="slot"/>
+                    <field name="start_datetime"/>
+                    <field name="to_datetime"/>
+                    <field name="state"/>
+                    <field name="total_fee"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="kg_training_request_form">
+            <field name="name">Training Request</field>
+            <field name="model">kg.training.request.form</field>
+            <field name="arch" type="xml">
+                <form string="Training Request">
+                    <header>
+                        <button name="kg_action_approve" string="Approve" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('is_approve','=',True)]}"/>
+                        <button name="kg_action_reject" string="Reject" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('is_reject','=',True)]}"/>
+                        <button name="kg_action_cancel" string="Cancel" type="object"
+                                attrs="{'invisible': [('is_cancel','=',True)]}"/>
+                        <button string="Set to Draft" name="training_action_draft" type="object"
+                                class="oe_highlight"
+                                attrs="{'invisible':[('state','not in',['reject','cancel'])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,approve"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <br/>
+                                <br/>
+                                <field name="first_name" required="1" attrs="{'readonly': [('is_approve','=',True)]}"/>
+                                <field name="last_name" required="1" attrs="{'readonly': [('is_approve','=',True)]}"/>
+                                <field name="trainee_name" required="0" readonly="1"
+                                       options="{'no_edit': True, 'no_create': True}"/>
+                                <field name="course" required="1" attrs="{'readonly': [('is_approve','=',True)]}"
+                                       options="{'no_edit': True, 'no_create': True}"/>
+                                <field name="trainer_name" required="1"
+                                       attrs="{'readonly': [('is_approve','=',True)]}"
+                                       options="{'no_edit': True, 'no_create': True}"/>
+                                <field name="is_approve" invisible="1"/>
+                                <field name="is_reject" invisible="1"/>
+                                <field name="is_cancel" invisible="1"/>
+                                <field name="booking_date" readonly="1"/>
+                            </group>
+                            <group string="Fees Information">
+                                <field name="fee_type" required="1" attrs="{'readonly': [('is_approve','=',True)]}"
+                                       options="{'no_edit': True, 'no_create': True}"/>
+                                <field name="training_type" readonly="1" force_save="1"/>
+                                <field name="currency_id" required="1" attrs="{'readonly': [('is_approve','=',True)]}"/>
+                                <field name="total_fee" readonly="1" force_save="1"/>
+                            </group>
+                            <group string="Slots Information">
+                                <field name="slot" required="1" attrs="{'readonly': [('is_approve','=',True)]}"
+                                       options="{'no_edit': True, 'no_create': True}"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="start_datetime" readonly="1" force_save="1"/>
+                                <field name="to_datetime" readonly="1" force_save="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="training_request_view_calendar" model="ir.ui.view">
+            <field name="name">training.request.view.calendar</field>
+            <field name="model">kg.training.request.form</field>
+            <field name="priority" eval="2"/>
+            <field name="arch" type="xml">
+                <calendar string="Booking Date" date_start="booking_date" color="activity_type_id">
+                    <field name="name"/>
+                    <field name="course"/>
+                    <field name="slot"/>
+                    <field name="total_fee"/>
+                    <field name="start_datetime"/>
+                    <field name="to_datetime"/>
+                    <field name="state"/>
+                </calendar>
+            </field>
+        </record>
+    </data>
+</odoo>

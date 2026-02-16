@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="htg_external_template" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[1]" position="replace">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <div class="row py-1 px-0" style="border: 1px solid black;width:100%">
+                    <table>
+                        <tr class="col-12">
+                            <t t-if="company.company_image_ids">
+                                <t t-foreach="company.company_image_ids" t-as="img">
+                                    <t t-if="img_index == 0">
+                                        <img t-att-src="image_data_uri(img.image_1920)" class="img-fluid" height="10%"/>
+                                    </t>
+                                </t>
+                            </t>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="htg_internal_template" inherit_id="web.internal_layout">
+        <xpath expr="//div[hasclass('header')]" position="replace">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <div class="o_boxed_header">
+                    <div class="row">
+                        <div class="col-2" align="center">
+                            <img t-if="company.hamdan_trading_group_image" t-att-src="image_data_uri(company.hamdan_trading_group_image)" alt="Logo"
+                                 style="width:75px;height:75px"/>
+                        </div>
+                        <div class="col-8 mb4 justify-content-center text-center">
+                            <div class="mt0 h2">
+                                <span style="font-size:20px;">
+                                    <b>HAMDAN TRADING GROUP LLC :</b>
+                                </span>
+                            </div>
+                            <div class="h3 text-dark">
+                                <span style="font-size: 20px;" t-field="company.name"/>
+                            </div>
+
+                        </div>
+                        <div class="col-2" align="center">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"
+                                 style="width:75px;height:75px"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </xpath>
+        <xpath expr="//div[hasclass('article')]" position="after">
+            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+                <div class="col-2 offset-3 text-end">
+                    <ul class="list-inline">
+                        <li class="list-inline-item">
+                            <span class="page"/>
+                        </li>
+                        <li class="list-inline-item">/</li>
+                        <li class="list-inline-item">
+                            <span class="topage"/>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

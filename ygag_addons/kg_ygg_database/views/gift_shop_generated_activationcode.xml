@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_create_entry_gift_shop" model="ir.actions.server">
+            <field name="name">Create Entry</field>
+            <field name="model_id" ref="model_gift_shop_generated_activation_code"/>
+            <field name="binding_model_id" ref="model_gift_shop_generated_activation_code"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_create_entry()
+            </field>
+        </record>
+        <record id="action_tree_action_post_gift_shop" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_gift_shop_generated_activation_code"/>
+            <field name="binding_model_id" ref="model_gift_shop_generated_activation_code"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+        <record id="gift_shop_generated_activationcode_tree" model="ir.ui.view">
+            <field name="name">gift.shop.generated.activation.code.tree</field>
+            <field name="model">gift.shop.generated.activation.code</field>
+            <field name="arch" type="xml">
+                <tree string="Gift Shop Activation Code" decoration-info="state =='invoice'"
+                      decoration-success="state =='entry_posted'">
+                    <field name="create_date" string="Fetching Time" optional="hide"/>
+                    <field name="name"/>
+                    <field name="activation_code_id"/>
+                    <field name="amount"/>
+                    <field name="commission_value"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="check_order_status" invisible="1"/>
+                    <field name="state"/>
+                    <field name="status"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="gift_shop_generated_activationcode_form" model="ir.ui.view">
+            <field name="name">gift.shop.generated.activation.code.form</field>
+            <field name="model">gift.shop.generated.activation.code</field>
+            <field name="arch" type="xml">
+                <form string="Gift Shop Generated Activation Code">
+                    <header>
+                        <button name="action_reset" string="Reset" type="object"
+                                attrs="{'invisible': [('entry_created', '=', False)]}"/>
+                        <button name="action_create_entry" string="Create Entry" class="oe_highlight" type="object"
+                                attrs="{'invisible': [('entry_created', '!=', False)]}"/>
+                        <field name="status" widget="statusbar" statusbar_visible="created,accepted,utilised,paid"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" class="oe_button_box">
+
+                            <field name="move_id" invisible="1"/>
+                            <field name="picking_id" invisible="1"/>
+                            <field name="return_picking_id" invisible="1"/>
+                            <button class="oe_stat_button" type="object" name="view_entry"
+                                    icon="fa-list" string="Entry" attrs="{'invisible': [('move_id', '=', False)]}">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('picking_id', '=', False)]}" string="Delivery">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_ret_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('return_picking_id', '=', False)]}" string="Return">
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="activation_code"/>
+                                <field name="ygg_record_id"/>
+                                <field name="created_on"/>
+                                <field name="sold_on"/>
+                                <field name="activated_on"/>
+                                <field name="code_order_id"/>
+                                <field name="order_id"/>
+                                <field name="created_by_id"/>
+                                <field name="corporate_id"/>
+                                <field name="state" invisible="1"/>
+                                <field name="check_order_status" invisible="1"/>
+                                <field name="company_id" options='{"no_open": True}'/>
+                            </group>
+                            <group>
+                                <field name="brand_id" options='{"no_open": True}'/>
+                                <field name="currency_id" options='{"no_open": True}'/>
+                                <field name="commission_value"/>
+                                <field name="amount"/>
+                                <field name="discount_fixed"/>
+                                <field name="discount_percentage"/>
+                                <field name="corporate_categ_id"/>
+                                <field name="entry_created" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_gift_shop_generated_activationcode_filter" model="ir.ui.view">
+            <field name="name">gift.shop.generated.activation.code.filter</field>
+            <field name="model">gift.shop.generated.activation.code</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Gift Shop Activation Code">
+                    <group expand="0" string="Group By">
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_gift_shop_generated_activationcode" model="ir.actions.act_window">
+            <field name="name">Generated Activation Codes</field>
+            <field name="res_model">gift.shop.generated.activation.code</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

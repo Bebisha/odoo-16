@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="kg_hr_job_view_form">
+        <field name="name">kg.hr.job.inherit.form</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form/sheet/notebook/page[@name='recruitment_page']/group/group[@name='recruitment']/field[@name='department_id']"
+                   position="after">
+                <field name="is_hr"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="available_stages_ids" widget="many2many_tags" invisible="1"/>
+            </xpath>
+            <xpath expr="//form/sheet/notebook/page[@name='job_description_page']" position="after">
+                <page name="interview_stages" string="Stages">
+                    <field name="job_stages_ids">
+                        <tree editable="bottom">
+                            <field name="stages_id" options="{'no_create': True}"/>
+                            <field name="interviewer_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <!--                            <field name="available_stages_ids" widget="many2many_tags"/>-->
+                            <field name="survey_id"/>
+                        </tree>
+                    </field>
+                </page>
+
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

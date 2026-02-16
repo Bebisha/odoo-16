@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record model="ir.ui.view" id="membership_exit_tree">
+        <field name="name">member.exit.tree</field>
+        <field name="model">member.exit</field>
+        <field name="arch" type="xml">
+            <tree string="Exit Form">
+                <field name="member_id"/>
+                <field name="email"/>
+                <field name="tel_no"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_member_exit_form" model="ir.ui.view">
+        <field name="name">member.exit.form</field>
+        <field name="model">member.exit</field>
+        <field name="arch" type="xml">
+            <form string="Exit Form">
+                <sheet>
+                    <h1>
+                        <field name="partner_id" default_focus="1" placeholder="Member"
+                               domain="[('free_member','=',True)]" options="{'no_create': True, 'no_create_edit':True}"/>
+                    </h1>
+                    <group>
+                        <group>
+
+
+                            <label for="street" string="Address"/>
+
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..."/>
+                                <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" class="o_address_state" placeholder="State"
+                                       options="{'no_open': True, 'no_quick_create': True}"
+                                       context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country"
+                                       options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                            </div>
+
+                            <field name="privilege_years"/>
+                            <field name="reason_leaving"/>
+                            <field name="specify" attrs="{'invisible':[('reason_leaving','not in','others')]}"/>
+                        </group>
+                        <group>
+                            <field name="tel_no"/>
+                            <field name="email"/>
+                            <field name="date_joining"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_membership_exit_form">
+        <field name="name">Membership Exit Form</field>
+        <field name="res_model">member.exit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Exit Form" id="menu_membership_exit_form" sequence="4"
+              parent="menu_main_form" action="action_membership_exit_form"/>
+</odoo>

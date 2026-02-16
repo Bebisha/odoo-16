@@ -1,0 +1,91 @@
+<odoo>
+
+    <record id="view_tracker_tree" model="ir.ui.view">
+        <field name="name">leave.tracker.tree</field>
+        <field name="model">leave.tracker</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" duplicate="false">
+                <field name="si_no" string="SINO"/>
+                <field name="emp_id" />
+                <field name="employee_id"/>
+                <field name="doj"/>
+                <field name="designation" />
+                <field name="from_vacation" />
+                <field name="status" />
+                <field name="leave_due_amt" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tracker_pivot" model="ir.ui.view">
+        <field name="name">leave.tracker.tree</field>
+        <field name="model">leave.tracker</field>
+        <field name="arch" type="xml">
+            <pivot>
+                 <field name="si_no" type="row"/>
+                <field name="emp_id" type="row"/>
+                <field name="employee_id" type="row"/>
+                <field name="doj" type="row"/>
+                <field name="designation"  type="row"/>
+                <field name="from_vacation" type="row"/>
+                <field name="leave_due_amt"  type="measure"/>
+                <field name="status" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_tracker_wise_filter" model="ir.ui.view">
+        <field name="name">leave.tracker.select</field>
+        <field name="model">leave.tracker</field>
+        <field name="arch" type="xml">
+            <search string="Leave Tracker">
+                <field name="employee_id"/>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_tracker_action" model="ir.actions.server">
+        <field name="name">Leave Tracker</field>
+        <field name="model_id" ref="kg_hrms.model_leave_tracker"/>
+        <field name="state">code</field>
+<!--        <field name="view_mode">tree,pivot</field>-->
+        <field name="code">
+                action = model.load_tracker_wise_tree()
+        </field>
+    </record>
+
+
+    <record id="act_hr_employee_holiday_request_tracket" model="ir.actions.server">
+        <field name="name">Leave Tracker</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave_report"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('hr_holidays.group_hr_holidays_user'))]"/>
+        <field name="code">
+        action = model.action_time_off_tracking()
+        </field>
+    </record>
+
+    <record id="view_hr_leave_report_inh" model="ir.ui.view">
+        <field name="name">hr.leave.report.inherit</field>
+        <field name="model">hr.leave.report</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_report_tree"/>
+        <field name="arch" type="xml">
+            <field name="employee_id" position='after'>
+                 <field name="emp_id" string="Employee ID"/>
+                 <field name="designation"/>
+            </field>
+            <field name="date_to" position='after'>
+                 <field name="doj"/>
+                 <field name="from_vacation"/>
+            </field>
+        </field>
+    </record>
+
+    <menuitem id="tracker_record_menu"
+              name="Leave Due Tracker" parent="hr_holidays.menu_hr_holidays_report"
+              sequence="5" action="act_hr_employee_holiday_request_tracket"/>
+
+
+</odoo>

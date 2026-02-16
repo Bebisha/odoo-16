@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="menu_guest_registration_form" model="website.menu">
+            <field name="name">Guest Registration</field>
+            <field name="url">/guest_registration/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">25</field>
+        </record>
+
+        <template id="website_guest_registration" name="Guest Registration">
+            <t t-call="website.layout">
+                <div class="container" id="guest_container_id">
+                    <style>
+                        nav.navbar{display:none !important;}
+                    </style>
+                    <section class="main-title">
+                        <h1 class="title-1">Guest Registration</h1>
+                        <form class="contact-form row" action="/guest/form/submit"
+                              method="post"
+                              enctype="multipart/form-data" data-mark="*">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="guest_no" id="guest_no" value="2"/>
+                            <input type="hidden" id="record_id" name="record_id" t-att-value="record_id"/>
+
+
+                            <div class="form-field col-lg-10" id="reason">
+                                <select class="input-text" style="background: none;" name="entry"
+                                        id="entry"
+                                        required="required">
+                                    <option></option>
+                                    <option value="event">Event</option>
+                                    <option value="party">Party</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="visitor">Visitor</option>
+                                    <option value="mnc">MNC</option>
+                                </select>
+                                <label class="label" for="entry">Entry Reason</label>
+                            </div>
+                            <div class="form-field col-lg-10" id="party">
+                                <select class="input-text" name="entry_party_id" id="entry_party_id"
+                                        style="background: none;">
+                                    <option>Select</option>
+                                    <t t-foreach="party_reasons" t-as="party_reason">
+                                        <option t-att-value="party_reason.id">
+                                            <t t-esc="party_reason.name"/>
+                                        </option>
+                                    </t>
+                                    <!--                                    <option value="sports">Sports</option>-->
+                                </select>
+                                <label class="label" for="entry_party_id">Party</label>
+                            </div>
+
+                            <div class="form-field col-lg-10" id="event">
+                                <select class="input-text" name="entry_reason_id" id="entry_reason_id"
+                                        style="background: none;">
+                                    <option>Select</option>
+                                    <t t-foreach="reasons" t-as="reason">
+                                        <option t-att-value="reason.id">
+                                            <t t-esc="reason.name"/>
+                                        </option>
+                                    </t>
+                                    <!--                                    <option value="sports">Sports</option>-->
+                                </select>
+                                <label class="label" for="entry_reason_id">Event</label>
+                            </div>
+                            <div class="form-field col-lg-10" id="halls">
+                                <input id="hallls" name="hallls" class="input-text" type="text" readonly="1"
+                                />
+                                <label class="label" for="hallls">Halls</label>
+                            </div>
+                            <!--                              <div class="form-field col-lg-10" id="hall">-->
+                            <!--                                <select class="input-text" name="halls" id="halls"-->
+                            <!--                                        style="background: none;">-->
+                            <!--                                    <option>Select</option>-->
+                            <!--                                    <t t-foreach="halls" t-as="hall_id">-->
+                            <!--                                        &lt;!&ndash;                                        <option t-att-value="hall_id.id">&ndash;&gt;-->
+                            <!--                                        <li>-->
+                            <!--                                            <t t-esc="hall_id"/>-->
+                            <!--                                        </li>-->
+                            <!--                                        &lt;!&ndash;                                        </option>&ndash;&gt;-->
+                            <!--                                    </t>-->
+                            <!--                                    &lt;!&ndash;                                    <option value="sports">Sports</option>&ndash;&gt;-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="halls">Halls</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-10" id="sports">
+                                <label class="label1" for="sport_ids">Sports Activity</label>
+                                <br/>
+                                <t t-foreach="sports" t-as="sport">
+                                    <input id="sport_ids_{{ sport.id }}" name="sport_ids" t-att-value="sport.id"
+                                           type="checkbox">
+                                        <t t-esc="sport.activity"/>
+                                    </input>
+                                    <![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                </t>
+
+                            </div>
+                            <!--                            ######Many2one sports field changed to many2many on Jan24######-->
+                            <!--                            <div class="form-field col-lg-10" id="sports">-->
+                            <!--                                <select class="input-text" name="sports_id" id="sports_id" style="background: none;">-->
+                            <!--                                    <option>Select</option>-->
+                            <!--                                    <t t-foreach="sports" t-as="sport">-->
+                            <!--                                        <option t-att-value="sport.id">-->
+                            <!--                                            <t t-esc="sport.activity"/>-->
+                            <!--                                        </option>-->
+                            <!--                                    </t>-->
+                            <!--                                </select>-->
+                            <!--                                <label class="label" for="sports_id">Sports Activity</label>-->
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-10" id="visitor">
+                                <input id="meeting_person" name="meeting_person" class="input-text" type="text"
+                                />
+                                <label class="label" for="meeting_person">Whom to Meet</label>
+                            </div>
+                            <div class="form-field col-lg-10" id="mnc">
+                                <input id="meeting_name" name="meeting_name" class="input-text" type="text"
+                                />
+                                <label class="label" for="meeting_name">Meeting Name</label>
+                            </div>
+                            <div class="form-field col-lg-10" id="v_company">
+                                <input id="visitor_company" name="visitor_company" class="input-text" type="text"
+                                />
+                                <label class="label" for="visitor_company">Visitor's Company</label>
+                            </div>
+
+                            <div class="form-field col-lg-10" id="mem_no">
+                                <input id="membership_no" name="membership_no" class="input-text" type="text"/>
+                                <label class="label" for="membership_no">Membership No</label>
+                            </div>
+
+                            <div class="form-field col-lg-10" id="member">
+                                <input id="partner_id" name="partner_id" class="input-text" type="hidden"
+                                       required="required"/>
+                                <input id="partner_name" name="partner_name" class="input-text" type="text"
+                                       required="required" readonly="readonly"/>
+
+                                <!--                                <select name="partner_id" id="partner_id"-->
+                                <!--                                        class="input-text" style="background: none;">-->
+                                <!--                                    <option></option>-->
+                                <!--                                    <t t-foreach="members or []" t-as="partner"-->
+                                <!--                                       id="partner_id">-->
+                                <!--                                        <option t-att-value="partner.id" id="partner_id">-->
+                                <!--                                            <t t-esc="partner.name"/>-->
+                                <!--                                        </option>-->
+                                <!--                                    </t>-->
+                                <!--                                </select>-->
+                                <label class="label" for="partner_id">Member</label>
+                            </div>
+                            <!--                            <div class="form-field col-lg-10">-->
+                            <!--                                <input id="guest_name" name="guest_name_1" class="input-text" type="text"-->
+                            <!--                                       required="required"/>-->
+                            <!--                                <label class="label" for="guest_name">Guest 1</label>-->
+                            <!--                            </div>-->
+
+                            <!-- Add more guest fields dynamically -->
+
+
+                            <!--                            <div class="form-field col-lg-10">-->
+                            <!--                                <input id="guest_name" name="guest_name" class="input-text" type="text"-->
+                            <!--                                       required="required"/>-->
+                            <!--                                <label class="label" for="guest_name">Guest Name</label>-->
+                            <!--                            </div>-->
+
+
+                            <!--                            <div class="form-field col-lg-10">-->
+                            <!--                                <input id="registration_date" name="registration_date" class="input-text"-->
+                            <!--                                       type="datetime-local" t-att-value="registration_date"-->
+                            <!--                                       required="required"/>-->
+                            <!--                                <label class="label" for="registration_date">Registration Date</label>-->
+                            <!--                            </div>-->
+
+
+                            <!--                            <div class="form-field col-lg-10">-->
+                            <!--                                <input id="entry_reason" name="entry_reason" class="input-text" type="text"-->
+                            <!--                                       required="required"/>-->
+                            <!--                                <label class="label" for="entry_reason">Entry Reason</label>-->
+                            <!--                            </div>-->
+                            <!--                            <div class="form-field col-lg-10">-->
+                            <!--                                <input class="file-upload" name="id_card" type="file"-->
+                            <!--                                       id="proof_id"-->
+                            <!--                                       required="required"-->
+                            <!--                                       accept="image/*,application/pdf,video/*"/>-->
+                            <!--                                <label class="label file-label" for="id_card">ID Proof</label>-->
+
+                            <!--                            </div>-->
+                            <div class="form-field col-lg-10">
+                                <div class="sec-separator-button">ADD GUEST DETAILS</div>
+                            </div>
+                            <div class="form-field col-lg-10">
+                                <input id="guest_id_proof" name="guest_id_proof" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="guest_id_proof">Contact No/Emirates ID</label>
+                            </div>
+                            <div class="form-field col-lg-10">
+                                <input id="guest_name1" name="guest_name_1" class="input-text" type="text"
+                                       required="required"/>
+                                <label class="label" for="guest_name_1">Guest 1</label>
+                            </div>
+                            <div class="form-field col-lg-10">
+                                <input id="guest_name2" name="guest_name_2" class="input-text" type="text"
+                                />
+                                <label class="label" for="guest_name_2">Guest 2</label>
+                            </div>
+
+                            <div class="form-field col-lg-10 row" id="guest_fields"></div>
+
+                            <div class="form-field col-lg-10 text-center " id="guest-add-rem">
+                                <button class="btn btn-primary" type="button" id="add_guest_button">
+                                    <i class="fa fa-plus"/>
+                                </button>
+
+                                <button class="btn btn-secondary" type="button" id="remove_guest_button">
+                                    <i class="fa fa-minus"/>
+                                </button>
+
+                            </div>
+
+                            <!--                            <button type="button" id="add_guest_button" class="form-field col-lg-3">Add Guest</button>-->
+                            <!--                            <div class="col-lg-10" style="text-align: center;">-->
+                            <!--                                <input type="button" class="btn btn-primary text-center" value="Add Guest"-->
+                            <!--                                       id="add_guest_button"/>-->
+                            <!--                            </div>-->
+
+
+                            <div class="form-field col-lg-10" style="padding-left:200px;">
+                                <input class="submit-btn" type="submit" value="Submit" id="guest_booking_submit"/>
+                            </div>
+
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function () {
+                                const btn = document.getElementById('guest_booking_submit');
+                                const form = btn.form;
+
+                                if (form) {
+                                form.addEventListener('submit', function () {
+                                // disable after validation passes
+                                btn.disabled = true;
+                                btn.value = "Submitting...";
+                                });
+                                }
+                                });
+                            </script>
+
+
+                        </form>
+                    </section>
+                </div>
+            </t>
+        </template>
+
+        <template id="tmp_guest_registration_submit" name="Registration">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <p style="text-align:center;">
+                                    <img src="https://cdn.jotfor.ms/img/check-icon.png" alt="" width="128" height="128"
+                                         class="activeTyIcon"/>
+                                </p>
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Thank You !</h1>
+                                    <p style="text-align:center;">Your registration form has been received.</p>
+                                    <span style="text-align:center;">Your Reference ID :
+                                        <t t-esc="ref_id" id="ref_id"/>
+                                    </span>
+                                    <div style="visibility: hidden"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

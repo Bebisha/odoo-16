@@ -1,0 +1,296 @@
+<odoo>
+    <template id="portal_my_home_purchase" name="Show Requests for Quotation / Purchase Orders" customize_show="True"
+              inherit_id="portal.portal_my_home" priority="25">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Vendor</t>
+                <t t-set="url" t-value="'/my/vendor'"/>
+                <t t-set="placeholder_count" t-value="'vendor_count'"/>
+            </t>
+        </xpath>
+    </template>
+    <template id="vendor_list_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'vendor_list_views'" class="breadcrumbs-item" style="margin-left:10px;">/
+                <span
+                        style="margin-left:10px;">Vendor
+                </span>
+            </li>
+            <li t-if="page_name == 'vendor_form_views'" class="breadcrumbs-item" style="margin-left:10px;">/
+                <span
+                        style="margin-left:10px;"><a href="/my/vendor?{{ keep_query() }}">Vendors</a> /
+                    <span t-field="vendor_form.name"/>
+                </span>
+            </li>
+        </xpath>
+    </template>
+    <template id="my_vendor_list_views" name="My Vendor">
+        <t t-call="portal.portal_layout">
+<!--            <t t-set="'breadcrumbs_searchbar'" t-value="True"/>-->
+<!--            <t t-call="portal.portal_searchbar">-->
+<!--                 <t t-set="name"></t>-->
+<!--                 <t t-set="name">Vendore</t>-->
+<!--           </t>-->
+            <t t-call="portal.portal_table">
+
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Name</th>
+                        <th class="text-center">Image</th>
+                        <th class="text-center">Company Name</th>
+                        <th class="text-center">Phone</th>
+                        <th class="d-none d-md-table-cell text-center">Email</th>
+
+                        <!--                        <th class="text-center">Event</th>-->
+                        <!--                        <th class="text-center">Status</th>-->
+                        <!--                        <th class="text-center">Download Ticket</th>-->
+                    </tr>
+                </thead>
+
+
+                <tbody>
+                    <t t-foreach="vendors" t-as="vendor">
+                        <tr>
+                            <td class="text-center">
+                                <a t-attf-href="/my/vendor/form#{vendor.id}">
+                                    <t t-out="vendor.name"/>
+                                </a>
+                            </td>
+                            <td class="text-center d-none d-md-table-cell">
+                                <t t-if="vendor.image_1920">
+                                    <img t-attf-src="data:image/png;base64,{{vendor.image_1920}}" alt="avatar"
+                                         class="rounded-circle img-fluid" style="width:60px;height:60px;"/>
+                                </t>
+                                <t t-else="">
+                                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava3.webp"
+                                         alt="avatar"
+                                         class="rounded-circle img-fluid" style="width:60px;height:60px;">
+                                    </img>
+                                </t>
+                            </td>
+                            <td class="text-center">
+                                <t t-out="vendor.company_name"/>
+                            </td>
+                            <td class="text-center d-none d-md-table-cell">
+                                <t t-out="vendor.phone"/>
+                            </td>
+                            <td class="text-center d-none d-md-table-cell">
+                                <t t-out="vendor.email"/>
+                            </td>
+
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+    <template id="vendor_portal_form" inherit_id="portal.portal_sidebar">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-if="page_name == 'vendor_form_views'">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="card mb-4">
+                            <div class="card-body text-center">
+                                <t t-if="vendor_form.image_1920">
+                                    <img t-attf-src="data:image/png;base64,{{vendor_form.image_1920}}" alt="avatar"
+                                         class="rounded-circle img-fluid" style="width: 150px;"/>
+                                </t>
+                                <t t-else="">
+                                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-chat/ava3.webp"
+                                         alt="avatar"
+                                         class="rounded-circle img-fluid" style="width: 150px;">
+                                    </img>
+                                </t>
+
+
+                                <h5 class="my-3">
+                                    <span t-field="vendor_form.name"/>
+                                </h5>
+                                <p class="text-muted mb-1">
+                                    <span t-field="vendor_form.company_name"/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Full Name</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.name"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Email</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.email"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Phone</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.phone"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Mobile</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.phone"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Address</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.name"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
+
+        <!--                <p t-out="vendor_form.phone"/>-->
+        <!--                <p t-out="vendor_form.email"/>-->
+        <!--                <p t-out="vendor_form.name"/>-->
+
+        <!--                <div class="row mt16 o_portal_event_sidebar">-->
+        <!--                    &lt;!&ndash;  Sidebar  &ndash;&gt;-->
+        <!--                    <t t-call="portal.portal_record_sidebar">-->
+        <!--                        <t t-set="classes" t-value="'col-lg-auto d-print-none'"/>-->
+        <!--                        <t t-set="title"></t>-->
+        <!--                        <t t-set="entries">-->
+        <!--                            <ul class="list-group list-group-flush flex-wrap flex-row flex-lg-column">-->
+        <!--                                <li class="list-group-item flex-grow-1">-->
+        <!--                                    <div class="small mb-1">-->
+        <!--                                        <strong class="text-muted">Salesperson</strong>-->
+        <!--                                    </div>-->
+        <!--&lt;!&ndash;                                    <div class="col ps-0">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                        <span t-field="vendor_form.partner_id"&ndash;&gt;-->
+        <!--&lt;!&ndash;                                              t-options="{'widget': 'contact',fields: ["name, "phone"], no_marker: True}"/>&ndash;&gt;-->
+        <!--&lt;!&ndash;                                        <a href="#discussion" class="small">&ndash;&gt;-->
+        <!--&lt;!&ndash;                                            <i class="fa fa-fw fa-comments"/>&ndash;&gt;-->
+        <!--&lt;!&ndash;                                            <b>Send message</b>&ndash;&gt;-->
+        <!--&lt;!&ndash;                                        </a>&ndash;&gt;-->
+        <!--&lt;!&ndash;                                    </div>&ndash;&gt;-->
+
+        <!--                                </li>-->
+        <!--                            </ul>-->
+        <!--                        </t>-->
+        <!--                    </t>-->
+        <!--                    &lt;!&ndash;  Page Content  &ndash;&gt;-->
+        <!--                    <div id="event_content" class="col-12 col-lg">-->
+        <!--                        <div class="o_portal_html_view shadow p-3">-->
+        <!--                            <table class="o_portal_event" style="width: 100%; table-layout: fixed; padding: 10px;">-->
+        <!--                                <tr>-->
+        <!--                                    &lt;!&ndash;                                            <td style="text-align: left;padding-bottom: 15px;">&ndash;&gt;-->
+        <!--                                    &lt;!&ndash;                                                <span>&ndash;&gt;-->
+        <!--                                    &lt;!&ndash;                                                    <b>Contact:</b>&ndash;&gt;-->
+        <!--                                    &lt;!&ndash;                                                </span>&ndash;&gt;-->
+        <!--                                    &lt;!&ndash;                                                <br/>&ndash;&gt;-->
+        <!--                                    &lt;!&ndash;                                                <span t-field="vendor.partner_id"/>&ndash;&gt;-->
+        <!--                                    &lt;!&ndash;                                            </td>&ndash;&gt;-->
+        <!--                                    <td style="text-align: left;">-->
+        <!--                                        <span>-->
+        <!--                                            <b>Registration Date:</b>-->
+        <!--                                        </span>-->
+        <!--                                        <span t-field="vendor_form.name"/>-->
+        <!--                                    </td>-->
+        <!--                                </tr>-->
+        <!--                                <tr>-->
+        <!--                                    <td style="text-align: left;padding-bottom: 15px;">-->
+        <!--                                        <span>-->
+        <!--                                            <b>Event:</b>-->
+        <!--                                        </span>-->
+        <!--                                        <span t-field="vendor_form.email"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="text-align: left">-->
+        <!--                                        <span>-->
+        <!--                                            <b>Attendee Name:</b>-->
+        <!--                                        </span>-->
+        <!--                                        <span t-field="vendor_form.name"/>-->
+        <!--                                    </td>-->
+        <!--                                </tr>-->
+        <!--                                <tr>-->
+        <!--                                    <td style="text-align: left;padding-bottom: 15px;">-->
+        <!--                                        <span>-->
+        <!--                                            <b>Phone:</b>-->
+        <!--                                        </span>-->
+        <!--                                        <span t-field="vendor_form.phone"/>-->
+        <!--                                    </td>-->
+        <!--                                    <td style="text-align: left">-->
+        <!--                                        <span>-->
+        <!--                                            <b>Email:</b>-->
+        <!--                                        </span>-->
+        <!--                                        <span t-field="vendor_form.email"/>-->
+        <!--                                    </td>-->
+        <!--                                </tr>-->
+        <!--                                &lt;!&ndash;                                        <tr>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                            <td style="text-align: left;padding-bottom: 15px;">&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                <span>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                    <b>Attended Date:</b>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                </span>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                <span t-field="event.date_closed"/>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                            </td>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                            <td style="text-align: left">&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                <span>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                    <b>Event ticket:</b>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                </span>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                                <span t-field="event.event_ticket_id"/>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                            </td>&ndash;&gt;-->
+        <!--                                &lt;!&ndash;                                        </tr>&ndash;&gt;-->
+        <!--                            </table>-->
+        <!--                            <div class="d-flex justify-content-center pb-5">-->
+        <!--                                <div class="mx-5 text-center">-->
+        <!--                                    <div class="agent-img-container rounded">-->
+        <!--                                        <img class="object-fit rounded"-->
+        <!--                                             src="/theme_yourhome/static/src/img/agent1.png"/>-->
+        <!--                                    </div>-->
+        <!--                                    <h5 class="mb-0 mt-3">-->
+        <!--                                        <span t-field="vendor_form.name"/>-->
+        <!--                                    </h5>-->
+        <!--                                    <div>-->
+        <!--                                        <span t-field="vendor_form.company_name"/>-->
+        <!--                                    </div>-->
+        <!--                                </div>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+
+        <!--                </div>-->
+        <!--            </t>-->
+        <!--        </xpath>-->
+        <!--    </template>-->
+        <!--</odoo>-->

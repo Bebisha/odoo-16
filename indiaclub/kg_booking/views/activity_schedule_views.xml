@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_activity_schedule_form" model="ir.ui.view">
+        <field name="name">activity.schedule.form</field>
+        <field name="model">activity.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Activity Schedule">
+                <header>
+                    <button string="Start" name="action_schedule_activity_new" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('status','=','show'),('is_schedule_act','=',True)]}"/>
+                    <button string="Set to Draft" name="action_draft" type="object"
+                            class="oe_highlight" attrs="{'invisible':[('state','not in','cancel')]}"/>
+                    <button string="Cancel" name="action_cancel" type="object"
+                            class="oe_highlight" attrs="{'invisible': [('is_cancel','=',True)]}" groups="kg_booking.group_sports_supervisor"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,done"/>
+                </header>
+
+                <sheet>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+                    <br/>
+                    <br/>
+                    <group>
+                        <group>
+                            <field name="booking_id" attrs="{'readonly': [('is_done','=',True)]}"/>
+                            <field name="activity_id" attrs="{'readonly': [('is_done','=',True)]}"/>
+                        </group>
+                        <group>
+                            <field name="company_id" attrs="{'readonly': [('is_done','=',True)]}"/>
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Date and Time" name="date">
+                            <group>
+                                <group>
+                                    <field name="date_from" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="date_to" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="slot_id" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="court_id" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="is_done" invisible="1"/>
+                                    <field name="is_cancel" invisible="1"/>
+                                    <field name="is_schedule_act" invisible="1"/>
+                                    <field name="status" invisible="1"/>
+                                </group>
+                                <group>
+                                    <field name="booking_date" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="datetime_from" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="datetime_to" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Booking Info" name="booking">
+                            <group>
+                                <group>
+                                    <field name="member_id" options="{'no_create': True}" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="membership_no" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                </group>
+                                <group>
+                                    <field name="gender" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                    <field name="gsm" attrs="{'readonly': [('is_done','=',True)]}"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="booking_schedule_calendar_view" model="ir.ui.view">
+        <field name="name">activity.schedule.calendar.view</field>
+        <field name="model">activity.schedule</field>
+        <field name="arch" type="xml">
+            <calendar string="Activity Schedule" mode="month" date_start="datetime_from" date_stop="datetime_to"
+                      color="state"
+                      event_limit="5">
+                <field name="activity_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="slot_id"/>
+                <field name="court_id"/>
+                <field name="booking_id"/>
+                <field name="member_id" options="{'no_create': True}"/>
+                <field name="membership_no"/>
+                <field name="state" invisible="1" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_activity_schedule_filter_kg" model="ir.ui.view">
+        <field name="name">activity.schedule.select</field>
+        <field name="model">activity.schedule</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search string="Booking Schedules">
+                <field name="membership_no"/>
+                <field name="member_id" filter_domain="[('member_id.name', 'ilike', self)]" options="{'no_create': True}"/>
+                <field name="booking_id"/>
+                <field name="activity_id"/>
+                <field name="name"
+                       filter_domain="[('name', 'ilike', self)]"/>
+
+                <filter string="Today" name="Today" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d')))]"
+
+                        help="Today"/>
+                <filter string="Yesterday" name="Yesterday" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=-1)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=-1)).strftime('%Y-%m-%d')))]"
+
+                        help="Yesterday"/>
+                <filter string="Tomorrow" name="Tomorrow" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=1)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=1)).strftime('%Y-%m-%d')))]"
+
+                        help="Tomorrow"/>
+                <separator/>
+                <filter string="This Week" name="This Week" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()+datetime.timedelta(days=7)).strftime('%Y-%m-%d')))]"
+
+                        help="This Week"/>
+                <filter string="Last Week" name="Last Week" separator="1"
+
+                        domain="[('date_from','&gt;=', ((context_today()+datetime.timedelta(days=-7)).strftime('%Y-%m-%d'))), ('date_from','&lt;=', ((context_today()).strftime('%Y-%m-%d')))]"
+
+                        help="This Week"/>
+
+                <separator/>
+                <filter string="Current Month" name="current_month"
+                        domain="[('date_from','&lt;',(context_today()+relativedelta(months=1)).strftime('%Y-%m-01')), ('date_from','&gt;=',time.strftime('%Y-%m-01'))]"/>
+                <filter name="last_month" string="Last Month"
+
+                        domain="[('date_from','&lt;=', (context_today()-relativedelta(day=31, months=1)).strftime('%Y-%m-%d')),
+
+                      ('date_from','&gt;=',(context_today()-relativedelta(day=1,months=1)).strftime('%Y-%m-%d'))]"
+
+                        help="last month"/>
+                <separator/>
+                <filter name="last_year" string="Last Year"
+
+                        domain="[('date_from', '&gt;=' ,(context_today()-relativedelta(years=1)).strftime('%Y-01-01')),('date_from','&lt;=',time.strftime('%Y-01-01'))]"
+                        help="last year"/>
+                <filter name="current_year" string=" This Year"
+
+                        domain="[('date_from','&lt;=', time.strftime('%Y-%m-%d')),('date_from','&gt;=',time.strftime('%Y-01-01'))]"
+
+                        help="Current Year"/>
+                <group expand="0" string="Group By" colspan="10" col="8">
+                    <filter string="Member" name="member_id" domain="[]"
+                            context="{'group_by': 'member_id'}"/>
+                    <filter string="Activity" name="sports_activity" domain="[]"
+                            context="{'group_by': 'activity_id'}"/>
+                    <filter string="Booking" name="booking_id" domain="[]"
+                            context="{'group_by': 'booking_id'}"/>
+                    <filter name="court_id" string="Court"
+                            context="{'group_by': 'court_id'}"/>
+                    <filter name="slot_id" string="Slots"
+                            context="{'group_by': 'slot_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="activity_schedule_tree">
+        <field name="name">activity.schedule.tree</field>
+        <field name="model">activity.schedule</field>
+        <field name="arch" type="xml">
+            <tree string="Schedule Activity">
+                <field name="name"/>
+                <field name="membership_no"/>
+                <field name="member_id"/>
+                <field name="activity_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="slot_id"/>
+                <field name="court_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

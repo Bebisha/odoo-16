@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="purchase_invoice_voucher">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+
+                <t t-foreach="docs" t-as="o">
+                    <t t-if="o.move_type in ['in_invoice', 'in_refund']">
+                        <!--        <t t-set="data_report_margin_top" t-value="5"/>-->
+                        <!--                <t t-set="data_report_margin_bottom" t-value="70"/>-->
+                        <!--                <t t-set="data_report_header_spacing" t-value="9"/>-->
+                        <!--                <t t-set="data_report_dpi" t-value="110"/>-->
+                        <div class="page">
+                            <style>
+                                table,td,th,tr{
+                                <!--                                border:1px solid black;-->
+                                font-size:14px;
+                                border-collapse: collapse;
+                                padding:5px
+
+                                }
+                            </style>
+                            <header>
+                                <table width="100%" style="border:none">
+                                    <tr style="border:none">
+                                        <td rowspan="2" align="center" width="10%" style="border:none">
+                                            <img t-if="o.company_id.hamdan_trading_group_image"
+                                                 t-att-src="image_data_uri(o.company_id.hamdan_trading_group_image)"
+                                                 alt="Logo"
+                                                 style="height: 50px; margin-top: 10px;"/>
+
+                                        </td>
+                                        <td align="center" style="border:none">
+                                            <strong>
+                                                <span style="font-size: 20px;" t-field="o.company_id.name"/>
+                                            </strong>
+                                        </td>
+                                        <td rowspan="2" width="10%" style="border:none"></td>
+                                    </tr>
+                                    <tr style="border:none">
+
+                                        <td align="center" style="font-size:20px;border:none;">
+                                            <b>Purchase Invoice Voucher</b>
+                                        </td>
+
+                                    </tr>
+                                </table>
+                                <!--                                <div class="row" style="border:1px solid">-->
+                                <!--                                    <div class="col-2" align="left" style="border:1px solid">-->
+                                <!--                                        <img t-if="o.company_id.hamdan_trading_group_image"-->
+                                <!--                                             t-att-src="image_data_uri(o.company_id.hamdan_trading_group_image)"-->
+                                <!--                                             alt="Logo"-->
+                                <!--                                             style="height: 50px; margin-top: 10px;"/>-->
+
+                                <!--                                    </div>-->
+                                <!--                                    <div class="col-8 mb4 justify-content-center text-center">-->
+                                <!--                                        <div class="mt0 h2">-->
+                                <!--                                            <span style="font-size: 20px;" t-field="o.company_id.name"/>-->
+
+                                <!--                                            &lt;!&ndash;                                        <span style="font-size:20px;">&ndash;&gt;-->
+                                <!--                                            &lt;!&ndash;                                            <b>Purchase Invoice Voucher</b>&ndash;&gt;-->
+                                <!--                                            &lt;!&ndash;                                        </span>&ndash;&gt;-->
+                                <!--                                        </div>-->
+                                <!--                                        <div class="h3 text-dark">-->
+                                <!--                                            <span style="font-size:20px;">-->
+                                <!--                                                <b>Purchase Invoice Voucher</b>-->
+                                <!--                                            </span>-->
+                                <!--                                        </div>-->
+
+                                <!--                                    </div>-->
+                                <!--                                    <div class="col-2" align="center">-->
+                                <!--                                        &lt;!&ndash;                                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"&ndash;&gt;-->
+                                <!--                                        &lt;!&ndash;                                         style="width:75px;height:75px"/>&ndash;&gt;-->
+                                <!--                                    </div>-->
+                                <!--                                </div>-->
+                            </header>
+                            <br/>
+                            <table style="width: 100%;">
+                                <tbody>
+                                    <tr style="border-top: 1px solid black;padding-top:5px;">
+                                        <td style="text-align: left;width: 65%;">
+                                            <t t-set="lpo" t-value="o.get_lpo()"/>
+                                            <span>
+                                                <b>Order Doc No :</b>
+                                                <t t-if="lpo">
+
+                                                    <t t-esc="lpo[0]['lpo']"/>
+                                                </t>
+                                                <!--                                                    <t t-esc="o.invoice_date"/>-->
+                                            </span>
+                                        </td>
+                                        <td style="text-align: left;width: 35%;">
+                                            <span>
+                                                <b>Document Date :</b>
+                                                <t t-if="o.invoice_date">
+                                                    <t t-esc="o.invoice_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                                </t>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;width: 65%;">
+                                            <span>
+                                                <b>Order Date :</b>
+                                                <t t-if="lpo">
+                                                    <t t-esc="lpo[0]['date']"/>
+                                                </t>
+                                            </span>
+                                        </td>
+                                        <td style="text-align: left;width: 35%;">
+                                            <span>
+                                                <b>Document No :</b>
+                                                <t t-esc="o.name"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;width: 65%;">
+                                            <span>
+                                                <b>Supplier :</b>
+                                                <t t-esc="o.partner_id.name"/>
+                                            </span>
+                                        </td>
+                                        <td style="text-align: left;width: 35%;">
+                                            <span>
+                                                <b>Sup. Inv. No. :</b>
+                                                <t t-if="o.vendor_reference">
+                                                    <t t-esc="o.vendor_reference"/>
+                                                </t>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;width: 65%;">
+                                            <span>
+                                                <b>Payment Terms :</b>
+                                                <t t-esc="o.invoice_payment_term_id.name"/>
+                                            </span>
+                                        </td>
+                                        <td style="text-align: left;width: 35%;">
+                                            <span>
+                                                <b>Sup. Inv. Date :</b>
+                                                    <t t-esc="o.vendor_reference_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: left;width: 65%;">
+                                            <span>
+                                                <b>Description :</b>
+                                                <t t-esc="o.desc"/>
+                                            </span>
+                                        </td>
+
+                                        <td style="text-align: left;width: 35%;">
+                                            <span>
+                                                <b>Branch:</b>
+                                                <t t-esc="o.branch_id.name"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td style="text-align: left;width: 20%;">
+                                            <span>
+                                                <b>VATIN :</b>
+                                                <t t-esc="o.company_id.vat"/>
+                                            </span>
+                                        </td>
+                                        <td style="text-align: left;width: 80%;">
+                                            <span>
+                                                <b>VATIN :</b>
+                                                <t t-esc="o.partner_id.vat"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr style="height:15px;"/>
+
+                                    <tr>
+                                        <td colspan="2">
+                                            <span>
+                                                <b>Reference :</b>
+                                                <t t-esc="o.ref"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table width="100%">
+                                <thead>
+                                    <tr style="border-top: 1px solid black;border-bottom: 1px solid black;">
+                                        <th style="width:70px">
+                                            <strong>Account name</strong>
+                                        </th>
+                                        <th style="width:15px">
+                                            <strong>Debit</strong>
+                                        </th>
+                                        <th style="width:15px">
+                                            <strong>Credit</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <t t-set="credit" t-value="0"/>
+                                    <t t-set="debit" t-value="0"/>
+                                    <tr t-foreach="o.line_ids" t-as="line" style="font-size:14px">
+                                        <td>
+                                            <t t-esc="line.account_id.name"/>
+                                        </td>
+                                        <td align="right">
+                                            <!--                                        <t t-esc="line.debit"/>-->
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.debit"/>
+
+                                            <t t-set="debit" t-value="debit+line.debit"/>
+
+                                        </td>
+                                        <td align="right">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.credit"/>
+
+                                            <!--                                        <t t-esc="line.credit"/>-->
+                                            <t t-set="credit" t-value="credit+line.credit"/>
+
+                                        </td>
+                                    </tr>
+                                    <tr style="border-top: 1px solid black;border-bottom: 1px solid black;">
+                                        <td align="center">
+                                            <strong>Total</strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % debit"/>
+                                            </strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % credit"/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-top: 1px solid black;border-bottom: 1px solid black;">
+                                        <td colspan="3">
+                                            <strong>Amt In Words:
+                                                <span t-esc="o.env.company.currency_id.amount_to_text(debit)"/>
+                                                Only
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+                        </div>
+                        <div class="footer">
+                            <table class="table table-borderless" width="100%" style="font-size:14px;padding:5px">
+                                <tr>
+                                    <td colspan="4" style="padding-bottom:28px">
+                                        <strong>Audited By</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-bottom:28px" align="left">
+                                        <strong>Prepared By</strong>
+                                        <br/>
+                                        <t t-esc="o.create_uid.name"/>
+                                    </td>
+                                    <td style="padding-bottom:28px" align="center">
+                                        <strong>Verified By</strong>
+                                    </td>
+                                    <td style="padding-bottom:28px " align="center">
+                                        <strong>Authorized By</strong>
+                                    </td>
+                                    <td style="padding-bottom:28px" align="center">
+                                        <strong>Received By</strong>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td colspan="2">
+                                        <strong>Printed By :
+                                        </strong>
+                                        <t t-esc="request.env.user.name"/>
+
+                                    </td>
+                                    <td colspan="2" align="right">
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M:%S')"/>
+                                        <![CDATA[&nbsp;]]><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>
+                                        <span>Page</span>
+                                        <span class="page"/>
+                                        of
+                                        <span class="topage"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="paperformat_purchase_voucher_printout_report" model="report.paperformat">
+        <field name="name">purchase Invoice Voucher</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">65</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">10</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="action_report_purchase_voucher" model="ir.actions.report">
+        <field name="name">Purchase Invoice Voucher</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_reports.purchase_invoice_voucher</field>
+        <field name="report_file">kg_reports.purchase_invoice_voucher</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_reports.paperformat_purchase_voucher_printout_report"/>
+    </record>
+
+</odoo>

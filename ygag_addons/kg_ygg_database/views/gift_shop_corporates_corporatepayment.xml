@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_tree_create_invoice_2" model="ir.actions.server">
+            <field name="name">Create Invoice</field>
+            <field name="model_id" ref="model_gift_shop_corporate_corporatepayment"/>
+            <field name="binding_model_id" ref="model_gift_shop_corporate_corporatepayment"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.create_single_invoice()
+            </field>
+        </record>
+
+        <record id="action_tree_ygg_create_payment_2" model="ir.actions.server">
+            <field name="name">Create Payment</field>
+            <field name="model_id" ref="model_gift_shop_corporate_corporatepayment"/>
+            <field name="binding_model_id" ref="model_gift_shop_corporate_corporatepayment"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.create_single_payment()
+            </field>
+        </record>
+
+        <record id="action_tree_action_post_1" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_gift_shop_corporate_corporatepayment"/>
+            <field name="binding_model_id" ref="model_gift_shop_corporate_corporatepayment"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+
+        <record id="view_gift_shop_corporate_corporatepayment_filter" model="ir.ui.view">
+            <field name="name">gift.shop.corporate.corporatepayment.filter</field>
+            <field name="model">gift.shop.corporate.corporatepayment</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Gift Shop Corporate Payment">
+                    <field name="corporate_id"/>
+                    <field name="name"/>
+                    <field name="customer_type"/>
+                    <field name="currency_id"/>
+                    <field name="amount_in_currency"/>
+                    <field name="status"/>
+                    <filter string="Pre-Paid" name="pre_paid" domain="[('customer_type','=','pre_paid')]"/>
+                    <filter string="Post Paid" name="post_paid" domain="[('customer_type','=','post_paid')]"/>
+                    <filter string="Invoice on Topup" name="inv_topup" domain="[('inv_on_topup','=', True)]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Record Created Date" name="create_date" domain="[]"
+                                context="{'group_by': 'create_date'}"/>
+                        <filter string="Corporate" name="corporate_id" domain="[]"
+                                context="{'group_by': 'corporate_id'}"/>
+                        <filter string="Invoice on Topup" name="inv_on_topup" domain="[]"
+                                context="{'group_by': 'inv_on_topup'}"/>
+                        <filter string="Date Added" name="date_added" domain="[]" context="{'group_by': 'date_added'}"/>
+                        <filter string="Currency" name="currency_id" domain="[]" context="{'group_by': 'currency_id'}"/>
+                        <filter string="Customer Type" name="customer_type" domain="[]"
+                                context="{'group_by': 'customer_type'}"/>
+                        <filter string="Status" name="status" domain="[]" context="{'group_by': 'status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="gift_shop_corporate_corporatepayment_tree" model="ir.ui.view">
+            <field name="name">gift.shop.corporate.corporatepayment.tree</field>
+            <field name="model">gift.shop.corporate.corporatepayment</field>
+            <field name="arch" type="xml">
+                <tree string="Gift Shop Corporate Payment" decoration-info="entry_status in ('invoice_created', 'payment_created')"
+                      decoration-success="entry_status in ('invoice_posted', 'payment_posted')">
+                    <field name="create_date" string="Fetching Time"/>
+                    <field name="name"/>
+                    <field name="corporate_id"/>
+                    <field name="customer_type"/>
+                    <field name="inv_on_topup"/>
+                    <field name="date_added"/>
+                    <field name="currency_id"/>
+                    <field name="amount_in_currency"/>
+                    <field name="status"/>
+                    <field name="company_id"/>
+                    <field name="entry_status"/>
+                    <field name="move_ids" invisible="1"/>
+                    <field name="payment_id" invisible="1"/>
+                    <field name="check_entry_status" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="gift_shop_corporate_corporatepayment_form" model="ir.ui.view">
+            <field name="name">gift.shop.corporate.corporatepayment.form</field>
+            <field name="model">gift.shop.corporate.corporatepayment</field>
+            <field name="arch" type="xml">
+                <form string="Gift Shop Corporate Payment">
+                    <header>
+                        <button name="create_invoice" type="object" string="Create Invoice" class="oe_highlight"
+                                attrs="{'invisible': [('move_ids', '!=', [])]}"/>
+                        <button name="create_payment" type="object" string="Create Payment" class="oe_highlight"
+                                attrs="{'invisible': ['|', ('inv_on_topup', '!=', False), ('payment_id', '!=', False)]}"/>
+                        <button name="action_done" type="object" string="Mark As Done" class="oe_highlight"
+                                states="paid"/>
+                        <button name="action_reset" string="Reset" type="object"
+                                attrs="{'invisible': [('status', 'not in', ['paid', 'done'])]}"/>
+                        <button name="action_cancel" string="Cancel" type="object" states="done"/>
+                        <button name="action_draft" string="Reset" type="object" states="canceled"/>
+                        <field name="status" widget="statusbar" statusbar_visible="created,paid,done"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="view_payment"
+                                    icon="fa-list" string="Payment" attrs="{'invisible': [('payment_id', '=', False)]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_invoice"
+                                    icon="fa-list" string="Journal Entry"
+                                    attrs="{'invisible': [('move_ids', '=', [])]}">
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="corporate_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="date_added" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="inv_on_topup" invisible="1"/>
+                                <field name="customer_type" invisible="1"/>
+                                <field name="payment_id" invisible="1"/>
+                                <field name="move_ids" invisible="1"/>
+                                <field name="currency_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="entry_status" invisible="1"/>
+                                <field name="check_entry_status" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="amount_in_currency" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="reference_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                                <field name="payment_journal_id" attrs="{'readonly': [('status', '=', 'done')]}"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_gift_shop_corporate_corporatepayment" model="ir.actions.act_window">
+            <field name="name">Corporate Payment - Topup</field>
+            <field name="res_model">gift.shop.corporate.corporatepayment</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

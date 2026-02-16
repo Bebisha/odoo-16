@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="main_unit_revenue_template">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <!--                    <t t-foreach="data['form']" t-as="o">-->
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <center>
+                            <h4 style="color: black;">Active Main Unit Revenue Report</h4>
+                            <div>
+                                <span t-esc="form['from_date']" t-options='{"widget": "date" ,"format": "dd/MM/yyyy"}'/>
+                                -
+                                <span t-esc="form['to_date']" t-options='{"widget": "date" ,"format": "dd/MM/yyyy"}'/>
+                                <!--                                <span t-esc="docs"/>-->
+                            </div>
+                        </center>
+                        <br/>
+                        <div class="row">
+                            <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                                <thead>
+                                    <tr>
+                                        <th width="5%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:center;">
+                                            Sl No
+                                        </th>
+                                        <th width="25%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:center;">
+                                            Main Unit Name
+                                        </th>
+                                        <th width="10%"
+                                            style="padding:5px;border-left: 1px solid black;border-bottom: 1px solid black;border-right: 1px solid black;text-align:center;">
+                                            Active
+                                        </th>
+                                        <th width="10%"
+                                            style="padding:5px;border-left: 1px solid black;border-bottom: 1px solid black;border-right: 1px solid black;text-align:center;">
+                                            Occupied
+                                        </th>
+                                        <th width="10%"
+                                            style="padding:5px;border-left: 1px solid black;border-bottom: 1px solid black;border-right: 1px solid black;text-align:center;">
+                                            Vacancy
+                                        </th>
+                                        <th width="10%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:center;">
+                                            Total
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="property_dict" t-as="property">
+                                        <td width="5%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:right;">
+                                            <span t-esc="property_index + 1"/>
+                                            <!--                                            <span t-esc="property['pname']"/>-->
+                                        </td>
+                                        <td width="25%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:left;">
+                                            <span t-esc="property['pname']"/>
+                                        </td>
+                                        <td width="10%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:center;">
+                                            <span t-esc="property['draft_count']"/>
+                                        </td>
+                                        <td width="10%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:center;">
+                                            <span t-esc="property['occupied_count']"/>
+                                        </td>
+                                        <td width="10%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:center;">
+                                            <span t-esc="property['vacant_count']"/>
+                                        </td>
+                                        <td width="15%"
+                                            style="padding:5px;border-bottom: 1px solid black;text-align:center;">
+<!--                                            <span t-esc="property['actual_amount']"/>-->
+                                            <t t-esc="'{0:,.2f}'.format(property['actual_amount'])"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td width="30%"
+                                            style="padding:5px;border-top: 1px solid black;text-align:center;font-weight: bold;"
+                                            colspan="2">
+                                            <strong>TOTAL</strong>
+                                        </td>
+                                        <td width="10%"
+                                            style="padding:5px;border-top: 1px solid black;text-align:center;font-weight: bold;">
+                                            <strong><span t-esc="sum([p['draft_count'] for p in property_dict])"/></strong>
+                                        </td>
+                                        <td width="10%"
+                                            style="padding:5px;border-top: 1px solid black;text-align:center;font-weight: bold;">
+                                            <strong><span t-esc="sum([p['occupied_count'] for p in property_dict])"/></strong>
+                                        </td>
+                                        <td width="10%"
+                                            style="padding:5px;border-top: 1px solid black;text-align:center;font-weight: bold;">
+                                            <strong><span t-esc="sum([p['vacant_count'] for p in property_dict])"/></strong>
+                                        </td>
+                                        <td width="15%"
+                                            style="padding:5px;border-top: 1px solid black;text-align:center;font-weight: bold;">
+                                            <strong><span t-esc="sum([p['actual_amount'] for p in property_dict])"/></strong>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Percentage Row -->
+                                    <tr>
+                                        <td width="30%" style="padding:5px;text-align:center;font-weight: bold;"
+                                            colspan="2">
+                                          <strong>PERCENTAGE</strong>
+                                        </td>
+                                        <td width="10%" style="padding:5px;text-align:center;font-weight: bold;">
+                                            <strong>100.000</strong>
+                                        </td>
+                                        <td width="10%" style="padding:5px;text-align:center;font-weight: bold;">
+                                            <strong><span t-esc="('%.3f' % ((sum([p['occupied_count'] for p in property_dict]) / sum([p['draft_count'] for p in property_dict])) * 100)) if sum([p['draft_count'] for p in property_dict]) > 0 else '0.000'"/></strong>
+                                        </td>
+                                        <td width="10%" style="padding:5px;text-align:center;font-weight: bold;">
+                                            <strong><span t-esc="('%.3f' % ((sum([p['vacant_count'] for p in property_dict]) / sum([p['draft_count'] for p in property_dict])) * 100)) if sum([p['draft_count'] for p in property_dict]) > 0 else '0.000'"/></strong>
+                                        </td>
+                                        <td width="15%" style="padding:5px;text-align:center;font-weight: bold;">
+                                            <strong>100.000</strong>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!--                    </t>-->
+                </t>
+            </t>
+        </template>
+    </data>
+
+
+    <record id="paperformat_main_unit_revenue_report" model="report.paperformat">
+        <field name="name">Main Unit Revenue</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">50</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">40</field>
+        <field name="dpi">80</field>
+    </record>
+    <record id="action_main_unit_revenue_report" model="ir.actions.report">
+        <field name="name">Main Unit Revenue</field>
+        <field name="model">main.unit.revenue.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">property_management.main_unit_revenue_template</field>
+        <field name="report_file">property_management.main_unit_revenue_template</field>
+        <!--        <field name="paperformat_id" ref="paperformat_main_unipaperformat_main_unit_revenue_reportt_collection_report"/>-->
+
+    </record>
+</odoo>

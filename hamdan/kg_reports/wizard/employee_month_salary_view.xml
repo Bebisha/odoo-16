@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="action_employee_salary_statement_monthly" model="ir.actions.act_window">
+            <field name="name">Employee Monthly Salary Statement</field>
+            <field name="res_model">employee.month.salary.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="action_employee_salary_statement_monthly_form" model="ir.ui.view">
+            <field name="name">Employee Month Wise Salary</field>
+            <field name="model">employee.month.salary.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group>
+                            <field name="year_field"/>
+                            <field name="company_id"
+                                   options="{'no_create': True}"
+                                   groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="month"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button
+                                name="print_monthly_salary_statement"
+                                string="Print Report"
+                                class="oe_highlight"
+                                type="object"/>
+                        <button string="Cancel" class="oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <menuitem id="menu_employee_monthly_salary_statement"
+                  name="Employee Monthly Salary Statement"
+                  parent="hr_payroll.menu_hr_payroll_report"
+                  action="action_employee_salary_statement_monthly"/>
+    </data>
+
+</odoo>

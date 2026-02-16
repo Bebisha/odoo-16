@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="wizard_main_unit_collection_form" model="ir.ui.view">
+            <field name="name">main.unit.collection.wizard.form</field>
+            <field name="model">main.unit.collection.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Unit Status">
+                    <group>
+                        <group>
+                            <field name="from_date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="to_date" required="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="pdf_print" string="PDF"
+                                type="object" default_focus="1"
+                                class="oe_highlight"/>
+                        <button name="xlsx_print" string="Excel"
+                                type="object" default_focus="1"
+                                class="oe_highlight"/>
+                        <button string="Cancel" class="btn btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_wizard_main_unit_collection" model="ir.actions.act_window">
+            <field name="name">Main Unit Collection Report</field>
+            <field name="res_model">main.unit.collection.wizard</field>
+            <field name="view_mode">form</field>
+            <!--            <field name="view_id" ref="wizard_unit_occupied_form"/>-->
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_wizard_main_unit_collection" name="Main Unit Collection Report" parent="property_report_menu"
+                  sequence="7" action="action_wizard_main_unit_collection"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="leave_settlement_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <div class="header">
+                        <table class='table table-borderless table-condensed table-hover'
+                               style='width:100%;padding:2px; border: 1px solid white'>
+                            <tr width="100%">
+                                <td width="75%" align="left" style="border: 1px solid white">
+                                    <img t-if='o.company_id.logo'
+                                         t-att-src='image_data_uri(o.company_id.logo)'
+                                         alt='Logo' style="max-width: 150px; max-height: 100px;"/>
+                                    <br/>
+                                    <br/>
+                                </td>
+                                <td align="right" width="25%" style="border: 1px solid white">
+                                    <span>Date :</span>
+                                    <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </td>
+                            </tr>
+                            <!--                            <tr>-->
+                            <!--                                <td colsapn="2" style="border: 1px solid white">-->
+                            <!--                                    <span style="font-weight: bold;font-size:25px; margin-left:250px;">LEAVE SETTLEMENT</span>-->
+                            <!--                                </td>-->
+                            <!--                            </tr>-->
+                        </table>
+                    </div>
+                    <div style="text-align: center; margin-top: 10px;">
+                        <span style="font-weight: bold; font-size: 25px;">LEAVE SETTLEMENT</span>
+                    </div>
+
+                    <div>
+                        <table
+                                style='width:100%;border:1px solid black'>
+                            <tr width="100%" style="font-size:19px;height:50px; ">
+                                <td colspan="2" align="center">
+                                    <b>
+                                        <strong>REFERENCE :</strong>
+                                        <t t-esc="o.name"/>
+                                    </b>
+                                </td>
+
+                            </tr>
+                            <tr style="height:20px; border-top:1px solid black;">
+                                <td width="50%"
+                                    style="border-top:1px solid black;border-right:1px solid black;padding:10px">
+                                    <strong>Name :</strong>
+                                    <t t-esc="o.employee_id.name"/>
+                                </td>
+                                <td width="50%" style="border-top:1px solid black;padding:10px">
+                                    <strong>Emp No. :</strong>
+                                    <t t-esc="o.emp_registration_number"/>
+                                </td>
+                            </tr>
+                            <tr style="height:20px; border-top:1px solid black;padding:10px">
+                                <td style="border-top:1px solid black;border-right:1px solid black;padding:10px">
+                                    <strong>Designation :</strong>
+                                    <t t-esc="o.emp_job_title"/>
+                                </td>
+                                <td style="border-top:1px solid black;padding:10px">
+                                    <strong>Department :</strong>
+                                    <t t-esc="o.department_id.name"/>
+                                </td>
+                            </tr>
+                            <tr width="100%" style="height:20px">
+                                <td colspan="2" style="border-top:1px solid black;padding:10px">
+                                    <strong>Type Of Leave :</strong>
+                                    <t t-esc="o.holiday_status_id.name"/>
+                                </td>
+                            </tr>
+                            <tr style="height:20px">
+                                <td colspan="2" style="border-top:1px solid black;padding:10px">
+                                    <strong>Total Leave :</strong>
+                                    <t t-esc="o.leave_accrued"/>
+                                </td>
+                            </tr>
+                            <tr style="height:20px">
+                                <td style="border-top:1px solid black;border-right:1px solid black;padding:10px">
+                                    <strong>Leave Taken :</strong>
+                                    <t t-esc="o.leaves_taken"/>
+                                </td>
+                                <td style="border-top:1px solid black;padding:10px">
+                                    <strong>Balance Leave :</strong>
+                                    <t t-esc="o.balance_leave"/>
+                                </td>
+                            </tr>
+                            <tr style="height:20px;">
+                                <td style="border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;padding:10px">
+                                    <strong>Leave Pay :</strong>
+                                    <t t-esc="'{:,.2f}'.format(o.leave_pay)"/>
+                                </td>
+                                <td style="border-top:1px solid black;border-bottom:1px solid black;padding:10px">
+                                    <strong>Total Amount :</strong>
+                                    <t t-esc="'{:,.2f}'.format(o.amount_to_pay)"/>
+                                </td>
+                            </tr>
+                            <tr style="height:20px">
+                                <td colspan="2" style="padding:10px">
+                                    <strong>LEAVES:</strong>
+                                    <t t-esc="', '.join(leave.display_name for leave in o.leave_ids)"/>
+                                </td>
+                            </tr>
+
+                        </table>
+                        <style>
+                            table{
+                            border-collapse: collapse;
+                            }
+                        </style>
+                        <t t-if="o.leave_allowances_ids">
+                            <!-- Separate div for the header title -->
+                            <div style="
+                                        width:100%;
+                                        margin-top:70px;
+                                        text-align:center;
+                                        font-size:15px;
+                                        font-weight:bold;
+                                        border:1px solid black;
+                                        border-bottom: 1px solid white;
+                                        padding: 12px 0;
+                                        box-sizing: border-box;">
+                                OTHER ALLOWANCES
+                            </div>
+
+
+                            <!-- Table for columns and data -->
+                            <table style="width:100%; border-collapse: collapse; border: 1px solid black;">
+                                <thead>
+                                    <tr style="height:30px;">
+                                        <td width="40%" align="center"
+                                            style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                            <strong>Event Name/Description</strong>
+                                        </td>
+                                        <td width="15%" align="center"
+                                            style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                            <strong>Allowance Type</strong>
+                                        </td>
+                                        <td width="15%" align="center"
+                                            style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                            <strong>Date</strong>
+                                        </td>
+                                        <td width="15%" align="center"
+                                            style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                            <strong>NO. OF DAYS</strong>
+                                        </td>
+                                        <td width="15%" align="right" style="border:1px solid black; padding:10px;">
+                                            <strong>AMOUNT</strong>
+                                        </td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.leave_allowances_ids" t-as="alw">
+                                        <tr style="height:5px;">
+                                            <td style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                                <t t-esc="alw.name"/>
+                                            </td>
+                                            <td align="center"
+                                                style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                                <t t-esc="dict(alw._fields['allowance_type'].selection).get(alw.allowance_type)"/>
+                                            </td>
+                                            <td align="center"
+                                                style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                                <t t-esc="alw.leave_date"/>
+                                            </td>
+                                            <td align="center"
+                                                style="border-right:1px solid black; border:1px solid black; padding:10px;">
+                                                <t t-esc="alw.days"/>
+                                            </td>
+                                            <td align="right" style="border:1px solid black; padding:10px;">
+                                                <t t-esc="'{:,.2f}'.format(alw.amount)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+
+                    <!--                    &lt;!&ndash;  total service days calculated table &ndash;&gt;-->
+                    <!--                    <div style="text-align: center;">-->
+                    <!--                        <table style='width:90%;padding-top:50px;border-collapse: collapse;padding:5px;margin: 0 auto;'>-->
+                    <!--                            <tr>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <t t-esc="o.total_service"/>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <t t-esc="'{:,.2f}'.format(o.gratuity_amount)"/>-->
+                    <!--                                    <strong>Days</strong>-->
+                    <!--                                </td>-->
+                    <!--                            </tr>-->
+                    <!--                        </table>-->
+                    <!--                    </div>-->
+
+                    <!--                    &lt;!&ndash; total salary calculated table &ndash;&gt;-->
+                    <!--                    <div style="text-align: center; margin-top: 20px;">-->
+                    <!--                        <table style='width:90%;padding:5px;border-collapse: collapse;margin: 0 auto;'>-->
+                    <!--                            <tr>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <u>-->
+                    <!--                                        <span>Salary Details:</span>-->
+                    <!--                                    </u>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <span>Basic :</span>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <span>Dhs .</span>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <t t-esc="o.contract_id.wage"/>-->
+                    <!--                                </td>-->
+                    <!--                            </tr>-->
+                    <!--                            <tr>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <span>Allowances :</span>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <span>Dhs .</span>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <t t-set="allowances"-->
+                    <!--                                       t-value="o.contract_id.l10n_ae_housing_allowance + o.contract_id.l10n_ae_other_allowances + o.contract_id.l10n_ae_transportation_allowance"/>-->
+                    <!--                                    <t t-esc="allowances"/>-->
+                    <!--                                </td>-->
+                    <!--                            </tr>-->
+                    <!--                            <tr>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <strong>-->
+                    <!--                                        <span>Total Salary :</span>-->
+                    <!--                                    </strong>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <strong>-->
+                    <!--                                        <span>Dhs .</span>-->
+                    <!--                                    </strong>-->
+                    <!--                                </td>-->
+                    <!--                                <td style="border: 2px solid black; padding: 8px;">-->
+                    <!--                                    <strong>-->
+                    <!--                                        <t t-esc="o.contract_id.total_sal"/>-->
+                    <!--                                    </strong>-->
+                    <!--                                </td>-->
+                    <!--                            </tr>-->
+                    <!--                        </table>-->
+                    <!--                    </div>-->
+
+                    <!--                    &lt;!&ndash; lines data &ndash;&gt;-->
+                    <!--                    <div style="text-align: center; margin-top: 20px;">-->
+                    <!--                        <table style="width:90%; padding:5px;border-collapse: collapse;margin: 0 auto;">-->
+                    <!--                            <t t-set="line_count" t-value="1"/>-->
+                    <!--                            <t t-set="total_amount" t-value="0"/>-->
+                    <!--                            <t t-foreach="o.resignation_line_ids" t-as="lines">-->
+                    <!--                                <t t-if="lines">-->
+                    <!--                                    <tr>-->
+                    <!--                                        <td style="text-align: center;border: 1px solid black">-->
+                    <!--                                            <strong>-->
+                    <!--                                                <t t-esc="dict(lines.fields_get(allfields=['type'])['type']['selection'])[lines.type]"/>-->
+                    <!--                                            </strong>-->
+                    <!--                                        </td>-->
+                    <!--                                        <td style="text-align: center;border: 1px solid black">-->
+                    <!--                                            <strong>-->
+                    <!--                                                <t t-esc="lines.description"/>-->
+                    <!--                                            </strong>-->
+                    <!--                                        </td>-->
+                    <!--                                        <td style="text-align: center;border: 1px solid black">-->
+                    <!--                                            <strong>-->
+                    <!--                                                Dhs .-->
+                    <!--                                            </strong>-->
+                    <!--                                        </td>-->
+                    <!--                                        <td style="text-align: center;border: 1px solid black">-->
+                    <!--                                            <strong>-->
+                    <!--                                                <t t-esc="'{:,.2f}'.format(lines.amount)"/>-->
+                    <!--                                            </strong>-->
+                    <!--                                        </td>-->
+                    <!--                                        <t t-set="total_amount" t-value="total_amount+lines.amount"/>-->
+                    <!--                                    </tr>-->
+                    <!--                                </t>-->
+                    <!--                            </t>-->
+                    <!--                            <tr style="height: 20px;">-->
+                    <!--                                <td colspan="2"/>-->
+                    <!--                                <td align="center" style="border: 1px solid black">-->
+                    <!--                                    <strong>Total</strong>-->
+                    <!--                                </td>-->
+                    <!--                                <td align="center" style="border: 1px solid black">-->
+                    <!--                                    <strong>-->
+                    <!--                                        <t t-esc="'{:,.2f}'.format(total_amount)"/>-->
+                    <!--                                    </strong>-->
+                    <!--                                </td>-->
+                    <!--                            </tr>-->
+                    <!--                        </table>-->
+                    <!--                    </div>-->
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

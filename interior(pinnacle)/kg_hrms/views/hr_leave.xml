@@ -1,0 +1,24 @@
+<odoo>
+    <data>
+
+        <record id="view_time_off_form_inh" model="ir.ui.view">
+            <field name="name">hr.leave.inherit</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position='before'>
+                    <field name="is_annual" invisible="1"/>
+                    <field name="air_ticket"
+                           domain="[('state','=','confirm'),('employee_id','=',employee_id),('is_used','=',False)]"
+                           attrs="{'invisible':[('is_annual','=',False)],'readonly':[('state','not in',['draft','confirm'])]}"/>
+                </field>
+            </field>
+        </record>
+        <menuitem id="menu_hr_attendance_kiosk_root" name="Attendance Kiosk"
+                  parent="hr_attendance.menu_hr_attendance_root"/>
+        <menuitem id="hr_attendance.menu_hr_attendance_kiosk_no_user_mode" name="Kiosk Mode" parent="menu_hr_attendance_kiosk_root"
+                  action="hr_attendance.hr_attendance_action_kiosk_mode"/>
+        <menuitem id="hr_attendance.menu_hr_attendance_my_attendances" name="Check In / Check Out" parent="menu_hr_attendance_kiosk_root"
+                  sequence="1" groups="hr_attendance.group_hr_attendance" action="hr_attendance.hr_attendance_action_my_attendances"/>
+    </data>
+</odoo>

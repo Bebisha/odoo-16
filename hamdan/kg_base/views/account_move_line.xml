@@ -1,0 +1,66 @@
+<odoo>
+    <record id="account_report_partner_ledger" model="ir.ui.view">
+        <field name="name">account.report.partner.ledger.inherit</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_account_move_line_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='to_check']" position="after">
+                <filter string="Group" name="filter_group" domain="[('group_id', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_account_move_inherit" model="ir.ui.view">
+        <field name="name">kg.account.move.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create_edit': True,'no_create':True}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_draft']" position="attributes">
+                <attribute name="groups">kg_base.hamdan_group_reset_to_draft_access</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_move_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="business_group_id"/>
+            </field>
+            <xpath expr="//field[@name='line_ids']//tree//field[@name='name']" position="attributes">
+                <attribute name="string">Narration</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_report_partner_ledger_inherited" model="ir.ui.view">
+        <field name="name">account.report.partner.ledger.inherit</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree_grouped_partner"/>
+        <field name="arch" type="xml">
+            <xpath expr="field[@name='partner_id']" position="after">
+                <field name="group_id"/>
+            </xpath>
+            <xpath expr="field[@name='name']" position="attributes">
+                <attribute name="string">Narration</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_move_filter_search_inherit" model="ir.ui.view">
+        <field name="name">Account Move Group Filter Views</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/group/filter[@name='salesperson']" position="after">
+                <filter name="groupby_bp_group" string="Business Partner Group"
+                        context="{'group_by' : 'business_group_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

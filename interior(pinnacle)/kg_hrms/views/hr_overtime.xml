@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="hr_overtime_attendance_form_view" model="ir.ui.view">
+            <field name="name">hr_overtime.form.view</field>
+            <field name="model">hr.overtime.attendance</field>
+            <field name="arch" type="xml">
+                <form string="Overtime">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Overtime"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Employee">
+                                <field name="employee_id" options="{'no_open':True, 'no_create':True}" required="1"
+                                       domain="[('employee_type_new','=','site')]"/>
+                                <field name="employee_code"/>
+                                <field name="user_id" invisible="1"/>
+                                <field name="department_id" options="{'no_open':True, 'no_create':True}"/>
+                                <field name="designation"/>
+                                <field name="project_id" options="{'no_open':True, 'no_create':True}"/>
+                                <field name="vehicle"/>
+                                <field name="remark" />
+                                <field name="state" invisible="1"/>
+                            </group>
+                            <group string="Overtime">
+                                <field name="date"/>
+                                <field name="overtime_type" options="{'horizontal': true}" widget="radio"/>
+                                <field name="ot_hour" widget="float_time"/>
+                                <field name="daily_hour" widget="float_time"/>
+                                <field name="working_hours" widget="float_time"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <!--                    <div class="oe_chatter">-->
+                    <!--                        <field name="message_ids"/>-->
+                    <!--                    </div>-->
+                </form>
+            </field>
+        </record>
+
+        <record id="hr_overtime_attendance_tree_view" model="ir.ui.view">
+            <field name="name">hr_overtime.tree.view</field>
+            <field name="model">hr.overtime.attendance</field>
+            <field name="arch" type="xml">
+                <tree string="Overtime" editable="bottom">
+                    <field name="employee_id" required="1" domain="[('employee_type_new','=','site')]"/>
+<!--                    <field name="project_id" required="1"/>-->
+                    <field name="project" required="1"/>
+                    <field name="employee_code" optional="hide"/>
+                    <field name="vehicle" optional="hide"/>
+                    <field name="department_id" optional="hide"/>
+                    <field name="designation" optional="hide"/>
+                    <field name="date" required="1"/>
+                    <field name="overtime_type" required="0"/>
+                    <field name="remark" />
+                    <field name="ot_hour"/>
+                    <field name="daily_hour"/>
+                    <field name="working_hours"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_overtime_attendance_search_view" model="ir.ui.view">
+            <field name="name">hr_overtime.search</field>
+            <field name="model">hr.overtime.attendance</field>
+            <field name="arch" type="xml">
+                <search string="Overtime">
+                    <group expand="1" string="Group By">
+                        <filter string="Employee" name="employee_id" domain="[]"
+                                context="{'group_by':'employee_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="hr_overtime_attendance_action" model="ir.actions.act_window">
+            <field name="name">Overtime</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hr.overtime.attendance</field>
+            <field name="view_mode">tree</field>
+            <field name="domain">[('state','=','draft')]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no examples click here to add new ModelTitle.
+                </p>
+            </field>
+        </record>
+
+        <record id="model_overtime_calculation" model="ir.actions.server">
+            <field name="name">Overtime</field>
+            <field name="model_id" ref="model_hr_overtime_attendance"/>
+            <field name="binding_model_id" ref="model_hr_overtime_attendance"/>
+            <field name="state">code</field>
+            <field name="binding_view_types">list</field>
+            <field name="code">for i in records:
+                i.calculate_overtime()
+            </field>
+        </record>
+
+        <menuitem name="Overtime" id="overtime_parent" parent="hr_attendance.menu_hr_attendance_root" sequence="11"
+                  groups="hr.group_hr_user"/>
+        <menuitem name="Overtime" id="overtime_child" parent="kg_hrms.overtime_parent" sequence="1"
+                  action="hr_overtime_attendance_action"/>
+
+    </data>
+</odoo>

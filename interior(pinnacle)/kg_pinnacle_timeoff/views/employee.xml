@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+        <record id="view_employee_inh" model="ir.ui.view">
+            <field name="name">hr.employee.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr_contract.hr_hr_employee_view_form2"/>
+            <field name="arch" type="xml">
+                <field name="contract_id" position='after'>
+                    <field name="grade_id"/>
+                </field>
+
+            </field>
+        </record>
+
+        <record id="view_employee_inh" model="ir.ui.view">
+            <field name="name">hr.employee.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <field name="country_of_birth" position='after'>
+                    <field name="religion" required="1"/>
+                    <field name="is_hajj_performed" string="Hajj Performed" readonly="1" force_save="1"/>
+                </field>
+                <field name="gender" position='attributes'>
+                    <attribute name="required">1</attribute>
+                </field>
+                <field name="marital" position='attributes'>
+                    <attribute name="required">1</attribute>
+                </field>
+                <xpath expr="//group[@name='managers']" position="inside">
+                    <field name="second_approver" widget="many2many_tags"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

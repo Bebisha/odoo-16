@@ -1,0 +1,47 @@
+<odoo>
+    <data>
+
+        <record id="action_entry_batch_post" model="ir.actions.act_window">
+            <field name="name">Batch Post</field>
+            <field name="res_model">select.ecom.order</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="select_ecom_order_form_view" model="ir.ui.view">
+            <field name="name">Select Ecom Orders to Pay</field>
+            <field name="model">select.ecom.order</field>
+            <field name="arch" type="xml">
+                <form string="Select Ecom Orders to Pay">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="date_from"/>
+                            </group>
+                            <group>
+                                <field name="date_to"/>
+                            </group>
+                            <separator string="Ecom Orders"/>
+                            <button name="action_unselect" string="Unselect All" type="object"/>
+                            <field name="ecom_order_ids">
+                                <tree editable="bottom">
+                                    <field name="select_order"/>
+                                    <field name="name"/>
+                                    <field name="date_placed"/>
+                                    <field name="ecom_payment_gateway_id"/>
+                                    <field name="currency_id" invisible="0"/>
+                                    <field name="total_incl_tax" sum="Total"/>
+                                </tree>
+                        </field>
+                        </group>
+                        <footer>
+                            <button name="action_add" class="oe_highlight" string="Add" type="object"/>
+                            <button string="Cancel" class="oe_link" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

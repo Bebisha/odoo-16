@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="vehicle_hand_over_form">
+            <field name="name">vehicle.hand.over.form</field>
+            <field name="model">vehicle.hand.over</field>
+            <field name="arch" type="xml">
+                <form string="Vehicle Hand Over">
+                    <header>
+                        <button string="Confirm" type="object" name="request_handover" states='draft'
+                                class="oe_highlight"/>
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                                attrs="{'invisible': [('active', '=', True)]}"/>
+                        <div class="oe_title">
+                            <field name="active" invisible="1"/>
+                            <h1>
+                                <field name="name" default_focus="1" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="releasing_employee_id" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="receiving_employee_id" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="date" widget="date" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="user_id" attrs="{'readonly': [('state','=','done')]}"/>
+                            </group>
+                            <group>
+                                <field name="fleet_id" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="vehicle_registration" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="fuel_reading" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="odoo_meter_reading" attrs="{'readonly': [('state','=','done')]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Person Releasing Vehicle">
+                                <group>
+                                    <group>
+                                        <field name="releasing_employee_id" attrs="{'readonly': [('state','=','done')]}" string="Employee"/>
+                                        <field name="releasing_emp_barcode" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="releasing_emp_job_id" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="releasing_emp_signature" attrs="{'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                </group>
+
+                            </page>
+                            <page string="Person Receiving Vehicle">
+                                <group>
+                                    <group>
+                                        <field name="receiving_employee_id" attrs="{'readonly': [('state','=','done')]}" string="Employee"/>
+                                        <field name="receiving_emp_barcode" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="receiving_emp_job_id" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="receiving_emp_signature" attrs="{'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Documents">
+                                <field name="attachment_ids" widget="many2many_binary" attrs="{'readonly': [('state','=','done')]}"/>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" placeholder="Internal Notes" attrs="{'readonly': [('state','=','done')]}"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="vehicle_hand_over_tree">
+            <field name="name">vehicle.hand.over.tree</field>
+            <field name="model">vehicle.hand.over</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="date"/>
+                    <field name="fleet_id"/>
+                    <field name="vehicle_registration"/>
+                    <field name="releasing_employee_id"/>
+                    <field name="receiving_employee_id"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--property contract search-->
+        <record id="vehicle_hand_over_search" model="ir.ui.view">
+            <field name="name">vehicle.hand.over.search</field>
+            <field name="model">vehicle.hand.over</field>
+            <field name="arch" type="xml">
+                <search string="Property maintenance">
+                    <field name="name" string="name" filter_domain="[('name','ilike',self)]"/>
+                    <field string="Vehicle" name="fleet_id"/>
+                    <field string="Vehicle Registration" name="vehicle_registration"/>
+                    <field string="Releasing Employee" name="releasing_employee_id"/>
+                    <field string="Receiving Employee" name="receiving_employee_id"/>
+                    <field string="Responsible" name="user_id"/>
+                    <field string="State" name="state"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Property Contract menu action-->
+        <record id="vehicle_hand_over_action" model="ir.actions.act_window">
+            <field name="name">Vehicle Hand Over</field>
+            <field name="res_model">vehicle.hand.over</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('active','=',True)]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new hand over.
+                </p>
+            </field>
+        </record>
+        <menuitem id="vehicle_hand_over_menu" name="Vehicle Hand Over" parent="menu_hr_services_request" sequence="1"
+                  action="vehicle_hand_over_action"/>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_cogs_report" model="ir.actions.act_window">
+        <field name="name">Product COGS Report</field>
+        <field name="res_model">cogs.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="cogs_report_wizard_form" model="ir.ui.view">
+        <field name="name">product.cogs.report.wizard.form</field>
+        <field name="model">cogs.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Product COGS Report">
+                <group>
+                    <group>
+                        <field name="start_date" required="1"/>
+                        <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group class="oe_title">
+                        <field name="end_date" required="1"/>
+                        <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <group>
+                    <footer>
+                        <button name="action_print_cogs_pdf_report" string="Print PDF" type="object"
+                                class="btn-primary"/>
+                        <button name="action_print_cogs_xlsx_print" string="Print XLSX" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </group>
+            </form>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_product_cogs_report"
+              name="Product COGS Report"
+              parent="stock.menu_warehouse_report"
+              action="action_cogs_report"
+              sequence="108"/>
+</odoo>

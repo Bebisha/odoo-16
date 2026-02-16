@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="hr_payment_requisition_tree" model="ir.ui.view">
+        <field name="name">hr.payment.requisition.tree</field>
+        <field name="model">hr.payment.requisition</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Payment Requisition Damage">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="date_request"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('request')"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Employee Assets Damage Form View-->
+    <record id="hr_payment_requisition_form" model="ir.ui.view">
+        <field name="name">hr.payment.requisition.form</field>
+        <field name="model">hr.payment.requisition</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Payment Requisition Form">
+                <header>
+                     <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Request for Approval"/>
+                    <button string="Confirm" type="object" name="request_payment" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Approve" type="object" name="approve_payment" states='request'
+                            class="oe_highlight" groups="account.group_account_invoice"/>
+                    <button string="Cancel" type="object" name="cancel_payment" states='draft'/>
+                      <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,approved,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+<!--                        <h2>-->
+<!--                            <field name="date_request"/>-->
+<!--                        </h2>-->
+                    </div>
+                    <group>
+                        <group>
+
+<!--                            <field name="payment_user_to" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}"/>-->
+                            <field name="employee_id" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}"/>
+                            <field name="account_id" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+<!--                            <field name="payment_user_from" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}"/>-->
+                            <field name="employee_dept_id"/>
+                            <field name="payment_type" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}"/>
+                            <field name="debit_account_id" attrs="{'required':[('state','in',('draft','request'))],'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}" groups="account.group_account_invoice"/>
+                            <field name="journal_id" attrs="{'required':[('state','in',('draft','request'))],'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}" groups="account.group_account_invoice"/>
+                            <field name="date_request"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Payment Requisition Line" String="Payment Requisition Line">
+                            <field name="payment_req_ids" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id" />
+                                    <field name="qty"/>
+                                    <field name="price_unit"/>
+                                    <field name="sub_total"/>
+                                </tree>
+                            </field>
+                            <group name="note_group" col="6" class="mt-2 mt-md-0">
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="sale_total">
+                                    <field name="amount_total" colspan="2" readonly="1" widget="monetary"
+                                           options="{'currency_field': 'company_currency'}"/>
+                                </group>
+                                <div class="clearfix"/>
+                            </group>
+                        </page>
+                        <page name="Notes" String="Notes" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'rejected'])]}">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Window Action for payment Requisition-->
+    <record model="ir.actions.act_window" id="action_hr_payment_requisition">
+        <field name="name">Payment Requisition</field>
+        <field name="res_model">hr.payment.requisition</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Payment Requisition
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Payment Requisition"
+              parent="menu_hr_services_request"
+              id="menu_hr_payment_requisition"
+              action="action_hr_payment_requisition"/>
+</odoo>

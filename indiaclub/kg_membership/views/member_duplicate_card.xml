@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="membership_duplicate_tree">
+        <field name="name">Membership.Duplicate.tree</field>
+        <field name="model">member.duplicate.card</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <tree string="Membership Duplicate ">
+<!--                <field name="name"/>-->
+                <field name="partner_id"/>
+                <field name="membership_no"/>
+                <field name="office_phone"/>
+                <field name="card_type"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_member_duplicate_form" model="ir.ui.view">
+        <field name="name">member.duplicate.form</field>
+        <field name="model">member.duplicate.card</field>
+        <field name="arch" type="xml">
+            <form string="Membership Duplicate">
+                <header>
+                    <button string="Submit" name="action_submit" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <button string="Cancel" name="action_cancel" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                            <h1>
+                                <field name="partner_id" placeholder="Member" domain="[('free_member','=',True)]" ttrs="{'readonly':[('state','=','approve')]}" options="{'no_create': True, 'no_create_edit':True}"/>
+
+                            </h1>
+                        </div>
+                    <group>
+                        <group>
+                            <field name="membership_no" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="issuance_date" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="card_type" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="reason" attrs="{'invisible':[('card_type','not in',['duplicate','lost'])]}"/>
+                        </group>
+
+                        <group>
+                            <field name="dob" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="nationality" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="office_phone" attrs="{'readonly':[('state','=','approve')]}"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_membership_duplicate">
+        <field name="name">Membership Duplicate Card</field>
+        <field name="res_model">member.duplicate.card</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--    #card details-->
+<!--    <record id="view_res_partner_form_card" model="ir.ui.view">-->
+<!--        <field name="name">res.partner.form</field>-->
+<!--        <field name="model">res.partner</field>-->
+<!--        <field name="inherit_id" ref="base.view_partner_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <notebook position="inside">-->
+<!--                <page string="Card Issue Details" attrs="{'invisible':[('free_member','=',False)]}">-->
+<!--                    <field name="card_issue"/>-->
+<!--                </page>-->
+<!--            </notebook>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <menuitem name="Duplicate Card" id="menu_membership_duplicate" sequence="3"
+              parent="menu_main_form" action="action_membership_duplicate"/>
+</odoo>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hti_tree" model="ir.ui.view">
+        <field name="name">hti.tree</field>
+        <field name="model">hti.journey</field>
+        <field name="arch" type="xml">
+            <tree string="hti" sample="1">
+                <field name="hti_seq"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <field name="date"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'done'" decoration-muted="state == 'invoice'"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--     HTI Form -->
+    <record id="hti_form" model="ir.ui.view">
+        <field name="name">hti.form</field>
+        <field name="model">hti.journey</field>
+        <field name="arch" type="xml">
+            <form string="HTI">
+                <header>
+                    <button name="action_done" string="Confirm" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['done','invoice','cancel'])]}"/>
+                    <button name="action_invoice" string="Create Invoice" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','invoice','cancel'])]}"/>
+                    <button name="action_cancel" string="Cancel" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','=','cancel')]}"/>
+                    <button name="action_reset" string="Reset to Draft" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','!=','cancel')]}"/>
+                    <field name="state" widget="statusbar" class="o_field_statusbar"
+                           statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="show_invoice" type="object" string="Invoices"
+                                class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo"
+                                attrs="{'invisible': [('state','in',['draft','done'])]}">
+                        </button>
+                        <!--                        <button name="show_service" type="object" string="Service Request"-->
+                        <!--                                class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo"-->
+                        <!--                                attrs="{'invisible': [('state','in',['draft'])]}">-->
+                        <!--                        </button>-->
+                        <!--                        <button name="show_trip" type="object" string="Trip"-->
+                        <!--                                class="oe_stat_button" icon="fa-truck" widget="statinfo"-->
+                        <!--                                attrs="{'invisible': [('state','in',['draft'])]}">-->
+                        <!--                        </button>-->
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="hti_seq" placeholder="e.g. Sequence " readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" widget="res_partner_many2one"
+                                   context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                                   options="{'always_reload': True}" required="1"  attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="doc_no" invisible="1"/>
+                            <field name="phone" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="enq_date" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="arrival_place" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="stop_location_id" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="description"/>
+                            <field name="transport_quotation_id" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="contract_number" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" required="1" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="doc_type" invisible="1"/>
+                            <field name="business_partner_id" invisible="1"/>
+                            <field name="partner_location_id" invisible="1"/>
+                            <!--                            <field name="sale_name"/>-->
+                            <!--                             <field name="journey_plan_id" invisible="1"/> -->
+                            <field name="current_location_id" invisible="1"/>
+                            <field name="departure_place" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="branch_id" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="user_id" string="Responsible User" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="remarks" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="hti_attachment" attrs="{'required': [('state','not in',['done'])],'readonly': [('state','in',['done','invoice','cancel'])]}"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="move_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="indent_line" string="Indent Line">
+                            <field name="indent_line_ids" attrs="{'readonly': [('state','in',['done','invoice','cancel'])]}">
+                                <tree string="Indent Line" editable="bottom" >
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="qty"/>
+                                    <field name="uom_id"/>
+                                    <field name="analytic_id" invisible="1"/>
+                                    <field name="price_unit" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="discount"/>
+                                    <field name="charge" invisible="1"/>
+                                    <field name="list_price" widget="monetary" invisible="1"/>
+                                    <field name="tax_ids" widget="many2many_tags"/>
+                                    <field name="currency_id"/>
+                                    <field name="untaxed_total" optional="hide" readonly="1"/>
+                                    <field name="amount_tax" optional="hide" readonly="1"/>
+                                    <field name="sub_total" widget="monetary" sum="Total" readonly="1"/>
+                                    <field name="company_id" invisible="1"/>
+                                </tree>
+                            </field>
+                            <group name="note_group" col="6" class="mt-2 mt-md-0">
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="sale_total">
+                                    <field name="untaxed_total" colspan="2" readonly="1" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="tax_total" sum="Tax Total" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="amount_total" colspan="2" readonly="1" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                </group>
+                                <div class="clearfix"/>
+                            </group>
+                        </page>
+                        <page string="Timesheet">
+                            <field name="timesheet_line_ids"
+                                   attrs="{'readonly': [('state', 'in', ('invoice','done','cancel'))]}">
+                                <tree string="Timesheet Lines" editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="description"/>
+                                    <field name="hours"/>
+                                    <field name="company_id" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Other Info">
+                            <group>
+                                <group string="Delivery">
+                                    <field name="warehouse_id"/>
+                                </group>
+                                <group string="Invoicing">
+                                    <field name="currency_id"/>
+                                    <field name="price_list_id"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Reference">
+                                    <field name="branch_id"/>
+                                    <field name="job_activity"/>
+                                </group>
+                                <!--                                <group string="Status">-->
+                                <!--                                    <field name="total_lines"/>-->
+                                <!--                                    <field name="grand_total"/>-->
+                                <!--                                    <field name="tax_amount"/>-->
+                                <!--                                    <field name="doc_type" widget="binary"/>-->
+                                <!--                                </group>-->
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_hti" model="ir.actions.act_window">
+        <field name="name">HTI Journey</field>
+        <field name="res_model">hti.journey</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create Your HTI</p>
+        </field>
+    </record>
+    <menuitem id="hti_form_menu" parent="operations_menu" name="HTI" action="action_hti" sequence="28"/>
+</odoo>

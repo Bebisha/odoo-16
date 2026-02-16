@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kg_view_res_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="sales_team.res_partner_view_team"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id'][@groups='base.group_no_one']"
+                   position="replace">
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group/group/field[@name='user_id']" position="replace">
+                <field name="user_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']/group/group/field[@name='user_id']" position="after">
+                <field name="user_ids" widget="many2many_tags"/>
+                <field name="sales_teams_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_view_partner_tree_inherit" model="ir.ui.view">
+        <field name="name">res.partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="replace">
+                <field name="user_ids" optional="show" widget="many2many_avatar_user" domain="[('share', '=', False)]"/>
+            </field>
+
+        </field>
+    </record>
+
+<!--    <record id="res_partner_rule" model="ir.rule">-->
+<!--        <field name="name">Team Records</field>-->
+<!--        <field name="model_id" ref="model_res_partner"/>-->
+<!--        <field name="domain_force">['|',('user_ids','=',user.id),('user_ids','=',False)]</field>-->
+<!--        <field name="perm_read" eval="True"/>-->
+<!--        <field name="perm_write" eval="False"/>-->
+<!--        <field name="perm_create" eval="False"/>-->
+<!--        <field name="perm_unlink" eval="False"/>-->
+<!--    </record>-->
+</odoo>

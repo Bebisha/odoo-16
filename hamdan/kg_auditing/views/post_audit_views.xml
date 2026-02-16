@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="post_audit_tree" model="ir.ui.view">
+        <field name="name">post.audit.tree</field>
+        <field name="model">post.audit</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Post Audit">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('done')"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Post Audit Form View-->
+    <record id="post_audit_form" model="ir.ui.view">
+        <field name="name">post.audit.form</field>
+        <field name="model">post.audit</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Post Audit">
+                <header>
+                    <button string="Confirm" type="object" name="request_audit" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_audit" states='draft'/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="update_date"/>
+
+                        </group>
+                        <group>
+                            <field name="actioned_date"/>
+                            <field name="audited_by_id"/>
+                        </group>
+                    </group>
+                    <group string="Observations">
+                        <field name="observation"/>
+                        <field name="recommendation"/>
+                        <field name="audit_comments"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Post Audit Pivot View-->
+    <record id="view_post_audit_pivot" model="ir.ui.view">
+        <field name="name">post.audit.pivot</field>
+        <field name="model">post.audit</field>
+        <field name="arch" type="xml">
+            <pivot string="Post Audit Analysis" sample="1">
+                <field name="company_id" type="row"/>
+                <field name="update_date" type="row"/>
+                <field name="name" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!--    Post Audit Graph View-->
+    <record id="view_post_audit_graph" model="ir.ui.view">
+        <field name="name">post.audit.graph</field>
+        <field name="model">post.audit</field>
+        <field name="arch" type="xml">
+            <graph string="Post Audit Analysis" sample="1">
+                <field name="company_id"/>
+                <field name="update_date"/>
+                <field name="name"/>
+            </graph>
+        </field>
+    </record>
+
+
+    <!--    Window Action for Post Audit -->
+    <record model="ir.actions.act_window" id="action_post_audit">
+        <field name="name">Post Audit</field>
+        <field name="res_model">post.audit</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Post Auditing
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="audit_post_menu" name="Post Audit Action Tracker" parent="audit_main_menu"/>
+    <menuitem id="post_audit_menu" name="Post Auditing" parent="audit_post_menu" action="action_post_audit"/>
+</odoo>

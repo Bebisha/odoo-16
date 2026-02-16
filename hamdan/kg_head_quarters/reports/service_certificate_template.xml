@@ -1,0 +1,147 @@
+<odoo>
+    <template id="service_certificate_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page m-2">
+                    <t t-foreach="docs" t-as="doc">
+
+                        <t t-set="company_name">
+                            <t t-if="doc.company_id.dunlop or doc.company_id.transport">
+                                Hamdan Trading Group LLC
+                            </t>
+                            <t t-else="">
+                                <t t-esc="doc.company_id.name"/>
+                            </t>
+                        </t>
+                        <div class="row" style="font-size:13px">
+                            <div class="col-9">
+                                <span>
+                                    <t t-esc="doc.name"/>
+                                </span>
+                            </div>
+                            <div class="col-3" style="text-align:right">
+                                <t t-esc="doc.date"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <!--                    <div style="text-align: center; margin-top: 20px;">-->
+                        <!--                        <h3 style="text-decoration: underline;">SERVICE CERTIFICATE</h3>-->
+                        <!--                    </div>-->
+                        <div style="text-align: center; margin-top: 20px;">
+                            <div style="font-weight: bold; font-size: 25px; text-decoration: underline;">
+                                SERVICE CERTIFICATE
+                            </div>
+                        </div>
+                        <br/>
+                        <br/>
+
+
+                        <div style="margin-top: 30px;">
+                            <p style="line-height:2;">This is to certify that
+                                <strong>Mr/Ms.
+                                    <t t-esc="doc.employee_id.name"/>
+                                </strong>
+                                ,
+                                <strong>
+                                    <t t-esc="doc.employee_id.country_id.name"/>
+                                </strong>
+                                National, holder of Passport No.
+                                <strong>
+                                    <t t-esc="doc.employee_id.passport_id"/>
+                                </strong>
+                                , was employed with the company as
+                                <strong>
+                                    <t t-esc="doc.employee_designation_id.name"/>
+                                </strong>
+                                from
+                                <strong>
+                                    <t t-esc="doc.joining_date"/>
+                                </strong>
+                                to
+                                <strong>
+                                    <t t-esc="doc.last_wrking_date"/>
+                                </strong>
+                                .
+                            </p>
+
+                            <p style="line-height:2;">
+                                This certificate is issued upon the request of
+                                <strong>Mr/Ms.
+                                    <t t-esc="doc.employee_id.name"/>
+                                </strong>
+                                ,
+                                for whatever legal purpose it may serve them without any obligation from
+                                <strong>
+                                    Hamdan Trading Group
+                                </strong>
+                                or any of its representatives.
+                            </p>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+
+                            <p>
+                                For
+                                <strong>
+                                    <t t-esc="company_name"/>
+                                </strong>
+                                .
+                            </p>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <div class="row">
+                                <div class="col-4"
+                                     style="margin-top: 45px;border-top: 1px solid black; text-align:center; font-size:14px">
+                                    <strong>
+                                        Group HR Department
+                                    </strong>
+                                </div>
+                                <div class="col-8"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-11" style="font-size:12px; text-align:right"/>
+                                <div class="col-1" style="font-size:12px;">
+                                    <b>
+                                        <t t-esc="doc.employee_id.employee_code"/>
+                                    </b>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+    <record id="service_certificate_report" model="ir.actions.report">
+        <field name="name">Service Certificate</field>
+        <field name="model">service.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_head_quarters.service_certificate_template</field>
+        <field name="report_file">kg_head_quarters.service_certificate_template</field>
+        <field name="binding_model_id" ref="kg_head_quarters.model_service_certificate"/>
+        <field name="binding_type">report</field>
+        <!--        <field name="paperformat_id" ref="kg_head_quarters.paperformat_partner_service_certificate"/>-->
+    </record>
+
+    <record id="paperformat_partner_service_certificate" model="report.paperformat">
+        <field name="name">Service Certificate Paperformat</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">50.00</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">15</field>
+        <field name="margin_right">15</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+        <field name="dpi">80</field>
+    </record>
+</odoo>

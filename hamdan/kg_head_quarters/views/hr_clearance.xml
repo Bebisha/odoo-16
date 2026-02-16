@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="employee_clearance_tree" model="ir.ui.view">
+        <field name="name">hr.clearance.tree</field>
+        <field name="model">hr.clearance</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Clearance">
+                <field name="employee_id"/>
+                <field name="employee_designation_id"/>
+                <field name="employee_dept_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('confirm', 'approved')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_clearance_form_view" model="ir.ui.view">
+        <field name="name">hr.clearance.form</field>
+        <field name="model">hr.clearance</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Clearance">
+                <header>
+                    <button string="Confirm" type="object" name="request_clearance" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_clearance" states='draft'/>
+                    <button string="Approve" type="object" groups="hr.group_hr_user" name="approve_clearance"
+                            states='request'/>
+                    <button string="Approve IT Dept" type="object" name="approve_it_clearance"
+                            states='validate'/>
+                    <button string="Approve Finance Dept" type="object" groups="hr.group_hr_user"
+                            name="approve_finance_clearance"
+                            states='approve_it'/>
+                    <button string="Approve Property Dept" type="object" groups="hr.group_hr_user"
+                            name="approve_property_clearance"
+                            states='approve_finance'/>
+                    <button string="Approve Purchase Dept" type="object" groups="hr.group_hr_user"
+                            name="approve_purchase_clearance"
+                            states='approve_property'/>
+                    <button string="Approve HR Dept" type="object" groups="hr.group_hr_user" name="approve_hr_clearance"
+                            states='approve_purchase'/>
+                    <button string="Reject" type="object" groups="hr.group_hr_user" name="reject_clearance"
+                            states='request'/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='validate'/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" domain="[('id', 'in', employee_ids)]" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="employee_ids" invisible="1"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="joining_date"/>
+                            <field name="clearance_date"
+                                   attrs="{'invisible':[('state','in',('draft','cancel','reject'))]}"/>
+                            <field name="expected_revealing_date"/>
+                            <field name="clearance_officer"
+                                   attrs="{'invisible':[('state','in',('draft','cancel','reject'))],'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="reason" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Asset Details" string="Asset details">
+                            <field name="employee_asset_ids" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                        </page>
+                        <page name="Clearance Details" String="Clearance Details"
+                              attrs="{'invisible':[('state','in',('draft','cancel','reject'))]}">
+                            <group>
+                                <group>
+                                    <group string="Department"
+                                           attrs="{'invisible':[('state','in',('draft','cancel'))], 'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}">
+                                        <field name="files_documents" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="stationary" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="assignment" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="location" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="approve_dept" invisible="1"/>
+                                        <field name="division_user"/>
+                                    </group>
+                                    <group string="IT Department"
+                                           attrs="{'invisible':[('state','in',('draft','request', 'cancel'))], 'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}">
+                                        <field name="laptop" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="subscription" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="it_user"/>
+                                        <field name="approve_it_dept" invisible="1"/>
+                                    </group>
+                                    <group string="Finance Department"
+                                           attrs="{'invisible':[('state','in',('draft','request', 'cancel','validate',))],'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}">
+                                        <field name="loan_due" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="salary_adv_due"/>
+                                        <field name="entitlement" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="balance_leave" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="approve_acc_dept" invisible="1"/>
+                                        <field name="payroll_user"/>
+                                    </group>
+
+                                    <group string="HR Dept"
+                                           attrs="{'invisible':[('state','in',('draft','request', 'cancel','validate','approve_it','approve_finance','approve_property'))]}">
+                                        <field name="approve_hr_dept" invisible="1"/>
+                                        <field name="hr_user"/>
+                                    </group>
+                                    <group string="Property Dept"
+                                           attrs="{'invisible':[('state','in',('draft','request', 'cancel','validate','approve_it',))], 'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}">
+                                        <field name="access_card" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="medical_card" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="sim_card" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="keys" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="property_user"/>
+                                        <field name="approve_property_dept" invisible="1"/>
+                                    </group>
+                                    <group string="Purchase Dept"
+                                           attrs="{'invisible':[('state','in',('draft','request', 'cancel','validate','approve_it','approve_finance',))]}">
+                                        <field name="purchase_settlement" attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                        <field name="purchase_user"/>
+                                        <field name="approve_purchase_dept" invisible="1"/>
+                                    </group>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="Notes" String="Notes">
+                            <field name="notes"/>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Clearance -->
+    <record model="ir.actions.act_window" id="action_employee_clearance">
+        <field name="name">Employee Clearance</field>
+        <field name="res_model">hr.clearance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Clearance Form
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="employee_clearance_request" parent="menu_hr_services_request" name="Clearance"
+              action="action_employee_clearance" groups="base.group_user" sequence="4"/>
+</odoo>

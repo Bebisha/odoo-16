@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kg_view_res_partner" model="ir.ui.view">
+        <field name="name">kg.res.partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='function']" position="before">
+                <field name="business_group_id"/>
+                <field name="prev_sys_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='title']" position="after">
+                <field name="internal_name"/>
+            </xpath>
+
+            <xpath expr="//field[@name='company_type']" position="before">
+                <field name="partner_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_view_business_group_form" model="ir.ui.view">
+        <field name="name">kg.view.business.group</field>
+        <field name="model">business.group</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                            <field name="partner_id" placeholder="Related Partner"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="is_walking_customer"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_business_partner_tree" model="ir.ui.view">
+        <field name="name">view.business.partner.tree</field>
+        <field name="model">business.group</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="business_group_action" model="ir.actions.act_window">
+        <field name="name">Business Partner Group</field>
+        <field name="res_model">business.group</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+            id="business_group_action_menu"
+            name="Business Partner Group"
+            parent="contacts.res_partner_menu_config"
+            action="kg_base.business_group_action"
+            sequence="4"/>
+</odoo>

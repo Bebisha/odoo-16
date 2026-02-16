@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template">
+    <t t-name="SaleDashboard" owl="1">
+        <div class="oh_dashboards" style="margin-top: 20px;">
+            <div class="container-fluid o_pj_dashboard">
+                <div class="container h-100" style="height: 100vh;"> <!-- Adjusting height to 100vh -->
+                    <div class="row h-100 justify-content-center align-items-center">
+                        <div class="col-12 text-center">
+                            <h2>Sale Dashboard</h2>
+                        </div>
+                    </div>
+                </div>
+                <br/>
+                <div class="row">
+                    <div class="col-6">
+                        <button t-on-click="viewDraftStatusValues" class="btn btn-primary history_btn"
+                                t-att-class="{'highlighted': saleDashboard.draftStatusHighlighted}"
+                                style="border-radius:50px;"
+                                data-tab="tab1">
+                            View Draft Status Values
+                        </button>
+                        <button t-on-click="viewAllSaleOrders"
+                                class="btn btn-primary history_btn"
+                                t-att-class="{'highlighted': saleDashboard.allSaleOrdersHighlighted}"
+                                style="border-radius:50px;"
+                                data-tab="tab2">
+                            View All Sale Orders
+                        </button>
+                        <button t-on-click="viewSentSaleOrders"
+                                class="btn btn-primary history_btn"
+                                t-att-class="{'highlighted': saleDashboard.allSaleOrdersHighlighted}"
+                                style="border-radius:50px;"
+                                data-tab="tab2">
+                            View Sent Sale Orders
+                        </button>
+                    </div>
+                </div>
+
+
+                <form class="shadow">
+                    <div class="body">
+                        <table class="table table-attendance" t-ref="employee-data"
+                                style="cursor: pointer;">
+                            <thead>
+                                <tr>
+                                    <th>Number</th>
+                                    <th>Creation Date</th>
+                                    <th>Customer</th>
+                                    <th>Salesperson</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="saleDashboard.data" t-as="data" t-key="data.id"
+                                    t-att-data-value="data.id">
+                                    <td>
+                                        <t t-esc="data.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="data.create_date"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="data.partner_id[1]"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="data.user_id[1]"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="data.amount_total"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="data.state"/>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </t>
+</templates>

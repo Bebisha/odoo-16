@@ -1,0 +1,400 @@
+<odoo>
+    <data>
+        <template id="report_tax_credit_note">
+            <t t-call="web.basic_layout">
+                <t t-set="o" t-value="o.with_context({'lang':o.partner_id.lang})"/>
+                <style>
+                    .divider_line {
+                    border-bottom: 2px solid black;
+                    margin-top: 6px;
+                    margin-bottom: 12px;
+                    width: 100%;
+                    }
+                    .table-borderless td,
+                    .table-borderless th {
+                    border: 0;
+                    }
+                </style>
+                <table width="100%" style="border:1px solid white;">
+                    <tr width="100%">
+                        <td width="40%" align="center" style="padding-left:20px;">
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo_web)"
+                                 style="max-height:150px;max-width:170px;text-align:center;" alt="Logo"/>
+
+                        </td>
+                    </tr>
+                    <tr width="100%" style="font-size:16px;background-color:#add8e6;">
+                        <td align="center" style="padding-left:20px;max-height:70px;">
+                            <h4>
+                                <b>TAX CREDIT NOTE</b>
+                            </h4>
+                        </td>
+                    </tr>
+                </table>
+                <table style="width:100%;font-size:16px;border:1px solid white;">
+                    <tr>
+                        <td style="width:65%">
+                            <table style="border:1px solid white;">
+                                <tr>
+                                    <span class="text-left"
+                                          style="font-size: 18pt;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;"
+                                          t-field="o.company_id.name"/>
+                                    <br/>
+                                    <t t-if="o.company_id.city">
+                                        <span t-field="o.company_id.city"/>,
+                                    </t>
+                                    <t t-if="o.company_id.state_id">
+                                        <span t-field="o.company_id.state_id.name"/>
+                                        ,
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.phone">
+                                        <span style="color:#900C3F;">
+                                            <i class="fa fa-phone"/>
+                                        </span>
+                                        :
+                                        <span t-field="o.company_id.phone"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.email">
+                                        <span style="color:#900C3F;">
+                                            <i class="fa fa-envelope"/>
+                                        </span>
+                                        :
+                                        <span t-field="o.company_id.email"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.website">Website:
+                                        <span t-field="o.company_id.website"/>
+                                    </t>
+                                    <br/>
+
+                                    <t t-if="o.company_id.vat">
+                                        <span>TRN NO :</span>
+                                        <span t-field="o.company_id.vat"/>
+                                    </t>
+                                </tr>
+                            </table>
+                        </td>
+                        <td width="35%">
+                            <table style="border:1px solid white;">
+
+                                <tr>
+                                    <td class="text-left">Credit Note No</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.name"/>
+
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">Date</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.invoice_date"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">Original Tax Inv No</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.reversed_entry_id.name"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+                <div class="divider_line"></div>
+
+                <table style="border:1px solid white;">
+                    <tr>
+                        <td class="text-left">Customer</td>
+                        <td class="text-left">:</td>
+                        <td class="text-left"><![CDATA[ &nbsp;]]>
+                            <strong>
+                                <span t-field="o.partner_id"/>
+                            </strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Membership No</td>
+                        <td class="text-left">:</td>
+                        <td class="text-left"><![CDATA[ &nbsp;]]>
+                            <strong>
+                                <span t-field="o.partner_id.membership_no"/>
+                            </strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Emirates</td>
+                        <td class="text-left">:</td>
+                        <td class="text-left"><![CDATA[ &nbsp;]]>
+                            <strong>
+                                <span t-field="o.partner_id.state_id.name"/>
+                            </strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Country</td>
+                        <td class="text-left">:</td>
+                        <td class="text-left"><![CDATA[ &nbsp;]]>
+                            <strong>
+                                <span t-field="o.partner_id.country_id.name"/>
+                            </strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Place of Supply</td>
+                        <td class="text-left">:</td>
+                        <td class="text-left"><![CDATA[ &nbsp;]]>
+                            <strong>
+                                <span t-field="o.partner_id.state_id.name"/>
+                            </strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">TRN NO</td>
+                        <td class="text-left">:</td>
+                        <td class="text-left"><![CDATA[ &nbsp;]]>
+                            <strong>
+                                <span t-field="o.partner_id.vat"/>
+                            </strong>
+                        </td>
+                    </tr>
+                </table>
+                <br/>
+                <br></br>
+                <table class='table table-borderless table-condensed table-hover'
+                       style="width:100%;border-collapse: collapse; border: 1px solid black;">
+                    <thead>
+                        <tr width="100%"
+                            style="font-size:13px;background-color:#AEAEAE;border-collapse: collapse; border: 1px solid black;">
+                            <td rowspan="2" style="width:28%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Particulars</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Original</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Original</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Corrected</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Corrected</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Difference In</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Difference In</strong>
+                            </td>
+                        </tr>
+                        <!--                        <tr style="border-bottom: 1px solid black;;;width:100%">-->
+                        <!--                            <td style="border-bottom: 1px solid black;" colspan="8"/>-->
+                        <!--                        </tr>-->
+                        <tr width="100%" style="font-size:13px;background-color:#AEAEAE;">
+<!--                            <td style="width:28%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">-->
+<!--                            </td>-->
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Taxable Value</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Taxable Amount</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Taxable Value</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Taxable Amount</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Taxable Value</strong>
+                            </td>
+                            <td style="width:12%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:20px;">
+                                <strong>Taxable Amount</strong>
+                            </td>
+                        </tr>
+                    </thead>
+                    <t t-set="order_total" t-value="0"/>
+                    <t t-set="order_total_tax" t-value="0"/>
+
+                    <tbody>
+                        <tr t-foreach="o.invoice_line_ids" t-as="order_line" style="font-size:12px;">
+                            <t t-set="doc" t-value="order_line.rev_lines(order_line.product_id)"/>
+                            <td style="width:30%;border:1px solid black;text-align:center;height:20px;">
+                                <span t-esc="order_line.name"/>
+                            </td>
+                            <td style="width:15%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(doc.price_subtotal)"/>
+                            </td>
+
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(doc.l10n_ae_vat_amount)"/>
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(order_line.price_subtotal)"/>
+                            </td>
+
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(order_line.l10n_ae_vat_amount)"/>
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-set="order_total"
+                                   t-value="order_total+(doc.price_subtotal-order_line.price_subtotal)"/>
+                                <t t-esc="'{:,.2f}'.format(doc.price_subtotal-order_line.price_subtotal)"/>
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-set="order_total_tax"
+                                   t-value="order_total_tax+(doc.l10n_ae_vat_amount-order_line.l10n_ae_vat_amount)"/>
+                                <t t-esc="'{:,.2f}'.format(doc.l10n_ae_vat_amount-order_line.l10n_ae_vat_amount)"/>
+                            </td>
+
+                        </tr>
+                        <tr style="font-size:12px;">
+                            <td style="width:30%;border:1px solid black;text-align:left;height:20px;">
+                                <strong>Total</strong>
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(sum(order_line.rev_lines(order_line.product_id).price_subtotal for order_line in o.invoice_line_ids))"/>
+
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(sum(order_line.rev_lines(order_line.product_id).l10n_ae_vat_amount for order_line in o.invoice_line_ids))"/>
+
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(sum(order_line.price_subtotal for order_line in o.invoice_line_ids))"/>
+
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(sum(order_line.l10n_ae_vat_amount for order_line in o.invoice_line_ids))"/>
+
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <t t-esc="'{:,.2f}'.format(order_total)"/>
+                            </td>
+                            <td style="width:10%;border:1px solid black;text-align:right;height:20px;">
+                                <span t-esc="'{:,.2f}'.format(order_total_tax)"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table style="border:1px solid white;">
+                    <tr width="100%">
+                        <td width="25%">
+                            <strong>Amount Chargable (in words) </strong>
+                        </td>
+<!--                        <td colspan="2">-->
+
+<!--                        </td>-->
+                        <td width="75%">
+                           :  <span t-if="o.currency_id" t-esc="o.currency_id.amount_to_text(sum(order_line.price_subtotal for order_line in o.invoice_line_ids))"/>
+                        </td>
+                    </tr>
+                    <br/>
+                    <tr width="100%">
+                        <td width="25%">
+                            <strong>VAT Amount (in words)</strong>
+                        </td>
+<!--                        <td colspan="2">-->
+
+<!--                        </td>-->
+                        <td width="75%">
+                            : <span t-if="o.currency_id" t-esc="o.currency_id.amount_to_text(sum(order_line.l10n_ae_vat_amount for order_line in o.invoice_line_ids))"/>
+                        </td>
+                    </tr>
+                </table>
+                <br/>
+                <table style="border:1px solid black;" align="center">
+                    <tr width="100%" style="font-size:13;background-color:#AEAEAE;" align="center">
+                        <thead>
+                            <tr align="center">
+                                <th style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:center;height:20px;">
+                                    VAT%
+                                </th>
+                                <th style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:center;height:20px;">
+                                    Assessable Value
+                                </th>
+                                <th style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:center;height:20px;">
+                                    Tax Amount
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="o.invoice_line_ids" t-as="order_line">
+                                <td style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:center;height:20px;">
+                                    Vat 5%
+                                </td>
+                                <td style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:right;height:20px;">
+                                    <t t-esc="'{:,.2f}'.format(order_line.price_subtotal)"/>
+                                </td>
+                                <td style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:right;height:20px;">
+                                    <span t-esc="'{:,.2f}'.format(order_line.l10n_ae_vat_amount)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:center;height:20px;">
+                                    Total
+                                </td>
+                                <td style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:right;height:20px;">
+                                <span t-esc="'{:,.2f}'.format(sum(order_line.price_subtotal for order_line in o.invoice_line_ids))"/>
+
+                                </td>
+                                <td style="width:20%;border-collapse: collapse; border: 1px solid black;text-align:right;height:20px;">
+                                <span t-esc="'{:,.2f}'.format(sum(order_line.l10n_ae_vat_amount for order_line in o.invoice_line_ids))"/>
+
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </tr>
+                </table>
+                <br/>
+                <br/>
+                <br/>
+
+                <table style="border:1px solid white;" width="100%">
+                    <tr width="100%">
+                        <td width="70%">
+                        </td>
+                        <td width="30%">
+                            <b>for INDIA CLUB</b>
+                        </td>
+                    </tr>
+                </table>
+                <br></br>
+                <br></br>
+                <table style="border:1px solid white;" width="100%">
+                    <tr width="100%">
+                        <td width="70%">
+                        </td>
+                        <td width="30%">
+                            Authorised Signatory
+                        </td>
+                    </tr>
+
+                </table>
+
+
+            </t>
+        </template>
+        <template id="tax_credit_note">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="tax_invoice.report_tax_credit_note" t-lang="o.partner_id.lang"/>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

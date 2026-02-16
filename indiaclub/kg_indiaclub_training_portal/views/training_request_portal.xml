@@ -1,0 +1,310 @@
+<odoo>
+    <data>
+        <template id="kg_training_request_form_portal" name="Training Request">
+            <t t-call="website.layout">
+                <div class="container">
+                    <div class="col-md-12">
+
+                        <form id="training_req_form_id" action="/training_request_form/submit"
+                              enctype="multipart/form-data"
+                              method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <br/>
+
+
+                            <style>
+                                .non_collapsible {
+                                background-color: #a3a3c2;
+                                color: white;
+                                cursor: pointer;
+                                padding: 18px;
+                                width: 100%;
+                                border: none;
+                                text-align: left;
+                                outline: none;
+                                font-size: 15px;
+                                }
+                            </style>
+
+
+                            <div id="training_request_header_id" class="form-input-wide" data-type="control_head">
+                                <div class="form-header-group  header-default">
+                                    <div class="header-text httal htvam">
+                                        <h1 id="header_1" class="form-header" data-component="header">
+                                            <center>
+                                                <font size="6">
+                                                    <b>Training Request</b>
+                                                </font>
+                                            </center>
+                                        </h1>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <br/>
+
+                            <div class="col-md-6">
+                                <label class="col-form-label s_website_form_label">
+                                    <span class="website_form">Booking Date</span>
+                                    <span class="color_mark" style="color:#F00">*</span>
+                                </label>
+                                <div>
+
+                                    <input type="Date" class="form-control" name="booking_date"
+                                           id="input_booking_date"
+                                           t-att-value="datetime.datetime.now().strftime('%Y-%m-%d')" readonly="1"/>
+                                </div>
+                            </div>
+
+                            <br/>
+
+                            <div class="col-md-12">
+                                <div class="contact-form row">
+                                    <div class="col-md-4">
+                                        <div>
+                                            <input type="Text" name="first_name"
+                                                   class="form-control s_website_form_input"
+                                                   data-otherhint="First Name"
+                                                   size="20" id="first_name" placeholder="First Name" required="1"/>
+                                        </div>
+                                        <br/>
+                                    </div>
+                                    <br/>
+                                    <div class="col-md-4">
+                                        <div>
+                                            <input type="Char" name="last_name"
+                                                   class="form-control s_website_form_input"
+                                                   data-otherhint="Last Name"
+                                                   size="20" id="last_name" placeholder="Last Name" required="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="col-form-label s_website_form_label">
+                                    <span class="website_form">Course</span>
+                                    <span class="color_mark" style="color:#F00">*</span>
+                                </label>
+                                <div>
+                                    <select name="course" class="form-control link-style" required="1">
+                                        <option value="">--Select--</option>
+                                        <t t-foreach="course_id or []" t-as="course" required="1">
+                                            <option t-att-value="course.id">
+                                                <t t-esc="course.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="col-form-label s_website_form_label">
+                                    <span class="website_form">Trainer</span>
+                                    <span class="color_mark" style="color:#F00">*</span>
+                                </label>
+                                <div>
+                                    <select name="trainer" class="form-control link-style" required="1">
+                                        <option value="">--Select--</option>
+                                        <t t-foreach="trainer_id or []" t-as="trainer" required="1">
+                                            <option t-att-value="trainer.id">
+                                                <t t-esc="trainer.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <br/>
+                            <br/>
+                            <button type="button" class="non_collapsible">
+                                <b>
+                                    <font size="4">Slots Information</font>
+                                </b>
+                            </button>
+                            <br/>
+                            <br/>
+
+                            <div class="col-md-12">
+                                <div class="contact-form row">
+                                    <div class="col-md-4">
+                                        <div>
+                                            <label class="col-form-label s_website_form_label">
+                                                <span class="website_form">Start Date</span>
+                                                <span class="color_mark" style="color:#F00">*</span>
+                                            </label>
+                                            <input type="Date" name="start_date"
+                                                   class="form-control s_website_form_input"
+                                                   data-otherhint="Start Date"
+                                                   size="20" id="start_date" placeholder="Start Date" required="1"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div>
+                                            <label class="col-form-label s_website_form_label">
+                                                <span class="website_form">End Date</span>
+                                                <span class="color_mark" style="color:#F00">*</span>
+                                            </label>
+                                            <input type="Date" name="end_date"
+                                                   class="form-control s_website_form_input"
+                                                   data-otherhint="End Date"
+                                                   size="20" id="end_date" placeholder="End Date" required="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <label class="col-form-label s_website_form_label">
+                                    <span class="website_form">Slots</span>
+                                    <span class="color_mark" style="color:#F00">*</span>
+                                </label>
+                                <div>
+                                    <select name="slots" class="form-control link-style" required="1" id="input_slots">
+                                        <option value=""/>
+                                        <t t-foreach="slot_id or []" t-as="slot" required="1">
+                                            <option t-att-value="slot.id">
+                                                <t t-esc="slot.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="contact-form row">
+                                    <div class="col-md-4">
+                                        <div>
+                                            <label class="col-form-label s_website_form_label">
+                                                <span class="website_form">Start DateTime</span>
+                                                <span class="color_mark" style="color:#F00">*</span>
+                                            </label>
+                                            <input type="Char" name="start_date_time"
+                                                   class="form-control s_website_form_input"
+                                                   data-otherhint="Start DateTime"
+                                                   size="20" id="start_date_time" readonly="1"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div>
+                                            <label class="col-form-label s_website_form_label">
+                                                <span class="website_form">End DateTime</span>
+                                                <span class="color_mark" style="color:#F00">*</span>
+                                            </label>
+                                            <input type="Char" name="end_date_time"
+                                                   class="form-control s_website_form_input"
+                                                   data-otherhint="End DateTime"
+                                                   size="20" id="end_date_time" readonly="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <br/>
+                            <br/>
+                            <button type="button" class="non_collapsible">
+                                <b>
+                                    <font size="4">Fees Information</font>
+                                </b>
+                            </button>
+                            <br/>
+                            <br/>
+
+
+                            <div class="col-md-6">
+                                <label class="col-form-label s_website_form_label">
+                                    <span class="website_form">Fees</span>
+                                    <span class="color_mark" style="color:#F00">*</span>
+                                </label>
+                                <div>
+                                    <select name="fees" class="form-control link-style" required="1" id="input_fees_id">
+                                        <option value=""/>
+                                        <t t-foreach="fees_id or []" t-as="fees" required="1">
+                                            <option t-att-value="fees.id">
+                                                <t t-esc="fees.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-12">
+                                <div class="contact-form row">
+                                    <div class="col-md-4">
+                                        <div>
+                                            <label class="col-form-label s_website_form_label">
+                                                <span class="website_form">Training Type</span>
+                                                <span class="color_mark" style="color:#F00">*</span>
+                                            </label>
+                                            <select name="training_type" class="form-control link-style"
+                                                    id="training_type" readonly="1">
+                                                <option value=""/>
+                                                <t t-foreach="training_type_id or []" t-as="type" required="1"
+                                                   id="training_type" readonly="1">
+                                                    <option t-att-value="type.id" id="training_type" readonly="1">
+                                                        <t t-esc="type.name" id="training_type" readonly="1"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div>
+                                            <label class="col-form-label s_website_form_label">
+                                                <span class="website_form">Total Amount</span>
+                                                <span class="color_mark" style="color:#F00">*</span>
+                                            </label>
+                                            <div>
+                                                <input type="float" name="total_amount"
+                                                       class="form-control s_website_form_input"
+                                                       data-otherhint="Total Amount" size="20" id="total_amount"
+                                                       readonly="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <br/>
+
+                            <div style="width: 200px;">
+                                <button id="submit_button" type="submit" class="btn btn-primary">Submit</button>
+                            </div>
+
+                            <br/>
+
+                        </form>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+        <template id="training_request_submit_form" name="Thank You">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <p style="text-align:center;">
+                                    <img src="https://cdn.jotfor.ms/img/check-icon.png" alt="" width="128" height="128"
+                                         class="activeTyIcon"/>
+                                </p>
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Thank You !</h1>
+                                    <p style="text-align:center;">Your submission has been received.</p>
+                                    <span style="text-align:center;">Your Reference ID :
+                                        <t t-esc="ref_id" id="ref_id"/>
+                                    </span>
+                                    <div style="visibility: hidden"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

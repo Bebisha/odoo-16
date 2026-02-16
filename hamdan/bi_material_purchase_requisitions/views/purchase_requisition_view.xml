@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_requisition_form_view" model="ir.ui.view">
+        <field name="name">purchase.requisition.form.view</field>
+        <field name="model">purchase.requisitions</field>
+        <field name="arch" type="xml">
+            <form string="Requisition">
+                <header>
+                    <field name="is_head" invisible="1"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <!-- Confirm -->
+                    <button name="request" type="object" string="Request for Approval"
+                            attrs="{'invisible': [('approval_state','!=','draft')]}" class="oe_highlight"/>
+                    <button name="approve" string="Approve" type="object" class="btn-primary"
+                            attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <button name="send_rfq" string="Send RFQ" type="object" invisible="1"
+                            class="oe_highlight"/>
+                    <button name="action_done" string="Done" type="object" class="btn-primary"
+                            groups="base.group_user" states="in_progress"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            attrs="{'invisible': [('state', 'in', ['ir_approve','cancel'])]}"
+                            groups="base.group_user"/>
+                    <button name="action_reset_draft" type="object" string="Reset To Draft"
+                            attrs="{'invisible': [('state', 'in', ['new','ir_approve'])]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="purchase_order_button" class="oe_stat_button" icon="fa-book"
+                                attrs="{'invisible': [('purchase_order_count', '=', 0)]}">
+                            <field name="purchase_order_count" widget="statinfo" string="Order"/>
+                        </button>
+                        <button type="object" name="action_view_mr" class="oe_stat_button" icon="fa-book"
+                                attrs="{'invisible': [('mr_count', '=', 0)]}">
+                            <field name="mr_count" widget="statinfo" string="MR"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <div class="oe_button_box">
+                            <field name="approvals_json" readonly="1" widget="approval"/>
+                        </div>
+                        <h1>
+                            <field name="sequence" placeholder="Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="check_po" invisible="1"/>
+                            <field name="employee_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="department_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="depart_responsible_id" attrs="{'readonly': [('state', 'in', ['done'])]}"
+                                   invisible="1"/>
+                            <field name="department_res_id" attrs="{'readonly': [('state', 'in', ['done'])]}"
+                                   invisible="1"/>
+                            <field name="approval_id" invisible="1"/>
+                            <field name="purchase_user_id"/>
+                            <field name="requisition_action" attrs="{'readonly': [('state', 'not in', ['new'])]}"
+                                   required="1" invisible="1"/>
+                            <!-- <field name="ir_sequence_id" readonly="1"/> -->
+                        </group>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <field name="requisition_id" invisible="1"/>
+                            <field name="mr_ids" invisible="1"/>
+                            <field name="mr_ids" invisible="1"/>
+                            <field name="requisition_date" string="Request Date"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="received_date" readonly="1" invisible="1"/>
+                            <field name="requisition_deadline_date"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="company_id" attrs="{'readonly': [('state', 'in', ['done'])]}" readonly="1"/>
+                            <field name="currency_id" attrs="{'readonly': [('state', 'in', ['done'])]}" invisible="1"/>
+                            <field name="completion_date" attrs="{'invisible': [('state', 'not in', ['done'])]}"/>
+
+                            <field name="remarks" invisible="1"/>
+                            <field name="phase_sjr" invisible="1"/>
+                            <!--                            <field name="check_mr" invisible="0"/>-->
+                            <field name="analytic_account_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <label for="reason_for_requisition" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                    <field name="reason_for_requisition" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                    <notebook>
+                        <page string="Requisitions Lines">
+                            <!--                            <field name="requisition_line_ids"-->
+                            <!--                                   attrs="{'readonly': [('state', 'in', ['cancel'])]}"-->
+                            <!--                                   context="{'default_requisition_action': requisition_action}">-->
+                            <field name="requisition_line_ids"
+                                   attrs="{'readonly': [('state', 'in', ['in_progress','done'])]}">
+                                <tree string="Requisitions Lines" editable="bottom">
+                                    <!-- <field name="requisition_action" groups="bi_material_purchase_requisitions.group_purchase_requisition_user,bi_material_purchase_requisitions.group_requisition_department_manager"/> -->
+                                    <field name="requisition_action" invisible="1"/>
+                                    <field name="is_not_available" invisible="1"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="qty" invisible="1"/>
+                                    <field name="demand_qty" optional="show"
+                                           attrs="{'readonly': [('parent.mr_count', '>',0)]}" digits="[12,3]"/>
+                                    <field name="po_quantity" digits="[12,3]" invisible="1"/>
+                                    <field name="purchase_quantity" digits="[12,3]"/>
+                                    <field name="price_unit" invisible="1"/>
+                                    <field name="uom_id"/>
+                                    <field name="pr_remarks" optional="hide"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="vendor_id" required="0" invisible="1"
+                                           groups="bi_material_purchase_requisitions.group_purchase_requisition_user,bi_material_purchase_requisitions.group_requisition_department_manager"/>
+                                    <field name="total_price" invisible="1"/>
+                                    <button name="action_view_stock" type="object" string="View Stock"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_total" string="Total" colspan="2"/>
+                            </group>
+                        </page>
+                        <page string="Picking Details"
+                              groups="bi_material_purchase_requisitions.group_purchase_requisition_user,bi_material_purchase_requisitions.group_requisition_department_manager">
+
+                            <group string="Purchase Order Configuration">
+                                <group>
+                                    <field name="picking_type_id" groups="base.group_no_one"
+                                           attrs="{'readonly': [('state', 'in', ['cancel'])]}"/>
+                                </group>
+                            </group>
+
+                        </page>
+                        <!--                        <page string="Other Information">-->
+                        <!--                            <group>-->
+                        <!--                                <group>-->
+                        <!--                                    <field name="confirmed_by_id" readonly="0"/>-->
+                        <!--                                    <field name="department_manager_id" readonly="0"/>-->
+                        <!--                                    <field name="approved_by_id" readonly="0"/>-->
+                        <!--                                    <field name="rejected_by" readonly="0"/>-->
+                        <!--                                </group>-->
+                        <!--                                <group>-->
+                        <!--                                    <field name="confirmed_date" readonly="0"/>-->
+                        <!--                                    <field name="department_approval_date" readonly="0"/>-->
+                        <!--                                    <field name="approved_date" readonly="0"/>-->
+                        <!--                                    <field name="rejected_date" readonly="0"/>-->
+                        <!--                                </group>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_requisition_tree_view" model="ir.ui.view">
+        <field name="name">purchase.requisition.tree.view</field>
+        <field name="model">purchase.requisitions</field>
+        <field name="arch" type="xml">
+            <tree string="Purchase Requisition">
+                <field name="sequence" string="Number"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="requisition_responsible_id"/>
+                <field name="requisition_date"/>
+                <field name="approval_state" optional="False"/>
+                <field name="next_approval_user_ids" widget="many2many_tags" optional="False"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!--    SEQUENCE CODE FOR DIFFERENT COMPANIES-->
+    <!--    DUNLOP-->
+    <record id="purchase_requisition_sequence_dunlop" model="ir.sequence">
+        <field name="name">Dunlop Material Requisition</field>
+        <field name="code">purchase.requisitions.dun</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!--    HQ-->
+    <record id="purchase_requisition_sequence_hq" model="ir.sequence">
+        <field name="name">HQ Material Requisition</field>
+        <field name="code">purchase.requisitions.hq</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!--    TRAVEL TOURISM-->
+    <record id="purchase_requisition_sequence_tl" model="ir.sequence">
+        <field name="name">Travel and Tourism Material Requisition</field>
+        <field name="code">purchase.requisitions.travel.tourism</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!--    TRANSPORT-->
+    <record id="purchase_requisition_sequence_ts" model="ir.sequence">
+        <field name="name">Transport Material Requisition</field>
+        <field name="code">purchase.requisitions.transport</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <!-- Real Estate-->
+    <record id="purchase_requisition_sequence" model="ir.sequence">
+        <field name="name">Purchase Requisition</field>
+        <field name="code">purchase.requisitions</field>
+        <field name="prefix">PR%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="action_purchase_requisition" model="ir.actions.act_window">
+        <field name="name">Purchase Requisition</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.requisitions</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_purchase_requisition_in_purchase" model="ir.actions.act_window">
+        <field name="name">Purchase Requisition</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.requisitions</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_in_progress': 1}</field>
+        <!--        <field name="domain">[]</field>-->
+        <!--        <filter name="domain" string="In Progress" domain="[('state', '=', 'in_progress')]"/>-->
+    </record>
+
+    <record id="purchase_req_search" model="ir.ui.view">
+        <field name="name">purchase.requisitions.search</field>
+        <field name="model">purchase.requisitions</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sequence"/>
+                <filter string="Pending Approvals" name="pending_approvals"
+                        domain="[('next_approval_user_ids', 'in', uid),('state', '=', 'new')]"/>
+                <filter string="In Progress" name="in_progress"
+                        domain="[('state','=','in_progress'),('purchase_user_id','=', uid)]"/>
+            </search>
+        </field>
+    </record>
+    <menuitem id="menu_purchase_requisition"
+              name="Purchase Requisition"
+              parent="bi_material_purchase_requisitions.menu_sub_purchase_requisition"
+              action="action_purchase_requisition"
+              sequence="2"/>
+    <menuitem id="kg_requisition_from_purchase"
+              name="Requisition"
+              parent="purchase.menu_purchase_root"
+              sequence="22"/>
+    <menuitem id="kg_menu_purchase_requisition_in_purchase"
+              name="Purchase Requisition"
+              parent="bi_material_purchase_requisitions.kg_requisition_from_purchase"
+              action="action_purchase_requisition_in_purchase"
+              sequence="1"/>
+
+    <!--     groups="group_purchase_requisition_user"-->
+</odoo>

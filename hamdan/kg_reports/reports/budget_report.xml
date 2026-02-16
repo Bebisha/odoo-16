@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_budget">
+        <t t-call="web.html_container">
+            <div class="page">
+                <div class="oe_structure"/>
+                <h1 style="font-size:22px;text-align:center;">
+                    <strong>
+                        Profit &amp; Loss - TPT
+                    </strong>
+                </h1>
+            </div>
+            <br/>
+            <br/>
+            <span style="padding-left:350px;font-size:15px;">
+                <b>Organization :</b>
+                <span style="font-size:15px;">
+                    <t t-esc="form.get('organization_id')[1]"/>
+                </span>
+            </span>
+            <br/>
+            <br/>
+
+            <span style="padding-left:350px;font-size:15px;">
+                <b>Activity :</b>
+            </span>
+            <br/>
+            <br/>
+
+            <span style="padding-left:350px;font-size:15px;">
+                <b>Subject :</b>
+                <span style="font-size:15px;">
+                    Profit &amp; Loss Account for the month ended
+                    <!--                    <t t-esc="form.get('organization_id')[1]"/>-->
+                </span>
+            </span>
+            <br/>
+            <br/>
+            <head>
+<!--                <table style="width: 100%; border-right: 2px solid black;-->
+<!--                        height:5%;border-collapse: collapse;">-->
+<!--                    <tr style="height:5%;width:100%;">-->
+<!--                        <td>-->
+<!--                        </td>-->
+<!--                        <td>-->
+<!--                        </td>-->
+<!--                        <td>-->
+<!--                        </td>-->
+<!--                        <td style="width:25px;border-top: 2px solid black;border-left: 2px solid black;border-right: 2px solid black;">-->
+<!--                            Currency:-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                </table>-->
+
+                <table style="width: 100%;border-bottom:2px solid black;
+            height: 120px;border-collapse: collapse;">
+                    <tr>
+                        <td/>
+                        <td/>
+                        <td/>
+                        <td/>
+                        <td/>
+                        <td/>
+                        <td/>
+                        <td/>
+                        <td colspan="2" style="border:2px solid black;">
+                            <span>
+                                Currency :
+                                <span t-esc="currency"/>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr style="height:23%;width:100%;">
+                        <td style="width:10%">
+                        </td>
+                        <td style="width:26%">
+                        </td>
+                        <td style="width:32%;border-top:2px solid black;border-left:2px solid black;border-right:2px solid black;text-align:center;"
+                            colspan="4">
+                            Month To Date (MTD)
+                        </td>
+                        <td style="width:32%;border-top:2px solid black;border-right:2px solid black;text-align:center;"
+                            colspan="4">
+                            Year To Date (YTD)
+                        </td>
+                    </tr>
+                    <tr style="height:23%;width:100%;">
+                        <td style="width:10%">
+
+                        </td>
+                        <td style="width:26%">
+
+                        </td>
+                        <td style="width:32%;border-top:2px solid black;border-left:2px solid black;border-right:2px solid black;text-align:center;"
+                            colspan="4">
+
+                                 <span t-esc="end_date_year"/>
+
+                        </td>
+                        <td style="width:32%;border-top:2px solid black;border-right:2px solid black;text-align:center;"
+                            colspan="4">
+                            <span>
+                               <span t-esc="end_date_year"/>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr style="height:35%;width:100%">
+                        <td style="width:10%;border-left:2px solid black;border-top:2px solid black;border-right:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Acct Type
+                        </td>
+                        <td style="width:26%;border-left:2px solid black;border-top:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Account Details
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Amount
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Budget
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Variance
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Variance %
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;border-right:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Amount
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;border-right:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Budget
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;border-right:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Variance
+                        </td>
+                        <td style="width:8%;border-left:2px solid black;border-top:2px solid black;border-right:2px solid black;text-align:center;border-bottom:2px solid black;">
+                            Variance %
+                        </td>
+                    </tr>
+                    <tbody>
+                        <t t-foreach="budget_list" t-as="o">
+                            <tr>
+                                <td style="text-align:center">
+                                    <span t-esc="o['acct_type']"/>
+                                </td>
+                                <td>
+                                    <!--                                <span t-esc="o['acct_type']"/>-->
+
+                                </td>
+                                <td style="text-align:center">
+                                    <span t-esc="o['amount']"/>
+                                </td>
+                                <td style="text-align:center">
+                                    <span t-esc="o['budget_amount']"/>
+                                </td>
+                                <td>
+
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                </td>
+                                <td>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: dashed;border-width: 1px">
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                                <td colspan="10">
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+
+                </table>
+            </head>
+
+        </t>
+    </template>
+
+    <record id="action_print_budget" model="ir.actions.report">
+        <field name="name">Budget Report</field>
+        <field name="model">budget.wizard</field>
+        <field name="report_name">kg_reports.report_budget</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_reports.report_budget</field>
+    </record>
+</odoo>

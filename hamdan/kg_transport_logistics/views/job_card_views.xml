@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="job_tree" model="ir.ui.view">
+        <field name="name">job.tree</field>
+        <field name="model">job.card</field>
+        <field name="arch" type="xml">
+            <tree string="Job Card" sample="1">
+                <field name="card_seq"/>
+                <field name="partner_id"/>
+                <field name="document_date"/>
+                <field name="vehicle_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'done'" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Job Card Form-->
+    <record id="job_form" model="ir.ui.view">
+        <field name="name">job.form</field>
+        <field name="model">job.card</field>
+        <field name="arch" type="xml">
+            <form string="Job Card">
+                <header>
+                    <button name="action_done" string="Mark As Done" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','done','cancel','release'])]}"/>
+                    <button name="action_confirm" string="Confirm" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['in_progress','done','cancel','sale','release'])]}"/>
+                    <button name="action_sale" string="Create Sale Order" class="oe_highlight" type="object"
+                            attrs="{'invisible': ['|',('state','in',['sale','draft','cancel']),('type','in',['internal','inspection'])]}"/>
+                    <button name="create_requisition_jc" string="Create Requisition" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('is_need_requisition','=',False)]}"/>
+                    <button name="action_material_issue" string="Receive Items" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('is_need_requisition','=',True)]}"/>
+                    <button name="action_release" string="Release" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','in_progress','done','release','cancel'])]}"/>
+                    <button name="action_cancel" string="Cancel" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['done','sale','cancel'])]}"/>
+                    <button name="action_reset" string="Reset to Draft" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','cancel'])]}"/>
+                    <field name="state" widget="statusbar" class="o_field_statusbar" statusbar_visible="draft,done"/>
+                    <field name="requisition_id" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_sale_orders" type="object" string="Quotations"
+                                class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo"
+                                attrs="{'invisible': ['|',('state','in',['draft','cancel','pending']),('type','in',['internal','inspection'])]}">
+                        </button>
+                        <button class="oe_stat_button" type="object" name="get_invoices" string="Invoice"
+                                icon="fa-pencil-square-o"
+                                attrs="{'invisible': ['|','|',('state','in',['draft','cancel','pending']),('type','=','external'),('invoice_count','=',0)]}">
+                            <field string="Invoice" name="invoice_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_requisitions" type="object" string="Material Requisitions"
+                                class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo"
+                                attrs="{'invisible': [('is_requisition','=', False)]}">
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="card_seq" placeholder="e.g. Sequence " readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" widget="res_partner_many2one"
+                                   context="{'res_partner_search_mode': 'customer',
+                                   'show_address': 1, 'show_vat': True}"
+                                   options="{&quot;always_reload&quot;: True}"
+                                   attrs="{'required':[('is_job_card','=',True)],'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="email" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="phone" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="street" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="department_res_id"
+                                   attrs="{'invisible':[('is_need_requisition','=',False)],'required': [('is_need_requisition', '=', True)]}"/>
+                            <field name="requisition_emp_id"
+                                   attrs="{'invisible':[('is_need_requisition','=',False)],'required': [('is_need_requisition', '=', True)]}"/>
+                            <field name="document_date" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="fault_report" readonly="1"/>
+                            <field name="attachment_id" widget="many2many_binary" invisible="1"/>
+                            <field name="type"
+                                   attrs="{'required':[('is_job_card','=',True)]}" readonly="0"/>
+                            <field name="reason_for_requisition" string="Reason for Requisition"
+                                   attrs="{'invisible':[('is_need_requisition','=',False)],'required': [('is_need_requisition', '=', True)]}"/>
+                            <field name="requisition_id" invisible="1"/>
+                            <field name="is_need_requisition" invisible="1"/>
+                            <field name="sale_id" invisible="1"/>
+                            <field name="is_job_card" invisible="1"/>
+                            <field name="is_requisition" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="business_partner_id" invisible="1"/>
+                            <field name="date_in" string="Date In" required="1"
+                                   attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="date_out" attrs="{'invisible':[('state','!=','done')]}"/>
+                            <field name="total_time" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="vehicle_id" required="1" string="Vehicle"
+                                   attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="vehicle_no" required="1"
+                                   attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="model_year" invisible="1"/>
+                            <field name="chasis_no" invisible="1"/>
+                            <field name="location_id" invisible="1"/>
+                            <field name="km_in" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="km_out" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="km_taken" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="price_list_id" invisible="1"/>
+                            <field name="move_id" invisible="1"/>
+                            <field name="temp_release" readonly="1"/>
+                            <field name="is_cannibalisation" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                            <field name="related_job_card_id" attrs="{'invisible':[('is_cannibalisation','=',False)]}"/>
+
+                        </group>
+                    </group>
+                    <group>
+                        <field name="branch_id" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                        <field name="complaint_details" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                        <field name="other" string="Notes" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                    </group>
+                    <notebook>
+                        <page string="Symptoms Notes" name="symptoms_note">
+                            <field name="symptoms_note_ids" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}">
+                                <tree editable="bottom">
+                                    <field name="issue_faced" required="1"/>
+                                    <field name="status"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="job_card_dtl_page" string="Parts Details">
+                            <field name="job_card_dtl" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}">
+                                <tree string="Job Card Dtl" editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description" required="1" optional="show"/>
+                                    <field name="qty"/>
+                                    <field name="uom_id"/>
+                                    <field name="price_unit"/>
+                                    <field name="sub_total"/>
+                                    <field name="received_qty" force_save="1"/>
+                                    <field name="receive_date" optional="show" force_save="1"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="job_timesheet" string="Job Card Hours">
+                            <field name="job_hours_ids" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}">
+                                <tree string="Job Card Hours" editable="bottom">
+                                    <field name="description" required="1"/>
+                                    <field name="date"/>
+                                    <field name="time_start"/>
+                                    <field name="time_stop"/>
+                                    <field name="actual_hours"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="Hours Consumed" string="Hours Consumed">
+                            <field name="hours_consumed_ids" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}">
+                                <tree editable="bottom">
+                                    <field name="issue" required="1"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="hours"/>
+                                    <field name="fixedby_emp_id"/>
+                                    <field name="priority" widget="priority"/>
+                                    <field name="status"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="Cannibalisation" string="Cannibalisation"
+                              attrs="{'invisible':[('is_cannibalisation','=',False)]}">
+                            <field name="job_card_ids" editable="bottom"
+                                   context="{'default_is_cannibalisation': True}"/>
+
+                            <!--                            </field>-->
+                        </page>
+                        <page string="Workshop Staff" name="workshop_staff">
+                            <group>
+                                <group>
+                                    <field name="hr_supervisor_id" context="{'default_is_supervisor':True}" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                                    <field name="hr_repairer_id" context="{'default_is_repairer':True}" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                                    <field name="remarks" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                                </group>
+                                <group>
+                                    <field name="receive_date" attrs="{'readonly': [('state', 'not in', ['draft','in_progress'])]}"/>
+                                    <field name="completion_date"/>
+                                    <field name="hr_supervisor_id" string="Send Approval To" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_job" model="ir.actions.act_window">
+        <field name="name">Job Card</field>
+        <field name="res_model">job.card</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">
+            {'default_is_job_card': True}
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Your Job Card
+            </p>
+        </field>
+    </record>
+    <menuitem id="job_form_menu" name="Job Cards" parent="service_menu" action="action_job" sequence="34"/>
+</odoo>

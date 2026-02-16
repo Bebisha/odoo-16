@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--    Salary Structure-->
+        <record id="structure_hamdan" model="hr.payroll.structure">
+            <field name="name">Hamdan Regular Pay</field>
+            <field name="type_id" ref="hr_contract.structure_type_employee"/>
+            <field name="unpaid_work_entry_type_ids"
+                   eval="[(4, ref('hr_work_entry_contract.work_entry_type_unpaid_leave'))]"/>
+            <field name="country_id" eval="False"/>
+        </record>
+        <!--    Accommodation-->
+        <record id="accommodation_airticket_rule" model="hr.salary.rule">
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="name">Accommodation</field>
+            <field name="code">ACCOMM</field>
+            <field name="sequence">16</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.ACCOMM and (payslip.employee_type!='omani') and -
+                (inputs.ACCOMM.amount)
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <record id="salary_airticket_rule" model="hr.salary.rule">
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="name">Airticket</field>
+            <field name="code">AIR</field>
+            <field name="sequence">16</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result =inputs.AIR and (payslip.employee_type!='omani') and -
+                (inputs.AIR.amount)
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--Loan-->
+        <record id="hr_rule_loan" model="hr.salary.rule">
+            <field name="code">LO</field>
+            <field name="name">Loan</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.LO</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.LO and (payslip.employee_type!='omani') and -
+                (inputs.LO.amount)
+            </field>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="sequence" eval="190"/>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <record id="hr_rule_input_loan" model="hr.payslip.input.type">
+            <field name="code">LO</field>
+            <field name="name">Loan</field>
+            <field name="input_id" ref="hr_rule_loan"/>
+        </record>
+
+        <!--    Bonus-->
+        <record id="hr_payslip_rule_bonus" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">BONUS</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Payroll Bonus</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = inputs.BONUS and + (inputs.BONUS.amount)</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!-- Bonus rule -->
+        <record id="hr_rule_input_bonus" model="hr.payslip.input.type">
+            <field name="code">BONUS</field>
+            <field name="name">Payroll Bonus</field>
+            <field name="input_id" ref="hr_payslip_rule_bonus"/>
+        </record>
+
+        <!-- Insurance-->
+        <record id="hr_payslip_rule_insurance" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">INSURANCE</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="name">Payroll INSURANCE</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = inputs.INSURANCE and (payslip.employee_type!='omani') and -
+                (inputs.INSURANCE.amount)
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!-- INSURANCE rule -->
+        <record id="hr_rule_input_insurance" model="hr.payslip.input.type">
+            <field name="code">INSURANCE</field>
+            <field name="name">Payroll INSURANCE</field>
+            <field name="input_id" ref="hr_payslip_rule_insurance"/>
+        </record>
+
+
+        <!-- Gratuity-->
+        <record id="hr_payslip_rule_gratuity" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">GRAT</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Payroll GRAT</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = inputs.GRAT and + (inputs.GRAT.amount)</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!-- Gratuity rule -->
+        <record id="hr_rule_input_grat" model="hr.payslip.input.type">
+            <field name="code">GRAT</field>
+            <field name="name">Gratuity Payment</field>
+            <field name="input_id" ref="hr_payslip_rule_gratuity"/>
+        </record>
+
+
+        <!-- advance salary rule -->
+        <record id="hr_payslip_rule_advance" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">SAR</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="name">Payroll Advance</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = inputs.SAR and (payslip.employee_type!='omani') and -
+                (inputs.SAR.amount)
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+        <!-- advance salary Refund rule -->
+        <record id="hr_payslip_rule_advance_refund" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">SAR</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Payroll Salary Advance Refund</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = inputs.SAR and (payslip.employee_type!='omani') and -
+                (inputs.SAR.amount)
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+        <record id="hr_payslip_rule_leave_sal_refund" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">SAR</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Payroll leave Salary Refund</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = inputs.SAR and (payslip.employee_type!='omani') and -
+                (inputs.SAR.amount)
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--Loan-->
+        <record id="hr_rule_ot" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">OT</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Overtime</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = payslip.overtime_hours*contract.overtime_pay</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <record id="hr_rule_unpaid_deduction" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">UNP</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="name">Unpaid Deduction</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = payslip.unpaid_leaves*(contract.wage/30)</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+        <!-- advance salary rule -->
+        <record id="hr_rule_input_advance" model="hr.payslip.input.type">
+            <field name="code">SAR</field>
+            <field name="name">Payroll Advance</field>
+            <field name="input_id" ref="hr_payslip_rule_advance"/>
+        </record>
+
+        <!--    HRA salary rule-->
+        <record id="hr_payslip_rule_hra" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">HRA</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Housing Rent Allowance</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = (sum(value.amount for value in contract.salary_rule_ids if
+                value.rule_type_id.code=='HRA')/payslip.current_month_days)*payslip.duration
+            </field>
+            <field name="active">False</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--    Transportation Allowance salary rule-->
+        <record id="hr_payslip_rule_ta" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">TA</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Transportation Allowance</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = (sum(value.amount for value in contract.salary_rule_ids if
+                value.rule_type_id.code=='TA')/payslip.current_month_days)*payslip.duration
+            </field>
+            <field name="active">False</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--    Other Allowance salary rule-->
+        <record id="hr_payslip_rule_oa" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">OA</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Other Allowances</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = (sum(value.amount for value in contract.salary_rule_ids if
+                value.rule_type_id.code=='OA')/payslip.current_month_days)*payslip.duration
+            </field>
+            <field name="active">False</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--    Over Time Week Days rule-->
+        <record id="hr_payslip_rule_ot_week" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">OTW</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Over Time Week Days</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = payslip.overtime_hours*contract.ot_week_day</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--    Over Time Leave Days rule-->
+        <record id="hr_payslip_rule_ot_leave" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">OTL</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Over Time Leave Days</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = payslip.overtime_hours*contract.ot_leave_day</field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--    Over Time Night Days rule-->
+        <record id="hr_payslip_rule_ot_night" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">OTN</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Over Time Night</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = payslip.env['hr.payslip'].calc_rule_amount(contract,payslip,
+                employee, payslip.date_from, payslip.date_to, 'OTN')
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+        <!--    <record id="hr_rule_sick_leave_deduction" model="hr.salary.rule">-->
+        <!--        <field name="name">Sick Leave Deduction</field>-->
+        <!--        <field name="code">SICK_LEAVE_DEDUCTION</field>-->
+        <!--        <field name="sequence">20</field>-->
+        <!--        <field name="category_id" ref="hr_payroll.DED"/>-->
+        <!--        <field name="condition_select">python</field>-->
+        <!--        <field name="condition_python">result = payslip.sick_leave_days > 0</field>-->
+        <!--        <field name="amount_select">code</field>-->
+        <!--        <field name="amount_python_compute">result = rule._compute_rule_sick_leave_deduction(payslip)</field>-->
+        <!--    </record>-->
+
+        <record id="hr_rule_sick_leave_deduction" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">SICK_LEAVE_DEDUCTION</field>
+            <field name="category_id" ref="hr_payroll.DED"/>
+            <field name="name">Sick Leave Deduction</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">
+                result = 0
+                current_sick_days = payslip.sick_leave_days if payslip.sick_leave_days else 0
+                previous_sick_days = payslip.sick_leave_before if payslip.sick_leave_before else 0
+                salary = payslip.contract_id.wage if payslip.contract_id.wage else 0
+                duration = (payslip.date_to - payslip.date_from).days + 1 if payslip.date_to and payslip.date_from else
+                30
+
+                daily_salary = salary / duration if duration > 0 else 0
+                deduction = 0
+                if current_sick_days >0:
+                total_sick_days = previous_sick_days + current_sick_days
+                if total_sick_days > 21:
+                remaining_days = total_sick_days - 21
+
+                if remaining_days > 0:
+                days_in_range = min(remaining_days, 14)
+                deduction += days_in_range * daily_salary * 0.25
+
+                remaining_days -= 14
+
+                if remaining_days > 0:
+                days_in_range = min(remaining_days, 35)
+                deduction += days_in_range * daily_salary * 0.50
+
+                remaining_days -= 35
+
+                if remaining_days > 0:
+                days_in_range = min(remaining_days, 112)
+                deduction += days_in_range * daily_salary * 0.65
+
+                remaining_days -= 112
+
+                if remaining_days > 0:
+                deduction += remaining_days * daily_salary * 1.00
+
+                result = deduction
+            </field>
+            <field name="active">True</field>
+            <field name="struct_id" ref="hr_payroll.structure_002"/>
+        </record>
+
+        <record id="hr_payslip_rule_employee_bonus" model="hr.salary.rule">
+            <field name="amount_select">code</field>
+            <field name="code">BON</field>
+            <field name="category_id" ref="hr_payroll.ALW"/>
+            <field name="name">Employee Bonus</field>
+            <field name="sequence" eval="190"/>
+            <field name="amount_python_compute">result = payslip.env['hr.payslip'].calc_rule_amount(contract,payslip,
+                employee, payslip.date_from, payslip.date_to, 'BON')
+            </field>
+            <field name="struct_id" ref="kg_head_quarters.structure_hamdan"/>
+        </record>
+
+
+    </data>
+
+</odoo>

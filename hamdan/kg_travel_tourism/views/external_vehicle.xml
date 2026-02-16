@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="external_vehicle_view_form" model="ir.ui.view">
+        <field name="name">external.vehicle.view.form</field>
+        <field name="model">external.vehicle</field>
+        <field name="arch" type="xml">
+            <form string="Flight Tickets">
+                <header>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                            attrs="{'invisible': [('active', '=', True)]}"/>
+                    <field name="image_128" widget='image' class="oe_avatar"/>
+                    <h1 class="d-flex">
+                        <field name="name" placeholder='Name'
+                               class="flex-grow-1"/>
+                    </h1>
+                    <div class="oe_title">
+                        <label for="model_id"/>
+                        <h1>
+                            <field name="model_id" placeholder="e.g. Model S"/>
+                        </h1>
+                        <label for="license_plate"/>
+                        <h2>
+                            <field name="license_plate" class="oe_inline" placeholder="e.g. PAE 326"/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="code"/>
+                            <field name="rent_ok"/>
+                            <field name="description"/>
+                            <field name="owner_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="brand_id"/>
+                            <field name="model_year"/>
+                            <field name="seats"/>
+                            <field name="fuel_type"/>
+                        </group>
+                        <group>
+                            <field name="car_value"/>
+                            <field name="vin_sn"/>
+                            <field name="category_id"/>
+                            <field name="vehicle_type"/>
+                            <field name="color"/>
+
+                        </group>
+                        <group>
+                            <label for="odometer" attrs="{'invisible': [('vehicle_type', '!=', 'car')]}"/>
+                            <div class="o_row" attrs="{'invisible': [('vehicle_type', '!=', 'car')]}">
+                                <field name="odometer"/>
+                                <field name="odometer_unit"/>
+                            </div>
+                            <field name="attachment_ids" widget="many2many_binary" />
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="external_vehicle_view_tree" model="ir.ui.view">
+        <field name="name">external.vehicle.view.tree</field>
+        <field name="model">external.vehicle</field>
+        <field name="arch" type="xml">
+            <tree string="External Vehicle" sample="1">
+                <field name="name"/>
+                <field name="owner_id"/>
+                <field name="license_plate"/>
+                <field name="model_id"/>
+                <field name="brand_id"/>
+                <field name="vin_sn"/>
+                <field name="country_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="external_vehicle_action" model="ir.actions.act_window">
+        <field name="name">External Vehicle</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">external.vehicle</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="menu_external_vehicle"
+              name="External Vehicle"
+              parent="menu_configuration"
+              action="external_vehicle_action"
+              sequence="6"/>
+</odoo>

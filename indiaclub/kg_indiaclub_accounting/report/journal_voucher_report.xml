@@ -1,0 +1,217 @@
+<odoo>
+    <data>
+        <template id="journal_voucher_report_tem_id">
+            <t t-call="web.html_container">
+                <div class="page">
+                    <style>
+                        .table-borderless td,
+                        .table-borderless th {
+                        border: 0;
+                        }
+                    </style>
+                    <div class="header">
+                        <table class='table table-borderless table-condensed table-hover'>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <span style="font-size:25px;">
+                                        <b>
+                                            Incomplete Journal Voucher
+                                        </b>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <b>
+                                        <span t-esc="company_name" style="font-size:20px;"/>
+                                    </b>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <b>
+                                        <span>From</span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <span t-esc="date_from" t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                </td>
+                                <td width="5%" align="right" style="font-size:13px;">
+                                    <b>
+                                        <span>To</span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <span t-esc="date_to" t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                </td>
+                                <td width="15%" align="right" style="font-size:13px;">
+                                    <b>
+                                        <span>Journal Type</span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <span t-esc="journal_code"/>
+                                </td>
+                                <td width="60%" align="left" style="font-size:13px;">
+                                    <span t-esc="journal_name"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <table style='border-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;'>
+                        <thead>
+                            <tr style="border-bottom: 1px solid black;width:100%">
+                                <td style="border-bottom: 1px solid black;" colspan="10"/>
+                            </tr>
+                            <tr width="100%">
+                                <td width="55%" colspan="6"/>
+                                <td width="30%" colspan="3" align="center"
+                                    style="font-size:10px;background-color:#bfbfbf;">
+                                    <b>
+                                        <span>..........Reference..........</span>
+                                    </b>
+                                </td>
+                                <td width="15%"/>
+                            </tr>
+                            <tr width="100%">
+                                <td width="10%" align="left" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Journal Date
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="10%" align="left" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Journal Number
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="10%" align="left" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            GL Account
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="15%" align="left" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            GL Account Name
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="left" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Debit
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="right" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Credit
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="30%" align="left" style="font-size:10px;" colspan="3"/>
+                                <td width="15%" align="center" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Updated By/On
+                                        </span>
+                                    </b>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="55%" colspan="6"/>
+                                <td width="10%" align="center" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Code
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="10%" align="center" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Doc No
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="10%" align="center" style="font-size:10px;">
+                                    <b>
+                                        <span>
+                                            Date
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="15%"/>
+                            </tr>
+                            <tr style="border-bottom: 1px solid black;width:100%">
+                                <td style="border-bottom: 1px solid black;" colspan="10"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="10" width="100%"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="10" width="100%"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="values" t-as="data">
+                                <tr width="100%">
+                                    <td width="10%" align="left" style="font-size:10px;">
+                                        <span t-esc="data['journal_date']"
+                                              t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                    </td>
+                                    <td width="10%" align="left" style="font-size:10px;">
+                                        <span t-esc="data['journal_number']"/>
+                                    </td>
+                                    <td width="10%" align="left" style="font-size:10px;">
+                                        <span t-esc="data['account_code']"/>
+                                    </td>
+                                    <td width="15%" align="left" style="font-size:10px;">
+                                        <span t-esc="data['account_name']"/>
+                                    </td>
+                                    <td width="5%" align="left" style="font-size:10px;">
+                                        <t t-if="data['debit']">
+                                            <span t-esc="'{:,.2f}'.format(data['debit'])"/>
+                                        </t>
+                                    </td>
+                                    <td width="5%" align="right" style="font-size:10px;">
+                                        <t t-if="data['credit']">
+                                            <span t-esc="'{:,.2f}'.format(data['credit'])"/>
+                                        </t>
+                                    </td>
+                                    <td width="10%" align="left" style="font-size:10px;">
+                                    </td>
+                                    <td width="10%" align="left" style="font-size:10px;">
+                                    </td>
+                                    <td width="10%" align="left" style="font-size:10px;">
+                                    </td>
+                                    <td width="15%" align="left" style="font-size:10px;">
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="10" width="100%"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="10" width="100%"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="10" width="100%"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="10" width="100%"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

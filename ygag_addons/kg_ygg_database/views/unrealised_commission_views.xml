@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="unrealised_commission_tree" model="ir.ui.view">
+            <field name="name">unrealised.commission.tree</field>
+            <field name="model">unrealised.commission</field>
+            <field name="arch" type="xml">
+                <tree string="Unrealised Commission">
+                    <field name="period_type"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="commission_amount"/>
+                    <field name="vendor_id"/>
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="unrealised_commission_form" model="ir.ui.view">
+            <field name="name">unrealised.commission.form</field>
+            <field name="model">unrealised.commission</field>
+            <field name="arch" type="xml">
+                <form string="Commission">
+                    <header>
+                       <button name="action_create_entry" type="object" class="btn-primary" string="Generate Entry" states="draft"/>
+                       <field name="state" widget="statusbar" statusbar_visible="draft"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="view_invoice"
+                                    icon="fa-list" string="Entry">
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+
+                                <field name="period_type" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                                <label for="month" string="Month"/>
+                                <div class="o_row">
+                                    <field name="month" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                                    <field name="year" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                                </div>
+                                <field name="commission_amount" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                            </group>
+                            <group>
+                                <field name="vendor_id" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                                <field name="product_type" attrs="{'readonly': [('state', '=', 'posted')]}"/>
+                                <field name="start_date" invisible="1"/>
+                                <field name="end_date" invisible="1"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_unrealised_commission" model="ir.actions.act_window">
+            <field name="name">Unrealised Commission</field>
+            <field name="res_model">unrealised.commission</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

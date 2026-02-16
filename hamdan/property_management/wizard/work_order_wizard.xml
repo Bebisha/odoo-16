@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="work_order_wizard_form" model="ir.ui.view">
+            <field name="name">work.order.wizard.form</field>
+            <field name="model">work.order.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Work Order Wizard">
+                    <group>
+                        <group>
+                            <field name="technician"/>
+                            <field name="note"/>
+                            <field name="maintenance_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Confirm" name="confirm" type="object" class="btn-primary"/>
+                        <button string="Cancel" special="cancel" class="btn-primary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_work_order_wizard" model="ir.actions.act_window">
+            <field name="name">Work Order Wizard</field>
+            <field name="res_model">work.order.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="work_order_wizard_form"/>
+            <field name="target">new</field>
+            <field name="context">{
+                'default_maintenance_id': active_id}
+            </field>
+        </record>
+
+
+    </data>
+</odoo>
+

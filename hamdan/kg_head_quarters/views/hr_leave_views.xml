@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="kg_hr_leave_view_form">
+        <field name="name">kg.hr.leave.inherit.form</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="annual_leave"/>
+                <field name="business_trip_leave"/>
+                <field name="employee_count"/>
+                <!--                <field name="mode_of_travel"-->
+                <!--                       attrs="{'invisible': [('fight_ticket_booking','=',False)],'required': [('fight_ticket_booking','=',True)]}"/>-->
+                <field name="leaving_date"
+                       attrs="{'invisible': ['|','&amp;',('annual_leave','=',False),('business_trip_leave','=',False),('holiday_type','!=','employee')],'required': [('annual_leave','=',True),('business_trip_leave','=',True)],'readonly': [('state','not in',['draft','confirm'])]}"/>
+                <field name="from_location"
+                       attrs="{'invisible': ['|','|','&amp;',('annual_leave','=',False),('business_trip_leave','=',False),('employee_count','&gt;',1),('holiday_type','!=','employee')],'required': [('annual_leave','=',True),('business_trip_leave','=',True)],'readonly': [('state','not in',['draft','confirm'])]}"/>
+                <field name="to_location"
+                       attrs="{'invisible': ['|','|','&amp;',('annual_leave','=',False),('business_trip_leave','=',False),('employee_count','&gt;',1),('holiday_type','!=','employee')],'required': [('annual_leave','=',True),('business_trip_leave','=',True)],'readonly': [('state','not in',['draft','confirm'])]}"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="kg_hr_leave_branch_view_form">
+        <field name="name">kg.hr.leave.inherit.branch.form</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='holiday_status_id']" position="before">
+                <field name="branch_id" attrs="{'required': [('holiday_type', '=', 'branch')],
+                        'invisible': [('holiday_type', '!=', 'branch')],'readonly': [('state', 'not in', ('draft', 'confirm'))] }" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="kg_hr_leave_type_view_form">
+        <field name="name">kg.hr.leave.type.inherit.form</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='allocation_validation']" position="after">
+                <group name="leave_type" string="Leave Type">
+                    <field name="annual_leave"/>
+                    <field name="business_trip_leave"/>
+                    <field name="absence"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='employee_requests']" position="after">
+                <field name="allow_leave_encashment" attrs="{'invisible': [('requires_allocation','!=','yes')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

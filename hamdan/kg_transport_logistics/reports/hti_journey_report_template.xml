@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="hti_journey_pdf_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <center>
+                        <strong>
+                            <h3>HTG-Transport</h3>
+                            <h3>Indent Without Request</h3>
+                        </strong>
+                        <strong>Period:</strong>
+                        <span t-esc="form['from_date']" t-options='{"widget": "date" ,"format": "dd-MMM-yyyy"}'/>
+                        <strong>To:</strong>
+                        <span t-esc="form['to_date']" t-options='{"widget": "date" ,"format": "dd-MMM-yyyy"}'/>
+                    </center>
+                    <br/>
+                    <div class="row">
+                        <table width="100%" style='border-collapse:collapse;'>
+                            <thead>
+                                <tr>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>S/N</strong>
+                                    </th>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>Request No.</strong>
+                                    </th>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>Indent No.</strong>
+                                    </th>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>Description</strong>
+                                    </th>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>Req. Tot.</strong>
+                                    </th>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>Indent Tot.</strong>
+                                    </th>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>Activity</strong>
+                                    </th>
+                                    <th style="text-align:center;border: 1px solid black;">
+                                        <strong>Status</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="query" t-as="record">
+                                    <tr>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record_index + 1"/>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record['request']"/>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record['indent']"/>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record['desc']"/>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record['req_total']"/>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record['ind_total']"/>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record['activity']"/>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1px solid black;border-bottom: 1px solid black;border-left: 1px solid black">
+                                            <span t-esc="record['status']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_lpo_temp">
+        <div class="page">
+
+            <!--            <table style="width:100%; height:297mm; border-collapse: collapse; border: 1px solid black;">-->
+            <!--            <t t-call="web.external_layout">-->
+            <tr style="width:100%;">
+                <td style="width:100%;border-collapse: collapse; border: 1px solid black;">
+                    <table style="width:100%;border-collapse: collapse; border: 1px solid black">
+                        <tr>
+                            <td style="width: 50%;border-collapse: collapse;">
+                                <span style="font-size: 15pt; font-weight: bold;"
+                                      t-field="o.company_id.name"/>
+                            </td>
+                            <td>
+                                <img t-attf-src="data:image/*;base64,{{o.company_id.logo}}" height="140px"
+                                     width="140px" style="float: right;"/>
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;">
+                                <t t-if="o.company_id.zip">PO Box #
+                                    <span t-field="o.company_id.zip"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.street">
+                                    <span t-field="o.company_id.street"/>
+                                </t>
+                                <br/>
+                                <t t-if="o.company_id.street2">
+                                    <span t-field="o.company_id.street2"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.city">
+                                    <span t-field="o.company_id.city"/>
+                                </t>
+                                <br/>
+                                <t t-if="o.company_id.state_id">
+                                    <span t-field="o.company_id.state_id.name"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.country_id">
+                                    <span t-field="o.company_id.country_id.name"/>
+                                </t>
+                                <br/>
+                                <t t-if="o.company_id.email">
+                                    <span style="color:#900C3F;">
+                                        <i class="fa fa-envelope"/>
+                                    </span>
+
+                                    <span t-field="o.company_id.email"/>
+                                </t>
+                                <br/>
+                                <t t-if="o.company_id.phone">
+                                    <span style="color:#900C3F;">
+                                        <i class="fa fa-phone"/>
+                                    </span>
+
+                                    <span t-field="o.company_id.phone"/>
+                                </t>
+                                <br/>
+                                <t t-if="o.company_id.vat">
+                                </t>
+                            </td>
+                        </tr>
+
+
+                    </table>
+                    <table style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+                        <tr style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+
+                            <td style="width: 70%;border-collapse: collapse; border: 1px solid black;height:50px;">
+                                <center>
+                                    <t t-if="o.purchase_type == 'local'">
+                                        <h3 style="font-size: 15pt; font-weight: bold; font-family: Helvetica, Verdana, Arial, sans, Lucida Grande, Calibri;">
+                                            LOCAL PURCHASE ORDER
+                                            <!--                            <span t-field="o.name"/>-->
+                                        </h3>
+                                    </t>
+                                    <t t-else="o.purchase_type == 'import'">
+                                        <h3 style="font-size: 15pt; font-weight: bold; font-family: Helvetica, Verdana, Arial, sans, Lucida Grande, Calibri;">
+                                            IMPORT PURCHASE ORDER
+                                            <!--                            <span t-field="o.name"/>-->
+                                        </h3>
+                                    </t>
+                                </center>
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;height:40px;"
+                                colspan="2">
+                                <strong>LPO NO:</strong>
+                                <span t-field="o.name"/>
+                            </td>
+                        </tr>
+
+                        <tr style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+                            <td style="width: 70%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>To,</strong>
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>LPO Date:</strong>
+                                <span t-field="o.date_order"/>
+                            </td>
+                        </tr>
+
+                        <tr style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+                            <td style="width: 70%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <span t-field="o.partner_id.name"/>,
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>TRN:</strong>
+                                <span t-field="o.company_id.vat"/>
+                            </td>
+                        </tr>
+                        <tr style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+                            <td style="width: 70%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>Vat:</strong>
+                                <span t-field="o.partner_id.vat"/>
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>Ref:</strong>
+                                <span t-field="o.partner_ref"/>
+                            </td>
+                        </tr>
+                        <tr style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+                            <td style="width: 70%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>Attn:</strong>
+                                <span t-field="o.attention"/>
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;height:40px;">
+
+                            </td>
+                        </tr>
+                        <tr style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+                            <td style="width: 70%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>Project:</strong>
+                                <span t-field="o.sudo().project_rel_id"/>
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;height:40px;">
+
+                            </td>
+                        </tr>
+
+                        <tr style="width: 100%;border-collapse: collapse; border: 1px solid black;">
+                            <td style="width: 70%;border-collapse: collapse; border: 1px solid black;height:40px;">
+                                Please provide supply/install the following items /services to the location
+                            </td>
+                            <td style="width: 30%;border-collapse: collapse; border: 1px solid black;height:40px;">
+
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width:100%;border-collapse: collapse; border: 1px solid black;font-size:14px;">
+                        <thead>
+                            <tr style="border-collapse: collapse; border: 1px solid black;">
+                                <th style="width:10%;border-collapse: collapse; border: 1px solid black;text-align:center;background-color:#dfe2e3;height:40px;">
+                                    <strong>SR NO.</strong>
+                                </th>
+                                <!--                                <th style="border-collapse: collapse; border: 1px solid black;width:25%;text-align:center;background-color:#dfe2e3;height:40px;">-->
+                                <!--                                    <strong>PRODUCT</strong>-->
+                                <!--                                </th>-->
+                                <th style="border-collapse: collapse; border: 1px solid black;width:25%;text-align:center;background-color:#dfe2e3;height:40px;">
+                                    <strong>DESCRIPTION</strong>
+                                </th>
+
+                                <th style="border-collapse: collapse; border: 1px solid black;width:15%;text-align:center;background-color:#dfe2e3;height:40px;">
+                                    <strong>UOM</strong>
+                                </th>
+                                <th style="border-collapse: collapse; border: 1px solid black;width:15%;text-align:center;background-color:#dfe2e3;height:40px;">
+                                    <strong>QTY</strong>
+                                </th>
+                                <th style="border-collapse: collapse; border: 1px solid black;width:15%;text-align:center;background-color:#dfe2e3;height:40px;">
+                                    <strong>UNIT PRICE</strong>
+                                </th>
+                                <th style="border-collapse: collapse; border: 1px solid black;width:20%;text-align:center;background-color:#dfe2e3;height:40px;">
+                                    <strong>NET VALUE(<span t-field="o.currency_id"/>)
+                                    </strong>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="index" t-value="1"/>
+                            <tr t-foreach="o.order_line.filtered(lambda x : not x.display_type)" t-as="order_line"
+                                t-if="order_line.is_select">
+                                <td style="width:5%;border:1px solid black;text-align:center;height:50px;">
+                                    <!--                                    <span t-esc="order_line_index + 1"/>-->
+                                    <span t-esc="index"/>
+                                    <t t-set="index" t-value="index+1"/>
+                                </td>
+                                <!--                                <td style="width:25%;border:1px solid black;text-align:left;height:50px;">-->
+                                <!--                                    <span t-esc="order_line.product_id.name"/>-->
+                                <!--                                </td>-->
+                                <td style="width:20%;border:1px solid black;text-align:left;height:50px;">
+                                    <span t-esc="order_line.name"/>
+                                </td>
+                                <td style="width:5%;border:1px solid black;text-align:center;height:50px;">
+                                    <span t-esc="order_line.product_uom.name"/>
+                                </td>
+                                <td style="width:5%;border:1px solid black;text-align:center;height:50px;">
+                                    <span t-esc="'{:,}'.format(order_line.product_qty)"/>
+                                </td>
+                                <t t-set="od_total" t-value="(order_line.price_unit*order_line.product_qty)"/>
+
+                                <td style="width:10%;border:1px solid black;text-align:right;height:50px;">
+                                    <span t-esc="'{:,}'.format(order_line.price_unit)"/>
+                                </td>
+                                <td style="width:15%;border:1px solid black;text-align:right;height:50px;">
+                                    <span t-esc="'{:,}'.format(order_line.price_subtotal)"/>
+                                </td>
+                            </tr>
+                            <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                                <td colspan="2" style="border:1px solid black;text-align:right;height:45px;"></td>
+                                <td colspan="3" style="border:1px solid black;text-align:right;height:45px;">Total
+                                </td>
+                                <td colspan="2"
+                                    style="border:1px solid black;text-align:right;width:10%;height:45px;">
+                                    <span t-esc="'{:,.2f}'.format(o.amount_untaxed)" widget="monetary"
+                                    />
+                                    <span t-field="o.currency_id.name"/>
+
+                                </td>
+                            </tr>
+                            <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;border-collapse: collapse; border: 1px solid black;">
+                                <td colspan="2" style="border:1px solid black;text-align:right;height:45px;"></td>
+                                <td colspan="3" style="border:1px solid black;text-align:right;height:45px;">Net
+                                    Amount
+                                </td>
+                                <td colspan="2"
+                                    style="border:1px solid black;text-align:right;width:10%;height:45px;">
+                                    <span t-esc="'{:,.2f}'.format(o.amount_total)" widget="monetary"
+                                    />
+                                    <span t-field="o.currency_id.name"/>
+
+                                </td>
+                            </tr>
+                            <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                                <td colspan="2" style="border:1px solid black;text-align:right;height:45px;"></td>
+                                <td colspan="3" style="border:1px solid black;text-align:right;height:45px;">Vat
+                                    5%
+                                </td>
+                                <td colspan="2"
+                                    style="border:1px solid black;text-align:right;width:10%;height:45px;">
+                                    <span t-esc="'{:,.2f}'.format(o.amount_tax)" widget="monetary"/>
+                                    <span t-field="o.currency_id.name"/>
+
+                                </td>
+                            </tr>
+                            <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                                <td colspan="2" style="border:1px solid black;text-align:right;height:45px;">
+                                    <span t-raw="o.currency_id.name"/>
+                                    :
+                                    <span t-if="o.currency_id"
+                                          t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                </td>
+                                <td colspan="3" style="border:1px solid black;text-align:right;height:45px;">Total Net
+                                    Amount
+                                </td>
+                                <td colspan="2" style="border:1px solid black;text-align:right;width:10%;height:45px;">
+                                    <span t-esc="'{:,.2f}'.format(o.amount_total)" widget="monetary"/>
+                                    <span t-esc="o.currency_id.name"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                    <!--                    <table style="width:100%;border-collapse: collapse; border: 1px solid black;font-size:14px;font-weight:bold;">-->
+                    <!--                        <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">-->
+                    <!--                            <td style="border:1px solid black;text-align:left;width:10%;height:45px;">-->
+                    <!--                            </td>-->
+                    <!--                        </tr>-->
+                    <!--                    </table>-->
+
+
+                    <table style="width:100%;border-collapse: collapse; border: 1px solid black;font-size:14px;font-weight:bold;">
+                        <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                            <td style="border-collapse: collapse; border: 1px solid black;height:40px;">
+                                <strong>Payment Terms:</strong>
+                                <span t-field="o.payment_term_id"></span>
+                            </td>
+                            <td style="border-collapse: collapse; border: 1px solid black;height:40px;">
+                                Delivery Date:
+                                <span t-field="o.date_planned"></span>
+                            </td>
+                        </tr>
+
+                        <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                            <td colspan="4"
+                                style="border:1px solid black;text-align:left;width:10%;height:50px;font-size:14px!important">
+                                Notes :
+                                <span t-field="o.notes"></span>
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="border-collapse: collapse; border: 1px solid black;width:100%;font-size:14px;font-weight:bold;">
+                        <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                            <td style="border:1px solid black;text-align:left;width:10%;height:70px;">
+                                Approved By :
+                                <span t-esc="o.get_approval_usr()"/>
+                                <br/>
+                                <t t-if="o.approval_state == 'approve'">
+                                    <t t-if="o.get_approvar_sign()">
+                                        <t t-if="o.approval_state == 'approve'">
+                                            <img style="max-height: 100px;"
+                                                 t-att-src="image_data_uri(o.sudo().get_approvar_sign())" alt="Logo"/>
+                                        </t>
+                                    </t>
+                                </t>
+                            </td>
+                        </tr>
+                        <tr style="font-size:14px;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;">
+                            <td colspan="4" style="border:1px solid black;text-align:left;font-size:14px!important">
+                                Terms and Conditions:
+                                <span t-field="o.terms_and_conditions"></span>
+                                <br/>
+                                <div style="text-align:center;">
+                                    <span style="padding-left:15px;">
+                                        As this purchase order is system-generated, a stamp is not necessary.
+                                    </span>
+                                </div>
+
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </td>
+            </tr>
+            <div style="page-break-before: always;"></div>
+
+            <style>
+                #content {
+                border:1px solid black;
+                padding: 20px;
+                }
+                #footer_content{
+                padding: 20px;
+                }
+                #data_styling{
+                text-align:right;
+                padding-right:140px;
+                }
+            </style>
+
+            <div class="page" id="content">
+                <center>
+                    <h3>TERMS AND CONDITIONS OF WORK</h3>
+                    <h3>FOR PINNACLE CONTRACTORS</h3>
+                </center>
+
+                <p>1. All workers &amp; supervisors must wear uniform coveralls.</p>
+
+                <p>2. All workers and supervisors must follow Pinnacle Interiors Health and Safety standards.</p>
+
+                <p>3. All electrical drill / equipment shall have proper 3 pin plugs for safety. No loose wire
+                    connection shall be allowed.
+                </p>
+
+                <p>4. All workers and supervisors are not allowed to work at the site under the influence of
+                    alcohol. Smoking cigarettes and chewing 'Pan” is not allowed on site.
+                </p>
+
+                <p>5. Contractors are not allowed to deal with Pinnacle Interiors clients directly under any
+                    circumstances unless directed by Pinnacle Interiors.
+                </p>
+
+                <p>6. Sub-Contractors shall remove their own rubbish from the site on a bi-weekly basis. If Pinnacle
+                    Interiors should remove the rubbish/leftover material of the contractor, it shall charge an
+                    amount of Dhs 500/trip.
+                </p>
+
+                <p>7. Where work is to be carried out in a functioning office, prior permission shall be obtained
+                    through Pinnacle Interiors Engineer.
+                </p>
+
+                <p>8. All subcontract works must comply with the completion date stipulated by the LPO.</p>
+
+                <p>9. In case of delay without inadequate reason, Pinnacle Interiors shall charge the subcontractors
+                    at the rate of 1% per day or the amount specified in the LPO, whichever is applicable.
+                </p>
+
+                <p>10. All subcontractors shall fully comply with the specifications of works as issued by Pinnacle
+                    Interiors.
+                </p>
+
+                <p>11. All subcontractors are required to inform Pinnacle Interiors in writing of the time period in
+                    days required for the completion of each activity at the site after the site readiness.
+                </p>
+
+                <p>12. In the event that the quality of work is not acceptable, Pinnacle Interiors reserves the
+                    right to carry out the same by another contractor, and all related costs shall be debited to the
+                    subcontractor.
+                </p>
+
+                <p>13. If the site is a working office, the subcontractor shall not enter the site without Pinnacle
+                    Interiors supervisor, not use the pantry, kitchen, or toilets of the offices, shall not eat
+                    inside the site but shall do so outside, shall not sleep or rest at the site during any time.
+                </p>
+
+            </div>
+            <br/>
+            <div id="footer_content">
+                <p>Accepted:</p>
+                <p id="data_styling">Date:</p>
+                <p>Stamp:</p>
+            </div>
+        </div>
+    </template>
+
+
+    <template id="report_lpo">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="kg_purchase.report_lpo_temp" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

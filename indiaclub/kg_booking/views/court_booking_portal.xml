@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="menu_court_booking_portal" model="website.menu">
+            <field name="name">Court Booking</field>
+            <field name="url">/court_booking/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">21</field>
+        </record>
+
+        <template id="website_court_booking" name="Court Booking">
+            <t t-call="website.layout">
+                <div id="wrap" class="oe_structure oe_empty">
+                    <section class="s_title parallax s_parallax_is_fixed bg-black-50 pt24 pb24" data-vcss="001"
+                             data-snippet="s_title" data-scroll-background-ratio="1">
+                        <span class="s_parallax_bg oe_img_bg"
+                              style="background-image: url('/web/image/website.social_default_image'); background-position: 50% 0;"/>
+                        <div class="o_we_bg_filter bg-black-50"/>
+                        <div class="container">
+                            <h1>Court Booking Form</h1>
+                        </div>
+                    </section>
+                    <section class="s_website_form" data-vcss="001" data-snippet="s_website_form">
+                        <div class="container">
+                            <form id="court_booking_form" action="/court_booking/form/submit" method="post"
+                                  enctype="multipart/form-data" class="o_mark_required" data-mark="*">
+                                <input type="hidden" name="csrf_token"
+                                       t-att-value="request.csrf_token()"/>
+                                <br/>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">Name</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select name="member_id" id="member_id"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="1">
+                                                        <option value="">Select</option>
+                                                        <t t-foreach="partners or []" t-as="partner">
+                                                            <option t-att-value="partner.id">
+                                                                <t t-esc="partner.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">Email</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="email" type="char"
+                                                           class="form-control s_website_form_input"
+                                                           name="email"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">Company</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select name="company_id" id="company_id"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="1">
+                                                        <option value="">Select</option>
+                                                        <t t-foreach="company or []" t-as="comp">
+                                                            <option t-att-value="comp.id">
+                                                                <t t-esc="comp.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">Membership No</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="membership_no" type="char"
+                                                           class="form-control s_website_form_input"
+                                                           name="membership_no"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+
+                                    <div class="col">
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">Activity</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select name="sports_activity" id="sports_activity"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="1">
+                                                        <option value="">Select</option>
+                                                        <t t-foreach="activity or []" t-as="act">
+                                                            <option t-att-value="act.id">
+                                                                <t t-esc="act.activity"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">Court</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select name="court_id" id="court_id"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="1">
+                                                        <option value="">Select</option>
+                                                        <t t-foreach="courts or []" t-as="court">
+                                                            <option t-att-value="court.id">
+                                                                <t t-esc="court.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">Gender</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select class="form-control" name="gender"
+                                                            id="gender">
+                                                        <option value="">Select</option>
+                                                        <option t-attf-value="male">Male</option>
+                                                        <option t-attf-value="female">Female</option>
+                                                        <option t-attf-value="'others'">Others</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px">
+                                                    <span class="s_website_form_label_content">GSM</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="gsm" type="char"
+                                                           class="form-control s_website_form_input"
+                                                           name="gsm" required=""/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <br/>
+                                <h3>
+                                    <b>Booking Information</b>
+                                </h3>
+                                <br/>
+                                <br/>
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="contact1">
+                                                    <span class="s_website_form_label_content">Date From</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="date_from" type="date"
+                                                           class="form-control s_website_form_input"
+                                                           name="date_from"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="contact1">
+                                                    <span class="s_website_form_label_content">Date To</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="date_to" type="date"
+                                                           class="form-control s_website_form_input"
+                                                           name="date_to"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="contact1">
+                                                    <span class="s_website_form_label_content">Slot</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select name="slot_id" id="slot_id"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="1">
+                                                        <option value="">Select</option>
+                                                        <t t-foreach="slots or []" t-as="slot">
+                                                            <option t-att-value="slot.id">
+                                                                <t t-esc="slot.slot"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="contact1">
+                                                    <span class="s_website_form_label_content">No of Guests</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="no_guests" type="char"
+                                                           class="form-control s_website_form_input"
+                                                           name="no_guests"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="col">
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="contact1">
+                                                    <span class="s_website_form_label_content">Booking Date</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <option value=""></option>
+                                                    <input id="booking_date" type="datetime-local"
+                                                           class="form-control s_website_form_input"
+                                                           name="booking_date"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="contact1">
+                                                    <span class="s_website_form_label_content">No of Members including
+                                                        Applicant
+                                                    </span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="no_members" type="int"
+                                                           class="form-control s_website_form_input"
+                                                           name="no_members"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px;visibility: hidden;" for="contact1" >
+                                                    <span class="s_website_form_label_content">Datetime(From)</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <option value=""></option>
+                                                    <input id="datetime_from" type="datetime-local" style="visibility: hidden;"
+                                                           class="form-control s_website_form_input"
+                                                           name="datetime_from" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-0 py-2 col-12 s_website_form_field s_website_form_custom s_website_form_required"
+                                             data-type="char" data-name="Field">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="visibility: hidden;width: 200px" for="contact1" >
+                                                    <span class="s_website_form_label_content">Datetime(To)</span>
+                                                </label>
+                                                <div class="col-sm">
+
+                                                    <input id="datetime_to" type="datetime-local" style="visibility: hidden;"
+                                                           class="form-control s_website_form_input"
+                                                           name="datetime_to"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div style="padding-left:600px;padding-top:20px;padding-bottom:20px;">
+                                    <button type="submit" class="btn btn-primary">Submit
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+
+                </div>
+            </t>
+        </template>
+
+        <template id="tmp_court_booking_submit" name="Court Booking">
+             <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <p style="text-align:center;">
+                                    <img src="https://cdn.jotfor.ms/img/check-icon.png" alt="" width="128" height="128"
+                                         class="activeTyIcon"/>
+                                </p>
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Thank You !</h1>
+                                    <p style="text-align:center;">Your submission has been received.</p>
+                                    <span style="text-align:center;">Your Reference ID :
+                                        <t t-esc="ref_id" id="ref_id"/>
+                                    </span>
+                                    <div style="visibility: hidden"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

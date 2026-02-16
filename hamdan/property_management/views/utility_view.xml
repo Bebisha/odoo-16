@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+
+        <record model="ir.ui.view" id="property_utility_froms">
+            <field name="name">property.utility.line.form</field>
+            <field name="model">property.utility.line</field>
+            <field name="arch" type="xml">
+                <form string="Utility" >
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="type_id" required="1"/>
+                                <field name="from_date" required="1" attrs="{'readonly': [('state', '=','post')]}"/>
+                                <field name="to_date" required="1" attrs="{'readonly': [('state', '=','post')]}"/>
+                                <field name="unit_id" required="1" string="Unit" attrs="{'readonly': [('state', '=','post')]}"/>
+                                <field name="remarks" attrs="{'readonly': [('state', '=','post')]}"/>
+                                <field name="state" readonly="1" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="previous_read" attrs="{'readonly': [('state', '=','post')]}"/>
+                                <field name="present_read"  attrs="{'readonly': [('state', '=','post')]}"/>
+                                <field name="qty" attrs="{'readonly': [('state', '=','post')]}"/>
+                                 <field  name="unit_price" attrs="{'readonly': [('state', '=','post')]}"/>
+                                 <field name="admin_charge" attrs="{'readonly': [('state', '=','post')]}"/>   
+                                 <field name="total"/> 
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_utility_tree">
+            <field name="name">property.utility.line.tree</field>
+            <field name="model">property.utility.line</field>
+            <field name="arch" type="xml">
+                    <tree>
+                        <field name="type_id"/>
+                        <field name="from_date" required="1" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="to_date" required="1" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="unit_id" required="1" string="Unit" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="previous_read" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="present_read"  attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="qty" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="unit_price" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="admin_charge" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="remarks" attrs="{'readonly': [('state', '=','post')]}"/>
+                        <field name="total"/>
+                        <field name="state" readonly="1" invisible="0"/>
+                    </tree>
+            </field>
+        </record>
+        
+           <!--property contract search-->
+        <record id="property_utility_search" model="ir.ui.view">
+            <field name="name">property.utility.line.search</field>
+            <field name="model">property.utility.line</field>
+            <field name="arch" type="xml">
+                <search string="Property Contract">
+                    <field name="from_date"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Facility Building menu action-->
+        <record id="property_utility_main_action" model="ir.actions.act_window">
+            <field name="name">Utilities</field>
+            <field name="res_model">property.utility.line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Utilities.
+                </p>
+            </field>
+        </record>
+
+
+
+        <menuitem id="property_utility_menu" name="Utility Consumption" parent="property_transaction_menu" sequence="15" action="property_utility_main_action"/>
+    </data>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<odoo>
+
+    <data>
+
+        <!-- Record Rules For Branch -->
+        <record model="ir.rule" id="pos_order_branch_rule_kg">
+            <field name="name">POS Order multi-branch</field>
+            <field name="model_id" ref="model_pos_order"/>
+            <field name="domain_force">['|',('branches_id','=',False),('branches_id', 'in', user.branch_ids.ids)]</field>
+        </record>
+        <record model="ir.rule" id="pos_payment_branch_rule">
+            <field name="name">POS payment multi-branch</field>
+            <field name="model_id" ref="model_pos_payment"/>
+            <field name="domain_force">['|',('branch_id','=',False),('branch_id', 'in', user.branch_ids.ids)]</field>
+        </record>
+    </data>
+</odoo>

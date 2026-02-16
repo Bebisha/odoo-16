@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="sports_slot_tree">
+        <field name="name">sports.slot.tree</field>
+        <field name="model">sports.slot</field>
+        <field name="arch" type="xml">
+            <tree string="Slot">
+                <field name="handle_seq" widget="handle"/>
+                <field name="sequence"/>
+                <field name="sports_id"/>
+                <field name="court_id" widget="many2many_tags"/>
+                <field name="slot"/>
+                <field name="from_time"/>
+                <field name="to_time"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_sports_slot_form" model="ir.ui.view">
+        <field name="name">sports.slot.form</field>
+        <field name="model">sports.slot</field>
+        <field name="arch" type="xml">
+            <form string="Sports Slot">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                            attrs="{'invisible': [('active', '=', True)]}"/>
+                    <div class="alert alert-warning" role="alert">
+                        <p style="white-space: pre-wrap;">
+                            Only 24 hours format is supported, Please enter a valid time format like 08:15, 17:45 etc
+                        </p>
+                    </div>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <field name="sports_id"/>
+                        <field name="court_id" widget="many2many_checkboxes" options="{'horizontal': true}"
+                               default="1"/>
+                        <field name="remarks"/>
+                        <field name="block_sunday"/>
+                        <field name="cleaning_block"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="time_from" invisible="1"/>
+                        <field name="time_to" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Time Sessions">
+                            <div class="alert alert-info" role="alert">
+                                Please Add Start Time and End Time in 24hr Format.
+                            </div>
+                            <group>
+                                <group>
+                                    <label for="from_time" string="Start Time"/>
+                                    <div class="o_row">
+                                        <field name="from_time" widget="float_time" nolabel="1" class="oe_inline"/>
+                                        <i class="fa fa-long-arrow-right mx-2" aria-label="Arrow icon" title="Arrow"
+                                           attrs="{'invisible':[('to_time_ampm','=', False)]}"/>
+                                        <field name="from_time_ampm" widget="time_float" nolabel="1" class="oe_inline"
+                                               force_save="1"/>
+                                    </div>
+                                    <label for="to_time" string="End Time"/>
+                                    <div class="o_row">
+                                        <field name="to_time" widget="float_time" nolabel="1" class="oe_inline"/>
+                                        <i class="fa fa-long-arrow-right mx-2" aria-label="Arrow icon" title="Arrow"
+                                           attrs="{'invisible':[('to_time_ampm','=', False)]}"
+                                        />
+                                        <field name="to_time_ampm" widget="time_float" nolabel="1" class="oe_inline"
+                                               force_save="1"/>
+                                    </div>
+                                </group>
+                                <group>
+                                    <field name="slot"/>
+                                    <field name="session"/>
+                                </group>
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

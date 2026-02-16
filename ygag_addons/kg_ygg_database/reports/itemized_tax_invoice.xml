@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="itemized_report_ygg_tax_invoice">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page" style="font-size:12px;">
+                    <t t-set="company" t-value="request.env['res.company'].browse(company_id)"/>
+                    <div class="row col-12">
+                        <div class="col-5">
+                            <span t-esc="company.name"/>
+                            <p class="mb-0">
+                                <t t-if="company.street">
+                                    <span t-esc="company.street"/>
+                                    <br/>
+                                </t>
+                                <t t-if="company.street2">
+                                    <span t-esc="company.street2"/>
+                                    <br/>
+                                </t>
+                                <t t-if="company.city">
+                                    <span t-esc="company.city"/>
+                                    <br/>
+                                </t>
+                                <t t-if="company.state_id.display_name">
+                                    <span t-esc="company.state_id.display_name"/>
+                                    <br/>
+                                </t>
+                                <t t-if="company.country_id.display_name">
+                                    <span t-esc="company.country_id.display_name"/>
+                                    <br/>
+                                </t>
+                                <t t-if="company.vat">
+                                    TRN:
+                                    <span t-esc="company.vat"/>
+                                </t>
+                            </p>
+                        </div>
+                        <div class="col-3">
+                            <h5>
+                                <span>Tax Invoice</span>
+                                <t t-if="company.is_ksa">
+                                    <br/>
+                                    فاتورة ضريبية
+                                </t>
+
+                            </h5>
+                        </div>
+                        <div class="col-4" style="text-align:right;">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                                 style="width:100px;text-align:right" alt="Logo"
+                                 class="float-right"/>
+                        </div>
+                    </div>
+
+                    <div class="row col-12">
+                        <div class="col-6">
+                            <br/>
+                            <br/>
+                            <table width="100%"
+                                   style="border-collapse:collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align:left;border: 1pt solid black;background-color: #acb8c2">
+                                            <span>Bill To</span>
+                                            <t t-if="company.is_ksa">مشروع قانون ل</t>
+                                        </th>
+
+                                    </tr>
+                                </thead>
+                                <td style="padding-left:5px;border: 1pt solid black;">
+                                    <t t-set="partner" t-value="request.env['res.partner'].browse(partner_id)"/>
+                                    <t t-if="partner">
+                                        <span t-esc="partner.name"/>
+                                        <br/>
+                                        <t t-if="partner.street"><span
+                                                t-field="partner.street"/>,
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.street2"><span
+                                                t-field="partner.street2"/>,
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.city"><span
+                                                t-field="partner.city"/>,
+                                        </t>
+                                        <t t-if="partner.state_id"><span
+                                                t-field="partner.state_id"/>,
+                                        </t>
+                                        <t t-if="partner.zip"><span t-field="partner.zip"/>,
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.country_id"><span
+                                                t-field="partner.country_id"/>,
+                                            <br/>
+                                        </t>
+                                        <t t-if="partner.vat">TRN:<span
+                                                t-field="partner.vat"/>,
+                                            <br/>
+                                        </t>
+                                    </t>
+
+
+                                </td>
+                            </table>
+                        </div>
+                        <div class="col-1">
+                        </div>
+                        <div class="col-5">
+                            <table width="80%" class='table table-borderless'>
+                                <tbody>
+                                    <tr style="border: 1pt solid white;">
+                                        <td style="border: 1pt solid white;"/>
+                                        <td>
+                                            <table width="100%"
+                                                   style="border-collapse:collapse;color:#00000070">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="border: 1pt solid black;background-color: #acb8c2">
+                                                            <span>Invoice #</span>
+                                                            <t t-if="company.is_ksa">رقم الفاتورة</t>
+                                                        </th>
+                                                        <th style="border: 1pt solid black;background-color: #acb8c2">
+                                                            <span>Date</span>
+                                                            <t t-if="company.is_ksa">تاريخ</t>
+                                                        </th>
+
+                                                    </tr>
+                                                </thead>
+                                                <td style="padding-left:5px;border: 1pt solid black;">
+                                                    <span t-esc="inv_number"/>
+                                                </td>
+                                                <td style="padding-left:5px;border: 1pt solid black;">
+                                                    <span t-esc="date_inv_date"/>
+                                                </td>
+
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody>
+                                    <tr style="border: 1pt solid white;">
+                                        <td style="border: 1pt solid white;"/>
+                                        <td>
+                                            <table width="100%"
+                                                   style="border-collapse:collapse;color:#00000070">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="border: 1pt solid black;background-color: #acb8c2">
+                                                            <span>PO Number</span>
+                                                            <t t-if="company.is_ksa"><br/>رقم أمر الشراء
+                                                            </t>
+                                                        </th>
+                                                        <th style="border: 1pt solid black;background-color: #acb8c2">
+                                                            <span>Due Date</span>
+                                                            <t t-if="company.is_ksa"><br/>تاريخ الاستحقاق
+                                                            </t>
+                                                        </th>
+                                                        <th style="border: 1pt solid black;background-color: #acb8c2">
+                                                            <span>Delivery Date</span>
+                                                            <t t-if="company.is_ksa"><br/>تاريخ التسليم او الوصول
+                                                            </t>
+                                                        </th>
+
+                                                    </tr>
+                                                </thead>
+                                                <td style="padding-left:5px;border: 1pt solid black;">
+                                                    <span t-esc="po_number"/>
+                                                </td>
+                                                <td style="padding-left:5px;border: 1pt solid black;">
+                                                    <span t-esc="due_date"/>
+                                                </td>
+                                                <td style="padding-left:5px;border: 1pt solid black;">
+                                                    <span t-esc="delivery_date"/>
+
+                                                </td>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                    <div style="font-family: sans-serif;margin:0px;">
+                        <br/>
+                        <table width="100%"
+                               style="border-collapse:collapse;" class="table table-bordered">
+                            <tr>
+                                <th style="border: 1pt solid black;background-color: #acb8c2">
+                                    Description
+                                    <t t-if="company.is_ksa">وصف</t>
+                                </th>
+                                <th style="border: 1pt solid black;background-color: #acb8c2">
+                                    Qty
+                                    <t t-if="company.is_ksa">كمية</t>
+                                </th>
+                                <th style="border: 1pt solid black;background-color: #acb8c2">
+                                    Unit Price
+                                    <t t-if="company.is_ksa">سعر الوحدة</t>
+                                </th>
+                                <th style="border: 1pt solid black;background-color: #acb8c2">
+                                    Amount (<span t-esc="partner.base_currency_id.symbol"/>)
+                                    <t t-if="company.is_ksa">كمية</t>
+                                </th>
+                            </tr>
+                            <tbody>
+                                <t t-set="sl" t-value="0"/>
+                                <t t-set="discount_amount" t-value="0"/>
+                                <t t-foreach="lines" t-as="line">
+                                    <tr style="border-bottom: 1pt solid white;">
+                                        <t t-set="sl" t-value="sl+1"/>
+                                        <td style="border-right: 1pt solid black;border-left: 1pt solid black;"
+                                            width="40%">
+                                            <span t-esc="line['description']"/>
+                                            <t t-if="line['description'] == 'Topup Product'">
+                                                <div style="height: 120px;"/>
+                                            </t>
+                                        </td>
+                                        <td style="text-align:center;border-right: 1pt solid black;">
+                                            <t t-if="line['quantity']">
+                                                <span t-esc="int(line['quantity'])"/>
+                                            </t>
+
+                                        </td>
+
+                                        <td style="text-align:center;border-right: 1pt solid black;">
+
+                                        </td>
+                                        <td style="text-align:right;border-right: 1pt solid black;">
+                                            <span t-esc="line['sub_total']"
+                                                  t-options="{'widget': 'float', 'precision': 2}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="border: 1pt solid black;">
+                                    <t t-set="sl" t-value="sl+1"/>
+                                    <td style="" width="40%">
+                                    </td>
+                                    <td style="text-align:center;border-right: 1pt solid black;">
+                                    </td>
+
+                                    <td style="text-align:center;border-right: 1pt solid black;">
+
+                                    </td>
+                                    <td style="text-align:right;border-right: 1pt solid black;">
+                                    </td>
+                                </tr>
+                                <t t-if="discount_rate">
+                                    <tr style="background-color: #f2f2f2;">
+                                    <td colspan="1"
+                                        style="border:none;border-right: 1pt solid black;border-bottom: 1pt solid white;background-color: white"/>
+                                    <td colspan="2"
+                                        style="border: 1pt solid black;text-align:right;background-color: white">
+                                        <b>DISCOUNT
+                                            <t t-if="company.is_ksa">تخفيض</t>
+                                        </b>
+                                    </td>
+                                    <td style="text-align:right;border: 1pt solid black;background-color: white">
+                                        <span t-esc="dis_amount" t-options="{'widget': 'float', 'precision': 2}"/>
+                                    </td>
+                                </tr>
+                                </t>
+                                <tr style="background-color: #f2f2f2;">
+                                    <td colspan="1"
+                                        style="border:none;border-right: 1pt solid black;border-bottom: 1pt solid white;background-color: white"/>
+                                    <td colspan="2"
+                                        style="border: 1pt solid black;text-align:right;background-color: white">
+                                        <b>VAT(Out of Scope)
+                                            <t t-if="company.is_ksa">ضريبة القيمة المضافة</t>
+                                        </b>
+                                    </td>
+                                    <td style="text-align:right;border: 1pt solid black;background-color: white">
+                                        <span t-esc="vat_amount" t-options="{'widget': 'float', 'precision': 2}"/>
+                                    </td>
+                                </tr>
+                                <tr style="background-color: #f2f2f2;">
+                                    <td colspan="1"
+                                        style="border:none;border-right: 1pt solid black;border-bottom: 1pt solid white;background-color: white"/>
+                                    <td colspan="2"
+                                        style="border: 1pt solid black;text-align:right;background-color: white">
+                                        <b>TOTAL
+                                            <t t-if="company.is_ksa">المجموع</t>
+                                        </b>
+                                    </td>
+                                    <td style="text-align:right;border: 1pt solid black;background-color: white">
+                                        <span t-esc="sub_total" t-options="{'widget': 'float', 'precision': 2}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row mb-1">
+                            <span>
+                                <b>TERMS OF PAYMENT :
+                                    <t t-if="company.is_ksa">شروط الدفع</t>
+                                </b>
+                                <span t-esc="payment_term_id"/>
+                            </span>
+                            <br/>
+                        </div>
+
+                        <t t-set="bank_account"
+                           t-value="request.env['res.partner.bank'].search([('partner_id', '=', company.partner_id.id),
+                           ('currency_id', '=', partner.base_currency_id.id)], limit=1)"/>
+                        <t t-set="company_bank_accounts"
+                           t-value="request.env['res.partner.bank'].sudo().search([('partner_id', '=', company.partner_id.id),
+                    ('currency_id', '=', partner.base_currency_id.id)])"/>
+                        <div style="page-break-inside: avoid;">
+                            <div class="row col-12">
+                                <div class="col-7">
+                                    <table t-if="bank_account" class='table table_cus'
+                                           style="width:100%;border:1pt solid black;">
+                                        <tbody style="border:1pt solid black;">
+                                            <tr style="border:1pt solid black;">
+                                                <td style="border:1pt solid black;">
+                                                    <t t-if="company.is_ksa">
+                                                        <b>Account Name:</b>
+                                                        <span t-esc="bank_account.account_name"/>
+                                                        <b>:إسم الحساب</b>
+                                                        <br/>
+                                                        <b>Account No:</b>
+                                                        <span t-esc="bank_account.acc_number"/>
+                                                        <b>:رقم الحساب</b>
+                                                        <br/>
+                                                        <b>IBAN:</b>
+                                                        <span t-esc="bank_account.iban_no"/>
+                                                        <b>:رقم الحساب البنكي الدولي</b>
+                                                        <br/>
+                                                        <b>SWIFT Code:</b>
+                                                        <span t-esc="bank_account.swift_code"/>
+                                                        <b>:رمز السرعة</b>
+                                                        <br/>
+                                                        <b>Bank:</b>
+                                                        <span t-esc="bank_account.bank_id.name"/>
+                                                        <b>:بنك</b>
+                                                        <br/>
+                                                        <b>Branch Code:</b>
+                                                        <span t-esc="bank_account.branch_code"/>
+                                                        <b>:رمز الفرع</b>
+                                                        <br/>
+                                                        <b>Currency:</b>
+                                                        <span t-field="bank_account.currency_id"/>
+                                                        <b>:عملة</b>
+                                                        <br/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <b>Account Name:</b>
+                                                        <span t-esc="bank_account.account_name"/>
+                                                        <br/>
+                                                        <b>Account No:</b>
+                                                        <span t-esc="bank_account.acc_number"/>
+                                                        <br/>
+                                                        <b>IBAN:</b>
+                                                        <span t-esc="bank_account.iban_no"/>
+                                                        <br/>
+                                                        <b>SWIFT Code:</b>
+                                                        <span t-esc="bank_account.swift_code"/>
+                                                        <br/>
+                                                        <b>Bank:</b>
+                                                        <span t-esc="bank_account.bank_id.name"/>
+                                                        <br/>
+                                                        <b>Branch Code:</b>
+                                                        <span t-esc="bank_account.branch_code"/>
+                                                        <br/>
+                                                        <b>Currency:</b>
+                                                        <span t-field="bank_account.currency_id"/>
+                                                        <br/>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                            <tr style="border:1pt solid black;">
+                                                <td style="border:1pt solid black;">
+                                                    <span>This is an electronically generated invoice and does not
+                                                        require
+                                                        signature and stamp.
+                                                    </span>
+                                                    <t t-if="company.is_ksa">
+                                                        <br/>
+                                                        <span>هذه فاتورة يتم إنشاؤها إلكترونيًا ولا تتطلب توقيعًا أو
+                                                            ختمًا.
+                                                        </span>
+                                                    </t>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                    <table t-elif="" class='table table_cus'
+                                           style="width:100%;border:1pt solid black;">
+                                        <tbody style="border:1pt solid black;">
+                                            <tr style="border:1pt solid black;">
+                                                <td style="border:1pt solid black;">
+                                                    <b>Account Name:</b>
+                                                    <span>YouGotaGift.com Ltd.</span>
+                                                    <br/>
+                                                    <b>Account No:</b>
+                                                    <span>1025231189503</span>
+                                                    <br/>
+                                                    <b>IBAN:</b>
+                                                    <span>AE100260001025231189503</span>
+                                                    <br/>
+                                                    <b>SWIFT Code:</b>
+                                                    <span>EBILAEAD</span>
+                                                    <br/>
+                                                    <b>Bank:</b>
+                                                    <span>Emirates NBD-DMC Branch</span>
+                                                    <br/>
+                                                    <b>Branch Code:</b>
+                                                    <span>4128</span>
+                                                    <br/>
+                                                    <b>Currency:</b>
+                                                    <span>AED</span>
+                                                    <br/>
+                                                </td>
+                                            </tr>
+                                            <tr style="border:1pt solid black;">
+                                                <td style="border:1pt solid black;">
+                                                    <span>This is an electronically generated invoice and does not
+                                                        require
+                                                        signature and stamp.
+                                                    </span>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-1">
+
+                                </div>
+                                <div class="col-4">
+                                    <t t-if="company.is_ksa">
+                                        <p>
+                                            <img t-if="qr_code"
+                                                 style="display:block;"
+                                                 t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s'%('QR', quote_plus(qr_code), 200, 200)"/>
+                                        </p>
+                                    </t>
+
+                                </div>
+                            </div>
+
+                            <br/>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer">
+                    <div class="text-center" style="font-size:10px;">
+                        <hr style="border:2px solid black;"/>
+                        <div t-if="report_type == 'pdf'" class="text-muted" style="font-size:10px;">
+                            Page:
+                            <span class="page"/>
+                            /
+                            <span class="topage"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_itemized_report_ygg_tax_invoice" model="ir.actions.report">
+        <field name="name">Itemized Tax Invoice</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="print_report_name">'Itemized Tax Invoice</field>
+        <field name="report_name">kg_ygg_database.itemized_report_ygg_tax_invoice</field>
+        <field name="report_file">kg_ygg_database.itemized_report_ygg_tax_invoice</field>
+        <field name="paperformat_id" ref="kg_paperformat_ygg_reports"/>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+</odoo>

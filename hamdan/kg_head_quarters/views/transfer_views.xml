@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="employee_transfer_tree" model="ir.ui.view">
+        <field name="name">hr.transfer.tree</field>
+        <field name="model">employee.transfer</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Transfer">
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="from_company_id"/>
+                <field name="company_branch_id"/>
+                <field name="effective_date"/>
+                <field name="responsible"/>
+                <field name="state" widget="badge" decoration-info="state == 'transfer'"
+                       decoration-success="state in ('done')" decoration-danger="state in ('cancel','reject')"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_transfer_form" model="ir.ui.view">
+        <field name="name">hr.transfer.form</field>
+        <field name="model">employee.transfer</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Transfer">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|','|', ('is_sending_company', '=', False),('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|','|', ('is_sending_company', '=', False),('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <!--                    <button name="action_transfer" string="Transfer" class="oe_highlight" type="object" states="draft"-->
+                    <!--                            groups="hr.group_hr_manager"/>-->
+                    <button name="action_receive_employee" string="Receive" class="oe_highlight" type="object"
+                            groups="hr.group_hr_manager"
+                            attrs="{'invisible': ['|','|', ('is_receiving_company', '=', False),('transferred', '=', False), ('state', '!=', 'transfer')]}"/>
+                    <button name="cancel_transfer" string="Cancel" type="object"
+                            attrs="{'invisible':[('state','in',('draft', 'cancel', 'done'))]}"
+                            groups="hr.group_hr_manager"/>
+                    <!--                    <button name="reject" string="Reject" type="object"-->
+                    <!--                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"-->
+                    <!--                            help="Reject the Approval"/>-->
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,transfer,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="branch_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="company_id"/>
+                            <field name="is_receiving_company" invisible="1"/>
+                            <field name="is_sending_company" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="effective_date" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="from_company_id" readonly="1" force_save="1"/>
+                            <field name="company_branch_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="transferred" invisible="1"/>
+                            <field name="sponsorship_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="responsible" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Notes" String="Notes">
+                            <field name="note" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Clearance -->
+    <record model="ir.actions.act_window" id="action_employee_transfer">
+        <field name="name">Employee Transfer</field>
+        <field name="res_model">employee.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Transfer Form
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="employee_transfer_request" parent="hr.menu_hr_employee_payroll" name="Employee Transfer"
+              action="action_employee_transfer" groups="base.group_user" sequence="8"/>
+</odoo>

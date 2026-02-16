@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <template id="travel_management_report_pdf_template">
+        <t t-call="web.html_container">
+
+            <div class="header text-center">
+                <h1>Travels Management Report</h1>
+                <h2>
+                    <t t-esc="partner_id"/>
+                </h2>
+
+                <table style="width: 100%" class="table table-borderless">
+                    <tr>
+
+                        <td style="text-align : left">
+                            <strong>
+                                From Date:
+                                <t t-esc="from_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                            </strong>
+                        </td>
+                        <td style="text-align : right">
+                            <strong>
+                                To Date:
+                                <t t-esc="to_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+
+                            </strong>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <p>
+
+
+            </p>
+            <div class="page">
+                <table class="table table-bordered"
+                       style="border: 3px solid black ; border-collapse:collapse; width:100%;">
+                    <thead style="border: 1px solid black ; width: 100%; text-align: center;">
+                        <tr style="border: 1px solid black ; width: 100%; text-align: center;">
+                            <th style="border: 1px solid black;">SL NO</th>
+                            <th style="border: 1px solid black;">Source Location</th>
+                            <th style="border: 1px solid black;">Destination Location</th>
+                            <th style="border: 1px solid black;">Vehicle Name</th>
+                            <th style="border: 1px solid black;">State</th>
+                        </tr>
+
+                    </thead>
+                    <tbody style="border: 2px solid black;">
+                        <t t-foreach="booking_list" t-as="line">
+                            <tr style="width: 100%">
+
+                                <td style="border: 1px solid black ; text-align: center;">
+                                    <span t-esc="line_index + 1"/>
+
+                                </td>
+                                <td style="border: 1px solid black ; text-align: center;">
+                                    <span t-esc="line['source_location']"/>
+
+                                </td>
+                                <td style="border: 1px solid black ; text-align: center;">
+
+                                    <span t-esc="line['destination_location']"/>
+
+                                </td>
+                                <td style="border: 1px solid black ; text-align: center;">
+
+                                    <span t-esc="line['service_types_id']"/>
+
+                                </td>
+                                <td style="border: 1px solid black ; text-align: center;">
+
+                                    <span t-esc="line['status']"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+            </div>
+        </t>
+    </template>
+</odoo>

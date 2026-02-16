@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_form_inherited" model="ir.ui.view">
+        <field name="name">account.move.order.inherited.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+            <xpath expr="//button[@name='action_register_payment']" position="before">
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Reject the Approval"/>
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="approval_id" invisible="1"/>
+            </xpath>
+            <xpath expr="/form/sheet/notebook/page/field[@name='invoice_line_ids']/tree/field[@name='tax_ids']"
+                   position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="/form/sheet/notebook/page/field[@name='invoice_line_ids']/tree/field[@name='price_unit']"
+                   position="after">
+                <!--                <field name="tax_amt" digits="[12,3]" />-->
+                <field name="discount_amt" digits="[12,3]" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="is_purchase" invisible="1"/>
+
+                <field name="vendor_reference"
+                       attrs="{'invisible':[('move_type','!=','in_invoice')]}"/>
+                <field name="vendor_reference_date"
+                       attrs="{'invisible':[('move_type','!=','in_invoice')]}"/>
+                <field name="arabic_narration_html" invisible="1"/>
+                <field name="is_pos_order" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='invoice_vendor_bill_id']" position="after">
+                <field name="company_bank_id" invisible="1" />
+                <field name="company_bank_acc_id" attrs="{'invisible':[('move_type','!=', 'out_invoice')]}" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='narration']" position="after">
+                <field name="arab_narration" placeholder="Terms and Conditions Arabic" colspan="2" nolabel="1"/>
+            </xpath>
+
+            <!--            <xpath expr="//field[@name='edi_state']" position='after'>-->
+            <!--                <labe for="desc" attrs="{'invisible':[('move_type','!=', 'out_invoice')]}"/>-->
+            <!--                <field name="desc" attrs="{'readonly': [('state', 'in', ['posted', 'cancel'])], 'invisible':[('move_type','!=', 'out_invoice')]}"/>-->
+            <!--            </xpath>-->
+        </field>
+    </record>
+</odoo>

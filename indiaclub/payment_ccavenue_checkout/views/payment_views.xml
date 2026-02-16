@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="provider_form_cc_avenue_checkout" model="ir.ui.view">
+        <field name="name">provider.form.ccavenue.checkout</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <xpath expr='//group[@name="provider_credentials"]' position='inside'>
+                <group attrs="{'invisible': [('code', '!=', 'ccavenue_checkout')]}">
+                    <field name="merchant_id" password="True"
+                           attrs="{'required':[ ('code', '=', 'ccavenue_checkout'), ('state', '!=', 'disabled')]}"/>
+                    <field name="access_code" password="True"
+                           attrs="{'required':[ ('code', '=', 'ccavenue_checkout'), ('state', '!=', 'disabled')]}"/>
+                    <field name="working_key" password="True"
+                           attrs="{'required':[ ('code', '=', 'ccavenue_checkout'), ('state', '!=', 'disabled')]}"/>
+
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="transaction_form_cc_avenue_checkout" model="ir.ui.view">
+        <field name="name">transaction.form.ccavenue.checkout</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr='//form/header/button[last()]' position='after'>
+                <button type="object" invisible="1" name="check_ccavenue_status_check">Check CcAvenue Status</button>
+                <button type="object" name="check_ccavenue_status_check_new">Check CcAvenue Status</button>
+            </xpath>
+            <xpath expr="//field[@name='partner_lang']" position="after">
+                <field name="is_ccavenue_checkout" invisible="1"/>
+                <field name="ccavenue_payment_link" invisible="1"/>
+                <field name="ccavenue_status" invisible="1"/>
+                <field name="is_mobile" invisible="1"/>
+                <field name="ccavenue_tx_id" attrs="{'invisible': [('is_ccavenue_checkout', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

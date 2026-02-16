@@ -1,0 +1,48 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="training_slot_tree">
+            <field name="name">training.slot.tree</field>
+            <field name="model">kg.training.slots</field>
+            <field name="arch" type="xml">
+                <tree string="Slot">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="from_time"/>
+                    <field name="to_time"/>
+                </tree>
+            </field>
+        </record>
+        <record id="view_training_slot_form" model="ir.ui.view">
+            <field name="name">training.slot.form</field>
+            <field name="model">kg.training.slots</field>
+            <field name="arch" type="xml">
+                <form string="Training Slot">
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            <p style="white-space: pre-wrap;">
+                                Only 24 hours format is supported, Enter a valid time format like 08:15, 17:45 etc
+                            </p>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1" force_save="1"/>
+                                <field name="company_id"/>
+                            </group>
+                            <group>
+                                <field name="time_from" invisible="1"/>
+                                <field name="time_to" invisible="1"/>
+                                <field name="from_time" widget="float_time"/>
+                                <field name="to_time" widget="float_time"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

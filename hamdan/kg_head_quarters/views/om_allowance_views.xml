@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_om_allowance_combination_tree" model="ir.ui.view">
+        <field name="name">om.allowance.combination.tree</field>
+        <field name="model">om.allowance.combination</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Clearance">
+                <field name="name"/>
+                <field name="alw_per_day"/>
+                <field name="is_domestic_international"/>
+                <field name="company_id"/>
+                   <field name="state" widget="badge" decoration-info="state == 'validate'"
+                       decoration-success="state == 'approve'" decoration-danger="state in ['cancel','reject']"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_om_allowance_combination_form" model="ir.ui.view">
+        <field name="name">om.allowance.combination.form</field>
+        <field name="model">om.allowance.combination</field>
+        <field name="arch" type="xml">
+            <form string="Employee Clearance">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset" states='cancel'/>
+                    <button string="Cancel" type="object"
+                            name="cancel" states="validate,draft,approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Allowance Name"
+                                   attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="facilities" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="category" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+<!--                            <field name="allowance" attrs="{'readonly': [('state','not in',['draft'])]}"/>-->
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="alw_per_day" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                        </group>
+                        <group>
+                            <field name="ticket_type" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="is_domestic_international"
+                                   attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="region_id"
+                                   attrs="{'readonly': [('state','not in',['draft'])], 'required': [('is_domestic_international','==','international')], 'invisible': [('is_domestic_international','!=','international')]}"/>
+
+                            <field name="company_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                        </group>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_om_allowance_combination" model="ir.actions.act_window">
+        <field name="name">OM Allowance Combination</field>
+        <field name="res_model">om.allowance.combination</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+
+
+
+    <!-- OM Allowance Combination Menu under Configuration -->
+    <menuitem id="menu_om_allowance_combination"
+              parent="menu_official_mission_configuration"
+              action="action_om_allowance_combination"
+              name="Allowance Combination"
+              sequence="30"/>
+
+
+</odoo>

@@ -1,0 +1,208 @@
+<templates id="template" xml:space="preserve">
+    <t t-name="OrderReceipt" t-inherit="point_of_sale.OrderReceipt">
+        <xpath expr="//div[hasclass('pos-receipt-contact')]" position="replace">
+            <div style='text-align:center;border-bottom: 1px solid black;'>
+                <h2 class="pos-receipt-center-align">
+                    <span t-esc="receipt.company.name" style="text-transform: uppercase;"/>
+                </h2>
+                <t t-if="receipt.street">
+                    <div><t t-esc="receipt.street" style="text-transform: uppercase;"/></div>
+                </t>
+                <div>
+                    <t t-if="receipt.street2">
+                        <t t-esc="receipt.street2" style="text-transform: uppercase;"/>,
+                    </t>
+                    <t t-if="receipt.city">
+                        <t t-esc="receipt.city" style="text-transform: uppercase;"/>
+                    </t>
+                </div>
+                <div>
+                    <t t-if="receipt.state">
+                        <span t-esc="receipt.state" style="text-transform: uppercase;"/>,
+                    </t>
+                    <t t-if="receipt.country">
+                        <span t-esc="receipt.country" style="text-transform: uppercase;"/>
+                    </t>
+                </div>
+                <t t-if="receipt.company.phone">
+                    <div style="padding-top:30px;">Telephone No:<t t-esc="receipt.company.phone"/></div>
+                </t>
+                <span t-esc="receipt.outlet"/>
+            </div>
+            <div style='text-align:center;border-bottom: 1px solid black; padding-top: 5px; padding-bottom: 5px;'>
+                <strong> TAX INVOICE </strong>
+                <div>
+                    <t t-if="receipt.company.vat">
+                        <strong>TRN No<t t-esc="receipt.company.vat"/>
+                        </strong>
+                    </t>
+                </div>
+            </div>
+            <div>
+                <table class="table table-borderless">
+                    <tr>
+                        <t t-if="receipt.receipt_no">
+                            <td width="35%"><b>Tax Invoice No</b></td>
+                            <td><b>: <t t-esc="receipt.receipt_no"/></b></td>
+                        </t>
+                    </tr>
+                    <tr>
+                        <td width="30%"><b>Date</b></td>
+                        <t t-if="receipt.sh_order_date">
+                            <td><b>:
+                            <t t-esc="receipt.sh_order_date"/>
+                            </b></td>
+                        </t>
+                        <t t-elif="receipt.date">
+                            <td><b>:
+                            <t t-esc="receipt.date.localestring"/>
+                            </b></td>
+                        </t>
+                    </tr>
+                    <tr>
+                        <t t-if="receipt.partner">
+                            <td width="30%"><b>Customer</b></td>
+                            <td><b>: <t t-esc="receipt.partner.name"/>   [<t t-esc="receipt.partner.membership_no"/>] </b></td>
+                        </t>
+                    </tr>
+                    <tr>
+                        <t t-if="receipt.table">
+                            <td width="30%"><b>Table</b></td>
+                            <td><b>: <t t-esc="receipt.table"/></b></td>
+                        </t>
+                    </tr>
+                    <tr>
+                        <t t-if="receipt.customer_count">
+                            <td width="30%"><b>Covers</b></td>
+                            <td><b>: <t t-esc="receipt.customer_count"/></b></td>
+                        </t>
+                    </tr>
+                    <tr>
+                        <t t-if="receipt.cashier">
+                            <td width="30%"><b>Opened By </b></td>
+                            <td><b>: <t t-esc="receipt.cashier" style="text-transform: uppercase;"/></b></td>
+                        </t>
+                    </tr>
+                    <tr>
+                        <t t-if="receipt.cashier">
+                            <td width="30%"><b>Closed By </b></td>
+                            <td><b>: <t t-esc="receipt.cashier" style="text-transform: uppercase;"/></b></td>
+                        </t>
+                    </tr>
+                    <tr>
+                        <t t-if="receipt.reprint">
+<!--                            <br/>-->
+                            <td colspan="2" align="center" style="margin-top:20px;">
+                                <br/><b>REPRINT</b>
+                            </td>
+                        </t>
+                    </tr>
+                </table>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('orderlines')]" position="replace">
+            <div width="100%" class="orderlines">
+                <table width="100%" class='receipt-orderlines'
+                       style="border-radius: 5px 5px 5px 5px;width:100%;border-bottom: 1px solid black;">
+                    <tr style="border-radius: 5px 5px 5px 5px;width:100%;margin:5pt;border-bottom: 1px solid black;border-top: 1px solid black;border-left: 1px solid black;border-right: 1px solid black; width:100%">
+                        <td style="width:20%"><b>Qty</b></td>
+                        <!--                        <td style="width:20%"><b>Unit</b></td>-->
+                        <td style="width:40%"><b>Item</b></td>
+                        <td style="width:20%"><b>Rate</b></td>
+                        <td style="width:20%"><b>Amount</b></td>
+                    </tr>
+                    <t t-set="sub" t-value="0"/>
+                    <t style="width:100%" t-foreach="orderlines" t-as="orderline" t-key="orderline.id" line="line">
+                        <tr>
+                            <t t-set="sub" t-value="sub + orderline.get_price_without_tax()"/>
+                            <!--                        <td><t t-esc="orderline.get_quantity()"/></td>-->
+                            <td><t t-esc="orderline.get_quantity() + ' ' + orderline.get_unit().name"/></td>
+                            <td><t t-esc="orderline.get_product().display_name"/></td>
+                            <td><t t-esc="env.pos.format_currency_no_symbol(orderline.get_unit_display_price_wot())"/></td>
+                            <td style="text-align:right;"><t t-esc="env.pos.format_currency_no_symbol(orderline.get_price_without_tax())" class="pos-receipt-right-align"/></td>
+                            </tr>
+                        <t t-if="orderline.get_customer_note()">
+                        <tr>
+                            <td colspan="4">
+                                <span>Note:</span>
+                                <t t-esc="orderline.get_customer_note()"/>
+                                <br/>
+                            </td>
+                        </tr>
+                            </t>
+                    </t>
+                    <br/>
+                    <!--                    <tr>-->
+                    <!--                        <td colspan="4">-->
+                    <!--                            <t t-esc="orderline.get_customer_note()"/>-->
+                    <!--                            <t t-if="line.customer_note">-->
+                    <!--                                <div class="pos-receipt-left-padding pos-receipt-customer-note">-->
+                    <!--                                    <t t-esc="line.customer_note"/>-->
+                    <!--                                </div>-->
+                    <!--                            </t>-->
+                    <!--                        </td>-->
+                    <!--                    </tr>-->
+                    <tr>
+                        <td/>
+                        <td colspan="2" align="right"><div><b>Subtotal</b></div></td>
+                        <!--                        <t t-set="subtot" t-value="receipt.total_with_tax - receipt.total_tax"/>-->
+                        <td align="right"><b><span t-esc="env.pos.format_currency_no_symbol(sub)" class="pos-receipt-right-align"/></b></td>
+                    </tr>
+                    <tr>
+                        <td/>
+                        <td colspan="2" align="right">
+                            <t id="tax-details_name" t-foreach="receipt.tax_details" t-as="tax" t-key="tax.tax.id">
+                                <div>
+                                    <b><t t-esc="tax.name" /></b>
+                                </div>
+                            </t>
+                        </td>
+                        <td>
+                            <t id="tax-details_amount" t-foreach="receipt.tax_details" t-as="tax" t-key="tax.tax.id">
+                                <div>
+                                    <b><span t-esc="env.pos.format_currency_no_symbol(tax.amount)" class="pos-receipt-right-align"/></b>
+                                </div>
+                            </t>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-if='!isTaxIncluded']" position="replace">
+        </xpath>
+        <xpath expr="//div[@class='pos-receipt-right-align']" position="replace">
+        </xpath>
+        <xpath expr="//div[@class='pos-receipt-amount']" position="replace">
+            <div class="pos-receipt-amount" style="font-size:15px;">
+                <b>Total
+                <span t-esc="env.pos.format_currency(receipt.total_with_tax)" class="pos-receipt-right-align"/>
+                </b>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-foreach='receipt.paymentlines']/div/t[@t-esc='line.name']" position="replace">
+            <span style="margin-left:90px;"><b><t t-esc="line.name"/></b></span>
+        </xpath>
+        <xpath expr="//t[@t-foreach='receipt.paymentlines']/div/span[@t-esc='env.pos.format_currency_no_symbol(line.amount)']"
+               position="replace">
+            <b><span t-esc="env.pos.format_currency_no_symbol(line.amount)" class="pos-receipt-right-align"/></b>
+        </xpath>
+        <xpath expr="//div[@class='pos-receipt-amount receipt-change']" position="replace">
+            <div class="pos-receipt-amount receipt-change" style="font-size:15px;">
+                Change
+                <span t-esc="env.pos.format_currency_no_symbol(receipt.change)" class="pos-receipt-right-align"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@class='pos-receipt-order-data']/div/t[@t-esc='receipt.name']" position="replace">
+            <div style="border-top: 1px solid black;"><b>All the above charges are in AED</b></div>
+            <br/>
+            <div><b>****THANK YOU AND VISIT AGAIN****</b></div>
+            <br/>
+        </xpath>
+        <xpath expr="//t[@t-if='receipt.date.localestring']" position="replace">
+        </xpath>
+        <xpath expr="//t[@t-else='']" position="replace">
+        </xpath>
+        <xpath expr="//t[@t-if='isTaxIncluded']" position="replace">
+        </xpath>
+    </t>
+</templates>

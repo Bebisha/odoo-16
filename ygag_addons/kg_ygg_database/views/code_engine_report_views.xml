@@ -1,0 +1,66 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_code_engine_report_view_tree">
+            <field name="name">code.engine.report.tree</field>
+            <field name="model">code.engine.report</field>
+            <field name="arch" type="xml">
+                <tree string="Inventory Report">
+                    <field name="date_added"/>
+                    <field name="brand_id"/>
+                    <field name="available"/>
+                    <field name="sold"/>
+                    <field name="expired"/>
+                    <field name="uploaded"/>
+                    <field name="qty_onhand"/>
+                    <field name="qty_received"/>
+                    <field name="qty_delivered"/>
+                </tree>
+            </field>
+        </record>
+        
+        <record id="view_code_engine_report_search" model="ir.ui.view">
+            <field name="name">code.engine.report.filter</field>
+            <field name="model">code.engine.report</field>
+            <field name="arch" type="xml">
+                <search string="Inventory Report">
+                    <field name="brand_id"/>
+                    <field name="date_added"/>
+                    <group expand="1" string="Group By...">
+                        <filter string="Brand" name="groupby_brand_id" domain="[]"
+                                context="{'group_by': 'brand_id'}"/>
+                        <filter string="Added On" name="groupby_date_added" domain="[]"
+                                context="{'group_by': 'date_added'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_code_engine_report_pivot" model="ir.ui.view">
+            <field name="name">code.engine.report.pivot</field>
+            <field name="model">code.engine.report</field>
+            <field name="arch" type="xml">
+                <pivot string="Inventory Report" sample="1">
+                    <field name="date_added" type="row" interval="day"/>
+                    <field name="brand_id" type="row"/>
+                    <field name="available" type="measure"/>
+                    <field name="sold" type="measure"/>
+                    <field name="expired" type="measure"/>
+                    <field name="uploaded" type="measure"/>
+                    <field name="qty_onhand" type="measure"/>
+                    <field name="qty_received" type="measure"/>
+                    <field name="qty_delivered" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record id="action_code_engine_report" model="ir.actions.server">
+            <field name="name">Inventory Report</field>
+            <field name="model_id" ref="model_code_engine_report"/>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.load_report_details()
+            </field>
+        </record>
+
+    </data>
+</odoo>

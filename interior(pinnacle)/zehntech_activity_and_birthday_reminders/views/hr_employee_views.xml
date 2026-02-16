@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Kanban View for Upcoming Birthdays -->
+    <record id="view_birthday_employee_kanban" model="ir.ui.view">
+        <field name="name">birthday.employee.kanban</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='work_email']" position="after">
+                <div>
+                    <field name="birthday"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add filters for 'This Week' and 'This Month' birthdays -->
+    <record id="view_employee_filter_extension" model="ir.ui.view">
+        <field name="name">hr.employee.filters</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_department']" position="after">
+                <filter name="birthday_this_week" string="This Week Birthday" domain="[('birthday_this_week', '=', True)]"/>
+                <filter name="birthday_this_month" string="This Month Birthday" domain="[('birthday_this_month', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

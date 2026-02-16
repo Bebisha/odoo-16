@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="add_allocation_wizard_window_form" model="ir.ui.view">
+            <field name="name">add.allocation.wizard.form</field>
+            <field name="model">add.allocation.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="payment_id"
+                                   options="{'no_create':1,'no_create_edit':1}"
+                                   context="{'from_allocation_wizard': True}"/>
+                            <field name="move_id" invisible="1"/>
+                        </group>
+
+                    </group>
+                    <footer>
+                        <button name="payment_add_allocation" type="object" string=" Allocate Payments"
+                                class="oe_highlight" icon="fa-money"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel" icon="fa-times"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="add_allocation_wizard_window" model="ir.actions.act_window">
+            <field name="name">Add Allocation</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">add.allocation.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+
+</odoo>

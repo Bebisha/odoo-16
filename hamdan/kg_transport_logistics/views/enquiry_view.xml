@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--  Enquiry kanban View -->
+    <record id="enquiry_kanban" model="ir.ui.view">
+        <field name="name">enquiry.kanban</field>
+        <field name="model">enquiry.transport</field>
+        <field name="arch" type="xml">
+            <kanban class="enquiry_kanban_view" string="Enquiry" sample="1">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="opportunity"/>
+                                </strong>
+                                <div class="o_kanban_tags_section">
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                </div>
+                                <ul>
+                                    <li>
+<!--                                        <strong>-->
+<!--                                            Expected Revenue:-->
+<!--                                            <field name="expected_revenue"/>-->
+<!--                                        </strong>-->
+                                        <field name="priority" widget="priority" readonly="1"/>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!--     Enquiry Tree View -->
+    <record id="enquiry_tree" model="ir.ui.view">
+        <field name="name">enquiry.tree</field>
+        <field name="model">enquiry.transport</field>
+        <field name="arch" type="xml">
+            <tree string="Enquiry" sample="1">
+                <field name="enq_seq" string="Name"/>
+                <field name="partner_id"/>
+                <field name="location_id" invisible="1"/>
+                <field name="location_dest_id" invisible="1"/>
+<!--                <field name="type"/>-->
+                <field name="call_out_job" invisible="1"/>
+                <field name="date"/>
+                <field name="enquiry_type_id"/>
+                <field name="priority" widget="priority"/>
+<!--                <field name="tag_ids"/>-->
+                <field name="quotation_status" widget="badge" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('sale', 'done')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!-- Enquiry Form View  -->
+    <record id="enquiry_form" model="ir.ui.view">
+        <field name="name">enquiry.form</field>
+        <field name="model">enquiry.transport</field>
+        <field name="arch" type="xml">
+            <form string="Enquiry">
+                <header>
+                    <button name="action_done" string="Confirm" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['done','sale','cancel','won','lost'])]}"/>
+                    <button name="action_sale" string="New Quotation" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','sale','cancel','won','lost'])]}"/>
+                    <button name="action_cancel" string="Cancel" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['done','sale','cancel','won','lost'])]}"/>
+                    <button name="action_reset" string="Reset to Draft" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','cancel','won'])]}"/>
+                    <button name="action_won" string="Won" type="object"
+                            attrs="{'invisible': [('state','in',['won','lost'])]}"/>
+                    <button name="action_lost" string="Lost" type="object"
+                            attrs="{'invisible': [('state','in',['lost'])]}"/>
+                    <field name="state" widget="statusbar" class="o_field_statusbar"
+                           statusbar_visible="draft,done,won,lost"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_sales_orders" type="object" string="Quotations" class="oe_stat_button"
+                                icon="fa-pencil-square-o" widget="statinfo"
+                                attrs="{'invisible': [('state','in',['draft','done','cancel'])]}">
+
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <div class="text-break">
+                                <field name="opportunity" readonly="1"/>
+                            </div>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" widget="res_partner_many2one"
+                                   context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}"
+                                   options="{'always_reload': True}" required="1" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="email" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="phone" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="business_partner_id" invisible="1"/>
+                            <field name="enquiry_type_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+<!--                            <field name="type" attrs="{'invisible': True}"/>-->
+                            <field name="doc_type" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="doc_no" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="doc_date" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="sale_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" required="1" string="Date" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="expected_closing" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="location_id" invisible="1"/>
+                            <field name="location_dest_id" invisible="1"/>
+                            <field name="current_loc_id" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="stop_location_id" widget="many2many_tags" invisible="1"/>
+                            <field name="vehicle_category_ids" widget="many2many_tags" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="sales_person" widget="many2one_avatar_user" string="Related User" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="priority" widget="priority" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="call_out_job" attrs="{'invisible': True}"/>
+                            <field name="tag_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color', 'no_create_edit': True}" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                            <field name="lost_reason" attrs="{'invisible': [('lost_reason','=',False)], 'readonly': [('state', 'not in', ['draft'])]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+                    </group>
+
+                    <notebook>
+<!--                        <page string="Service Job" invisible="1">-->
+<!--                            <field name="service_job_ids">-->
+<!--                                <tree editable="bottom" string="Service Job">-->
+<!--                                    <field name="sequence" widget="handle"/>-->
+<!--                                    <field name="partner_id" optional="hide"/>-->
+<!--                                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>-->
+<!--                                    <field name="activity" required="1"/>-->
+<!--                                    <field name="service_type_id"/>-->
+<!--                                    <field name="no_of_vehicle" required="1"/>-->
+<!--                                    <field name="uom_id"/>-->
+<!--                                    <field name="currency_id" invisible="1"/>-->
+<!--                                    <field name="price_total" widget="monetary"/>-->
+<!--                                    <field name="enq_id" invisible="1"/>-->
+<!--                                </tree>-->
+<!--                            </field>-->
+<!--                        </page>-->
+                        <page string="Internal Notes" name="internal_notes">
+                            <field name="internal_note" placeholder="Add a description..."
+                                   options="{'collaborative': true}" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                        </page>
+
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="service_job_tree" model="ir.ui.view">
+        <field name="name">service.job.tree</field>
+        <field name="model">service.job</field>
+        <field name="arch" type="xml">
+            <tree string="Service Requests" sample="1">
+                <field name="partner_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="activity"/>
+                <field name="service_type_id"/>
+                <field name="no_of_vehicle"/>
+                <field name="uom_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="service_type_id_tree" model="ir.ui.view">
+        <field name="name">service.type.tree</field>
+        <field name="model">service.type</field>
+        <field name="arch" type="xml">
+            <tree string="Service Type" sample="1" editable="bottom">
+                <field name="name" required="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_enquiry" model="ir.actions.act_window">
+        <field name="name">Enquiry</field>
+        <field name="res_model">enquiry.transport</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Enquiry
+            </p>
+        </field>
+    </record>
+
+    <record id="action_service" model="ir.actions.act_window">
+        <field name="name">Service Type</field>
+        <field name="res_model">service.type</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Service Type
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="enquiry_main_menu" name="Transport"
+              web_icon="kg_transport_logistics,static/description/icon.png"/>
+    <menuitem id="enquiry_menu" name="Enquiry" parent="enquiry_main_menu"/>
+    <menuitem id="enquiry_sub_menu" name="Enquiry" parent="enquiry_menu" sequence="0" action="action_enquiry"/>
+    <menuitem id="config_menu" name="Configuration" parent="enquiry_main_menu" sequence="30"/>
+    <menuitem id="service_Type" name="Service Type" parent="config_menu" action="action_service"/>
+
+</odoo>

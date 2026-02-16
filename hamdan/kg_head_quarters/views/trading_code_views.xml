@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--        Trading Code Starting-->
+        <record id="trading_code_view_tree" model="ir.ui.view">
+            <field name="name">trading_code_view_tree</field>
+            <field name="model">trading.code</field>
+            <field name="arch" type="xml">
+                <tree string="Trading Code">
+                    <field name="name"/>
+                    <field name="trade_description"/>
+                </tree>
+            </field>
+        </record>
+        <record id="trading_code_view_form" model="ir.ui.view">
+            <field name="name">trading_code_view_form</field>
+            <field name="model">trading.code</field>
+            <field name="arch" type="xml">
+                <form string="Trading Code">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="trading_category_id"/>
+                            </group>
+                            <group>
+                                <field name="trade_description" string="MOL Tade Name"/>
+
+                                <!--                                <field name="visa_cost"/>-->
+
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="trading_code_action" model="ir.actions.act_window">
+            <field name="name">Trading Category</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">trading.code</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!--        Trading Code Ending-->
+
+        <!--        Trading Category Starting-->
+        <record id="trading_category_view_tree" model="ir.ui.view">
+            <field name="name">trading_category_view_tree</field>
+            <field name="model">trading.category</field>
+            <field name="arch" type="xml">
+                <tree string="Trading Category">
+                    <field name="name"/>
+                    <field name="mol_code"/>
+                    <field name="mol_name"/>
+                    <field name="visa_cost"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_form_trading_category" model="ir.ui.view">
+            <field name="name">trading.category.form</field>
+            <field name="model">trading.category</field>
+            <field name="arch" type="xml">
+                <form string="Trading Category">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="mol_name"/>
+                                <!--                                <field name="name"/>-->
+
+                                <field name="trading_code_id" string="Trading Category"/>
+                            </group>
+                            <group>
+                                <field name="mol_code"/>
+                                <field name="visa_cost"/>
+                                <!--                                <field name="visa_code"/>-->
+
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_trading_category" model="ir.actions.act_window">
+            <field name="name">Trading Code</field>
+            <field name="res_model">trading.category</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <!--        Trading Category Ending-->
+        <menuitem
+                id="menu_trading_code"
+                name="Trading Category"
+                action="trading_code_action"
+                parent="hr.menu_human_resources_configuration"
+        />
+
+
+        <menuitem
+                id="menu_trading_category"
+                name="Trading Code"
+                action="action_trading_category"
+                parent="hr.menu_human_resources_configuration"
+        />
+    </data>
+</odoo>

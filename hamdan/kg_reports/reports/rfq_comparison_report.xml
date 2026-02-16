@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="template_rfq_comparison_report">
+            <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <div>
+                            <div class="row">
+                                <div class="col-2">
+                                    <img t-att-src="logo" alt="Logo" style="width:75px;height:75px"/>
+                                </div>
+                                <div class="col-8 text-center">
+                                    <span style="font-size:20px;">
+                                        <b>HAMDAN TRADING GROUP LLC :</b>
+                                    </span>
+                                    <br/>
+
+                                    <span style="font-size:20px">
+                                        <span>
+                                            <b>Comparison Statement For Purchase Of Stores Items</b>
+                                        </span>
+                                    </span>
+                                </div>
+                                <div class="col-2"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-5">
+                                    <span>RfQ No :</span>
+                                    <span t-esc="rfq_name"/>
+                                    <br/>
+                                    <span>RfQ Dt. :</span>
+                                    <span t-esc="date"/>
+                                </div>
+                                <div class="col-7">
+                                    <span>Purch. Req. No :</span>
+                                    <span t-esc="purch_req_no"/>
+                                    <br/>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--                        <table style="font-size:20px; width:100%">-->
+                        <!--                            <tr>-->
+                        <!--                                <td style="width:10%;">-->
+                        <!--                                    <img t-att-src="logo" alt="Logo" style="width:75px;height:75px"/>-->
+                        <!--                                </td>-->
+                        <!--                                <td style="width:80%; text-align:center;">-->
+                        <!--                                    <span style="font-size:20px;">-->
+                        <!--                                        <b>HAMDAN TRADING GROUP LLC :</b>-->
+                        <!--                                    </span>-->
+                        <!--                                    <br/>-->
+                        <!--                                    <span style="font-size:20px">-->
+                        <!--                                        <span>-->
+                        <!--                                            <b>Comparison Statement For Purchase Of Stores Items</b>-->
+                        <!--                                        </span>-->
+                        <!--                                    </span>-->
+                        <!--                                </td>-->
+                        <!--                                <td style="width:10%;"/>-->
+                        <!--                            </tr>-->
+                        <!--                            <tr>-->
+                        <!--                                <td style="width:40%">-->
+                        <!--                                    <span>RfQ No :</span>-->
+                        <!--                                    <span t-esc="rfq_name"/>-->
+                        <!--                                    <br/>-->
+                        <!--                                    <span>RfQ Dt. :</span>-->
+                        <!--                                    <span t-esc="date"/>-->
+                        <!--                                </td>-->
+                        <!--                                <td style="width:60%">-->
+                        <!--                                    <span>Purch. Req. No :</span>-->
+                        <!--                                    <span t-esc="purch_req_no"/>-->
+                        <!--                                </td>-->
+                        <!--                            </tr>-->
+                        <!--                        </table>-->
+
+
+                        <table style="font-size:9px">
+                            <td colspan="10" style="padding:0%">
+                                <table class="table p-1 m-0 table-bordered" style="border: 1px solid black;"
+                                       cellpadding="0" cellspacing="0">
+                                    <!--                                    <thead>-->
+                                    <tr>
+                                        <td rowspan="2"
+                                            style="text-align:center;vertical-align: middle; ">
+                                            Description Of
+                                            Items
+                                        </td>
+                                        <td rowspan="2"
+                                            style="text-align:center;vertical-align: middle; ">
+                                            UOM
+                                        </td>
+                                        <td rowspan="2"
+                                            style="text-align:center;vertical-align: middle; ">
+                                            Qty
+                                            Required
+                                        </td>
+                                        <t t-foreach="vendors" t-as="vendor">
+
+                                            <td style="text-align:center;vertical-align: middle; "
+                                                colspan="4">
+                                                <t t-esc="vendor['name']"/>
+                                                <br/>
+                                                <span>Quote No.&amp;Dt.:</span>
+                                                <t t-esc="vendor['ref']"/>
+                                                <span>-</span>
+                                                <t t-esc="vendor['quot_no_date']"/>
+
+                                            </td>
+
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <t t-foreach="vendors" t-as="vendor">
+                                            <td colspan="1"
+                                                style="text-align:center;">Item
+                                                Spec
+                                            </td>
+                                            <td colspan="1"
+                                                style="text-align:center;">Offer
+                                                Price
+                                            </td>
+                                            <td colspan="1"
+                                                style="text-align:center;">
+                                                Negotiated
+                                            </td>
+                                            <td colspan="1" style="text-align:center;">
+                                                Amount
+
+                                            </td>
+
+                                        </t>
+                                    </tr>
+
+
+                                    <t t-set="previous_product" t-value=""/>
+                                    <t t-foreach="grouped_lines" t-as="lines">
+                                        <t t-foreach="lines_value" t-as="li">
+                                            <tr>
+                                                <td colspan="1" style="text-align:left;  ">
+                                                    <span t-esc="li['prdct']"/>
+                                                </td>
+                                                <td colspan="1"
+                                                    style="text-align:center; vertical-align: middle;">
+                                                    <span t-esc="li['uom'] or ''"/>
+                                                </td>
+                                                <td colspan="1"
+                                                    style="text-align:center; vertical-align: middle;">
+                                                    <span t-esc="li['qty'] or ''"/>
+                                                </td>
+                                                <t t-foreach="li['vendor_dtls']" t-as="vendor_dtl">
+                                                    <t t-if="vendor_dtl['is_choosed']">
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle; background-color:#D3D3D3;">
+                                                            <span t-esc="vendor_dtl['item_spec']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+                                                        </td>
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle; background-color:#D3D3D3;">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % vendor_dtl['offer_price']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+                                                        </td>
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle; background-color:#D3D3D3;">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % vendor_dtl['negotiated']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+
+
+                                                        </td>
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle; background-color:#D3D3D3;">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % vendor_dtl['amount']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+
+                                                        </td>
+                                                    </t>
+
+                                                    <t t-else="">
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle;">
+                                                            <span t-esc="vendor_dtl['item_spec']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+                                                        </td>
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle;">
+
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % vendor_dtl['offer_price']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+
+                                                        </td>
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle;">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % vendor_dtl['negotiated']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+                                                        </td>
+                                                        <td colspan="1"
+                                                            style="text-align:center;vertical-align: middle;">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % vendor_dtl['amount']" t-attf-style="color: #{'green' if vendor_dtl['is_lowest'] else 'black'}"/>
+                                                        </td>
+                                                    </t>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr>
+                                        <td colspan="3" style="text-align:center;">
+                                            <span>Tax Amt :</span>
+                                        </td>
+                                        <t t-foreach="vendors" t-as="vndr">
+                                            <td colspan="3"
+                                                style="text-align:center;border-right:none"/>
+                                            <td colspan="1"
+                                                style="text-align:center;border-left:none">
+                                                <span t-esc="'%.{0}f'.format(currency_decimal_places) % vndr['tax']"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" style="text-align:center;">
+                                            <span>Discount Amt</span>
+                                        </td>
+
+                                        <t t-foreach="vendors" t-as="vndr">
+                                            <td colspan="3"
+                                                style="text-align:center;border-right:none"/>
+                                            <td colspan="1"
+                                                style="text-align:center;border-left:none">
+                                                <span t-esc="'%.{0}f'.format(currency_decimal_places) % vndr['disc']"/>
+
+
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" style="text-align:center;">
+                                            <span>Total</span>
+                                        </td>
+                                        <t t-foreach="vendors" t-as="vndr">
+                                            <td colspan="3" style="text-align:center;"/>
+                                            <td style="text-align:center;border-left: none">
+                                                <span t-esc="'%.{0}f'.format(currency_decimal_places) % vndr['amount']"/>
+
+
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="text-align:center;vertical-align: middle;">
+                                            <span>Other Details</span>
+                                        </td>
+                                        <t t-foreach="vendors" t-as="vndr">
+                                            <td colspan="4" style="text-align:left;">
+                                                <span>Payment Term :</span>
+                                                <span t-esc="vndr['payment_term']"/>
+                                                <br/>
+                                                <span>Discount Amt:</span>
+                                                <span t-esc="'%.{0}f'.format(currency_decimal_places) % vndr['disc']"/>
+
+                                                <br/>
+                                                <span>Tax Amt :</span>
+                                                <span t-esc="'%.{0}f'.format(currency_decimal_places) % vndr['tax']"/>
+
+                                                <br/>
+                                                <span>Delivery Date :</span>
+
+                                                <span t-esc="vndr['delivery_date']"/>
+                                                <br/>
+                                                <span>Remarks :</span>
+                                                <span t-esc="vndr['remarks']"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+
+                                </table>
+                            </td>
+                            <td colspan="2" style="padding:1%">
+                                <table class="table p-0 m-0 table-bordered" cellpadding="0" cellspacing="0"
+                                       style="border: 1px solid black;">
+                                    <tr>
+                                        <td colspan="5" style="text-align:center">L1 of L1</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center">Offer price</td>
+                                        <td style="text-align:center">Negotiated Price</td>
+                                        <td style="text-align:center">Amount</td>
+                                        <td style="text-align:center">Last PO Price</td>
+                                        <td style="text-align:center">Last PO Date</td>
+                                    </tr>
+
+                                    <t t-set="total_offer_price" t-value="0"/>
+                                    <t t-set="total_negotiated" t-value="0"/>
+                                    <t t-set="total_amount" t-value="0"/>
+                                    <t t-foreach="grouped_lines" t-as="lines">
+                                        <t t-foreach="lines_value" t-as="li">
+                                            <t t-foreach="low_price_order_line" t-as="line">
+                                                <t t-if="li['product_id'] == line['product_id']">
+                                                    <tr>
+                                                        <td style="text-align:center">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % line['offer_price']"/>
+
+                                                            <t t-set="total_offer_price"
+                                                               t-value="total_offer_price+line['offer_price']"/>
+                                                        </td>
+                                                        <td style="text-align:center">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % line['negotiated']"/>
+                                                            <t t-set="total_negotiated"
+                                                               t-value="total_negotiated+line['negotiated']"/>
+                                                        </td>
+                                                        <td style="text-align:center">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % line['amount']"/>
+                                                            <t t-set="total_amount"
+                                                               t-value="total_amount+line['amount']"/>
+                                                        </td>
+                                                        <td style="text-align:center">
+                                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % line['last_po_price']"/>
+
+                                                        </td>
+                                                        <td style="text-align:center">
+                                                            <t t-esc="line['last_po_date']"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </t>
+                                    <tr>
+                                        <td style="text-align:center">
+                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % total_offer_price"/>
+
+                                        </td>
+                                        <td style="text-align:center">
+                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % total_negotiated"/>
+
+                                        </td>
+                                        <td style="text-align:center">
+                                            <span t-esc="'%.{0}f'.format(currency_decimal_places) % total_amount"/>
+
+                                        </td>
+                                        <td colspan="2" style="text-align:center"></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="text-align:center">
+                                            <span>Additional Information</span>
+                                        </td>
+                                        <td colspan="3" style="text-align:center"></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </table>
+
+
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <record id="paperformat_rfq_comparison_report" model="report.paperformat">
+            <field name="name">RFQ Comparison</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="orientation">Landscape</field>
+            <field name="margin_top">15</field>
+            <field name="margin_bottom">15</field>
+            <field name="margin_left">8</field>
+            <field name="margin_right">8</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">45</field>
+            <field name="dpi">80</field>
+        </record>
+        <record id="action_rfq_comparison_report" model="ir.actions.report">
+            <field name="name">RFQ Comparison Report</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">kg_reports.template_rfq_comparison_report</field>
+            <field name="report_file">kg_reports.template_rfq_comparison_report</field>
+            <field name="paperformat_id" ref="paperformat_rfq_comparison_report"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

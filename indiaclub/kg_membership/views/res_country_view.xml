@@ -1,0 +1,232 @@
+<odoo>
+    <record id="view_res_country_tree" model="ir.ui.view">
+        <field name="name">res.country</field>
+        <field name="model">res.country.kg</field>
+        <field name="arch" type="xml">
+            <tree string="Country">
+                <field name="country_id"/>
+                <!--                <field name="street"/>-->
+                <!--                <field name="email"/>-->
+                <!--                <field name="phone"/>-->
+                <!--                <field name="mobile"/>-->
+            </tree>
+        </field>
+    </record>
+    <record id="view_res_country_form" model="ir.ui.view">
+        <field name="name">res.country.form</field>
+        <field name="model">res.country.kg</field>
+        <field name="arch" type="xml">
+            <form string="Country">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="country_id"/>
+                            <field name="is_club_country"/>
+                        </group>
+                        <!--                        <group>-->
+                        <!--                            <field name="email"/>-->
+                        <!--                            <field name="phone"/>-->
+                        <!--                            <field name="mobile"/>-->
+                        <!--                            <field name="is_venue"/>-->
+
+
+                        <!--                        </group>-->
+                        <!--                        <group>-->
+                        <!--                            <label for="street" string="Address"/>-->
+                        <!--                            <div>-->
+                        <!--                                <div class="o_address_format" name="div_address">-->
+                        <!--                                    <field name="street" placeholder="Street..." class="o_address_street"/>-->
+                        <!--                                    <field name="street2" placeholder="Street 2..." class="o_address_street"/>-->
+                        <!--                                    <field name="city" placeholder="City" class="o_address_city"/>-->
+                        <!--                                    <field name="state_id" class="o_address_state" placeholder="State"-->
+                        <!--                                           options="{'no_open': True, 'no_quick_create': True}"-->
+                        <!--                                           context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>-->
+                        <!--                                    <field name="zip" placeholder="ZIP" class="o_address_zip"/>-->
+                        <!--                                    <field name="country_id" placeholder="Country" class="o_address_country"-->
+                        <!--                                           options='{"no_open": True, "no_create": True}'/>-->
+                        <!--                                </div>-->
+                        <!--                            </div>-->
+                        <!--                        </group>-->
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_country">
+        <field name="name">Country</field>
+        <field name="res_model">res.country.kg</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+
+
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('kg_membership.view_res_country_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('kg_membership.view_res_country_form')})]"/>
+        <!--        <field name="view_id" ref="kg_events.view_res_partner_event_form"/>-->
+        <field name="domain">[('is_club_country','=',True)]</field>
+        <field name="context">{'default_is_club_country': True}</field>
+
+
+    </record>
+    <menuitem name="Country"
+              id="res_country_menu"
+              sequence="15"
+              parent="membership.menu_marketing_config_association"
+              action="action_menu_country"/>
+
+    <record id="view_res_country_state_tree" model="ir.ui.view">
+        <field name="name">res.country.state.tree</field>
+        <field name="model">res.country.state.kg</field>
+        <field name="arch" type="xml">
+            <tree string="State">
+                <field name="state_id"/>
+                <field name="country_id"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="view_res_country_state_form" model="ir.ui.view">
+        <field name="name">res.country.state.form</field>
+        <field name="model">res.country.state.kg</field>
+        <field name="arch" type="xml">
+            <form string="Country">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="state_id"/>
+                            <field name="country_id"/>
+                            <field name="is_club_state"/>
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_state">
+        <field name="name">State</field>
+        <field name="res_model">res.country.state.kg</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+
+
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('kg_membership.view_res_country_state_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('kg_membership.view_res_country_state_form')})]"/>
+        <!--        <field name="view_id" ref="kg_events.view_res_partner_event_form"/>-->
+        <field name="domain">[('is_club_state','=',True)]</field>
+        <field name="context">{'default_is_club_state': True}</field>
+
+
+    </record>
+    <menuitem name="State"
+              id="res_state_menu"
+              sequence="14"
+              parent="membership.menu_marketing_config_association"
+              action="action_menu_state"/>
+
+
+    <record id="view_club_tree" model="ir.ui.view">
+        <field name="name">kg.club.tree</field>
+        <field name="model">kg.club</field>
+        <field name="arch" type="xml">
+            <tree string="Club">
+
+                <field name="name"/>
+                <field name="city_id" optional="hide"/>
+                <field name="country_id_kg"/>
+                <field name="state_id_kg"/>
+
+
+            </tree>
+        </field>
+    </record>
+    <record id="view_kg_club_form" model="ir.ui.view">
+        <field name="name">kg.club.form</field>
+        <field name="model">kg.club</field>
+        <field name="arch" type="xml">
+            <form string="Club">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+
+                            <field name="address"/>
+                            <field name="street_1"/>
+                            <field name="street_2"/>
+                            <field name="confirm_date"/>
+
+
+
+                        </group>
+                        <group>
+                            <field name="country_id_kg"/>
+                            <field name="state_id_kg"/>
+                            <field name="city_id"/>
+                            <field name="partner_id"/>
+                            <field name="designation_id"/>
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_club">
+        <field name="name">Club</field>
+        <field name="res_model">kg.club</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem name="Club"
+              id="club_menu"
+              sequence="13"
+              parent="membership.menu_marketing_config_association"
+              action="action_menu_club"/>
+
+
+    <record model="ir.actions.act_window" id="action_menu_city_">
+        <field name="name">City</field>
+        <field name="res_model">res.city.kg</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem name="City"
+              id="res_city_menu"
+              sequence="18"
+              parent="membership.menu_marketing_config_association"
+              action="action_menu_city_"/>
+    <record id="view_kg_city_form" model="ir.ui.view">
+        <field name="name">kg.city.form</field>
+        <field name="model">res.city.kg</field>
+        <field name="arch" type="xml">
+            <form string="City">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="state_id_kg"/>
+                            <field name="country_id"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_kg_city_tree" model="ir.ui.view">
+        <field name="name">res.city.kg.tree</field>
+        <field name="model">res.city.kg</field>
+        <field name="arch" type="xml">
+            <tree string="City">
+
+                <field name="name"/>
+                <field name="state_id" invisible="1"/>
+                <field name="state_id_kg"/>
+                <field name="country_id"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+
+</odoo>

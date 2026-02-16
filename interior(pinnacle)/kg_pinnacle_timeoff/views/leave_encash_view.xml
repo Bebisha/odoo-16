@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <record id="view_combo_encash_tree" model="ir.ui.view">
+            <field name="name">combo.encash.tree</field>
+            <field name="model">combo.encash</field>
+            <field name="arch" type="xml">
+                <tree string="Leave Encashement">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="no_of_days"/>
+                    <field name="total_wage"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="view_combo_encash_form" model="ir.ui.view">
+            <field name="name">combo.encash.form</field>
+            <field name="model">combo.encash</field>
+            <field name="arch" type="xml">
+                <form string="Leave Encashement">
+                    <header>
+                        <button name="approve" type="object" string="Request" class="oe_highlight" states="draft"/>
+                        <button name="finance_approve" type="object" string="Validate" class="oe_highlight" states="appr"/>
+                        <button name="cancel" type="object" string="Cancel"  states="draft,appr"/>
+                        <button name="reset" type="object" string="Reset to Draft"  states="cancel"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,appr,finance_approval"/>
+                    </header>
+                    <sheet>
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <group>
+                            <group>
+                                <field name="employee_id" required="1"/>
+                                <field name="holiday_status_id" context="{'employee_id': employee_id}" required="1" options="{'no_create': True, 'no_create_edit':True}" domain="[('encash', '=', True)]"/>
+<!--                                   domain="[('encash', '=', True),('valid', '=', True), ('allocation_type', 'in', ['fixed_allocation', 'no'])]"/>-->
+                                <field name="no_of_days" required="1"/>
+                            </group>
+                            <group>
+                                <field name="date" force_save="1" readonly="1"/>
+                                <field name="daily_wage" invisible="1"/>
+                                <field name="company_id" force_save="1" invisible="1"/>
+                                <field name="currency_id" force_save="1" invisible="1"/>
+                                <field name="daily_wage" groups="hr.group_hr_user"/>
+                                <field name="total_wage"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                      <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                      <field name="activity_ids" widget="mail_activity"/>
+                      <field name="message_ids" widget="mail_thread"/>
+                  </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_combo_encash" model="ir.actions.act_window">
+            <field name="name">Leave Encashement</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">combo.encash</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to define a new Encashement
+                </p>
+            </field>
+        </record>
+
+
+        <menuitem id="menu_combo_encash" action="action_combo_encash" parent="hr_holidays.menu_hr_holidays_root" name="Leave Encashement"/>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                    <div groups="account.group_account_invoice,account.group_account_readonly" >
+                        <button class="oe_highlight" type="object" name="create_invoice" role="button" string="Invoice" attrs="{'invisible': [('invoice', '=', False)]}" groups="book_details.books_details_scholar_manager" />
+                        <button class="oe_highlight" type="object" name="delivery_order" role="button" string="Delivery order" attrs="{'invisible': [('delivery_note', '=', False)]}" groups="book_details.books_details_scholar_manager"/>
+                    </div>
+                </xpath>
+<!--            <div class="oe_highlight">-->
+<!--                <button name="action_sold" type="object" string="Invoice"-->
+<!--                        class="oe_highlight"/>-->
+
+<!--                <button name="action_cancel" type="object" string="Delivery order"/>-->
+<!--            </div>-->
+
+            <div class="oe_button_box" name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_reservation_count" icon="fa-star">
+                    <field string="Reservation count" name="reservation_count" widget="statinfo"/>
+                </button>
+            </div>
+            <xpath expr="//field[@name='phone']" position="after">
+
+
+                <group>
+                    <field name="is_book_owner"/>
+                    <field name="invoice" groups="book_details.books_details_scholar_manager"/>
+                    <field name="delivery_note" groups="book_details.books_details_scholar_manager"/>
+                    <field name="reservation_count" invisible="1"/>
+
+                </group>
+
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

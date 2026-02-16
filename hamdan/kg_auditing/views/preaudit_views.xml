@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="pre_audit_tree" model="ir.ui.view">
+        <field name="name">pre.audit.tree</field>
+        <field name="model">pre.audit</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Pre Audit">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('done')"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Pre Audit Form View-->
+    <record id="pre_audit_form" model="ir.ui.view">
+        <field name="name">pre.audit.form</field>
+        <field name="model">pre.audit</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Pre Audit">
+                <header>
+                    <button string="Confirm" type="object" name="request_audit" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_audit" states='draft'/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="doc_type_id"/>
+                            <field name="move_id"/>
+                            <field name="is_cheque" invisible="1"/>
+                            <field name="doc_num"/>
+                        </group>
+                        <group>
+                            <field name="party"/>
+                            <field name="audited_by_id"/>
+                            <field name="doc_date"/>
+                            <field name="cheque_date" attrs="{'invisible':[('is_cheque', '=', False)]}"/>
+                            <field name="cheque_num" attrs="{'invisible':[('is_cheque', '=', False)]}"/>
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Finding">
+                        <field name="finding"/>
+                        <field name="finding_category_id"/>
+                        <field name="action"/>
+                        <field name="action_date"/>
+                        <field name="action_remarks"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Pre Audit Pivot View-->
+    <record id="view_pre_audit_pivot" model="ir.ui.view">
+        <field name="name">pre.audit.pivot</field>
+        <field name="model">pre.audit</field>
+        <field name="arch" type="xml">
+            <pivot string="Pre Audit Analysis" sample="1">
+                <field name="name" type="row"/>
+                <field name="party" type="row"/>
+                <field name="audited_by_id" type="row"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!--    Pre Audit Graph View-->
+    <record id="view_pre_audit_graph" model="ir.ui.view">
+        <field name="name">pre.audit.graph</field>
+        <field name="model">pre.audit</field>
+        <field name="arch" type="xml">
+            <graph string="pre Audit Analysis" sample="1">
+                <field name="name" type="row"/>
+                <field name="party" type="row"/>
+                <field name="audited_by_id" type="row"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!--    Window Action for PreAudit -->
+    <record model="ir.actions.act_window" id="action_pre_audit">
+        <field name="name">Pre Audit</field>
+        <field name="res_model">pre.audit</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">PreAuditing
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="audit_main_menu" name="Auditing" web_icon="kg_auditing,static/description/icon.png"/>
+    <menuitem id="audit_menu" name="Pre Auditing" parent="audit_main_menu"/>
+    <menuitem id="pre_audit_menu" name="Pre Auditing" parent="audit_menu" action="action_pre_audit"/>
+    <menuitem id="config_menu" name="Configuration" parent="audit_main_menu" sequence="20"/>
+
+</odoo>

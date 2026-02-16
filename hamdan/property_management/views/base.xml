@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <record model="ir.module.category" id="group_category_property">
+            <field name="name">Property</field>
+            <field name="description">Property Users Levels</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="group_property_users" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="group_category_property"/>
+        </record>
+
+        <record id="group_property_admin" model="res.groups">
+            <field name="name">Admin</field>
+            <field name="category_id" ref="group_category_property"/>
+            <field name="implied_ids" eval="[(4, ref('group_property_users'))]"/>
+        </record>
+
+
+        <record id="group_property_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="group_category_property"/>
+            <field name="implied_ids" eval="[(4, ref('group_property_admin'))]"/>
+        </record>
+
+
+        <!-- Sequences for Agreement -->
+        <record id="seq_agreemnent" model="ir.sequence">
+            <field name="name">Agreement</field>
+            <field name="code">property.agreement</field>
+            <field name="prefix">AGR/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequences for Booking -->
+        <record id="seq_booking" model="ir.sequence">
+            <field name="name">Booking</field>
+            <field name="code">property.booking</field>
+            <field name="prefix">BK/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequences for maintenance -->
+        <record id="seq_maintenance" model="ir.sequence">
+            <field name="name">Complaints</field>
+            <field name="code">property.maintenance</field>
+            <field name="prefix">CMP/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <!-- Sequences for Work Order -->
+        <record id="seq_work_order" model="ir.sequence">
+            <field name="name">WorkOrder</field>
+            <field name="code">maintenance.work.order</field>
+            <field name="prefix">WRK/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <!-- Sequences for Contract -->
+        <record id="seq_contract" model="ir.sequence">
+            <field name="name">Contract</field>
+            <field name="code">property.contract</field>
+            <field name="prefix">CONT/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <menuitem id="property_menu"
+                  name="Real Estate"
+                  web_icon="property_management,static/description/web_icon.png"
+                  sequence="70"
+                  groups="property_management.group_property_users"/>
+
+        <menuitem id="property_top_menu"
+                  name="Property"
+                  parent="property_menu"
+                  sequence="1"
+                  groups="property_management.group_property_users"/>
+
+        <menuitem id="property_management_menu"
+                  name="Contract"
+                  parent="property_menu"
+                  sequence="2"
+                  groups="property_management.group_property_users"/>
+
+        <menuitem id="property_transaction_menu"
+                  name="Transactions"
+                  parent="property_menu"
+                  sequence="3"
+                  groups="property_management.group_property_admin"/>
+
+        <menuitem id="property_report_menu"
+                  name="Reports"
+                  parent="property_menu"
+                  sequence="5"
+                  groups="property_management.group_property_admin"/>
+
+        <menuitem id="property_config_menu"
+                  name="Configuration"
+                  parent="property_menu"
+                  sequence="10"
+                  groups="property_management.group_property_admin"/>
+    </data>
+</odoo>

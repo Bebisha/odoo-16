@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="gift_shop_gifts_tree" model="ir.ui.view">
+            <field name="name">gift.shop.gifts</field>
+            <field name="model">gift.shop.gifts</field>
+            <field name="arch" type="xml">
+                <tree string="Gift Shop Gifts">
+                    <field name="create_date" string="Fetching Time" optional="hide"/>
+                    <field name="created_on" optional="show"/>
+                    <field name="activation_code"/>
+                    <field name="sold_on" optional="show"/>
+                    <field name="redeemed_on" optional="show"/>
+                    <field name="swapped_date" optional="show"/>
+                    <field name="corporate_id" optional="hide"/>
+                    <field name="brand_id" optional="show"/>
+                    <field name="retailer_id" optional="hide"/>
+                    <field name="currency_id" optional="show"/>
+                    <field name="amount" optional="show"/>
+                    <field name="commission_value" optional="show" sum="Total Commission"/>
+                    <field name="discount_fixed" optional="hide"/>
+                    <field name="status"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="gift_shop_gifts_form" model="ir.ui.view">
+            <field name="name">gift.shop.gifts.form</field>
+            <field name="model">gift.shop.gifts</field>
+            <field name="arch" type="xml">
+                <form string="GiftShop Issuance Orders">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="corporate_id"/>
+                                <field name="brand_id" options='{"no_open": True}'/>
+                                <field name="retailer_id" options='{"no_open": True}'/>
+                                <field name="currency_id" options='{"no_open": True}'/>
+                                <field name="amount"/>
+                                <field name="commission_value"/>
+                                <field name="discount_fixed"/>
+                            </group>
+                            <group>
+                                <field name="created_on"/>
+                                <field name="sold_on"/>
+                                <field name="redeemed_on"/>
+                                <field name="swapped_date"/>
+                                <field name="activation_code"/>
+                                <field name="status"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_gift_shop_gifts_filter" model="ir.ui.view">
+            <field name="name">gift.shop.gifts.filter</field>
+            <field name="model">gift.shop.gifts</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Gift Shop Orders">
+                    <field name="ygg_record_id"/>
+                    <field name="corporate_id"/>
+                    <field name="brand_id"/>
+                    <field name="currency_id"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Record Created Date" name="create_date" domain="[]"
+                                context="{'group_by': 'create_date'}"/>
+                        <filter string="Date Added" name="created_on" domain="[]" context="{'group_by': 'created_on'}"/>
+                        <filter string="Corporate" name="corporate_id" domain="[]" context="{'group_by': 'corporate_id'}"/>
+                        <filter string="Currency" name="currency_id" domain="[]" context="{'group_by': 'currency_id'}"/>
+                        <filter string="Brand" name="brand_id" domain="[]" context="{'group_by': 'brand_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_gift_shop_gifts" model="ir.actions.act_window">
+            <field name="name">Gift Shop Gifts</field>
+            <field name="res_model">gift.shop.gifts</field>
+            <field name="view_mode">tree</field>
+        </record>
+
+    </data>
+</odoo>

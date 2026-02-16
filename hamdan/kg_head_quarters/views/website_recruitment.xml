@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_menu_job_applications" name="Portal layout : Job Applications"
+              inherit_id="portal.portal_breadcrumbs" priority="10">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'Job_Applications' or job_applications"
+                t-attf-class="breadcrumb-item #{'active ' if not project else ''}">
+                <a t-if="orders" t-attf-href="/my/job_applications?{{ keep_query() }}">Job Applications</a>
+                <t t-else="">Job Applications</t>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_job_applications" name="Show Job Applications" customize_show="True"
+              inherit_id="portal.portal_my_home" priority="25">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Job Applications</t>
+                <t t-set="url" t-value="'/my/job_applications'"/>
+                <t t-set="placeholder_count" t-value="'job_applications_count'"/>
+            </t>
+        </xpath>
+    </template>
+    <template id="portal_my_job_applications" name="Portal: My Job Applications">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Job Applications</t>
+            </t>
+            <t t-if="not applications">
+                <p>There are currently no return order for your account.</p>
+            </t>
+            <t t-if="applications" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Job Application #</th>
+                        <th class="text-right">Create Date</th>
+                        <th class="text-right">Job</th>
+                        <th class="text-right">Department</th>
+                        <th class="text-right">State</th>
+                        <th class="text-right">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="applications" t-as="order">
+                        <tr>
+                            <td>
+                                <t t-esc="order.name"/>
+<!--                                <a t-att-href="order.get_portal_url()">-->
+<!--                                    <t t-esc="order.name"/>-->
+<!--                                </a>-->
+                            </td>
+                            <td class="text-right">
+                                <span t-field="order.create_date"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="order.job_id"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="order.department_id"/>
+<!--                                <t t-if="order.state == 'draft'">-->
+<!--                                    <span class="badge badge-warning"><i class="fa fa-fw fa-file-text"/>Draft-->
+<!--                                    </span>-->
+<!--                                </t>-->
+<!--                                <t t-if="order.state == 'done'">-->
+<!--                                    <span class="badge badge-success "><i class="fa fa-fw fa-file-text"/>Done-->
+<!--                                    </span>-->
+<!--                                </t>-->
+<!--                                <t t-if="order.state == 'confirm'">-->
+<!--                                    <span class="badge badge-info"><i class="fa fa-fw fa-file-text"/>Confirmed-->
+<!--                                    </span>-->
+<!--                                </t>-->
+<!--                                <t t-if="order.state == 'cancel'">-->
+<!--                                    <span class="badge badge-dark">-->
+<!--                                        <i class="fa fa-fw fa-remove"/>-->
+<!--                                        Cancelled-->
+<!--                                    </span>-->
+<!--                                </t>-->
+                            </td>
+                            <td class="text-right">
+                                <span t-field="order.stage_id"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-esc="order._get_application_status()"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+</odoo>

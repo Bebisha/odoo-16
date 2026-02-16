@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ot_tree_view" model="ir.ui.view">
+        <field name="name">overtime.request.tree</field>
+        <field name="model">overtime.request</field>
+        <field name="arch" type="xml">
+            <tree>
+<!--                <field name="name"/>-->
+                <field name="employee_id"/>
+                <field name="type"/>
+                <field name="hours_worked"/>
+                <field name="date"/>
+                <field name="effective_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="ot_form_view" model="ir.ui.view">
+        <field name="name">overtime.request.form</field>
+        <field name="model">overtime.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+<!--                    <button name="request" string="Request For Approve" type="object"-->
+<!--                            class="btn-primary"-->
+<!--                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"-->
+<!--                            help="Request for Approval"/>-->
+<!--                    <button name="approve" string="Approve" type="object"-->
+<!--                            class="btn-primary"-->
+<!--                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"-->
+<!--                            help="Request for Approval"/>-->
+<!--                    <button name="reject" string="Reject" type="object"-->
+<!--                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"-->
+<!--                            help="Reject the Approval"/>-->
+
+<!--                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"-->
+<!--                            name="reset_to_draft_ot" states='cancel'/>-->
+<!--                    <button string="Cancel" type="object"-->
+<!--                            name="cancel_ot" states="validate,draft,approve"/>-->
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve" invisible="1"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+<!--                    <div class="oe_title">-->
+<!--                        <h1>-->
+<!--                            <field name="name" readonly="1"/>-->
+<!--                        </h1>-->
+<!--                    </div>-->
+                    <group>
+                        <group>
+
+                            <field name="employee_id" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="type" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="hours_worked" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="ot_amount"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="effective_date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="payroll_transaction_id" readonly="1" groups="base.group_no_one"/>
+                            <field name="ref" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_hr_ot_requests" model="ir.actions.act_window">
+        <field name="name">Over Time Request</field>
+        <field name="res_model">overtime.request</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a Over Time Reuest.
+            </p>
+        </field>
+    </record>
+
+
+<!--    <menuitem name="Over Time Request"-->
+<!--              parent="menu_hr_services_request"-->
+<!--              id="menu_hr_ot_request"-->
+<!--              action="action_hr_ot_request"/>-->
+
+
+</odoo>

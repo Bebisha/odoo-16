@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="hr_employee_inherit_form_views">
+        <field name="name">hr.employee.form.view</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='marital']" position="before">
+                <field name="employement_status"/>
+            </xpath>
+            <xpath expr="//field[@name='employee_type']" position="after">
+                <label for="employee_code"/>
+                <div class="o_row">
+                    <field name="employee_code"/>
+                    <button name="generate_code" string="Generate" class="btn btn-link" type="object"/>
+                </div>
+                <field name="is_junior_staff"/>
+            </xpath>
+
+            <xpath expr="//div[@class='oe_title']" position="before">
+                <h2>
+                    <div class="o_row">
+                        <field name="employee_code"/>
+                    </div>
+                </h2>
+            </xpath>
+            <!--            <xpath expr="//field[@name='job_title']" position="replace">-->
+            <!--                <field name="job_position_id" placeholder="Job Position" style="width:100%"/>-->
+            <!--&lt;!&ndash;                <field name="job_id" style="width:100%"/>&ndash;&gt;-->
+            <!--            </xpath>-->
+            <field name="employee_type" position="attributes">
+                <attribute name="selection_add">
+                    [('private', 'Private'), ('omani', 'Omani')]
+                </attribute>
+            </field>
+            <xpath expr="//field[@name='permit_no']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='passport_id']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='parent_id']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='department_id']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='country_id']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='gender']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='birthday']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='identification_id']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <!--            <xpath expr="//field[@name='address_home_id']" position="attributes">-->
+            <!--                <attribute name="required">1</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='employee_type']" position="after">
+                <field name="joining_date"/>
+                <field name="resign_date" attrs="{'invisible': [('active', '!=', False)]}"/>
+                <field name="loan_count" invisible="1"/>
+                <field name="accommodation_state"/>
+                <field name="salary_payment_mode"/>
+            </xpath>
+            <xpath expr="//field[@name='lang']" position="after">
+                <field name="employee_blood_group"/>
+            </xpath>
+            <xpath expr="//field[@name='emergency_phone']" position="after">
+                <field name="nominee"/>
+                <field name="nominee_rel"/>
+                <field name="nominee_contact"/>
+                <!--                <field name="trading_code_id"/>-->
+            </xpath>
+            <xpath expr="//field[@name='coach_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='joining_date']" position="after">
+                <field name="prev_gratuity_date" readonly="1"/>
+            </xpath>
+            <!--            <xpath expr="//field[@name='has_work_permit']" position="after">-->
+            <!--                <field name="social_sec_number"/>-->
+            <!--                <field name="location_branch_id"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//page[@name='personal_information']/group" position="after">
+                <group name="fam_ids" colspan="4" string="Dependence Details">
+                    <field name="fam_ids">
+                        <tree editable="bottom">
+                            <field name="member_name" required="1"/>
+                            <field name="relation_id" required="1"/>
+                            <field name="member_contact"/>
+                            <field name="birth_date" optional="hide"/>
+                            <field name="civil_id"/>
+                            <field name="civil_id_expiry"/>
+                            <field name="civil_id_attachment_ids" widget="many2many_binary" optional="hide"/>
+                            <field name="visa_number"/>
+                            <field name="visa_expiry"/>
+                            <field name="visa_attachment_ids" widget="many2many_binary" optional="hide"/>
+                            <field name="passport_no"/>
+                            <field name="passport_id_expiry"/>
+                            <field name="passport_attachment_ids" widget="many2many_binary" optional="hide"/>
+                        </tree>
+                    </field>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='public']/div/div/group/field[@name='work_location_id']" position="after">
+                <field name="deputed_organization"/>
+            </xpath>
+            <field name="identification_id" position="replace"/>
+            <field name="passport_id" position="replace"/>
+            <!--            <xpath expr="//page[@name='personal_information']/group/group[1]" position="after">-->
+            <!--                <group name="identification_id" string="Identification ID">-->
+            <!--                    <field name="identification_id" required="1"/>-->
+            <!--                    <field name="id_expiry_date" groups="hr.group_hr_user"-->
+            <!--                           attrs="{'invisible': [('identification_id', 'in', [None,False])]}"/>-->
+            <!--                    <field name="id_attachment_id" groups="hr.group_hr_user" widget="many2many_binary" class="oe_inline"-->
+            <!--                           attrs="{'invisible': [('identification_id', 'in', [None,False])]}"/>-->
+            <!--                </group>-->
+            <!--                <group name="passport_id" string="Passport Details">-->
+            <!--                    <field name="passport_id" required="1"/>-->
+            <!--                    <field name="passport_expiry_date" groups="hr.group_hr_user"-->
+            <!--                           attrs="{'invisible': [('passport_id', 'in', [None,False])],'required': [('passport_id', 'not in', [None,False])]}"/>-->
+            <!--                    <field name="passport_attachment_id" groups="hr.group_hr_user" widget="many2many_binary"-->
+            <!--                           class="oe_inline"-->
+            <!--                           attrs="{'invisible': [('passport_id', 'in', [None,False])],'required': [('passport_id', 'not in', [None,False])]}"/>-->
+            <!--                </group>-->
+            <!--            </xpath>-->
+            <!--            Training -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Employee Training">
+                    <field name="employee_training_ids">
+                        <tree editable="bottom" string="Training">
+                            <field name="name"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="training_course_id"/>
+                            <field name="state" widget="badge" decoration-info="state == 'draft'"
+                                   decoration-success="state in ('confirm', 'done')"
+                                   decoration-danger="state == 'cancel','hold'"/>
+                        </tree>
+
+                    </field>
+                </page>
+                <page string="Gratuity Settlement">
+                    <field name="gratuity_settlement_ids">
+                        <tree editable="top" edit="false" create="false" no_open="1" string="Gratuity Settlement">
+                            <field name="name"/>
+                            <field name="gratiuity_configuration_id"/>
+                            <field name="grat_approved_date"/>
+                            <field name="employee_gratuity_years" string="Gratuity years"/>
+                            <field name="employee_gratuity_amount"/>
+                            <field name="state" widget="badge" decoration-muted="state == 'draft'"
+                                   decoration-success="state == 'approve'"
+                                   decoration-info="state == 'submit'"
+                                   decoration-danger="state == 'cancel'"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            <!--            <xpath expr="//field[@name='job_id']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//page[@name='received_badges']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!--            <xpath expr="//field[@name='has_work_permit']" position="after">-->
+            <!--                <field name="sponsorship_id"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//page[@name='hr_settings']" position="inside">
+                <group name="travel_group" string="Travel details">
+                    <group>
+                        <field name="from_location"/>
+                        <field name="eligible_sector"/>
+<!--                        <field name="travel_allowance"/>-->
+                        <field name="category"/>
+<!--                        <field name="business_allowance"/>-->
+<!--                        <field name="ticket_type"/>-->
+<!--                        <field name="facilities"/>-->
+                    </group>
+                </group>
+            </xpath>
+
+            <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobile_phone']" position="after">
+                <field name="department_id"/>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="after">
+                <field name="parent_id"/>
+            </xpath>
+            <xpath expr="//field[@name='group_id']" position="before">
+                <field name="mobile_phone"/>
+                <field name="work_phone"/>
+                <field name="work_email"/>
+            </xpath>
+            <xpath expr="//div[@name='div_km_home_work']" position="after">
+                <field name="country_id" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                <field name="gender"/>
+                <field name="birthday"/>
+                <field name="place_of_birth"/>
+                <field name="country_of_birth"/>
+            </xpath>
+            <xpath expr="//page[@name='personal_information']/group/group[4]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='visa_no']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='visa_expire']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_permit_expiration_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='has_work_permit']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+
+            <xpath expr="//page[@name='public']/div/div/group[@name='managers']" position="after">
+                <group string="Document Details" name="document_details">
+                    <field name="passport_id" attrs="{'required': [('is_omani', '=', False)]}"/>
+                    <field name="passport_expiry_date" string="PP Expiry Date"/>
+                    <field name="passport_attachment_id" widget="many2many_binary"/>
+                    <field name="visa_no"/>
+                    <field name="visa_expire"/>
+                    <field name="visa_attachment_ids" widget="many2many_binary"/>
+                    <field name="permit_no"/>
+                    <field name="work_permit_expiry"/>
+                    <field name="work_permit_attachment_ids" widget="many2many_binary"/>
+                    <field name="is_omani" invisible="1"/>
+                    <!--                    <field name="visa_expire"/>-->
+                    <!--                    <field name="work_permit_expiration_date"/>-->
+                    <!--                    <field name="has_work_permit" widget="work_permit_upload"/>-->
+                    <field name="identification_id"/>
+                    <field name="id_expiry_date"/>
+                    <field name="id_attachment_id" widget="many2many_binary"/>
+<!--                    <field name="trading_code_id" string="Mol Trade code"/>-->
+                    <field name="category_code_id"/>
+                    <field name="social_sec_number"/>
+                    <field name="sponsorship_id"/>
+
+                    <separator string="Over Time"/>
+                    <field name="is_ot_required"/>
+
+
+                </group>
+            </xpath>
+
+            <xpath expr="//separator[@name='has_work_permit']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='personal_information']" position="attributes">
+                <attribute name="string">Personal Information</attribute>
+            </xpath>
+
+
+        </field>
+    </record>
+    <record id="view_hr_employee_kanban_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/templates/t/div/div/div/div/span/field[@name='job_title']" position="attributes">
+                <attribute name="invisible">True</attribute>
+            </xpath>
+            <xpath expr="//kanban/templates/t/div/div/div/div" position="inside">
+                <span t-if="record.employee_code.raw_value" class="o_kanban_record_subtitle">
+                    <field name="employee_code"/>
+                </span>
+                <span t-if="record.job_id.raw_value" class="o_kanban_record_subtitle">
+                    <field name="job_id"/>
+                </span>
+            </xpath>
+
+
+        </field>
+    </record>
+    <!--    <record id="view_hr_employee_tree_inherit" model="ir.ui.view">-->
+    <!--        <field name="name">hr.employee.kanban.inherit</field>-->
+    <!--        <field name="model">hr.employee</field>-->
+    <!--        <field name="inherit_id" ref="hr.view_employee_tree"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//field[@name='job_id']" position="replace">-->
+    <!--                <field name="job_position_id"/>-->
+    <!--            </xpath>-->
+    <!--        </field>-->
+    <!--    </record>-->
+    <record model="ir.ui.view" id="hr_employee_hr_contract_inherit_form_views">
+        <field name="name">hr.employee.form.view</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_contract.hr_hr_employee_view_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_contract_history']" position="attributes">
+                <attribute name="attrs">{'invisible' : [('employee_type', 'not in', ['employee', 'student', 'trainee',
+                    'private', 'omani'])]}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_code_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.code.search</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_code" string="Employee Code"
+                       filter_domain="[('employee_code', 'ilike', self)]"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

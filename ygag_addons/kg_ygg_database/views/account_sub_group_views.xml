@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_account_sub_group_form" model="ir.ui.view">
+            <field name="name">account.sub.group.form</field>
+            <field name="model">account.sub.group</field>
+            <field name="arch" type="xml">
+                <form string="Account Sub-Group">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <label for="code_prefix_start" string="Code Prefix"/>
+                        <div>
+                            From <field name="code_prefix_start" class="oe_inline"/> to <field name="code_prefix_end" class="oe_inline"/>
+                        </div>
+                        <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_account_sub_group_search" model="ir.ui.view">
+            <field name="name">account.sub.group.search</field>
+            <field name="model">account.sub.group</field>
+            <field name="arch" type="xml">
+                <search string="Account groups">
+                    <field name="name"
+                           filter_domain="['|', ('code_prefix_start', '=like', str(self) + '%'), ('name', 'ilike', self)]"
+                           string="Account Sub-Group"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="view_account_sub_group_tree" model="ir.ui.view">
+            <field name="name">account.sub.group.tree</field>
+            <field name="model">account.sub.group</field>
+            <field name="arch" type="xml">
+                <tree string="Account Sub-Group">
+                    <field name="code_prefix_start"/>
+                    <field name="code_prefix_end"/>
+                    <field name="name"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_account_sub_group_tree" model="ir.actions.act_window">
+        <field name="name">Account Sub-Groups</field>
+        <field name="res_model">account.sub.group</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new account sub group
+            </p>
+        </field>
+    </record>
+
+        <menuitem id="menu_account_sub_group"
+                  parent="account.account_account_menu"
+                  action="action_account_sub_group_tree" groups="base.group_no_one"/>
+
+
+    </data>
+</odoo>

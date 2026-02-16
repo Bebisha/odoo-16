@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherited" model="ir.ui.view">
+        <field name="name">purchase.order.inherited.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='draft_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@id='bid_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_approve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+            <xpath expr="//button[@name='button_done']" position="attributes">
+                <attribute name="string">Close</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_unlock']" position="attributes">
+                <attribute name="string">Open</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_confirm']" position="before">
+                <button name="request" string="Request for Approval" type="object"
+                        class="btn-primary" help="Request for Approval"
+                        attrs="{'invisible':[('is_confirm','=',True)]}"/>
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|',('is_done','=',True),('approval_state', '!=', 'request')]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                        help="Reject the Approval"/>
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="replace">
+                <field name="vendor_reference_date"/>
+                <field name="partner_ref"/>
+                <field name="rfq_sequence" readonly="1" attrs="{'invisible': [('state','!=','purchase')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="approval_id" invisible="1"/>
+                <field name="is_dunlop" invisible="1"/>
+                <field name="is_head_quarters" invisible="1"/>
+                <field name="approval_id" domain="[('type_id', '=', 21)]" required="1"
+                       attrs="{'readonly': [('state','not in', ['draft', 'sent'])]}"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="purchase_type"/>
+                <field name="lc_id" string="LC reference" readonly="1"
+                       attrs="{'invisible': [('is_dunlop','=',False)]}"/>
+                <field name="is_confirm" invisible="1" readonly="1"/>
+                <field name="is_sequenced" invisible="1"/>
+
+            </xpath>
+            <xpath expr="//notebook//page[1]//tree//field[@name='qty_received']" position="after">
+                <field name="po_price"/>
+                <field name="last_po_date" invisible="1"/>
+                <field name="remarks" readonly="0" optional="False"/>
+
+            </xpath>
+
+            <xpath expr="//notebook//page[1]//tree//field[@name='taxes_id']" position="after">
+                <field name="amount_tax" invisible="1"/>
+                <field name="rfq_comparison_tax_amount" invisible="1"/>
+                <field name="rfq_comparison_sub_total" invisible="1"/>
+
+            </xpath>
+            <!--            <xpath expr="//notebook//page[1]//tree//field[@name='product_id']" position="before">-->
+            <!--                <field name="product_code" invisible="1"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//notebook//page[1]//tree//field[@name='price_unit']" position="attributes">
+                <attribute name="attrs">{'readonly': [('parent.state', '=', 'purchase')]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_tree_inherit_search" model="ir.ui.view">
+        <field name="name">purchase.order.tree.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='to_approve']" position="after">
+                <filter string="Pending Approvals" name="pending_approvals"
+                        domain="[('next_approval_user_ids', 'in', uid), ('state', '=', 'draft')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_form_inherited_tree" model="ir.ui.view">
+        <field name="name">purchase.order.inherited.tree</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree//field[@name='origin']" position="after">
+                <field name="next_approval_user_ids" widget="many2many_tags" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_purchase_order_forms_inherited" model="ir.ui.view">
+        <field name="name">kg.purchase.orders.inherited.form</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase_requisition.purchase_order_line_compare_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_choose']" position="before">
+                <button name="%(kg_dunlop.action_compare_product)d" string="Add Remarks" type="action"
+                        class="o_clear_qty_buttons" icon="fa-comment"
+                        attrs="{'invisible': [('product_qty', '&lt;=', 0.0)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='price_unit']" position="after">
+                <field name="price_in_company_currency" optional="True"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="bi_purchase_discount_forms_inherited" model="ir.ui.view">
+        <field name="name">bi.purchase.discount.inherited.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="bi_purchase_discount.purchase_order_form_bi_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page/field[@name='order_line']/tree/field[@name='price_without_discount']"
+                   position="after">
+                <field name="po_increase_boolean" invisible="1"/>
+                <field name="po_increase_remarks" attrs="{'required': [('po_increase_boolean', '=', True)]}"/>
+<!--                <field name="discount" groups="base.group_no_one"/>-->
+            </xpath>
+            <xpath expr="//notebook/page/field[@name='order_line']" position="attributes">
+                <attribute name="attrs">{'readonly': ['|',('state', 'in', ['purchase','done']),('approval_state','in',
+                    ['approve','reject','request'])]}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_aged_payable"
+              name="Aged Payable"
+              sequence="5"
+              parent="purchase.purchase_report_main"
+              action="accounting_pdf_reports.action_account_aged_payable"
+    />
+    <!--    <menuitem id="menu_aged_receivable"-->
+    <!--              name="Aged Receivable"-->
+    <!--              sequence="5"-->
+    <!--              parent="sale.menu_sale_report"-->
+    <!--              action="accounting_pdf_reports.action_account_aged_receivable"-->
+    <!--    />-->
+
+</odoo>

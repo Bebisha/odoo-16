@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_create_merchant_invoice" model="ir.actions.server">
+            <field name="name">Create Invoice</field>
+            <field name="model_id" ref="model_ygg_merchant_topup"/>
+            <field name="binding_model_id" ref="model_ygg_merchant_topup"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.create_single_invoice()
+            </field>
+        </record>
+
+        <record id="action_tree_action_post_topup" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_ygg_merchant_topup"/>
+            <field name="binding_model_id" ref="model_ygg_merchant_topup"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+
+        <record id="action_create_merchant_payment" model="ir.actions.server">
+            <field name="name">Create Payment</field>
+            <field name="model_id" ref="model_ygg_merchant_topup"/>
+            <field name="binding_model_id" ref="model_ygg_merchant_topup"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.create_single_payment()
+            </field>
+        </record>
+
+        <record id="ygg_merchant_topup_tree" model="ir.ui.view">
+            <field name="name">ygg.merchant.topup.tree</field>
+            <field name="model">ygg.merchant.topup</field>
+            <field name="arch" type="xml">
+                <tree string="YGG Merchant Topup" decoration-info="topup_status in ('invoice_created', 'payment_created')"
+                      decoration-success="topup_status in ('invoice_posted', 'payment_posted')">
+                    <field name="create_date" string="Fetching Time"/>
+                    <field name="merchant_id"/>
+                    <field name="merchant_type"/>
+                    <field name="amount" sum="Amount"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="base_currency_id" optional="show"/>
+                    <field name="top_up_date"/>
+                    <field name="payment_id"/>
+                    <field name="company_id"/>
+                    <field name="status"/>
+                    <field name="topup_status"/>
+                    <field name="move_ids" invisible="1"/>
+                    <field name="payment_id" invisible="1"/>
+                    <field name="check_topup_status" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="view_ygg_merchant_topup_filter" model="ir.ui.view">
+            <field name="name">ygg.merchant.topup.filter</field>
+            <field name="model">ygg.merchant.topup</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Topup">
+                    <field name="merchant_id"/>
+                    <field name="currency_id"/>
+                    <field name="currency_id"/>
+                    <field name="base_currency_id"/>
+                    <field name="status"/>
+                    <filter string="Pre-Paid" name="pre_paid" domain="[('merchant_type','=','pre_paid')]"/>
+                    <filter string="Special" name="special" domain="[('merchant_type','=','special')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Merchant Type" name="merchant_type" domain="[]"
+                                context="{'group_by': 'merchant_type'}"/>
+                        <filter string="Topup Date" name="top_up_date" domain="[]"
+                                context="{'group_by': 'top_up_date'}"/>
+                        <filter string="Currency" name="currency_id" domain="[]" context="{'group_by': 'currency_id'}"/>
+                        <filter string="Base Currency" name="base_currency_id" domain="[]"
+                                context="{'group_by': 'base_currency_id'}"/>
+                        <filter string="Company" name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                        <filter string="Status" name="status" domain="[]" context="{'group_by': 'status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ygg_merchant_topup_form" model="ir.ui.view">
+            <field name="name">ygg.merchant.topup.form</field>
+            <field name="model">ygg.merchant.topup</field>
+            <field name="arch" type="xml">
+                <form string="Topups">
+                    <header>
+                        <button name="create_bill" type="object" string="Create Bill" class="oe_highlight"
+                                attrs="{'invisible': [('move_ids', '!=', [])]}"/>
+                        <button name="action_done" type="object" string="Mark As Done" class="oe_highlight"
+                                states="paid"/>
+                        <button name="action_reset" string="Reset" type="object"
+                                attrs="{'invisible': [('status', 'not in', ['paid', 'done'])]}"/>
+                        <button name="action_cancel" string="Cancel" type="object" states="done"/>
+                        <button name="action_draft" string="Reset" type="object" states="canceled"/>
+                        <field name="status" widget="statusbar" statusbar_visible="created,paid,done"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="view_payment"
+                                    icon="fa-list" string="Payment" attrs="{'invisible': [('payment_id', '=', False)]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_bill"
+                                    icon="fa-list" string="Journal Entry"
+                                    attrs="{'invisible': [('move_ids', '=', [])]}">
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="merchant_id"/>
+                                <field name="amount"/>
+                                <field name="currency_id"/>
+                                <field name="base_currency_id"/>
+                                <field name="topup_status" invisible="1"/>
+                                <field name="check_topup_status" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="top_up_date"/>
+                                <field name="payment_journal_id"/>
+                                <field name="move_ids" invisible="1"/>
+                                <field name="payment_id" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_merchant_topup" model="ir.actions.act_window">
+            <field name="name">Merchant TopUp</field>
+            <field name="res_model">ygg.merchant.topup</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

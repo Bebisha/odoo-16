@@ -1,0 +1,1434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    <data>-->
+    <template name="Application" id="web_form_template">
+        <!--        <t t-name="Application"/>-->
+        <t t-call="website.layout">
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"/>
+            <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"/>
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="s_website_form" data-vcss="001" data-snippet="s_website_form">
+
+                    <br/>
+                    <br/>
+                    <div class="container">
+<!--                                                <form id="submitForm" enctype="multipart/form-data" action="/application/submit/form">-->
+                        <form id="submitForm" enctype="multipart/form-data" action="/application/submit/form/"
+                              method="Post">
+
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" id='application_id' name="application_id" t-att-value="application"/>
+                            <t t-if="application">
+                                <input type="hidden" id='application_category_id' name="application_category_id"
+                                       t-att-value="application.product_category_id.id"/>
+                                <input type="hidden" id='application_category_name' name="application_category_name"
+                                       t-att-value="application.product_category_id.name"/>
+                                <input type="hidden" id='application_category_id' name="application_category_id"
+                                       t-att-value="application.product_category_id.id"/>
+                                <input type="hidden" id='app_sub_category_id' name="app_sub_category_id"
+                                       t-att-value="application.sub_category_id.id"/>
+                                <input type="hidden" id='app_sub_category_name' name="app_sub_category_name"
+                                       t-att-value="application.sub_category_id.name"/>
+                            </t>
+
+                            <div class="row s_col_no_bgcolor">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         data-type="char" data-name="Field"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Reference</span>
+                                                <span class="s_website_form_mark"
+                                                      style="color: #d9534f; font-weight: bold;">*
+                                                </span>
+                                            </label>
+                                            <div class="col-sm">
+                                                <t t-if="application">
+                                                    <input id="sequence" type="text"
+                                                           class="form-control s_website_form_input"
+                                                           name="sequence" t-att-value="application.name"
+                                                           required="1" readonly="1"
+                                                           style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <input id="sequence" type="text"
+                                                           class="form-control s_website_form_input"
+                                                           name="sequence" t-att-value="sequence" required="1"
+                                                           readonly="1"
+                                                           style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"/>
+                                                </t>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         data-type="char" data-name="Field"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;" for="studio1">
+                                                <span class="s_website_form_label_content">Company</span>
+                                                <span class="s_website_form_mark"
+                                                      style="color: #d9534f; font-weight: bold;">*
+                                                </span>
+                                            </label>
+                                            <div class="col-sm d-flex align-items-center">
+                                                <!--                                                <t t-if="application">-->
+                                                <!--                                                    <input id="partner" type="text"-->
+                                                <!--                                                       class="form-control s_website_form_input"-->
+
+                                                <!--                                                       name="partner"  t-att-value="application.partner_id.id" required="1" readonly="1"-->
+                                                <!--                                                       style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"/>-->
+                                                <!--                                                </t>-->
+                                                <!--                                                <t t-else="">-->
+                                                <select id="partner" class="form-control s_website_form_input"
+                                                        name="partner" required="1"
+                                                        style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">
+                                                    <!--                                                    <option value=""/>-->
+                                                    <t t-foreach="partners" t-as="partner">
+                                                        <option t-att-value="partner.id">
+                                                            <t t-esc="partner.name"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                                <!--                                                </t>-->
+                                                <button type="button" onclick="openForm()" id="addCompanyButton"
+                                                        class="btn btn-primary ml-2"
+                                                        style="border: none; background: none; color: #021526;">
+                                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row s_col_no_resize s_col_no_bgcolor"
+                                         style="display: flex; align-items: center;">
+                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 200px; font-weight: bold; color: #555;" for="studio1">
+                                            <span class="s_website_form_label_content">Customers</span>
+                                            <span class="s_website_form_mark"
+                                                  style="color: #d9534f; font-weight: bold;">*
+                                            </span>
+                                        </label>
+                                        <div class="col-sm">
+
+                                            <select id="attention"
+                                                    class="js-partner-basic-multiple col-xl-12 mb-1 new-get_data"
+                                                    multiple="multiple"
+                                                    name="attention"
+                                                    style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">
+                                                <option></option>
+                                                <t t-foreach="partners" t-as="partner">
+                                                    <!-- Check if the partner's id is in application.attention_ids and pre-select those -->
+                                                    <option t-att-value="partner.id"
+                                                    >
+                                                        <t t-esc="partner.name"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+
+
+                                            <!--                                            <label>Multi-select-->
+                                            <!--                                                <input mbsc-input="True" id="my-input" data-dropdown="true" data-tags="true"/>-->
+                                            <!--                                            </label>-->
+                                            <!--                                            <select id="multiple-select" multiple="True">-->
+                                            <!--                                                <option value="1">Books</option>-->
+                                            <!--                                                <option value="2">Movies, Music  Games</option>-->
+                                            <!--                                                <option value="3">Electronics  Computers</option>-->
+                                            <!--                                                <option value="4">Home, Garden  Tools</option>-->
+                                            <!--                                                <option value="5">Health Beauty</option>-->
+                                            <!--                                                <option value="6">Toys,   Baby</option>-->
+                                            <!--                                                <option value="7">Clothing  Jewelry</option>-->
+                                            <!--                                                <option value="8">Sports  Outdoors</option>-->
+                                            <!--                                            </select>-->
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         data-type="char" data-name="Field"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;" for="studio1">
+                                                <span class="s_website_form_label_content">Service Type</span>
+                                                <span class="s_website_form_mark"
+                                                      style="color: #d9534f; font-weight: bold;">*
+                                                </span>
+                                            </label>
+                                            <t t-if="application">
+                                                <div class="col-sm">
+                                                    <select id="service_type"
+                                                            class="form-control s_website_form_input"
+                                                            name="service_type" required="1"
+                                                            style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">
+                                                        <option value="">Select a Service Type</option>
+                                                        <option t-att-value="'eqm'"
+                                                                t-att-selected="application.service_type == 'eqm'">EQM
+                                                        </option>
+                                                        <option t-att-value="'ecas'"
+                                                                t-att-selected="application.service_type == 'ecas'">ECAS
+                                                        </option>
+                                                    </select>
+                                                </div>
+
+                                            </t>
+                                            <t t-else="">
+                                                <div class="col-sm">
+                                                    <select id="service_type" class="form-control s_website_form_input"
+                                                            name="service_type" required="1"
+                                                            style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">
+                                                        <option value="">Select a Service Type</option>
+                                                        <option value="eqm">EQM</option>
+                                                        <option value="ecas">ECAS</option>
+                                                    </select>
+                                                </div>
+                                            </t>
+
+                                            <!--                                            <div class="col-sm">-->
+                                            <!--                                                <select id="service_type" class="form-control s_website_form_input"-->
+                                            <!--                                                        name="service_type" required="1"-->
+                                            <!--                                                        style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">-->
+                                            <!--                                                    <option value="">Select a Service Type</option>-->
+                                            <!--                                                    <option value="eqm">EQM</option>-->
+                                            <!--                                                    <option value="ecas">ECAS</option>-->
+                                            <!--                                                </select>-->
+                                            <!--                                            </div>-->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <!-- Right Column -->
+                                    <!--                                    <div class="col-md-6">-->
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         data-type="char" data-name="Field"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;"
+                                                   for="studio1">
+                                                <span class="s_website_form_label_content">Section</span>
+                                                <span class="s_website_form_mark"
+                                                      style="color: #d9534f; font-weight: bold;">*
+                                                </span>
+                                            </label>
+                                            <div class="col-sm">
+                                                <select id="section" class="form-control s_website_form_input"
+                                                        name="section" required="1"
+                                                        style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">
+                                                    <!-- <option value="">Select a Section</option> -->
+                                                    <t t-foreach="sections" t-as="section">
+                                                        <option t-att-value="section.id">
+                                                            <t t-esc="section.name"/>
+                                                        </option>
+                                                    </t>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <br/>
+                                        <!--                                        </div>-->
+
+                                        <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                             data-type="char" data-name="Field"
+                                             style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor"
+                                                 style="display: flex; align-items: center;">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px; font-weight: bold; color: #555;"
+                                                       for="studio1">
+                                                    <span class="s_website_form_label_content">Product Category</span>
+                                                    <span class="s_website_form_mark"
+                                                          style="color: #d9534f; font-weight: bold;">*
+                                                    </span>
+                                                </label>
+                                                <div class="col-sm" id="custom-select">
+                                                    <select id="pro_cate" class="form-control s_website_form_input"
+                                                            name="pro_cate" required="1"
+                                                            style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">
+                                                        <option value="">Select a Product Category</option>
+                                                        <!--                                                        <t t-if="application">-->
+                                                        <!--                                                            <t t-set="selected_value"-->
+                                                        <!--                                                               t-value="application.product_category_id.id"/>-->
+                                                        <!--                                                        </t>-->
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         data-type="char" data-name="Field"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;" for="studio1">
+                                                <span class="s_website_form_label_content">Sub Category</span>
+                                                <span class="s_website_form_mark"
+                                                      style="color: #d9534f; font-weight: bold;">*
+                                                </span>
+                                            </label>
+                                            <div class="col-sm">
+                                                <select id="sub_cate" class="form-control s_website_form_input"
+                                                        name="sub_cate" required="1"
+                                                        style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;">
+                                                    <option value="" style="background-color:blue; color: #333;">Select
+                                                        a Sub Category
+                                                    </option>
+                                                    <!--                                                <t t-foreach="sub_categories" t-as="s_cat">-->
+                                                    <!--                                                    <option t-att-value="s_cat.name">-->
+                                                    <!--                                                        <t t-esc="s_cat.name"/>-->
+                                                    <!--                                                    </option>-->
+                                                    <!--                                                </t>-->
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="container"
+                                     style="font-family: Arial, sans-serif; color: #333; font-size: 16px;">
+
+                                    <!-- First Row with the first two divs -->
+
+
+                                    <div id="tabs_conformity" class="col-12 row mt-1">
+                                        <t t-if="application">
+                                            <div onclick="openProduct()" class="tab col-2"
+                                                 style="border-radius: 4px; height: 40px; font-weight: bold; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                                 id="products">
+                                                Products
+                                            </div>
+
+                                            <div onclick="openCommunication()" class="tab col-2"
+                                                 style="border-radius: 4px; height: 40px; font-weight: bold;border-bottom-style: none; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                                 id="app_documents">
+                                                Communication
+                                            </div>
+                                            <div class="tab col-2"
+                                                 onclick="openDocument()"
+                                                 style="border-radius: 4px;height: 40px; font-weight: bold; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                                 id="correct_action">
+                                                Corrective Action
+                                            </div>
+                                            <div class="tab col-2"
+                                                 onclick="openCheckList()"
+                                                 style="border-radius: 4px;height: 40px; font-weight: bold; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                                 id="evaluation">
+                                                Evaluation Checklist
+                                            </div>
+                                            <div class="tab-right col-2"
+                                                 onclick="OpenCertificateForm()"
+                                                 style="border-radius: 4px;height: 40px; font-weight: bold; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                                 id="certificate">
+                                                Certificates
+                                            </div>
+                                            <div class="tab-right col-2"
+                                                 onclick="OpenTimeLineForm()"
+                                                 style="border-radius: 4px;height: 40px; font-weight: bold; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                                 id="certificate">
+                                                Time Line
+                                            </div>
+                                        </t>
+                                    </div>
+
+
+                                    <div id="product_form" class="mt-4">
+                                        <div class="form-group d-flex align-items-center"
+                                             id="attachment_group"
+                                             style="margin-bottom: 1.5rem; font-size: 16px;">
+                                            <label for="attachment"
+                                                   style="margin-right: 80px; font-weight: bold; color: #555;">Import
+                                                Products
+                                            </label>
+                                            <input style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"
+                                                   type="file" name="attachment" id="attachment" class="form-control"/>
+                                        </div>
+                                        <a href="/kg_sgs_application/static/description/product_sample_excel.xlsx" download="1"
+                                           style="text-decoration: none; color: #007BFF; font-weight: bold;">
+                                            <i class="fa fa-file-excel-o" style="margin-right: 8px; color: green;"></i>
+                                            Download Sample XLSX File
+                                        </a>
+
+                                        <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                             data-type="char" data-name="Field"
+                                             style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                            <div id="ProductDatas" class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px; font-weight: bold; color: #555;"
+                                                       for="studio1">
+                                                    <span class="s_website_form_label_content">Product</span>
+                                                    <span class="s_website_form_mark"
+                                                          style="color: #d9534f; font-weight: bold;">*
+                                                    </span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <div class="body"
+                                                         style="padding: 20px; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                                        <table id="tableproduct"
+                                                               class="table table-bordered table-hover"
+                                                               style="background-color: #ffffff; border-radius: 8px; overflow: hidden;">
+                                                            <thead style="background-color: #007bff; color: #fff;">
+                                                                <tr>
+                                                                    <th>Description</th>
+                                                                    <th>Brand</th>
+                                                                    <th>Model</th>
+                                                                    <th>Report Date</th>
+                                                                    <th>Test Report</th>
+                                                                    <th>Factory</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="data-body">
+                                                                <t t-if="application">
+
+                                                                    <t t-foreach="application.product_ids"
+                                                                       t-as="product">
+                                                                        <tr>
+                                                                            <td t-esc="product.name"/>
+                                                                            <td t-esc="product.brand_name"/>
+                                                                            <td t-esc="product.model_no"/>
+                                                                            <td t-esc="product.test_report_date"/>
+                                                                            <td t-esc="product.test_report"/>
+                                                                            <td t-esc="product.factory"/>
+                                                                        </tr>
+                                                                    </t>
+                                                                </t>
+                                                                <!-- Rows will be populated here -->
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <button type="button" onclick="CreateProduct()"
+                                                            id="addProductButton"
+                                                            class="btn btn-primary"
+                                                            style="margin-top: 10px; background-color: #28a745; border-color: #28a745; color: #fff; padding: 10px 20px; font-size: 16px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease, transform 0.3s ease;">
+                                                        Add Product
+                                                    </button>
+                                                </div>
+
+                                                <style>
+                                                    #addProductButton:hover {
+                                                    background-color: #218838; /* Darker green on hover */
+                                                    transform: translateY(-2px); /* Slight lift effect */
+                                                    }
+                                                </style>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row justify-content-center mt-4">
+                                        <div class="col-md-6 text-center">
+                                            <t t-if="not application">
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                            </t>
+
+                                        </div>
+                                    </div>
+                                    <br/>
+
+
+                                </div>
+                            </div>
+                            <!-- Center the submit button across both columns -->
+
+                        </form>
+
+                        <t t-if="application">
+                            <div id="document_form" style="display: none;" class="mt-4">
+                                <t t-if="application.attachment_ids">
+                                    <ul style="list-style-type: none; padding: 0; margin: 0;">
+                                        <t t-foreach="application.attachment_ids" t-as="attachment">
+                                            <li style="margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; padding: 10px; background-color: #f9f9f9;">
+                                                <a t-att-href="'/web/content/' + str(attachment.id) + '?download=true'"
+                                                   style="text-decoration: none; color: #007bff; font-weight: bold;"
+                                                   t-esc="attachment.name"/>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </t>
+                                <t t-else="">
+                                    <p style="font-style: italic; color: #666;">No attachments found.</p>
+                                </t>
+                            </div>
+
+                            <div id="communication_form" style="display: none;" class="mt-4">
+                                <form id="communication" enctype="multipart/form-data" action="/application/email/form"
+                                      method="post">
+                                    <input type="hidden" id='application' name="application"
+                                           t-att-value="application.id"/>
+                                    <!-- To Input -->
+                                    <div class="form-group d-flex align-items-center" id="to_group"
+                                         style="margin-bottom: 1.5rem; font-size: 16px;">
+                                        <label for="to_input"
+                                               style="margin-right: 80px; font-weight: bold; color: #555; min-width: 140px;">
+                                            To
+                                        </label>
+                                        <input
+                                                type="text"
+                                                name="to"
+                                                id="to_input"
+                                                class="form-control"
+                                                placeholder="Enter recipient"
+                                                t-att-value="application.partner_id.email"
+                                                readonly="readonly"
+                                                style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"
+                                        />
+                                    </div>
+
+                                    <!-- Subject Input -->
+                                    <div class="form-group d-flex align-items-center" id="subject_group"
+                                         style="margin-bottom: 1.5rem; font-size: 16px;">
+                                        <label for="subject_input"
+                                               style="margin-right: 80px; font-weight: bold; color: #555; min-width: 140px;">
+                                            Subject
+                                        </label>
+                                        <input
+                                                type="text"
+                                                name="subject"
+                                                id="subject_input"
+                                                class="form-control"
+                                                placeholder="Enter subject"
+                                                style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"
+                                        />
+                                    </div>
+
+                                    <!-- Secondary Email Input -->
+                                    <div class="form-group d-flex align-items-center"
+                                         id="secondary_email_group"
+                                         style="margin-bottom: 1.5rem; font-size: 16px;">
+                                        <label for="secondary_email_input"
+                                               style="margin-right: 80px; font-weight: bold; color: #555; min-width: 140px;">
+                                            Secondary Email
+                                        </label>
+                                        <input
+                                                type="text"
+                                                name="secondary_email"
+                                                id="secondary_email_input"
+                                                class="form-control"
+                                                t-att-value="','.join([attention.email for attention in application.attention_ids])"
+
+                                                placeholder="Enter secondary email"
+                                                style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; margin-right: 10px;"
+                                        />
+                                        <button
+                                                onclick="openEmailForm()"
+                                                type="button"
+                                                id="addEmailButton"
+                                                class="btn btn-secondary"
+                                                style="padding: 8px 12px; font-size: 14px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease, transform 0.3s ease; background-color: #007bff; border-color: #007bff; color: white;"
+                                        >
+                                            Add Email
+                                        </button>
+                                    </div>
+                                    <!--                                        <script>-->
+                                    <!--                                            // Function to close the popup form-->
+                                    <!--                                            function closeEmailForm() {-->
+                                    <!--                                            document.getElementById("emailPopup").style.display = "none";-->
+                                    <!--                                            }-->
+
+                                    <!--                                        </script>-->
+
+                                    <!-- Attachment Input -->
+                                    <div class="form-group d-flex align-items-center" id="attachment_group"
+                                         style="margin-bottom: 1.5rem; font-size: 16px;">
+                                        <label for="attachment_mail"
+                                               style="margin-right: 80px; font-weight: bold; color: #555; min-width: 140px;">
+                                            Upload Files
+                                        </label>
+                                        <input
+                                                type="file"
+                                                name="attachment_mail"
+                                                id="attachment_mail"
+                                                class="form-control"
+                                                style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"
+                                        />
+                                    </div>
+
+                                    <div class="form-group d-flex align-items-center" id="url_group"
+                                         style="margin-bottom: 1.5rem; font-size: 16px;">
+                                        <label for="url_input"
+                                               style="margin-right: 80px; font-weight: bold; color: #555; min-width: 140px;">
+                                            Application URL
+                                        </label>
+                                        <style>
+                                            .url-box {
+                                            display: flex;
+                                            align-items: center; /* Align items vertically centered */
+                                            gap: 10px; /* Add space between items */
+                                            }
+
+                                            .url-link {
+                                            margin-right: 10px;
+                                            text-decoration: none; /* Optional: remove underline */
+                                            color: #000; /* Optional: set text color */
+                                            }
+
+                                            .copy-button {
+                                            padding: 5px 10px;
+                                            font-size: 14px;
+                                            cursor: pointer;
+                                            border: 1px solid #ccc;
+                                            border-radius: 4px;
+                                            background-color: #f0f0f0;
+                                            display: flex;
+                                            align-items: center; /* Center icon vertically */
+                                            }
+                                        </style>
+                                        <div class="url-box">
+                                            <a t-attf-href="/readonly/application/form?application_id=#{application.id}"
+                                               class="url-link">
+                                                Review The application
+                                            </a>
+                                            <button onclick="copyToClipboard(event)" class="copy-button">
+                                                <i class="fa fa-copy"></i>
+                                            </button>
+                                        </div>
+
+                                        <script>
+                                            function copyToClipboard(event) {
+                                            event.preventDefault();
+                                            const link = document.querySelector('.url-link').getAttribute('href');
+                                            navigator.clipboard.writeText(link).then(() => {
+                                            alert('Link copied to clipboard!');
+                                            }).catch(err => {
+                                            console.error('Failed to copy: ', err);
+                                            });
+                                            }
+
+
+                                        </script>
+                                    </div>
+
+
+                                    <!-- Content Textarea -->
+                                    <div class="form-group" id="content_group"
+                                         style="margin-bottom: 1.5rem; font-size: 16px;">
+                                        <label for="content_textarea"
+                                               style="margin-bottom: 8px; font-weight: bold; color: #555;">
+                                            Content
+                                        </label>
+                                        <textarea
+                                                name="content"
+                                                id="content_textarea"
+                                                class="form-control"
+                                                rows="6"
+                                                placeholder="Enter your message here"
+                                                style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px;"
+                                        ></textarea>
+                                    </div>
+                                    <button
+                                            type="submit"
+                                            class="btn btn-secondary"
+                                            style="padding: 8px 12px; font-size: 14px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: background-color 0.3s ease, transform 0.3s ease; background-color: #007bff; border-color: #007bff; color: white;"
+                                    >
+                                        Send Email
+                                    </button>
+                                    <br/>
+                                </form>
+                            </div>
+                            <!--                            style="display: none;" -->
+                            <div style="display: none;" id="certificate_form">
+                                <form id="CertificateForm" enctype="multipart/form-data"
+                                      action="/application/certificate/form" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" id='application' name="application"
+                                           t-att-value="application.id"/>
+
+                                    <!-- Reference No. Field -->
+                                    <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                         style="display: flex; align-items: center;">
+                                        <label for="reference_no"
+                                               class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                            Reference No.
+                                        </label>
+                                        <div class="col-sm">
+                                            <input type="text" id="reference_no" name="reference_no"
+                                                   class="form-control"
+                                                   placeholder="Enter reference number" required="1"
+                                                   t-att-value="application.certificate_id.name"
+                                                   style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding:
+                                            8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Certificate No. Field -->
+                                    <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                         style="display: flex; align-items: center;">
+                                        <label for="certificate_no"
+                                               class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                            Certificate No.
+                                        </label>
+                                        <div class="col-sm">
+                                            <input type="text" id="certificate_no" name="certificate_no"
+                                                   class="form-control"
+                                                   placeholder="Enter certificate number" required="1"
+                                                   t-att-value="application.certificate_no"
+                                                   style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding:
+                                            8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Issue Date Field -->
+                                    <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                         style="display: flex; align-items: center;">
+                                        <label for="issue_date" class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                            Issue Date
+                                        </label>
+                                        <div class="col-sm">
+                                            <input type="date" id="issue_date" name="issue_date" class="form-control"
+                                                   required="1"
+                                                   t-att-value="application.issue_date"
+                                                   style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding:
+                                            8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Expiry Date Field -->
+                                    <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                         style="display: flex; align-items: center;">
+                                        <label for="expiry_date" class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                            Expiry Date
+                                        </label>
+                                        <div class="col-sm">
+                                            <input type="date" id="expiry_date" name="expiry_date" class="form-control"
+                                                   required="1"
+                                                   t-att-value="application.expiry_date"
+                                                   style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding:
+                                            8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tax Invoice No. Field -->
+                                    <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                         style="display: flex; align-items: center;">
+                                        <label for="tax_invoice" class="col-form-label col-sm-auto s_website_form_label"
+                                               style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                            Tax Invoice No.
+                                        </label>
+                                        <div class="col-sm">
+                                            <input type="text" id="tax_invoice" name="tax_invoice"
+                                                   class="form-control"
+                                                   placeholder="Enter Tax Invoice number"
+                                                   t-att-value="application.tax_invoice"
+                                                   style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding:
+                                            8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-center mt-4" t-if="not application.certificate_id">
+                                        <div class="col-md-6 text-center">
+                                            <button type="submit" class="btn btn-primary">Submit</button>
+                                        </div>
+                                    </div>
+
+                                    <br/>
+                                </form>
+
+                            </div>
+
+                            <div style="display: none;" id="timeline_form">
+                                <form id="TimelineForm" enctype="multipart/form-data"
+                                      action="/application/timeline/form" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <input type="hidden" id="application" name="application"
+                                           t-att-value="application.id"/>
+
+                                    <h3 class="text-center mb-4" style="color: #007BFF; font-weight: bold;">
+                                        SGS Reference :
+                                        <t t-esc="application.name"/>
+                                    </h3>
+
+                                    <div class="timeline-container">
+                                        <!-- Display the name of the application dynamically -->
+
+                                        <ul id="timeline">
+                                            <!-- Timeline items will be inserted dynamically here -->
+                                        </ul>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <style>
+                                .timeline-container {
+                                margin: 50px auto;
+                                max-width: 800px;
+                                padding: 20px;
+                                border-radius: 8px;
+                                background-color: #f8f9fa;
+                                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                                position: relative;
+                                }
+
+                                /* Central vertical line with updated styling */
+                                .timeline-container:before {
+                                content: '';
+                                position: absolute;
+                                top: 20px; /* Start after some margin to avoid overlapping */
+                                bottom: 0;
+                                left: 50%;
+                                width: 4px; /* Make the line thicker */
+                                background: linear-gradient(180deg, #007BFF, #0056b3); /* Gradient color */
+                                border-radius: 2px; /* Rounded edges for a softer look */
+                                transform: translateX(-50%);
+                                }
+
+                                #timeline {
+                                padding: 0;
+                                margin: 40px 0 0; /* Add margin-top to push the timeline items down */
+                                position: relative;
+                                }
+
+                                #timeline li {
+                                position: relative;
+                                padding: 20px;
+                                margin-bottom: 20px;
+                                border-radius: 8px;
+                                background-color: #ffffff;
+                                box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+                                width: 45%;
+                                box-sizing: border-box;
+                                }
+
+                                #timeline li:nth-child(odd) {
+                                float: left;
+                                clear: both;
+                                text-align: left;
+                                }
+
+                                #timeline li:nth-child(even) {
+                                float: right;
+                                clear: both;
+                                text-align: right;
+                                }
+
+                                /* Styling for the timeline items */
+                                #timeline h5 {
+                                color: #343a40;
+                                font-size: 1.25rem;
+                                margin: 0;
+                                }
+
+                                #timeline p {
+                                color: #495057;
+                                font-size: 1rem;
+                                margin: 5px 0;
+                                }
+
+                                #timeline small {
+                                color: #6c757d;
+                                display: block;
+                                margin-top: 5px;
+                                }
+
+                                .timeline-container:after {
+                                content: '';
+                                display: table;
+                                clear: both;
+                                }
+                            </style>
+
+
+                            <script>
+                                document.getElementById('issue_date').addEventListener('change', function() {
+                                const issueDate = new Date(this.value);
+                                if (!isNaN(issueDate)) {
+                                const expiryDate = new Date(issueDate);
+                                expiryDate.setFullYear(issueDate.getFullYear() + 1);
+
+                                const formattedExpiryDate = expiryDate.toISOString().split('T')[0];
+                                document.getElementById('expiry_date').value = formattedExpiryDate;
+                                }
+                                });
+                            </script>
+
+
+                            <div style="display:none;" id="checklist_form_ce" class="mt-4">
+                                <t t-if="application.state=='sent_sce'">
+                                    <form id="CheckForm" enctype="multipart/form-data"
+                                          action="/application/check/senior/form"
+                                          method="post">
+
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" id='application' name="application"
+                                               t-att-value="application.id"/>
+                                        <input type="hidden" id="description_input" name="description"/>
+
+
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;"
+                                                   for="senior_ce">
+                                                <span class="s_website_form_label_content">Senior Conformity Engineer
+                                                </span>
+                                                <span class="s_website_form_mark"
+                                                      style="color: #d9534f; font-weight: bold;">*
+                                                </span>
+                                            </label>
+                                            <div class="col-sm">
+                                                <input type="text" id="senior_ce" name="senior_ce"
+                                                       class="form-control s_website_form_input"
+                                                       t-att-value="application.senior_engineer_id.name" readonly="1"
+                                                       style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif; background-color: #f8f8f8;"/>
+                                            </div>
+                                        </div>
+
+                                        <!--                                        <div class="row s_col_no_resize s_col_no_bgcolor mt-2"-->
+                                        <!--                                             style="display: flex; align-items: center;">-->
+                                        <!--                                            <label for="file-upload"-->
+                                        <!--                                                   class="col-form-label col-sm-auto s_website_form_label"-->
+                                        <!--                                                   style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">-->
+                                        <!--                                                Upload Checklist-->
+                                        <!--                                            </label>-->
+                                        <!--                                            <div class="col-sm">-->
+                                        <!--                                                <input type="file" id="file-upload" name="file-upload"-->
+                                        <!--                                                       style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif; outline: none;"/>-->
+                                        <!--                                            </div>-->
+                                        <!--                                        </div>-->
+                                        <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                             style="display: flex; align-items: center;">
+                                            <label for="remarks" class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                Remarks
+                                            </label>
+                                            <div class="col-sm">
+                                                <input type="text" id="remarks" name="remarks" class="form-control"
+                                                       placeholder="Enter any remarks..."
+                                                       t-att-value="application.remarks" readonly="1"
+                                                       style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                            </div>
+                                        </div>
+                                        <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                             style="display: flex; align-items: center;">
+                                            <label for="templates"
+                                                   class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                Template
+                                            </label>
+                                            <div class="col-sm">
+                                                <input type="text" id="remarks" name="remarks" class="form-control"
+                                                       placeholder="Enter any remarks..."
+                                                       t-att-value="application.evaluation_id.name" readonly="1"
+                                                       style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                            </div>
+                                        </div>
+                                        <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                             style="display: flex; align-items: center;">
+                                            <label for="remarks" class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                Description
+                                            </label>
+                                            <div id="description_field_1" class="col-sm" contenteditable="true"
+                                                 t-raw="application.description"></div>
+                                            <!--                                                <input type="html" id="description" name="description"-->
+                                            <!--                                                       class="form-control"-->
+                                            <!--                                                       placeholder="enter the descriptions"-->
+                                            <!--                                                     -->
+                                            <!--                                                       style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>-->
+                                            <!--                    </div>-->
+                                        </div>
+                                        <div class="row s_col_no_resize s_col_no_bgcolor mt-2"
+                                             style="display: flex; align-items: center;">
+                                            <label for="invoice_no"
+                                                   class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                Invoice No.
+                                            </label>
+                                            <div class="col-sm">
+                                                <input type="text" id="invoice_no" name="invoice_no"
+                                                       class="form-control"
+                                                       placeholder="Invoice No."
+                                                       t-att-value="application.invoice_no" readonly="1"
+                                                       style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                            </div>
+                                        </div>
+                                        <div class="row justify-content-center mt-4">
+                                            <div class="col-md-6 text-center">
+                                                <button type="submit" class="btn btn-primary">Submit
+                                                </button>
+
+                                            </div>
+                                        </div>
+                                        <br/>
+                                    </form>
+                                    <script>
+                                        document.addEventListener('DOMContentLoaded', function() {
+                                        function updateDescriptionInput() {
+                                        console.log('updateDescriptionInput function called');
+                                        const descriptionField = document.getElementById('description_field_1');
+                                        const descriptionInput = document.getElementById('description_input');
+
+                                        if (descriptionField &amp;&amp; descriptionInput) {
+                                        // Get the full HTML content from the description field
+                                        descriptionInput.value = descriptionField.innerHTML;
+                                        console.log('Updated description input value:', descriptionInput.value);
+                                        } else {
+                                        console.error('Elements not found:', {
+                                        descriptionField: !!descriptionField,
+                                        descriptionInput: !!descriptionInput
+                                        });
+                                        }
+                                        }
+
+                                        const form = document.getElementById('CheckForm');
+                                        if (form) {
+                                        form.addEventListener('submit', function(event) {
+                                        console.log('Submit event listener triggered');
+                                        updateDescriptionInput();
+                                        });
+                                        } else {
+                                        console.error('Form element not found.');
+                                        }
+                                        });
+                                    </script>
+
+                                </t>
+
+
+                                <t t-else="">
+
+
+                                    <form id="CheckForm_2" enctype="multipart/form-data"
+                                          action="/application/check/form"
+                                          method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" id="application_ids" name="application_ids"
+                                               t-att-value="application.id"/>
+
+                                        <div class="row" style="margin-top: 0; padding-top: 0;">
+                                            <!-- Left Column -->
+                                            <div class="col-6">
+                                                <div class="row s_col_no_resize s_col_no_bgcolor"
+                                                     style="display: flex; align-items: center; margin-top: 5px;">
+                                                    <label class="col-form-label col-sm-auto s_website_form_label"
+                                                           style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;"
+                                                           for="studio1">
+                                                        <span class="s_website_form_label_content">Senior Conformity
+                                                            Engineer
+                                                        </span>
+                                                        <span class="s_website_form_mark"
+                                                              style="color: #d9534f; font-weight: bold;">*
+                                                        </span>
+                                                    </label>
+                                                    <div class="col-sm">
+                                                        <select id="senior_ce" class="form-control s_website_form_input"
+                                                                name="senior_ce" required="1"
+                                                                style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;">
+                                                            <t t-foreach="sce_users" t-as="user">
+                                                                <option t-att-value="user.id">
+                                                                    <t t-esc="user.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row s_col_no_resize s_col_no_bgcolor"
+                                                     style="display: flex; align-items: center; margin-top: 5px;">
+                                                    <label for="file-upload"
+                                                           class="col-form-label col-sm-auto s_website_form_label"
+                                                           style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                        Upload Checklist
+                                                    </label>
+                                                    <div class="col-sm">
+                                                        <input type="file" id="file-upload" name="file-upload"
+                                                               style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif; outline: none;"/>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row s_col_no_resize s_col_no_bgcolor"
+                                                     style="display: flex; align-items: center; margin-top: 5px;">
+                                                    <label for="template"
+                                                           class="col-form-label col-sm-auto s_website_form_label"
+                                                           style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                        Select Templates
+                                                    </label>
+                                                    <div class="col-sm">
+                                                        <select id="template" name="template" class="form-control"
+                                                                style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;">
+                                                            <t t-foreach="templates" t-as="template">
+                                                                <option t-att-value="template.id"
+                                                                        t-att-data-description="template.description">
+                                                                    <t t-esc="template.name"/>
+                                                                </option>
+                                                            </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <!-- New Description Field -->
+                                                <div class="row s_col_no_resize s_col_no_bgcolor"
+                                                     style="display: flex; align-items: center; margin-top: 5px;">
+                                                    <label for="description_field"
+                                                           class="col-form-label col-sm-auto s_website_form_label"
+                                                           style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                        Description
+                                                    </label>
+
+                                                    <div id="description_field" class="col-sm">
+                                                        <t t-raw="description"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Right Column -->
+                                            <div class="col-6">
+                                                <div class="row s_col_no_resize s_col_no_bgcolor"
+                                                     style="display: flex; align-items: center; margin-top: 5px;">
+                                                    <label for="remarks"
+                                                           class="col-form-label col-sm-auto s_website_form_label"
+                                                           style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                        Remarks (Optional)
+                                                    </label>
+                                                    <div class="col-sm">
+                                                        <input type="text" id="remarks" name="remarks"
+                                                               class="form-control" placeholder="Enter any remarks..."
+                                                               style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row s_col_no_resize s_col_no_bgcolor"
+                                                     style="display: flex; align-items: center; margin-top: 5px;">
+                                                    <label for="invoice_no"
+                                                           class="col-form-label col-sm-auto s_website_form_label"
+                                                           style="width: 180px; font-weight: bold; color: #555; font-size: 14px; font-family: 'Verdana', sans-serif;">
+                                                        Invoice No.
+                                                    </label>
+                                                    <div class="col-sm">
+                                                        <input type="text" id="invoice_no" name="invoice_no"
+                                                               class="form-control" placeholder="Invoice No."
+                                                               style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row justify-content-center mt-2">
+                                            <div class="col-md-6 text-center">
+                                                <button type="submit" class="btn btn-primary">Submit To Senior CE
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <br/>
+                                    </form>
+
+                                    <!--                                    <script>-->
+                                    <!--                                        document.addEventListener('DOMContentLoaded', function () {-->
+                                    <!--                                        const templateSelect = document.getElementById('template');-->
+                                    <!--                                        const descriptionField = document.getElementById('description');-->
+
+
+                                    <!--                                        function updateDescription() {-->
+                                    <!--                                        const selectedOption = templateSelect.options[templateSelect.selectedIndex];-->
+                                    <!--                                        const description = selectedOption.getAttribute('data-description');-->
+                                    <!--                                        descriptionField.value = description || '';-->
+                                    <!--                                        }-->
+
+
+                                    <!--                                        templateSelect.addEventListener('change', updateDescription);-->
+
+
+                                    <!--                                        updateDescription();-->
+                                    <!--                                        });-->
+                                    <!--                                    </script>-->
+
+
+                                </t>
+                            </div>
+                        </t>
+
+
+                    </div>
+
+                </section>
+
+
+                <div class="form-popup" id="myForm"
+                     style="display:none; width: 50%; font-family: Arial, sans-serif; font-size: 14px; font-weight: normal;">
+                    <form id="partnerForm" class="form-container o_form_container">
+                        <h2 class="text-center mb-4"
+                            style="font-family: 'Georgia', serif; font-size: 24px; font-weight: bold;">Add Company
+                        </h2>
+
+                        <!-- Centering the form fields -->
+                        <div class="d-flex justify-content-center mt-3">
+                            <div style="width: 40%;">
+                                <div class="form-group">
+                                    <label for="name" class="col-form-label" style="font-weight: bold;">
+                                        <b>Name</b>
+                                    </label>
+                                    <input type="text" id="name" placeholder="Enter Name" name="name"
+                                           class="form-control"
+                                           required="1"
+                                           style="font-family: 'Courier New', monospace;"/>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="phone" class="col-form-label" style="font-weight: bold;">
+                                        <b>Phone</b>
+                                    </label>
+                                    <input type="text" id="phone" placeholder="Enter Phone Number" name="phone"
+                                           class="form-control" required="1"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="col-form-label" style="font-weight: bold;">
+                                        <b>Email</b>
+                                    </label>
+                                    <input type="email" id="email" placeholder="Enter Email" name="email"
+                                           class="form-control"
+                                           required="1"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-center mt-3">
+                            <button type="submit" class="btn btn-primary mt-2" style="width: 120px;">Save</button>
+                            <button type="button" class="btn btn-secondary mt-2" style="width: 120px;"
+                                    onclick="closeForm()">Close
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+
+                <div class="form-popup" id="emailPopup"
+                     style="display:none; width: 30%; font-family: Arial, sans-serif; font-size: 14px; font-weight: normal;">
+                    <form id="emailForm" class="form-container o_form_container">
+                        <h2 class="text-center mb-4"
+                            style="font-family: 'Georgia', serif; font-size: 20px; font-weight: bold;">Add Email
+                        </h2>
+
+                        <div class="form-group">
+                            <label for="email" class="col-form-label" style="font-weight: bold;">
+                                <b>Email</b>
+                            </label>
+                            <input type="email" id="email_new" placeholder="Enter Email" name="email"
+                                   class="form-control"
+                                   required="1"
+                                   style="font-family: 'Courier New', monospace; width: 90%; margin: 0 auto; display: block;"/>
+                        </div>
+
+                        <div class="d-flex justify-content-center mt-3">
+                            <button type="submit" class="btn btn-primary mt-2" style="width: 100px;">Save</button>
+                            <button type="button" class="btn btn-secondary mt-2" style="width: 100px;"
+                                    onclick="closeEmailForm()">Close
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <script>
+                    function closeEmailForm() {
+                    document.getElementById("emailPopup").style.display = "none";
+                    }
+                    function openEmailForm() {
+                    document.getElementById("emailPopup").style.display = "block";
+                    }
+                </script>
+
+
+                <div class="form-popup" id="newForm"
+                     style="display:none; width: 80%; font-family: Arial, sans-serif; font-size: 14px; font-weight: normal;">
+                    <form id="ProductForm" class="form-container o_form_container">
+                        <h2 class="text-center mb-4"
+                            style="font-family: 'Georgia', serif; font-size: 24px; font-weight: bold;">Add Product
+                        </h2>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="d-flex justify-content-center mt-3">
+                                    <div style="width: 80%;">
+                                        <div class="form-group">
+                                            <label for="description" class="col-form-label" style="font-weight: bold;">
+                                                <b>Description</b>
+                                            </label>
+                                            <input type="text" id="description" placeholder="Name of product"
+                                                   name="description"
+                                                   class="form-control" required="1"
+                                                   style="font-family: 'Courier New', monospace;"/>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="brand" class="col-form-label" style="font-weight: bold;">
+                                                <b>Brand</b>
+                                            </label>
+                                            <input type="text" id="brand" placeholder="Brand" name="brand"
+                                                   class="form-control"
+                                                   required="1"/>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="model" class="col-form-label" style="font-weight: bold;">
+                                                <b>Model NO.</b>
+                                            </label>
+                                            <input type="text" id="model" placeholder="Enter Model NO" name="model"
+                                                   class="form-control"
+                                                   required="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="report_date" class="col-form-label" style="font-weight: bold;">
+                                        <b>Test Report Date</b>
+                                    </label>
+                                    <input type="date" id="report_date" name="report_date" class="form-control"
+                                           required="1"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="test_report" class="col-form-label" style="font-weight: bold;">
+                                        <b>Test Report</b>
+                                    </label>
+                                    <input type="text" id="test_report" placeholder="Enter Test Report"
+                                           name="test_report"
+                                           class="form-control" required="1"/>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="factory" class="col-form-label" style="font-weight: bold;">
+                                        <b>Factory</b>
+                                    </label>
+                                    <input type="text" id="factory" placeholder="Enter Factory" name="factory"
+                                           class="form-control"
+                                           required="1"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-center">
+                            <button type="submit" class="btn btn-primary mt-3 mx-2" style="width: 150px;">Save</button>
+                            <button type="button" class="btn btn-secondary mt-3 mx-2" style="width: 150px;"
+                                    onclick="CloseProduct()">Close
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+
+                <script>
+                    function openForm() {
+                    document.getElementById("myForm").style.display = "block";
+                    }
+
+
+                    function closeForm() {
+                    document.getElementById("myForm").style.display = "none";
+                    }
+                    function openProduct() {
+                    document.getElementById("product_form").style.display = "block";
+                    <!--                    document.getElementById("products").style.borderBottom = "none";-->
+                    document.getElementById("communication_form").style.display = "none";
+                    document.getElementById("document_form").style.display = "none";
+                    document.getElementById("checklist_form_ce").style.display = "none";
+                    document.getElementById("certificate_form").style.display = "none";
+                    document.getElementById("timeline_form").style.display = "none";
+                    }
+                    function openCommunication() {
+                    document.getElementById("communication_form").style.display = "block";
+                    <!--                    document.getElementById("app_documents").style.borderBottom = "none";-->
+                    document.getElementById("product_form").style.display = "none";
+                    document.getElementById("document_form").style.display = "none";
+                    document.getElementById("certificate_form").style.display = "none";
+                    document.getElementById("checklist_form_ce").style.display = "none";
+                    document.getElementById("timeline_form").style.display = "none";
+                    }
+                    function openCheckList() {
+                    document.getElementById("communication_form").style.display = "none";
+                    <!--                    document.getElementById("app_documents").style.borderBottom = "none";-->
+                    document.getElementById("product_form").style.display = "none";
+                    document.getElementById("document_form").style.display = "none";
+                    document.getElementById("certificate_form").style.display = "none";
+                    document.getElementById("checklist_form_ce").style.display = "block";
+                    document.getElementById("timeline_form").style.display = "none";
+                    }
+                    function OpenCertificateForm() {
+                    document.getElementById("communication_form").style.display = "none";
+                    <!--                    document.getElementById("app_documents").style.borderBottom = "none";-->
+                    document.getElementById("product_form").style.display = "none";
+                    document.getElementById("document_form").style.display = "none";
+                    document.getElementById("checklist_form_ce").style.display = "none";
+                    document.getElementById("certificate_form").style.display = "none";
+                    document.getElementById("certificate_form").style.display = "block";
+                    document.getElementById("timeline_form").style.display = "none";
+                    }
+                    function openDocument() {
+                    document.getElementById("document_form").style.display = "block";
+                    <!--                    document.getElementById("correct_action").style.borderBottom = "none";-->
+                    document.getElementById("product_form").style.display = "none";
+                    document.getElementById("communication_form").style.display = "none";
+                    document.getElementById("certificate_form").style.display = "none";
+                    document.getElementById("checklist_form_ce").style.display = "none";
+                    document.getElementById("timeline_form").style.display = "none";
+                    }
+                    function OpenTimeLineForm() {
+                    document.getElementById("document_form").style.display = "none";
+                    document.getElementById("timeline_form").style.display = "block";
+                    <!--                    document.getElementById("correct_action").style.borderBottom = "none";-->
+                    document.getElementById("product_form").style.display = "none";
+                    document.getElementById("communication_form").style.display = "none";
+                    document.getElementById("certificate_form").style.display = "none";
+                    document.getElementById("checklist_form_ce").style.display = "none";
+                    }
+                    function CreateProduct() {
+                    document.getElementById("newForm").style.display = "block";
+                    }
+                    function CloseProduct() {
+                    document.getElementById("newForm").style.display = "none";
+                    }
+                </script>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="thank_you_template" name="Thank You Page">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs"
+                        type="module"></script>
+                <center>
+
+                    <dotlottie-player src="https://lottie.host/034b0e08-3826-4b6d-aa9c-9c279ab0cb73/akwaPV04X2.json"
+                                      background="transparent" speed="1" style="width: 300px; height: 300px;"
+                                      loop="True"
+                                      autoplay="True"></dotlottie-player>
+                </center>
+                <br/>
+                <h1 class="text-center">Thank You!</h1>
+            </div>
+            <!--            <p style="text-align: center; font-family: Arial, sans-serif; color: #333;">-->
+            <!--                You can view your application details here:-->
+            <!--            </p>-->
+            <!--            <p style="text-align: center;">-->
+            <!--                <a t-att-href="redirect_url" style="color: #007bff; text-decoration: underline; font-size: 16px;">-->
+            <!--                    Application-->
+            <!--                </a>-->
+            <!--            </p>-->
+        </t>
+    </template>
+
+</odoo>

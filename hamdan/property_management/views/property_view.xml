@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--        kanban view-->
+        <record model="ir.ui.view" id="property_master_kanban">
+            <field name="name">property.master.kanban</field>
+            <field name="model">property.master</field>
+            <field name="arch" type="xml">
+                <kanban class="o_res_partner_kanban" sample="1">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                                <field name="image" class="o_kanban_image_fill_left d-block" preview_image="image_128"
+                                       widget="background_image" options="{'zoom': true, 'zoom_delay': 1000}"/>
+                                <div class="oe_kanban_details d-flex flex-column">
+                                    <strong class="o_kanban_record_title oe_partner_heading">
+                                        <field name="name"/>
+                                    </strong>
+                                    <field name="tag_id" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    <ul>
+                                        <li t-if="record.prop_type_id">
+                                            <strong>Type :</strong>
+                                            <field name="prop_type_id"/>
+                                        </li>
+                                        <li t-if="record.plot_no">
+                                            <strong>Plot no :</strong>
+                                            <field name="plot_no"/>
+                                        </li>
+                                        <li t-if="record.city">
+                                            <t t-if="record.city">
+                                                <strong>City:</strong>
+                                                <field name="city"/>
+                                            </t>
+                                        </li>
+                                        <li>
+                                            <strong>Total Units:</strong>
+                                            <field name="units_count"/>
+                                        </li>
+                                        <li>
+                                            <strong>Vacant Units:</strong>
+                                            <field name="vacant_units"/>
+                                        </li>
+                                        <li t-if="record.land_id">
+                                            <t t-if="record.land_id">
+                                                <strong>Land:</strong>
+                                                <field name="land_id"/>
+                                            </t>
+                                        </li>
+                                        <li t-if="record.project_id">
+                                            <t t-if="record.project_id">
+                                                <strong>Project:</strong>
+                                                <field name="project_id"/>
+                                            </t>
+                                        </li>
+                                        <li t-if="record.unit_names">
+                                            <t t-if="record.unit_names">
+                                                <strong>Unit Names:</strong>
+                                                <field name="unit_names"/>
+                                            </t>
+                                        </li>
+                                        <li t-if="record.market_value">
+                                            <t t-if="record.market_value">
+                                                <strong>Market Value:</strong>
+                                                <field name="market_value"/>
+                                            </t>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="property_master_form">
+            <field name="name">property.master.form</field>
+            <field name="model">property.master</field>
+            <field name="arch" type="xml">
+                <form string="Property" duplicate="0">
+                    <header>
+                        <button type="object" states="open" name="action_close" string="Close" class="oe_highlight"/>
+                        <button type="object" states="close,cancel" name="action_reset" string="Reset To Draft "
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="open,close"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_units" type="object"
+                                    class="oe_stat_button" icon="fa-building">
+                                <field name="units_count" string="Units" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                                attrs="{'invisible': [('active', '=', True)]}"/>
+                        <field name="image" widget="image" class="oe_avatar" nolabel="1"/>
+                        <!--                        <div class="oe_title">-->
+                        <!--                            <field name="active" invisible="1"/>-->
+                        <!--                            <h1>-->
+                        <!--                                <field name="name" default_focus="1" placeholder="Name"/>-->
+                        <!--                            </h1>-->
+                        <!--                            <group>-->
+                        <!--                                <group>-->
+                        <!--                                    <field name="code" nolabel="1" placeholder="Code"/>-->
+                        <!--                                </group>-->
+                        <!--                                <group>-->
+                        <!--                                    <field name="progress" widget="progressbar" readonly="1"/>-->
+                        <!--                                </group>-->
+                        <!--                            </group>-->
+                        <!--                        </div>-->
+                        <div class="oe_title">
+
+                            <field name="active" invisible="1"/>
+                            <div class="form-group row">
+                                <div class="col-sm-8">
+                                    <label for="name" class="oe_inline"/>
+
+                                </div>
+                                <div class="col-sm-3">
+                                    <label for="constructed_date" class="oe_inline"/>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-8">
+                                    <h1>
+                                        <field name="name" default_focus="1" class="oe_inline "
+                                               placeholder="Property Name"
+                                               attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                    </h1>
+                                </div>
+                                <div class="col-sm-3">
+                                    <h1>
+                                        <field name="constructed_date" required="1"
+                                               attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                    </h1>
+
+                                </div>
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="code" nolabel="1" placeholder="Code"
+                                           attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                </group>
+                                <group>
+                                    <field name="progress" widget="progressbar" readonly="1"/>
+                                </group>
+                            </group>
+                        </div>
+
+
+                        <group>
+                            <group>
+                                <field name="project_id" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="land_id" readonly="1"/>
+                                <field name="company_id"/>
+                                <field name="prop_type_id" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="floor_ids" widget="many2many_tags"/>
+                                <field name="no_of_lifts" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <!--                                <field name="owner_id" attrs="{'readonly': [('state', '=', 'close')]}"/>-->
+                                <!--                                <field name="agent_id" domain="[('is_agent','=',True)]" attrs="{'readonly': [('state', '=', 'close')]}"/>-->
+
+                                <field name="ref" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <!--                                <field name="plot_id" attrs="{'readonly': [('state', '=', 'close')]}"/>-->
+                                <!--                                <field name="constructed_date" attrs="{'readonly': [('state', '=', 'close')]}"/>-->
+                                <label for="street" string="Address"/>
+                                <div class="o_address_format">
+                                    <field name="street" placeholder="Street..." class="o_address_street" readonly="1"/>
+                                    <field name="street2" placeholder="Street 2..." class="o_address_street"
+                                           readonly="1"/>
+                                    <field name="city" placeholder="City" class="o_address_city" readonly="1"/>
+                                    <field name="state_id" class="o_address_state" placeholder="State"
+                                           options="{&quot;no_open&quot;: True}" readonly="1"/>
+                                    <field name="pb_zip" placeholder="ZIP" class="o_address_zip" readonly="1"/>
+                                    <field name="country_id" placeholder="Country" class="o_address_country"
+                                           options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"
+                                           readonly="1"/>
+                                </div>
+                                <field name="geo_lat" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="geo_lon" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="address_url" widget="url" text_field="name"
+                                       attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <button name="geo_localize" type="object" class="oe_highlight" string="Geocode"
+                                        attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <button name="action_map_view" type="object" class="oe_highlight" string="Map View"
+                                        attrs="{'readonly': [('state', '=', 'close')]}"/>
+
+                            </group>
+                            <group>
+
+                                <separator string="Value"/>
+
+                                <field name="electricity_meter" attrs="{'readonly': [('state', '=', 'close')]}"
+                                       invisible="1"/>
+                                <field name="water_meter" attrs="{'readonly': [('state', '=', 'close')]}"
+                                       invisible="1"/>
+
+                                <field name="unit_names" invisible="1"/>
+                                <field name="monthly_rent" invisible="1"/>
+                                <field name="no_of_floors" attrs="{'readonly': [('state', '=', 'close')]}"
+                                       invisible="1"/>
+                                <!--                                <field name="no_of_floors" attrs="{'readonly': [('state', '=', 'close')]}"/>                                -->
+                                <field name="floors_count" attrs="{'readonly': [('state', '=', 'close')]}"
+                                       invisible="1"/>
+
+                                <field name="market_value" readonly="1"
+                                       attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="monthly_rent" readonly="1"
+                                       attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="no_of_units" readonly="1"/>
+                                <field name="no_contracts" readonly="1"/>
+
+                            </group>
+                            <group string="Area">
+                                <field name="tot_sqft" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="com_area" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="net_area" readonly="1"/>
+                                <field name="property_location" readonly="1" groups="base.group_no_one"/>
+
+
+                            </group>
+                            <group string="Account Numbers">
+                                <field name="electricity_acc_no" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="water_acc_no" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="dp_no" string="Data Port No."
+                                       attrs="{'readonly': [('state', '=', 'close')]}"/>
+                            </group>
+                            <group>
+                                z`
+                                <field name="description" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                <field name="tag_id" optional="hide" widget="many2many_tags"
+                                       options="{'color_field': 'color'}"
+                                       attrs="{'readonly': [('state', '=', 'close')]}"/>
+
+                            </group>
+                            <group string="Income Account">
+                                <field name="income_account_id" attrs="{'readonly': [('state', '=', 'close')]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Units">
+                                <field name="unit_line" attrs="{'readonly': [('state', '=', 'close')]}">
+                                    <tree create="false">
+                                        <!--                                        <field name="floor_id"/>-->
+                                        <field name="name"/>
+                                        <field name="floor_name_id"/>
+                                        <field name="net_area"/>
+                                        <field name="unit_type_id"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Facility" invisible="1">
+                                <field name="facility_line" attrs="{'readonly': [('state', '=', 'close')]}">
+                                    <tree editable='top'>
+                                        <field name="facility_id"/>
+                                        <field name="name"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Assets">
+                                <field name="property_asset_line" attrs="{'readonly': [('state', '=', 'close')]}">
+                                    <tree editable='bottom' delete="1">
+                                        <field name="is_assigned" invisible="1"/>
+                                        <field name="is_maintenance" invisible="1"/>
+                                        <field name="property_asset_id" string="Asset"/>
+                                        <field name="from_date" string="Assigned Date"/>
+                                        <field name="to_date" string="Release Date"/>
+                                        <button name="action_unassign" type="object" class="oe_highlight"
+                                                string="Unassign" attrs="{'invisible':[('is_assigned','=',False)]}"
+                                                confirm="Are you sure you want to Unassign this Asset from this Unit"/>
+                                        <button name="action_maintenance" type="object" class="oe_highlight"
+                                                string="Maintenance"
+                                                attrs="{'invisible':[('is_maintenance','=',False)]}"
+                                                confirm="Are you sure you want to add this Asset for Maintenance"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Attachments">
+                                <field name="attachment_line" attrs="{'readonly': [('state', '=', 'close')]}">
+                                    <tree editable='top'>
+                                        <field name="attachment_type_id"/>
+                                        <field name="attachment"/>
+                                        <field name="name"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Images">
+                                <group name="property_variant_images" string="Extra Media">
+                                    <field name="property_image_ids" class="o_website_sale_image_list"
+                                           context="{'default_name': name}" mode="kanban" nolabel="1"
+                                           attrs="{'readonly': [('state', '=', 'close')]}"/>
+                                </group>
+                            </page>
+                            <page string="Complaints">
+                                <field name="maintenance_ids"
+                                       attrs="{'readonly': [('state', 'in', ['close', 'open', 'cancel'])]}">
+                                    <tree string="Maintenance" editable="bottom" no_create="1" no_open="1">
+                                        <field name="name"/>
+                                        <field name="request_date"/>
+                                        <field name="user_id"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Amenities">
+                                <field name="property_amenities_line_ids"
+                                       attrs="{'readonly': [('state', '=', 'close')]}">
+                                    <tree string="Amenities" editable="bottom">
+                                        <field name="amenities_id"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_master_tree">
+            <field name="name">property.master.tree</field>
+            <field name="model">property.master</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="prop_type_id"/>
+                    <field name="plot_no"/>
+                    <field name="city"/>
+                    <field name="company_id"/>
+                    <field name="units_count"/>
+                    <field name="vacant_units"/>
+                    <field name="land_id"/>
+                    <field name="project_id"/>
+                    <field name="unit_names"/>
+                    <field name="market_value"/>
+                    <!--                    <field name="state"/>-->
+                </tree>
+            </field>
+        </record>
+
+        <record id="property_master_view_search" model="ir.ui.view">
+            <field name="name">property.master.view.search</field>
+            <field name="model">property.master</field>
+            <field name="arch" type="xml">
+                <search string="Search Property">
+                    <field name="name"/>
+                    <field name="prop_type_id"/>
+                    <!--                    <field name="owner_id"/>-->
+                    <separator/>
+                    <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                    <!--                    <filter name="group_by_owner_id" string="Tenants" context="{'group_by':'owner_id'}"/>-->
+                    <filter name="group_by_prop_type_id" string="Property type" context="{'group_by':'prop_type_id'}"/>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="property_master_action" model="ir.actions.act_window">
+            <field name="name">Property</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">property.master</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="property_master_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new property
+                </p>
+                <p>
+                    Manage property to better classify them for tracking and analysis purposes.
+                </p>
+            </field>
+        </record>
+
+        <!--        Property images-->
+        <record id="view_property_image_form" model="ir.ui.view">
+            <field name="name">property.image.view.form</field>
+            <field name="model">property.image</field>
+            <field name="arch" type="xml">
+                <form string="Product Images">
+                    <field name="sequence" invisible="1"/>
+                    <div class="row o_website_sale_image_modal">
+                        <div class="col-md-6 col-xl-5">
+                            <label for="name" string="Image Name"/>
+                            <h2>
+                                <field name="name" placeholder="Image Name"/>
+                            </h2>
+                        </div>
+                        <div class="col-md-6 col-xl-7 text-center o_website_sale_image_modal_container">
+                            <div class="row">
+                                <div class="col">
+                                    <field name="image_1920" widget="image"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="property_image_view_kanban" model="ir.ui.view">
+            <field name="name">property.image.view.kanban</field>
+            <field name="model">property.image</field>
+            <field name="arch" type="xml">
+                <kanban string="Property Images" default_order="sequence">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="image_1920" widget="image"/>
+                    <field name="sequence" widget="handle"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="card oe_kanban_global_click p-0">
+                                <div class="o_squared_image">
+                                    <field class="card-img-top" name="image_1920" widget="image"/>
+                                </div>
+                                <div class="card-body p-0">
+                                    <h4 class="card-title p-2 m-0 bg-200">
+                                        <small>
+                                            <field name="name"/>
+                                        </small>
+                                    </h4>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <!-- Categories -->
+        <record id="view_property_form" model="ir.ui.view">
+            <field name="name">Property Tags</field>
+            <field name="model">property.tag</field>
+            <field name="arch" type="xml">
+                <form string="Contact Tag">
+                    <sheet>
+                        <group col="4">
+                            <field name="name"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="parent_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_property_list" model="ir.ui.view">
+            <field name="name">Property Tags</field>
+            <field name="model">property.tag</field>
+            <field eval="6" name="priority"/>
+            <field name="arch" type="xml">
+                <tree string="Contact Tags">
+                    <field name="display_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="property_view_search" model="ir.ui.view">
+            <field name="name">property.tag.view.search</field>
+            <field name="model">property.tag</field>
+            <field name="arch" type="xml">
+                <search string="Search Property Tags">
+                    <field name="name"/>
+                    <field name="display_name"/>
+                    <separator/>
+                    <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_partner_category_form" model="ir.actions.act_window">
+            <field name="name">Property Tags</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">property.tag</field>
+            <field name="search_view_id" ref="property_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new contact tag
+                </p>
+                <p>
+                    Manage contact tags to better classify them for tracking and analysis purposes.
+                </p>
+            </field>
+        </record>
+        <record model="ir.actions.server" id="action_create_property_location">
+            <field name="name">Update Property Location</field>
+            <field name="model_id" ref="property_management.model_property_master"/>
+            <field name="binding_model_id" ref="property_management.model_property_master"/>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                records.create_property_location()
+            </field>
+        </record>
+        <record id="action_tenants" model="ir.actions.act_window">
+            <field name="name">Tenants</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="base.view_res_partner_filter"/>
+            <field name="context">{'search_default_tenant': 1}</field>
+        </record>
+
+
+        <menuitem id="property_master_menu" name="Property" parent="property_top_menu" sequence="2"
+                  action="property_master_action"/>
+        <menuitem id="property_tenants" name="Tenants" parent="property_top_menu" sequence="5"
+                  action="action_tenants"/>
+        <menuitem id="property_tags_menu" name="Tags" parent="property_config_menu" sequence="1"
+                  action="action_partner_category_form"/>
+
+    </data>
+</odoo>

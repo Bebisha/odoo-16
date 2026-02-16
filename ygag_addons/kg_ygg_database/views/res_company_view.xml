@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_res_company_form" model="ir.ui.view">
+            <field name="name">res.company</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <field name="company_registry" position="before">
+                    <label for="arabic_street" string="العنوان العربي"/>
+                    <div class="o_address_format">
+                        <field name="arabic_name" placeholder="اسم الشركة"/>
+                        <field name="arabic_street" placeholder="شارع..." class="o_address_street"/>
+                        <field name="arabic_street2" placeholder="شارع 2..." class="o_address_street"/>
+                        <field name="arabic_city" placeholder="مدينة" class="o_address_city"/>
+                        <field name="arabic_state" class="o_address_state" placeholder="ولاية" options="{&quot;no_open&quot;: True}"/>
+                        <field name="arabic_country" placeholder="دولة" class="o_address_country" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                    </div>
+                </field>
+                <field name="company_registry" position="after">
+                    <field name="unique_id"/>
+                </field>
+                <field name="currency_id" position="after">
+                    <field name="is_ksa"/>
+                    <field name="is_uae"/>
+                    <field name="is_egp"/>
+                    <field name="is_kwd"/>
+                    <field name="is_qar"/>
+                    <field name="is_inr"/>
+                </field>
+                <xpath expr="//page" position="after">
+                    <page string="YGG Configurations">
+                        <group>
+                            <group string="Inter-Company">
+                                <field name="con_vendor_account_id" options='{"no_open": True}'/>
+                                <field name="intecom_journal_id" options='{"no_open": True}'/>
+                                <field name="intercompany_user_id" options='{"no_open": True}'/>
+                                <field name="property_account_payable_id" options='{"no_open": True}'/>
+                                <field name="property_account_receivables_id" options='{"no_open": True}'/>
+                            </group>
+                            <group name="group_gift" string="Group Gift">
+                                <field name="ecom_payment_gateway_id"/>
+                                <field name="payment_gateway_id"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

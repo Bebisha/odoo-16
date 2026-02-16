@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <template id="sales_return_report">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <h1 style="font-size:20px;text-align:center;">
+                        <strong>
+                            Sales Return
+                        </strong>
+                    </h1>
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        }
+                    </style>
+                    <table width="100%">
+                        <tr>
+                            <td style="font-size:11px;">
+                                <strong>
+                                    Organisation
+                                </strong>
+                            </td>
+                            <td style="font-size:11px;">
+                                <t t-esc="form.get('organisation_id')[1]"/>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td style="font-size:11px;">
+                                <strong>
+                                    Product
+                                </strong>
+                            </td>
+                            <td style="font-size:11px;">
+                                <t t-if="form.get('product_ids')">
+                                    <t t-esc="form.get('product_ids')"/>
+                                </t>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td/>
+                            <!--                        <td style="font-size:11px;">-->
+                            <!--                            <strong>-->
+                            <!--                                Activity-->
+                            <!--                            </strong>-->
+                            <!--                        </td>-->
+                            <td style="font-size:11px;">
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td style="font-size:11px;">
+                                <strong>
+                                    Product Category
+                                </strong>
+                            </td>
+                            <td style="font-size:11px;">
+                                <t t-if="form.get('product_category_id')">
+                                    <t t-esc="form.get('product_category_id')"/>
+                                </t>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+                            <td style="font-size:11px;">
+                                <strong>From Date</strong>
+                                <td style="font-size:11px;">
+                                    <span t-esc="from_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </td>
+
+                            </td>
+                            <td/>
+                            <td/>
+                            <td style="font-size:11px;">
+                                <strong>To Date</strong>
+                                <td style="font-size:11px;">
+                                    <t t-esc="to_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </td>
+
+                            </td>
+                            <!--                        <td style="font-size:11px;">-->
+                            <!--                            <strong>Sales Type</strong>-->
+                            <!--                        </td>-->
+                            <!--                        <td style="font-size:11px;">-->
+                            <!--                            <t t-esc="form.get('sales_type')"/>-->
+
+                            <!--                        </td>-->
+                        </tr>
+
+
+                    </table>
+                    <br/>
+                    <table width="100%" border="1px solid black;" style="text-align:center;font-size:11px;">
+                        <thead>
+                            <tr>
+                                <b>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Branch</th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Invoice No</th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Date</th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Product</th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Product Category
+                                    </th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Origin</th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Qty Returned</th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Returned Value
+                                    </th>
+                                    <!--                                <th style="text-align:center;padding:6px;border:1px solid black;">Sales Type</th>-->
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Return Reason</th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">Business Partner
+                                    </th>
+                                    <th style="text-align:center;padding:6px;border:1px solid black;">SalesRep</th>
+                                </b>
+                            </tr>
+                        </thead>
+                        <t t-set="total_returned_value" t-value="0"/>
+                        <t t-set="total_qty_returned" t-value="0"/>
+                        <tbody>
+                            <tr t-foreach="sales_return" t-as="i" style="border: 1px solid black;padding:10px;">
+                                <td style="text-align:center;border: 1px solid black; ">
+                                    <span t-esc="i['branch']"/>
+
+                                </td>
+                                <td style="text-align:center; border: 1px solid black;">
+                                    <span t-esc="i['invoice_no']"/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <span t-esc="i['date']" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <span t-esc="i['product']"/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <span t-esc="i['product_category']"/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <span t-esc="i['origin']"/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <t t-esc="'{0:,.2f}'.format(i['qty_returned'])"/>
+                                    <t t-set="total_qty_returned" t-value="total_qty_returned+i['qty_returned']"/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <t t-esc="'{0:,.2f}'.format(i['returned_value'])"/>
+                                    <t t-set="total_returned_value" t-value="total_returned_value+i['returned_value']"/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <span t-esc="i['return_reason']"/>
+                                </td>
+                                <!--                            <td style="text-align:center;">-->
+                                <!--                                &lt;!&ndash;                                <span t-esc="i['sales_type']"/>&ndash;&gt;-->
+                                <!--                            </td>-->
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <span t-esc="i['business_partner']"/>
+                                </td>
+                                <td style="text-align:center;">
+                                    <span t-esc="i['sales_rep']"/>
+                                </td>
+                            </tr>
+                            <tr style="border: 1px solid black;">
+                                <td colspan="6" style="text-align:center;padding:6px;border: 1px solid black;">
+                                    <span style="font-weight: bold; font-size:11px;">Total</span>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <t t-esc="'{0:,.2f}'.format(total_qty_returned)"/>
+                                </td>
+                                <td style="text-align:center;border: 1px solid black;">
+                                    <t t-esc="'{0:,.2f}'.format(total_returned_value)"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_print_sales_return_report" model="ir.actions.report">
+        <field name="name">Sales Return Report</field>
+        <field name="model">sales.return</field>
+        <field name="report_name">kg_dunlop.sales_return_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_dunlop.sales_return_report</field>
+
+    </record>
+</odoo>

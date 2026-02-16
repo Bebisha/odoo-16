@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="employee_workmen_tree" model="ir.ui.view">
+        <field name="name">hr.workmen.compensation.tree</field>
+        <field name="model">hr.workmen.compensation</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Workmen Compensation">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="employee_designation_id"/>
+                <field name="department_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('request', 'validate')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_workmen_form" model="ir.ui.view">
+        <field name="name">hr.workmen.compensation.form</field>
+        <field name="model">hr.workmen.compensation</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Clearance">
+                <header>
+                    <button string="Confirm" type="object" name="request_compensation" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_compensation" states='draft'/>
+                    <button string="Approve" type="object" groups="hr.group_hr_user" name="approve_compensation"
+                            states='request'/>
+                    <button string="Reject" type="object" groups="hr.group_hr_user" name="reject_compensation"
+                            states='request'/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='validate'/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly': [('state','in',['validate', 'cancel', 'reject'])]}"/>/>
+                            <field name="address_id"
+                                   context="{'show_address': 1}"
+                                   options='{"always_reload": True, "highlight_first_line": True}'/>
+                            <field name="work_mobile"/>
+
+                            <field name="joining_date"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="requested_date" attrs="{'readonly': [('state','in',['validate', 'cancel', 'reject'])]}"/>/>
+                            <field name="department_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="move_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Workmen Compensation" String="Workmen Compensation">
+                            <field name="workmen_line_ids">
+                                <tree string="Workmen Compensation" editable="bottom">
+                                    <field name="department_id"/>
+                                    <field name="no_employee"/>
+                                    <field name="basic_salary" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+<!--                                    <field name="move_id" readonly="1"/>-->
+                                    <field name="total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="premium" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="company_id" invisible="1"/>
+                                </tree>
+                            </field>
+
+                        </page>
+                        <page name="Notes" String="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Clearance -->
+    <record model="ir.actions.act_window" id="action_workmen_compensation">
+        <field name="name">Employee Workmen Compensation</field>
+        <field name="res_model">hr.workmen.compensation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Workmen Compensation Form
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="employee_workmen_compensation" parent="hr.menu_hr_employee_payroll" name="Workmen Compensation"
+              action="action_workmen_compensation" groups="base.group_user" sequence="14"/>
+</odoo>

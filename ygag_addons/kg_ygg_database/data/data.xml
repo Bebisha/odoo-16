@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="finance_approval_type" model="mail.activity.type">
+        <field name="name">Finance Approval</field>
+        <field name="icon">fa-sun-o</field>
+        <field name="res_model">ygg.purchase.request</field>
+    </record>
+    <record id="product_product_topup" model="product.product">
+        <field name="name">Topup Product</field>
+        <field name="standard_price">1</field>
+        <field name="list_price">1</field>
+        <field name="is_topup">1</field>
+        <field name="detailed_type">service</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        <field name="default_code">TOPUP</field>
+        <field name="tracking">none</field>
+    </record>
+
+    <record id="ygg_interval_hourly" model="ygg.intervals">
+        <field name="name">Hourly</field>
+        <field name="interval">1</field>
+        <field name="frequency">hours</field>
+    </record>
+    <record id="ygg_interval_daily" model="ygg.intervals">
+        <field name="name">Daily</field>
+        <field name="interval">1</field>
+        <field name="frequency">days</field>
+    </record>
+    <record id="ygg_interval_weekly" model="ygg.intervals">
+        <field name="name">Weekly</field>
+        <field name="interval">1</field>
+        <field name="frequency">weeks</field>
+    </record>
+    <record id="ygg_interval_monthly" model="ygg.intervals">
+        <field name="name">Monthly</field>
+        <field name="interval">1</field>
+        <field name="frequency">months</field>
+    </record>
+    <record id="ygg_interval_yearly" model="ygg.intervals">
+        <field name="name">Yearly</field>
+        <field name="interval">1</field>
+        <field name="frequency">years</field>
+    </record>
+
+    <record id="seq_commission_conf" model="ir.sequence">
+        <field name="name">Commission Conf</field>
+        <field name="code">ygg.commission.conf</field>
+        <field name="prefix">COM/INV/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_proforma_invoice" model="ir.sequence">
+        <field name="name">YGG Pro-Forma Invoice</field>
+        <field name="code">ygg.proforma.invoice</field>
+        <field name="prefix">PF/INV/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_white_label_order" model="ir.sequence">
+        <field name="name">YGG Pro-Forma Invoice</field>
+        <field name="code">white.label.order</field>
+        <field name="prefix">WSO/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="cron_database_configure" model="ir.cron">
+        <field name="name">Check YGG Database Configure</field>
+        <field name="model_id" ref="model_ygg_config"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_db_configure()</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>hours</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+    <record id="cron_unrealised_commission_period_start" model="ir.cron">
+        <field name="name">Month Start: Unrealised Commission</field>
+        <field name="model_id" ref="model_unrealised_commission"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_unrealised_comm_start()</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>hours</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+    <record id="cron_unrealised_commission_period_end" model="ir.cron">
+        <field name="name">Month End: Unrealised Commission</field>
+        <field name="model_id" ref="model_unrealised_commission"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_unrealised_comm_end()</field>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>hours</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+    <record id="seq_legacy_orders_order" model="ir.sequence">
+        <field name="name">Legacy Order</field>
+        <field name="code">legacy.orders.order</field>
+        <field name="prefix">LSO</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_ygg_orders_order" model="ir.sequence">
+        <field name="name">YGG Sales Order</field>
+        <field name="code">ygg.orders.order</field>
+        <field name="prefix">YSO</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_ecom_orders" model="ir.sequence">
+        <field name="name">ECOM Orders</field>
+        <field name="code">ecom.orders</field>
+        <field name="prefix">EO</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_gift_shop_orders" model="ir.sequence">
+        <field name="name">GIFT SHOP ORDERS</field>
+        <field name="code">gift.shop.orders</field>
+        <field name="prefix">GS/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_gift_shop_payment" model="ir.sequence">
+        <field name="name">GIFT SHOP PAYMENT</field>
+        <field name="code">gift.shop.payment</field>
+        <field name="prefix">GSP/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record model="ir.sequence" id="ygg_purchase_request_seq">
+        <field name="name">Sequence For YGG Purchase Request</field>
+        <field name="code">ygg.purchase.request</field>
+        <field name="prefix">PO/%(range_year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="ygg_topup_comp_rule" model="ir.rule">
+        <field name="name">YGG Topup multi-company</field>
+        <field name="model_id" ref="model_ygg_topup"/>
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="ecom_orders_comp_rule" model="ir.rule">
+        <field name="name">ECOM Order multi-company</field>
+        <field name="model_id" ref="model_ecom_orders"/>
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="group_gift_order_comp_rule" model="ir.rule">
+        <field name="name">Group Gift Multi-company</field>
+        <field name="model_id" ref="model_group_gift_orders"/>
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="ygg_intercompany_trans_comp_rule" model="ir.rule">
+        <field name="name">Rewards Inter-Company - Multi-company rule</field>
+        <field name="model_id" ref="model_ygg_intercompany_trans"/>
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,40 @@
+<odoo>
+    <data>
+
+<!--        <menuitem id="crm.crm_opportunity_report_menu" active="True"/>-->
+
+        <record id="kg_pipeline_menu_action" model="ir.actions.act_window">
+            <field name="name">Service Wise Pipeline</field>
+            <field name="res_model">service.select.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="kg_menu_pipeline_id"
+                  name="Service Wise Pipeline"
+                  action="kg_pipeline_menu_action" sequence="11"
+                  parent="crm.crm_menu_report"/>
+
+        <record id="kg_pipeline_analysis_form_id" model="ir.ui.view">
+            <field name="name">Pipeline Analysis Wizard</field>
+            <field name="model">service.select.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group>
+                            <field name="service_ids" required="1" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button
+                                name="print_pipeline_report"
+                                string="View" class="oe_highlight"
+                                type="object"/>
+                        <button string="Cancel" class="oe_link oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

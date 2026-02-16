@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="kg_view_pos_order_tree_inherit" model="ir.ui.view">
+            <field name="name">view.pos.order.tree.inherit</field>
+            <field name="model">pos.order</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree//field[@name='name']" position="after">
+                    <field name="pos_id"/>
+                    <field name="branches_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kg_view_pos_order_group_by_inherit" model="ir.ui.view">
+            <field name="name">view.pos.order.filter.inherit</field>
+            <field name="model">pos.order</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search/group" position="inside">
+                    <filter string="Point of Sale" name="pos_id" domain="[]" context="{'group_by':'pos_id'}"/>
+                    <filter string="Branch" name="branches_id" domain="[]" context="{'group_by':'branches_id'}"/>
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <record id="kg_view_pos_payment_tree_inherit" model="ir.ui.view">
+            <field name="name">view.pos.payment.tree.inherit</field>
+            <field name="model">pos.payment</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_payment_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree//field[@name='payment_date']" position="after">
+                    <field name="pos_id"/>
+                    <field name="branch_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kg_view_pos_payment_group_by_inherit" model="ir.ui.view">
+            <field name="name">view.pos.payment.filter.inherit</field>
+            <field name="model">pos.payment</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_payment_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search/group" position="inside">
+                    <filter string="Point of Sale" name="pos_id" domain="[]" context="{'group_by':'pos_id'}"/>
+                    <filter string="Branch" name="branch_id" domain="[]" context="{'group_by':'branch_id'}"/>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="kg_view_pos_session_tree_inherit" model="ir.ui.view">
+            <field name="name">view.pos.session.tree.inherit</field>
+            <field name="model">pos.session</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_session_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree//field[@name='config_id']" position="after">
+                    <field name="branch_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kg_view_pos_session_group_by_inherit" model="ir.ui.view">
+            <field name="name">view.pos.session.filter.inherit</field>
+            <field name="model">pos.session</field>
+            <field name="inherit_id" ref="point_of_sale.view_pos_session_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search/group" position="inside">
+                    <filter string="Branch" name="branch_id" domain="[]" context="{'group_by':'branch_id'}"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

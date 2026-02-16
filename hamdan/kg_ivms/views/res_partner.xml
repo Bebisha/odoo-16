@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_view_ivms_connector" model="ir.ui.view">
+        <field name="name">partner.ivms.connector</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_stock_customer']" position="after">
+                <field name="ivms_driver_id" attrs="{'invisible': [('is_transport','=',False)]}"/>
+                <field name="company_partner_id" groups="base.group_multi_company"/>
+
+                <!--                <field name="driving_permit_expiration"/>-->
+            </xpath>
+            <xpath expr="//field[@name='internal_name']" position="before">
+                <field name="is_driver"/>
+                <field name="is_transport" invisible="1"/>
+                <field name="pdo_license" attrs="{'invisible': [('is_driver','=',False)]}"/>
+                <field name="pdo_expiry_date" attrs="{'invisible': [('is_driver','=',False)]}"/>
+                <field name="rop_license" attrs="{'invisible': [('is_driver','=',False)]}"/>
+                <field name="rop_expiry_date" attrs="{'invisible': [('is_driver','=',False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

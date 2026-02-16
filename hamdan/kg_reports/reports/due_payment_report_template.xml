@@ -1,0 +1,1049 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template id="due_payment_report">
+        <t t-call="web.html_container">
+            <t t-if="report_type=='current_tenant'">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <center>
+                        <h1 style="font-size:30px">
+                            Due Payment Report - Current Tenant
+                        </h1>
+                    </center>
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        <!--                        border :1px solid-->
+
+                        }
+
+                    </style>
+                    <table width="100%">
+                        <tr>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_from')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_to')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <t t-set="count" t-value="0"/>
+                    <t t-if="current_tenant_list">
+
+                        <t t-foreach="current_tenant_list" t-as="current_tenant">
+
+                            <t t-set="count" t-value="count+1"/>
+
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <th colspan="6" width="50%"
+                                            style="border:1px solid;font-size:20px;padding:12px">
+                                            Active
+                                            Main
+                                            Unit
+                                        </th>
+                                        <th colspan="6" width="50%"
+                                            style="border:1px solid;font-size:20px;padding:12px">
+                                            <t t-esc="current_tenant['build_id']"/>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="border:1px solid;font-size:18px" width="5%">Sl. No.</th>
+                                        <th style="border:1px solid;font-size:18px" width="5%">Unit</th>
+                                        <th colspan="2" style="border:1px solid;font-size:18px">Current Tenant</th>
+                                        <th style="border:1px solid;font-size:18px" width="9%">Contract End</th>
+                                        <th style="border:1px solid;font-size:18px" width="10%">Monthly Rent</th>
+                                        <th style="border:1px solid;font-size:18px" width="11%">Current Due</th>
+                                        <th style="border:1px solid;font-size:18px" width="11%">Previous Due</th>
+                                        <th style="border:1px solid;font-size:18px" colspan="2" width="15%">Total Due
+                                        </th>
+                                        <th colspan="2" style="border:1px solid;font-size:18px">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="index" t-value="1"/>
+                                    <t t-set="current_due" t-value="0"/>
+                                    <t t-set="previous_due" t-value="0"/>
+                                    <t t-set="total" t-value="0"/>
+                                    <tr t-foreach="current_tenant['unit']" t-as="current">
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="index"/>
+                                            <t t-set="index" t-value="index+1"/>
+                                        </td>
+                                        <td align="center" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="current['unit']"/>
+                                        </td>
+                                        <td align="left" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="current['customer_id']"/>
+                                        </td>
+                                        <td width="8%" align="center" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="current['phone']"/>
+                                        </td>
+                                        <td align="center" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="current['contract_end']"
+                                               t-options="{'widget': 'date', 'format':'dd-MMM-YYYY' }"/>
+                                        </td>
+                                        <td align="right" style="border:1px solid;font-size:16px;">
+                                            <span t-esc="'{:,.3f}'.format(current['month_rent'])"/>
+
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(current['current_due'])"/>
+                                            <t t-set="current_due" t-value="current_due+current['current_due']"/>
+
+
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(current['prev_due'])"/>
+                                            <t t-set="previous_due" t-value="previous_due+current['prev_due']"/>
+
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" width="10%" align="right">
+                                            <span t-esc="'{:,.3f}'.format(current['total_due'])"/>
+                                            <t t-set="total" t-value="total+current['total_due']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.1f}'.format(current['percent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;">
+                                            <t t-esc="current['remarks']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style=";border-bottom:1px solid;"/>
+                                        <td colspan="1" align="center"
+                                            style="border:none;border-bottom:1px solid;  font-weight: 900;">
+                                            <t t-esc="current_tenant['build_id']"/>
+                                        </td>
+                                        <td colspan="2" align="center"
+                                            style="border-bottom:1px solid;  font-weight: 900;">
+                                            Total
+                                        </td>
+                                        <td colspan="1"
+                                            style="border-bottom:1px solid;border-right:1px solid;  font-weight: 900;">
+                                        </td>
+                                        <td colspan="1"
+                                            style="border-bottom:1px solid;border-right:1px solid;  font-weight: 900;"
+                                            align="right">
+                                            <span t-esc="'{:,.3f}'.format(current_due)"/>
+                                        </td>
+                                        <td colspan="1"
+                                            style="border-bottom:1px solid;border-right:1px solid;  font-weight: 900;"
+                                            align="right">
+                                            <span t-esc="'{:,.3f}'.format(previous_due)"/>
+                                        </td>
+                                        <td colspan="2"
+                                            style="border-bottom:1px solid;border-right:1px solid;  font-weight: 900;"
+                                            align="right">
+                                            <span t-esc="'{:,.3f}'.format(total)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <table width="100%">
+                                <tr>
+                                    <td colspan="6" width="50%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="center">
+                                        FINAL TOTAL
+                                    </td>
+                                    <td colspan="1" width="11%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="right">
+                                        <span t-esc="'{:,.3f}'.format(current_due)"/>
+                                    </td>
+                                    <td colspan="1" width="11%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="right">
+                                        <span t-esc="'{:,.3f}'.format(previous_due)"/>
+                                    </td>
+                                    <td colspan="1" width="15%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="right">
+                                        <span t-esc="'{:,.3f}'.format(total)"/>
+                                    </td>
+                                    <td/>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <t t-if="count%2==0">
+                                <div style="page-break-after: always;">
+                                    <br/>
+                                </div>
+                            </t>
+                        </t>
+                        <!---->
+                    </t>
+                    <t t-if="idemp_inv">
+                        <t t-foreach="idemp_inv" t-as="property">
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <th colspan="4" style="border:1px solid;font-size:20px;padding:12px">Active Main
+                                            Unit
+                                        </th>
+                                        <th colspan="8" style="border:1px solid;font-size:20px;padding:12px">
+                                            <t t-esc="property['property_name']"/>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="border:1px solid;font-size:18px;" width="5%">Sl. No.</th>
+                                        <th style="border:1px solid;font-size:18px;" width="20%">Invoice</th>
+                                        <th style="border:1px solid;font-size:18px;">Customer</th>
+                                        <th style="border:1px solid;font-size:18px;">Phone</th>
+                                        <th style="border:1px solid;font-size:18px;" width="15%">Contract End</th>
+                                        <th style="border:1px solid;font-size:18px;" width="15%">Monthly Rent</th>
+                                        <th style="border:1px solid;font-size:18px;" width="10%">Current Due</th>
+                                        <th style="border:1px solid;font-size:18px;">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="index" t-value="1"/>
+                                    <tr t-foreach="property['invoices']" t-as="invoice">
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="index"/>
+                                            <t t-set="index" t-value="index + 1"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['invoice']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['customer_id']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['phone']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['contract_end']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(invoice['month_rent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(invoice['current_due'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;">
+                                            <t t-esc="invoice['remarks']"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                        </t>
+                    </t>
+
+                    <t t-if="not current_tenant_list and not idemp_inv">
+                        <p>
+                            <strong>The Property doesn't have any entries.</strong>
+                        </p>
+                    </t>
+                </div>
+                <div class="footer">
+                    <table width="100%" class="table table-borderless table-condensed table-hover">
+                        <tr colspan="3">
+                            <strong>Note :- Previous month due is the total due amount upto last date of privious month
+                                and
+                                Current Due is due amount for current month
+                            </strong>
+                        </tr>
+                        <tr>
+                            <td width="33%" align="left">
+                                <small>
+                                    Printed by:
+                                    <span t-esc="form.get('create_uid')[1]"/>
+                                </small>
+                            </td>
+                            <td width="33%" align="center">
+                                <small align="right">
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                            <td align="right" width="33%">
+                                <small>
+                                    Print Date:
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                          align="left"/>
+                                </small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+
+            <t t-if="report_type=='summary'">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <center>
+                        <h1 style="font-size:30px">
+                            Due Payment Report - Summary
+                        </h1>
+                    </center>
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        border :1px solid
+
+                        }
+
+                    </style>
+                    <table width="100%">
+                        <tr>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_from')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_to')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <t t-if="summary_list">
+
+                        <table width="100%">
+                            <thead>
+                                <tr>
+                                    <th style="border:1px solid;font-size:20px" width="5%">Sl. No.</th>
+                                    <th style="border:1px solid;font-size:20px" colspan="2" width="20%">Main Unit Name
+                                    </th>
+                                    <th style="border:1px solid;font-size:20px" width="11%">Income</th>
+                                    <th style="border:1px solid;font-size:20px" width="11%">Collection</th>
+                                    <th style="border:1px solid;font-size:20px" width="11%">Current
+                                        HTG Due
+                                    </th>
+                                    <th style="border:1px solid;font-size:20px" width="11%">Previous
+                                        HTG Due
+                                    </th>
+                                    <!--                                <th style="border:1px solid;font-size:20px" width="11%">Current-->
+                                    <!--                                    Tenant-->
+                                    <!--                                </th>-->
+                                    <!--                                <th style="border:1px solid;font-size:20px" width="11%">Previous-->
+                                    <!--                                    Tenant-->
+                                    <!--                                </th>-->
+                                    <th colspan="2" style="border:1px solid;font-size:20px" width="11%">Cased
+                                        Due
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="index" t-value="1"/>
+                                <t t-set="income" t-value="0"/>
+                                <t t-set="collection" t-value="0"/>
+                                <t t-set="current_htg_due" t-value="0"/>
+                                <t t-set="previous_htg_due" t-value="0"/>
+                                <t t-set="current_tenant" t-value="0"/>
+                                <t t-set="previous_tenant" t-value="0"/>
+                                <t t-set="cased_due" t-value="0"/>
+                                <tr t-foreach="summary_list" t-as="summary">
+                                    <td style="border:1px solid;font-size:16px;" align="center">
+                                        <t t-esc="index"/>
+                                        <t t-set="index" t-value="index+1"/>
+                                    </td>
+                                    <td style="border:1px solid;font-size:16px;" colspan="2" align="left">
+                                        <t t-esc="summary['build_id']"/>
+                                    </td>
+                                    <td style="border:1px solid;font-size:16px;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(summary['income'])"/>
+                                        <t t-set="income" t-value="income+summary['income']"/>
+
+                                    </td>
+                                    <td style="border:1px solid;font-size:16px;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(summary['collection'])"/>
+                                        <t t-set="collection" t-value="collection+summary['collection']"/>
+
+                                    </td>
+                                    <td style="border:1px solid;font-size:16px;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(summary['current_due'])"/>
+
+                                        <t t-set="current_htg_due"
+                                           t-value="current_htg_due+summary['current_due']"/>
+
+                                    </td>
+                                    <td style="border:1px solid;font-size:16px;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(summary['prev_due'])"/>
+                                        <t t-set="previous_htg_due"
+                                           t-value="previous_htg_due+summary['prev_due']"/>
+
+                                    </td>
+                                    <!--                                    <td style="border:1px solid;font-size:16px;" align="right">-->
+                                    <!--                                        &lt;!&ndash;                                        <span t-esc="'{:,.3f}'.format(summary['collection'])"/>&ndash;&gt;-->
+                                    <!--                                        &lt;!&ndash;                                        <t t-set="current_tenant" t-value="current_tenant+summary['current_tenant']"/>&ndash;&gt;-->
+
+                                    <!--                                    </td>-->
+                                    <!--                                    <td style="border:1px solid;font-size:16px;" align="right">-->
+                                    <!--                                        &lt;!&ndash;                                        <span t-esc="'{:,.3f}'.format(summary['collection'])"/>&ndash;&gt;-->
+                                    <!--                                        &lt;!&ndash;                                        <t t-set="previous_tenant" t-value="previous_tenant+summary['previous_tenant']"/>&ndash;&gt;-->
+
+                                    <!--                                    </td>-->
+                                    <td style="border:1px solid;font-size:16px;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(summary['cased_due'])"/>
+                                        <t t-set="cased_due" t-value="cased_due+summary['cased_due']"/>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td colspan="3" style="border-top:2px solid;font-weight: 900;" align="center">
+                                        TOTAL
+                                    </td>
+
+                                    <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(income)"/>
+                                    </td>
+
+                                    <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(collection)"/>
+                                    </td>
+                                    <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(current_htg_due)"/>
+
+
+                                    </td>
+                                    <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(previous_htg_due)"/>
+
+                                    </td>
+                                    <!--                                <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="right">-->
+                                    <!--                                    <span t-esc="'{:,.3f}'.format(current_tenant)"/>-->
+
+                                    <!--                                </td>-->
+                                    <!--                                <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="right">-->
+                                    <!--                                    <span t-esc="'{:,.3f}'.format(previous_tenant)"/>-->
+
+                                    <!--                                </td>-->
+                                    <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="right">
+                                        <span t-esc="'{:,.3f}'.format(cased_due)"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="border-top:2px solid;font-weight: 900;" align="center">
+                                        PERCENTAGE
+                                    </td>
+                                    <t t-if="income!=0">
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <t t-if="((income/income)*100) ==100">
+                                                <span t-esc="'{:,.0f}'.format(((income/income)*100))"/>
+                                            </t>
+                                            <t t-if="((income/income)*100) &lt;100">
+                                                <span t-esc="'{:,.2f}'.format(((income/income)*100))"/>
+                                            </t>
+                                        </td>
+
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <t t-if="((collection/income)*100) ==100">
+                                                <span t-esc="'{:,.0f}'.format(((collection/income)*100))"/>
+                                            </t>
+                                            <t t-if="((collection/income)*100) &lt;100">
+                                                <span t-esc="'{:,.2f}'.format(((collection/income)*100))"/>
+                                            </t>
+                                        </td>
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <t t-if="((current_htg_due/income)*100) ==100">
+                                                <span t-esc="'{:,.0f}'.format(((current_htg_due/income)*100))"/>
+                                            </t>
+                                            <t t-if="((current_htg_due/income)*100) &lt;100">
+                                                <span t-esc="'{:,.2f}'.format(((current_htg_due/income)*100))"/>
+                                            </t>
+                                            <!--                                    <span t-esc="'{:,.2f}'.format(current_htg_due)"/>-->
+
+                                        </td>
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <!--                                    <span t-esc="'{:,.2f}'.format(previous_htg_due)"/>-->
+                                            <t t-if="((previous_htg_due/income)*100) ==100">
+                                                <span t-esc="'{:,.0f}'.format(((previous_htg_due/income)*100))"/>
+                                            </t>
+                                            <t t-if="((previous_htg_due/income)*100) &lt;100">
+                                                <span t-esc="'{:,.2f}'.format(((previous_htg_due/income)*100))"/>
+                                            </t>
+                                        </td>
+                                        <!--                                <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">-->
+                                        <!--                                    &lt;!&ndash;                                    <span t-esc="'{:,.2f}'.format(current_tenant)"/>&ndash;&gt;-->
+
+                                        <!--                                </td>-->
+                                        <!--                                <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">-->
+                                        <!--                                    &lt;!&ndash;                                    <span t-esc="'{:,.2f}'.format(previous_tenant)"/>&ndash;&gt;-->
+
+                                        <!--                                </td>-->
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <t t-if="((cased_due/income)*100) ==100">
+                                                <span t-esc="'{:,.0f}'.format(((cased_due/income)*100))"/>
+                                            </t>
+                                            <t t-if="((cased_due/income)*100) &lt;100">
+                                                <span t-esc="'{:,.2f}'.format(((cased_due/income)*100))"/>
+                                            </t>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <span t-esc="'{:,.2f}'.format(0)"/>
+                                        </td>
+
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <span t-esc="'{:,.2f}'.format(0)"/>
+
+                                        </td>
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <span t-esc="'{:,.2f}'.format(0)"/>
+
+                                            <!--                                    <span t-esc="'{:,.2f}'.format(current_htg_due)"/>-->
+
+                                        </td>
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <!--                                    <span t-esc="'{:,.2f}'.format(previous_htg_due)"/>-->
+                                            <span t-esc="'{:,.2f}'.format(0)"/>
+
+                                        </td>
+                                        <!--                                <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">-->
+                                        <!--                                    &lt;!&ndash;                                    <span t-esc="'{:,.2f}'.format(current_tenant)"/>&ndash;&gt;-->
+
+                                        <!--                                </td>-->
+                                        <!--                                <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">-->
+                                        <!--                                    &lt;!&ndash;                                    <span t-esc="'{:,.2f}'.format(previous_tenant)"/>&ndash;&gt;-->
+
+                                        <!--                                </td>-->
+                                        <td colspan="1" style="border-top:2px solid;font-weight: 900;" align="center">
+                                            <span t-esc="'{:,.2f}'.format(0)"/>
+
+                                        </td>
+                                    </t>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </t>
+                    <t t-else="">
+                        <p>
+                            <strong>The property doesn't have any entries.</strong>
+                        </p>
+                    </t>
+                </div>
+                <div class="footer">
+                    <table width="100%" class="table table-borderless table-condensed table-hover">
+                        <tr>
+                            <td width="33%" align="left">
+                                <small>
+                                    Printed by:
+                                    <span t-esc="form.get('create_uid')[1]"/>
+                                </small>
+                            </td>
+                            <td width="33%" align="center">
+                                <small align="right">
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                            <td align="right" width="33%">
+                                <small>
+                                    Print Date:
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                          align="left"/>
+                                </small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+            <t t-if="report_type=='previous_tenant'">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <center>
+                        <h1 style="font-size:30px">
+                            Due Payment Report - Previous Tenant
+                        </h1>
+                    </center>
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        <!--                        border :1px solid-->
+
+                        }
+
+                    </style>
+                    <table width="100%">
+                        <tr>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_from')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_to')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <t t-set="count" t-value="0"/>
+                    <t t-if="previous_tenant_list">
+
+                        <t t-foreach="previous_tenant_list" t-as="previous_tenant">
+                            <t t-set="count" t-value="count+1"/>
+
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <th colspan="5" width="50%"
+                                            style="border:1px solid;font-size:20px;padding:12px">
+                                            Active
+                                            Main
+                                            Unit
+                                        </th>
+                                        <th colspan="5" width="50%"
+                                            style="border:1px solid;font-size:20px;padding:12px">
+                                            <t t-esc="previous_tenant['build_id']"/>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="border:1px solid;font-size:18px" width="5%">Sl. No.</th>
+                                        <th style="border:1px solid;font-size:18px" width="5%">Unit</th>
+                                        <th colspan="2" style="border:1px solid;font-size:18px">Previous Tenant</th>
+<!--                                        <th style="border:1px solid;font-size:18px" width="9%">Contract End</th>-->
+<!--                                        <th style="border:1px solid;font-size:18px" width="10%">Actual Contract End</th>-->
+                                        <th style="border:1px solid;font-size:18px" width="11%">Monthly Rent</th>
+                                        <th style="border:1px solid;font-size:18px" colspan="2" width="15%">Total Due
+                                        </th>
+                                        <th style="border:1px solid;font-size:18px">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="index" t-value="1"/>
+                                    <t t-set="total" t-value="0"/>
+                                    <tr t-foreach="previous_tenant['unit']" t-as="previous">
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="index"/>
+                                            <t t-set="index" t-value="index+1"/>
+                                        </td>
+                                        <td align="center" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="previous['unit']"/>
+                                        </td>
+                                        <td align="left" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="previous['customer_id']"/>
+                                        </td>
+                                        <td width="10%" align="center" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="previous['phone']"/>
+                                        </td>
+<!--                                        <td align="center" style="border:1px solid;font-size:16px;">-->
+<!--                                            <t t-esc="previous['contract_end']"-->
+<!--                                               t-options="{'widget': 'date', 'format':'dd-MMM-YYYY' }"/>-->
+<!--                                        </td>-->
+<!--                                        <td align="center" style="border:1px solid;font-size:16px;">-->
+<!--                                            <t t-esc="previous['actual_contract_end']"-->
+<!--                                               t-options="{'widget': 'date', 'format':'dd-MMM-YYYY' }"/>-->
+<!--                                        </td>-->
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(previous['month_rent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" width="10%" align="right">
+                                            <span t-esc="'{:,.3f}'.format(previous['total_due'])"/>
+                                            <t t-set="total" t-value="total+previous['total_due']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.1f}'.format(previous['percent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;">
+                                            <t t-esc="previous['remarks']"/>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="border:none;border-bottom:1px solid;"/>
+                                        <td colspan="1" align="center"
+                                            style="border:none;border-bottom:1px solid;  font-weight: 900;">
+                                            <t t-esc="previous_tenant['build_id']"/>
+                                        </td>
+                                        <td colspan="2" align="center"
+                                            style="border:none;border-bottom:1px solid;  font-weight: 900;">
+                                            Total
+                                        </td>
+                                        <td colspan="2"
+                                            style="border:none;border-bottom:1px solid;border-right:1px solid;  font-weight: 900;">
+                                        </td>
+                                        <td colspan="2"
+                                            style="border:none;border-bottom:1px solid;border-right:1px solid;  font-weight: 900;;"
+                                            align="right">
+                                            <span t-esc="'{:,.3f}'.format(total)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <table width="100%">
+                                <tr>
+                                    <td colspan="7" width="70%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="center">
+                                        FINAL TOTAL
+                                    </td>
+                                    <td colspan="1" width="15%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="right">
+                                        <span t-esc="'{:,.3f}'.format(total)"/>
+                                    </td>
+                                    <td/>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <t t-if="count%2==0">
+                                <div style="page-break-after: always;">
+                                    <br/>
+                                </div>
+                            </t>
+                        </t>
+                        <!---->
+                    </t>
+
+                    <t t-if="idemp_inv">
+                        <t t-foreach="idemp_inv" t-as="property">
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <th colspan="4" style="border:1px solid;font-size:20px;padding:12px">Active Main
+                                            Unit
+                                        </th>
+                                        <th colspan="8" style="border:1px solid;font-size:20px;padding:12px">
+                                            <t t-esc="property['property_name']"/>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="border:1px solid;font-size:18px;" width="5%">Sl. No.</th>
+                                        <th style="border:1px solid;font-size:18px;" width="20%">Invoice</th>
+                                        <th style="border:1px solid;font-size:18px;">Customer</th>
+                                        <th style="border:1px solid;font-size:18px;">Phone</th>
+                                        <th style="border:1px solid;font-size:18px;" width="15%">Contract End</th>
+                                        <th style="border:1px solid;font-size:18px;" width="15%">Monthly Rent</th>
+                                        <th style="border:1px solid;font-size:18px;" width="10%">Current Due</th>
+                                        <th style="border:1px solid;font-size:18px;">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="index" t-value="1"/>
+                                    <tr t-foreach="property['invoices']" t-as="invoice">
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="index"/>
+                                            <t t-set="index" t-value="index + 1"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['invoice']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['customer_id']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['phone']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['contract_end']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(invoice['month_rent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(invoice['current_due'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;">
+                                            <t t-esc="invoice['remarks']"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                        </t>
+                    </t>
+                    <t t-if="not previous_tenant_list and not idemp_inv">
+                        <p>
+                            <strong>The Property doesn't have any entries.</strong>
+                        </p>
+                    </t>
+                </div>
+                <div class="footer">
+                    <table width="100%" class="table table-borderless table-condensed table-hover">
+
+                        <tr>
+                            <td width="33%" align="left">
+                                <small>
+                                    Printed by:
+                                    <span t-esc="form.get('create_uid')[1]"/>
+                                </small>
+                            </td>
+                            <td width="33%" align="center">
+                                <small align="right">
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                            <td align="right" width="33%">
+                                <small>
+                                    Print Date:
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                          align="left"/>
+                                </small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+            <t t-if="report_type=='cased_tenant'">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <center>
+                        <h1 style="font-size:30px">
+                            Due Payment Report - Cased Tenant
+                        </h1>
+                    </center>
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        }
+
+                    </style>
+                    <table width="100%">
+                        <tr>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_from')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                            <td colspan="5" width="50%" style="border:1px solid;font-size:23px;padding:5px;"
+                                align="center">
+                                <t t-esc="form.get('date_to')" t-options="{'widget': 'date', 'format':'MMM-YYYY' }"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <br/>
+                    <t t-set="count" t-value="0"/>
+                    <t t-if="cased_tenant_list">
+
+                        <t t-foreach="cased_tenant_list" t-as="cased_tenant">
+
+                            <t t-set="count" t-value="count+1"/>
+
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <th colspan="5" width="50%"
+                                            style="border:1px solid;font-size:20px;padding:12px">
+                                            Active
+                                            Main
+                                            Unit
+                                        </th>
+                                        <th colspan="5" width="50%"
+                                            style="border:1px solid;font-size:20px;padding:12px">
+                                            <t t-esc="cased_tenant['build_id']"/>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="border:1px solid;font-size:18px" width="5%">Sl. No.</th>
+                                        <th style="border:1px solid;font-size:18px" width="5%">Unit</th>
+                                        <th colspan="2" style="border:1px solid;font-size:18px">Cased Tenant</th>
+<!--                                        <th style="border:1px solid;font-size:18px" width="9%">Contract End</th>-->
+<!--                                        <th style="border:1px solid;font-size:18px" width="10%">Actual Contract End</th>-->
+                                        <th style="border:1px solid;font-size:18px" width="11%">Monthly Rent</th>
+                                        <th style="border:1px solid;font-size:18px" colspan="2" width="15%">Total Due
+                                        </th>
+                                        <th style="border:1px solid;font-size:18px">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="index" t-value="1"/>
+                                    <t t-set="total" t-value="0"/>
+                                    <tr t-foreach="cased_tenant['unit']" t-as="case">
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="index"/>
+                                            <t t-set="index" t-value="index+1"/>
+                                        </td>
+                                        <td align="center" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="case['unit']"/>
+                                        </td>
+                                        <td align="left" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="case['customer_id']"/>
+                                        </td>
+                                        <td width="10%" align="center" style="border:1px solid;font-size:16px;">
+                                            <t t-esc="case['phone']"/>
+                                        </td>
+<!--                                        <td align="center" style="border:1px solid;font-size:16px;">-->
+<!--                                            <t t-esc="case['contract_end']"-->
+<!--                                               t-options="{'widget': 'date', 'format':'dd-MMM-YYYY' }"/>-->
+<!--                                        </td>-->
+<!--                                        <td align="center" style="border:1px solid;font-size:16px;">-->
+<!--                                            <t t-esc="case['actual_contract_end']"-->
+<!--                                               t-options="{'widget': 'date', 'format':'dd-MMM-YYYY' }"/>-->
+<!--                                        </td>-->
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(case['month_rent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" width="10%" align="right">
+                                            <span t-esc="'{:,.3f}'.format(case['total_due'])"/>
+                                            <t t-set="total" t-value="total+case['total_due']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.1f}'.format(case['percent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;">
+                                            <t t-esc="case['remarks']"/>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="border:none;border-bottom:1px solid;"/>
+                                        <td colspan="1" align="center"
+                                            style="border:none;border-bottom:1px solid;  font-weight: 900;">
+                                            <t t-esc="cased_tenant['build_id']"/>
+                                        </td>
+                                        <td colspan="2" align="center"
+                                            style="border:none;border-bottom:1px solid;  font-weight: 900;">
+                                            Total
+                                        </td>
+                                        <td colspan="2"
+                                            style="border:none;border-bottom:1px solid;border-right:1px solid;  font-weight: 900;">
+                                        </td>
+                                        <td colspan="2"
+                                            style="border:none;border-bottom:1px solid;border-right:1px solid;  font-weight: 900;;"
+                                            align="right">
+                                            <span t-esc="'{:,.3f}'.format(total)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <table width="100%">
+                                <tr>
+                                    <td colspan="7" width="70%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="center">
+                                        FINAL TOTAL
+                                    </td>
+                                    <td colspan="1" width="15%"
+                                        style="border:1px solid;font-size:23px;padding:5px;font-weight: 900;"
+                                        align="right">
+                                        <span t-esc="'{:,.3f}'.format(total)"/>
+                                    </td>
+                                    <td/>
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <t t-if="count%2==0">
+                                <div style="page-break-after: always;">
+                                    <br/>
+                                </div>
+                            </t>
+                        </t>
+
+                    </t>
+                    <t t-if="idemp_inv">
+                        <t t-foreach="idemp_inv" t-as="property">
+                            <table width="100%">
+                                <thead>
+                                    <tr>
+                                        <th colspan="4" style="border:1px solid;font-size:20px;padding:12px">Active Main
+                                            Unit
+                                        </th>
+                                        <th colspan="8" style="border:1px solid;font-size:20px;padding:12px">
+                                            <t t-esc="property['property_name']"/>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="border:1px solid;font-size:18px;" width="5%">Sl. No.</th>
+                                        <th style="border:1px solid;font-size:18px;" width="20%">Invoice</th>
+                                        <th style="border:1px solid;font-size:18px;">Customer</th>
+                                        <th style="border:1px solid;font-size:18px;">Phone</th>
+                                        <th style="border:1px solid;font-size:18px;" width="15%">Contract End</th>
+                                        <th style="border:1px solid;font-size:18px;" width="15%">Monthly Rent</th>
+                                        <th style="border:1px solid;font-size:18px;" width="10%">Current Due</th>
+                                        <th style="border:1px solid;font-size:18px;">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="index" t-value="1"/>
+                                    <tr t-foreach="property['invoices']" t-as="invoice">
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="index"/>
+                                            <t t-set="index" t-value="index + 1"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['invoice']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['customer_id']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['phone']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="center">
+                                            <t t-esc="invoice['contract_end']"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(invoice['month_rent'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;" align="right">
+                                            <span t-esc="'{:,.3f}'.format(invoice['current_due'])"/>
+                                        </td>
+                                        <td style="border:1px solid;font-size:16px;">
+                                            <t t-esc="invoice['remarks']"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                        </t>
+                    </t>
+                    <t t-if="not cased_tenant_list and not idemp_inv">
+                        <p>
+                            <strong>The Property doesn't have any entries.</strong>
+                        </p>
+                    </t>
+                </div>
+                <div class="footer">
+                    <table width="100%" class="table table-borderless table-condensed table-hover">
+                        <tr>
+                            <td width="33%" align="left">
+                                <small>
+                                    Printed by:
+                                    <span t-esc="form.get('create_uid')[1]"/>
+                                </small>
+                            </td>
+                            <td width="33%" align="center">
+                                <small align="right">
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                            <td align="right" width="33%">
+                                <small>
+                                    Print Date:
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                          align="left"/>
+                                </small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_court_booking_menu" name="Portal layout : Court Booking" inherit_id="portal.portal_breadcrumbs"
+              priority="25">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'booking'" t-attf-class="breadcrumb-item #{'active 'if not booking else ''}">
+                <a t-if="booking" t-attf-href="/booking/booking?{{ keep_query() }}">Court Booking</a>
+                <t t-else="">Court Bookings</t>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_court_booking" name="Show Audits" customize_show="True" inherit_id="portal.portal_my_home"
+              priority="25">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Court Bookings</t>
+                <t t-set="url" t-value="'/booking/booking'"/>
+                <t t-set="placeholder_count" t-value="'booking_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+
+    <template id="portal_booking_template" name="Court Booking">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Court Booking</t>
+            </t>
+            <t t-if="not booking">
+                <p>There are currently no bookings for your account.</p>
+            </t>
+            <a class="btn btn-success mb-2" t-attf-href="/court/booking">
+                <i class="fa fa-ticket mr-1"/>
+                New Booking
+            </a>
+            <t t-if="booking" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th class="text-left">Booking Number</th>
+                        <th class="text-left">Member</th>
+                        <th class="text-left">Membership No</th>
+                        <th class="text-left">Sports</th>
+                        <th class="text-left">Court</th>
+                        <th class="text-left">Timings</th>
+                        <th class="text-left">Booking Status</th>
+                    </tr>
+                </thead>
+                <!--                <t t-set="sorted_bookings" t-value="sorted(booking, key=lambda x: x.name,reverse=True)"/>-->
+
+                <t t-foreach="booking" t-as="c">
+                    <tr t-att-data-href="'/booking/court?access_token='+ c.access_token if c.access_token else ''"
+                        style="cursor:pointer;">
+                        <td>
+                            <t t-esc="c.name"/>
+                        </td>
+                        <td>
+                            <t t-esc="c.member_id.name"/>
+                        </td>
+                        <td>
+                            <t t-esc="c.member_id.membership_no"/>
+                        </td>
+                        <td>
+                            <t t-esc="c.sports_activity.activity"/>
+                        </td>
+                        <td>
+                            <t t-esc="c.court_id.name"/>
+                        </td>
+                        <td>
+                            <t t-esc="c.slot_id.slot"/>
+                        </td>
+                        <td>
+                            <t t-if="c.state == 'pending'">
+                                <span>Pending</span>
+                            </t>
+                            <t t-elif="c.state == 'approve'">
+                                <span>Confirmed</span>
+                            </t>
+                            <t t-elif="c.state == 'reject'">
+                                <span>Rejected</span>
+                            </t>
+                            <t t-elif="c.state == 'cancel'">
+                                <span>Cancelled</span>
+                            </t>
+                            <t t-elif="c.state == 'expire'">
+                                <span>Expired</span>
+                            </t>
+                            <t t-elif="c.state == 'completed'">
+                                <span>Completed</span>
+                            </t>
+                            <t t-else="">
+                                <span>Not Show</span>
+                            </t>
+                        </td>
+                    </tr>
+                </t>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                    document.querySelectorAll('tr[data-href]').forEach(function(row) {
+                    row.addEventListener('click', function() {
+                    window.location = row.getAttribute('data-href');
+                    });
+                    });
+                    });
+                </script>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_court_booking_template" name="Court Booking Details">
+
+        <t t-call="portal.portal_layout">
+            <form class="court-cancel" id="court_cancel" method="post"
+
+                  t-att-action="'/booking/booking/cancel?access_token=%s' % (access_token)">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Court Booking</t>
+                </t>
+                <input type="hidden" name="token" t-att-value="access_token"/>
+                <t t-if="booking" t-call="portal.portal_table">
+                    <table class="table">
+                        <tr style="background-color: white;">
+                            <td colspan="4">
+                                <strong>Booking Number</strong>
+                            </td>
+                            <td colspan="4">
+                                <span t-esc="booking_no"/>
+                            </td>
+                            <td colspan="4">
+                                <strong>Date of Booking</strong>
+                            </td>
+                            <td colspan="4">
+                                <span t-esc="booking_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <h6>
+                        <b>MEMBER DETAILS</b>
+                    </h6>
+                    <br/>
+                    <table class="table">
+                        <tr style="background-color: white;">
+                            <td colspan="2">
+                                <strong>Name</strong>
+                            </td>
+                            <td colspan="10">
+                                <span t-esc="member_name"/>
+                            </td>
+                        </tr>
+                        <tr style="background-color: white;">
+                            <td colspan="6">
+                                <strong>Membership No</strong>
+                            </td>
+                            <td colspan="6">
+                                <span t-esc="membership_no"/>
+                            </td>
+                        </tr>
+
+                        <tr style="background-color: white;">
+                            <td colspan="6">
+                                <strong>Email</strong>
+                            </td>
+                            <td colspan="6">
+                                <span t-esc="member_email"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <h6>
+                        <b>BOOKING DETAILS</b>
+                    </h6>
+                    <br/>
+                    <table class="table">
+                        <tr style="background-color: white;">
+                            <td colspan="6">
+                                <strong>Booking Date</strong>
+                            </td>
+                            <td colspan="6">
+                                <span t-esc="date_from" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                            </td>
+                        </tr>
+                        <tr style="background-color: white;">
+                            <td colspan="6">
+                                <strong>Sports</strong>
+                            </td>
+                            <td colspan="6">
+                                <span t-esc="sports_activity"/>
+                            </td>
+                        </tr>
+
+                        <tr style="background-color: white;">
+                            <td colspan="6">
+                                <strong>Court</strong>
+                            </td>
+                            <td colspan="6">
+                                <span t-esc="court_id"/>
+                            </td>
+                        </tr>
+                        <tr style="background-color: white;">
+                            <td colspan="6">
+                                <strong>Timings</strong>
+                            </td>
+                            <td colspan="6">
+                                <span t-esc="slot_id"/>
+                            </td>
+                        </tr>
+                        <tr style="background-color: white;">
+                            <td colspan="6">
+                                <strong>Booking Status</strong>
+                            </td>
+                            <td colspan="6">
+                                <span t-field="booking.state"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="row col-12">
+                        <div class="col-4">
+                            <div class="col-md-12 text-center"
+                                 t-if="booking.state not in ['cancel','show','completed']">
+                                <button type="submit" class="btn btn-success w-100 w-md-50 cancel_booking"
+                                        id="cancel_booking">
+                                    Cancel
+                                </button>
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </form>
+        </t>
+
+    </template>
+</odoo>

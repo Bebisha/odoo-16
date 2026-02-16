@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_agedpartnerbalance">
+        <t t-call="web.html_container">
+            <t t-set="data_report_margin_top" t-value="50"/>
+            <t t-set="data_report_header_spacing" t-value="40"/>
+            <t t-set="data_report_dpi" t-value="110"/>
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Aged Partner Balance</h2>
+                    <br/>
+
+                    <div class="row mt32">
+                        <div class="col-3">
+                            <strong>Start Date:</strong>
+                            <p t-esc="date_from"/>
+                        </div>
+                        <div class="col-3">
+                            <strong>Period Length (days)</strong>
+                            <p t-esc="period_length"/>
+                        </div>
+                    </div>
+                    <div class="row mb32">
+                        <div class="col-3">
+                            <strong>Partner's:</strong>
+                            <p>
+                                <span t-if="result_selection == 'customer'">Receivable Accounts</span>
+                                <span t-if="result_selection == 'supplier'">Payable Accounts</span>
+                                <span t-if="result_selection == 'customer_supplier'">Receivable and Payable
+                                    Accounts
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-3">
+                            <strong>Target Moves:</strong>
+                            <p>
+                                <span t-if="target_move== 'all'">All Entries</span>
+                                <span t-if="target_move== 'posted'">All Posted Entries</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm table-reports">
+                        <thead>
+                            <tr>
+                                <th style="border:1px solid black">Partners</th>
+                                <th rowspan="2" style="vertical-align: middle;border:1px solid black">Sales Person</th>
+                                <th rowspan="2" style="vertical-align: middle;border:1px solid black">Category</th>
+<!--                                <th class="text-end" style="border:1px solid black">-->
+<!--                                    <span>Not due</span>-->
+<!--                                </th>-->
+                                <t t-foreach="range(0,count+1, 1)" t-as="i">
+                                    <!--                                <t t-foreach="range(0,count+1,1)" t-as="i">-->
+                                    <th style="border:1px solid black">
+                                        <span class="text-end" t-esc="data[str(i)]['name']"/>
+                                    </th>
+                                </t>
+                                <th style="border:1px solid black">Unallocated Payment</th>
+                                <th style="border:1px solid black">Customer Prepayment</th>
+<!--                                <th style="border:1px solid black">Customer Prepayment</th>-->
+                                <th class="text-end" style="border:1px solid black">Total</th>
+                            </tr>
+
+                            <tr t-if="get_partner_lines">
+                                 <th class="text-end" style="border:1px solid black">Account Total In OMR</th>
+<!--                                <th class="text-end" style="border:1px solid black"> <span class="text-end" t-esc="get_direction[-1]"/></th>-->
+
+                                <t t-foreach="range(1,count+2, 1)" t-as="i">
+                                    <th style="text-align:right;border:1px solid black">
+                                        <span class="text-end" t-esc="'%.2f'%(get_direction[i])"/>
+
+                                        <!--                                        <span class="text-end" t-esc="get_direction[i]"/>-->
+                                    </th>
+                                </t>
+                                <th class="text-end" style="border:1px solid black">
+                                    <span class="text-end" t-esc="'%.2f'%(total_open_amount)"/>
+                                </th>
+                                <th class="text-end" style="border:1px solid black">
+                                    <span class="text-end" t-esc="'%.2f'%(total_prepayment_amount)"/>
+                                </th>
+                                <t t-set="line_total" t-value="get_direction[0] + total_open_amount"/>
+                                <th style="text-align:right;border:1px solid black">
+                                    <span class="text-end" t-esc="'%.2f'%(line_total - total_prepayment_amount)"/>
+
+                                    <!--                                        <span class="text-end" t-esc="get_direction[i]"/>-->
+                                </th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="sub_total" t-value="0"/>
+                            <tr t-foreach="get_partner_lines" t-as="partner">
+
+                                <td style="border:1px solid black">
+                                    <span t-esc="partner['name']"/>
+                                </td>
+                                <td style="border:1px solid black">
+                                    <span t-esc="partner['sales']"/>
+
+                                </td>
+                                <td style="border:1px solid black">
+                                    <span t-esc="partner['categ']"/>
+
+                                </td>
+<!--                                <td class="text-end" style="border:1px solid black">-->
+<!--                                    <span t-esc="'%.2f'%(partner['direction'])"/>-->
+<!--                                </td>-->
+                                <t t-foreach="range(0,count+1, 1)" t-as="i">
+                                    <td class="text-end" style="border:1px solid black">
+
+                                        <span t-esc="'%.2f'%(partner[str(i)])"/>
+                                    </td>
+                                </t>
+
+                                <td class="text-end" style="border:1px solid black">
+                                    <span t-esc="'%.2f'% partner['open_amount']"/>
+                                </td>
+                                <td class="text-end" style="border:1px solid black">
+                                    <span t-esc="'%.2f'% partner['open_prepay_amount']"/>
+                                </td>
+                                <t t-set="total" t-value="partner['total'] + partner['open_amount']"/>
+                                <td class="text-end" style="border:1px solid black">
+                                    <span t-esc="'%.2f'%(total - partner['open_prepay_amount'])"/>
+                                </td>
+                                <t t-set="sub_total" t-value="sub_total + (total - partner['open_prepay_amount'])"/>
+                            </tr>
+
+                            <tr>
+                                <td style="text=align: center; border-left:1px solid black;border-bottom:1px solid black;">
+                                    <span>Total</span>
+                                </td>
+                                <td style="border-bottom:1px solid black"/>
+                                <td style="border-bottom:1px solid black"/>
+                                <td style="border-bottom:1px solid black"/>
+<!--                                <td style="border-bottom:1px solid black"/>-->
+
+                                <t t-foreach="range(0,count, 1)" t-as="i">
+                                    <td class="text-end" style="border-bottom:1px solid black">
+                                    </td>
+                                </t>
+                                <td style="border-bottom:1px solid black;border-right:1px solid black">
+                                    <span t-esc="'%.2f'%(sub_total)"/>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

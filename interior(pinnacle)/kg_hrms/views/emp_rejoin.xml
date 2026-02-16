@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="emp_rejoin_form_view" model="ir.ui.view">
+            <field name="name">emp_rejoin.form.view</field>
+            <field name="model">employee.rejoin</field>
+            <field name="arch" type="xml">
+                <form string="Overtime">
+                    <header>
+                        <button name="action_confirm" type="object" string="Confirm"
+                                states="draft"
+                                class="oe_highlight" groups="hr.group_hr_manager"/>
+                        <button name="action_cancel" type="object" string="Cancel"
+                                states="confirm"
+                                class="oe_highlight" groups="hr.group_hr_manager"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1" force_save="1" required="1" placeholder="Rejoin"
+                                       attrs="{'readonly':[('state','!=','draft')]}"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_id" options="{'no_open':True, 'no_create':True}" required="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"/>
+                                <field name="leave_id" required="1"
+                                       attrs="{'readonly':[('state','!=','draft')]}"/>
+                            </group>
+                            <group>
+                                <field name="date" required="1" attrs="{'readonly':[('state','!=','draft')]}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+
+        <record id="emp_rejoin_tree_view" model="ir.ui.view">
+            <field name="name">emp_rejoin.tree.view</field>
+            <field name="model">employee.rejoin</field>
+            <field name="arch" type="xml">
+                <tree string="Overtime">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="leave_id"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="emp_rejoin_search_view" model="ir.ui.view">
+            <field name="name">emp_rejoin.search</field>
+            <field name="model">employee.rejoin</field>
+            <field name="arch" type="xml">
+                <search string="Rejoin">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+<!--                    <field name="leave_id"/>-->
+<!--                    <field name="date"/>-->
+<!--                    <field name="state"/>-->
+                    <group expand="1" string="Group By">
+                        <filter string="Employee" name="employee_id" domain="[]"
+                                context="{'group_by':'employee_id'}"/>
+                        <filter string="State" name="state_filter" domain="[]" context="{'group_by': 'state'}"/>
+                    </group>
+                    <filter string="Draft" name="draft_filter" domain="[('state','=','draft')]"/>
+                    <filter string="Confirm" name="confirm_filter" domain="[('state','=','confirm')]"/>
+                    <filter string="Cancel" name="cancel_filter" domain="[('state','=','cancel')]"/>
+
+                </search>
+            </field>
+        </record>
+
+        <record id="emp_rejoin_action" model="ir.actions.act_window">
+            <field name="name">Rejoin</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">employee.rejoin</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    There is no data click here to add new rejoin.
+                </p>
+            </field>
+        </record>
+        <menuitem name="Rejoin Form" id="emp_rejoin" parent="hr_holidays.menu_hr_holidays_root" sequence="4"
+                  action="emp_rejoin_action"/>
+
+    </data>
+</odoo>

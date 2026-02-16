@@ -1,0 +1,123 @@
+<odoo>
+    <data>
+        <template id="report_check_summary">
+            <t t-call="web.html_container">
+                <div class="page">
+                    <div class="header">
+                        <table class='table table-borderless table-condensed table-hover'>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <span style="font-size:35px;">
+                                        <b>
+                                            Non Chargeable Check Summary
+                                        </b>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%" style="font-size:25px;">
+                                <td width="100%" colspan="7" align="left">INDIACLUB</td>
+                            </tr>
+                           <td width="100%" style="border-bottom: 2px solid black;"/>
+                        </table>
+                    </div>
+                    <div style="padding-top:-1px;">
+                        <table class='table table-borderless table-condensed table-hover' style="font-size:15px;">
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Date</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="date"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Outlets</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="outlet_ids"/>
+                                </td>
+                                <td style="padding-top:10px;padding-left:10px;">B</td>
+                                <td style="padding-top: 10px;">
+<!--                                    <span t-esc="outlet_ids"/>-->
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Department</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="department_id"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div>
+                        <table style='border-collapse:collapse;width:100%;margin:5pt;border: 1px solid black; font-size:18px;'>
+                            <thead style="border: 1px solid black;">
+                                <tr style="border: 1px solid black;height:50px;">
+                                    <th colspan="6" style="border: 1px solid black;">MONTH TO DATE</th>
+                                    <th rowspan="2" style="border: 1px solid black;">DEPARTMENT</th>
+                                    <th colspan="6" style="border: 1px solid black;">YEAR TO DATE</th>
+                                </tr>
+                                <tr style="border: 1px solid black;height:30px;">
+                                    <th style="border: 1px solid black;">L.Year</th>
+                                    <th style="border: 1px solid black;">Food</th>
+                                    <th style="border: 1px solid black;">Beverage</th>
+                                    <th style="border: 1px solid black;">Tobacco</th>
+                                    <th style="border: 1px solid black;">Budget</th>
+                                    <th style="border: 1px solid black;">Variance</th>
+                                    <th style="border: 1px solid black;">L.Year</th>
+                                    <th style="border: 1px solid black;">Food</th>
+                                    <th style="border: 1px solid black;">Beverage</th>
+                                    <th style="border: 1px solid black;">Tobacco</th>
+                                    <th style="border: 1px solid black;">Budget</th>
+                                    <th style="border: 1px solid black;">Variance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="values" t-as="value">
+                                    <tr style="border: 1px solid black;height:40px;">
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['lyear_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['food_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['beverage_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['tobacco_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['budget_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['variance_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:left;padding-left:25px;">
+                                            <span t-esc="value['dept_name']" style="text-transform: uppercase;"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['lyear_ytd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['food_ytd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['beverage_ytd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['tobacco_ytd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['budget_ytd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;" align="right">
+                                            <span t-esc="'{:,.2f}'.format(value['variance_ytd'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

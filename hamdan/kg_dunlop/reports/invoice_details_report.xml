@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="invoice_details_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">Invoice Details</field>
+        <field name="model">invoice.details</field>
+        <field name="arch" type="xml">
+            <form string="XLSX report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="invoice_type" widget="radio"/>
+                        <field name="partner_ids" widget="many2many_tags" string="Vendors" attrs="{'invisible':[('invoice_type','in',['customer', 'both'])]}"/>
+                        <field name="partner_ids" widget="many2many_tags" string="Customers" attrs="{'invisible':[('invoice_type','in',['supplier', 'both'])]}"/>
+                        <field name="partner_ids" widget="many2many_tags" attrs="{'invisible':[('invoice_type','!=', 'both')]}"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="xlsx_print" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="invoice_details_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Invoice Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">invoice.details</field>
+        <field name="view_mode">form,tree</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="invoice_details"
+            name="Invoice Details" sequence="2"
+            parent="account_reports.account_reports_partners_reports_menu"
+            action="invoice_details_report_wizard_action"/>
+</odoo>

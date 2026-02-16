@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="menu_affiliation_request" model="website.menu">
+            <field name="name">Affiliation Request</field>
+            <field name="url">/affiliation/request</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">30</field>
+        </record>
+        <template id="website_affiliation_request" name="Affiliation Request">
+            <t t-call="website.layout">
+                <div class="container">
+                    <section class="main-title">
+                        <h1 class="title">Affiliation Request</h1>
+                        <form class="contact-form row" action="/affiliation/request/submit"
+                              method="post"
+                              enctype="multipart/form-data" data-mark="*">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="form-field col-lg-12">
+
+                                <input id="membership_no" name="membership_no" class="input-text" type="text"
+                                       required="1"/>
+                                <label class="label" for="membership_no">Membership No</label>
+                            </div>
+                            <div class="form-field col-lg-12">
+                                <input id="partner_id" name="partner_id" class="input-text" type="hidden"
+                                       required="required"/>
+                                <input id="partner_name" name="partner_name" class="input-text" type="text"
+                                       required="required" readonly="readonly"/>
+
+
+                                <!--                                <select class="input-text" name="partner_id_affiliation" id="partner_id_affiliation"-->
+                                <!--                                        style="background: none;"-->
+                                <!--                                        required="required" readonly="True">-->
+                                <!--                                    <option></option>-->
+                                <!--                                    <t t-foreach="partners" t-as="partner">-->
+                                <!--                                                                        <option t-att-value="partner.id">-->
+                                <!--                                                                            <t t-esc="partner.name"/>-->
+                                <!--                                                                        </option>-->
+                                <!--                                    </t>-->
+                                <!--                                </select>-->
+                                <label class="label" for="partner_name">Member</label>
+                            </div>
+
+
+                            <div class="form-field col-lg-6">
+                                <t t-set="today" t-value="datetime.datetime.now().isoformat()"/>
+                                <input id="date_begin" name="date_begin" class="input-text" type="date"
+                                       t-att-min="today"
+                                       required="required"/>
+                                <label class="label" for="date_begin">Start Date</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <input id="date_end" name="date_end" class="input-text" type="date"
+                                       t-att-min="today"
+                                       required="required"/>
+                                <label class="label" for="date_end">End Date</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select id="country_id" class="input-text" name="country_id" required="required">
+                                    <option value="">Select Country</option>
+                                    <t t-foreach="countries" t-as="country">
+
+                                        <option t-att-value="country.id">
+                                            <t t-esc="country.country_id.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                                <label class="label" for="country_id">Country</label>
+                            </div>
+
+                            <div class="form-field col-lg-6">
+                                <select id="state_id_kg" class="input-text" name="state_id_kg" required="required">
+                                    <option value="">Select State</option>
+                                    <!-- States will be dynamically populated here -->
+                                </select>
+                                <label class="label" for="state_id_kg">State</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select id="city_id" class="input-text" name="city_id" required="required">
+                                    <option value="">Select City</option>
+                                    <!--                                    <t t-foreach="cities" t-as="city">-->
+
+                                    <!--                                        <option t-att-value="city.id">-->
+                                    <!--                                            <t t-esc="city.name"/>-->
+                                    <!--                                        </option>-->
+                                    <!--                                    </t>-->
+                                </select>
+                                <label class="label" for="city_id">City</label>
+                            </div>
+                            <div class="form-field col-lg-6">
+                                <select id="club_id" class="input-text" name="club_id" required="required">
+                                    <option value="">Select Club</option>
+                                </select>
+                                <label class="label" for="club_id">Club</label>
+                            </div>
+
+
+                            <div class="form-field col-lg-6" style="padding-left:290px;">
+<!--                                <input class="submit-btn btn btn-primary" type="submit" value="Submit"-->
+<!--                                       id="affiliation_request_submit" name="submit_type"/>-->
+
+                                <input class="submit-btn btn btn-primary" type="submit"
+                                       value="Submit" id="affiliation_request_submit"
+                                       name="submit_type"/>
+                            </div>
+                            <t t-if="request.params.get('error_message')">
+                                <div class="alert alert-danger">
+                                    <t t-esc="request.params.get('error_message')"/>
+                                </div>
+                            </t>
+
+
+                        </form>
+                        <script type="text/javascript">
+                            document.addEventListener("DOMContentLoaded", function () {
+                            const form = document.querySelector(".contact-form");
+                            const submitBtn = document.getElementById("affiliation_request_submit");
+
+                            if (form &amp;&amp; submitBtn) {
+                            form.addEventListener("submit", function (e) {
+                            if (!form.checkValidity()) {
+                            // Form is invalid — prevent submission and show errors
+                            e.preventDefault();
+                            form.reportValidity();
+                            } else {
+                            // Form is valid — disable button to prevent double-click
+                            submitBtn.disabled = true;
+                            submitBtn.value = "Submitting...";
+                            }
+                            });
+                            }
+                            });
+                        </script>
+                    </section>
+                </div>
+            </t>
+        </template>
+        <template id="affiliation_request_submit" name="Affiliation Request Form Successfully Submitted">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <p style="text-align:center;">
+                                    <img src="https://cdn.jotfor.ms/img/check-icon.png" alt="" width="128" height="128"
+                                         class="activeTyIcon"/>
+                                </p>
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Thank You !</h1>
+                                    <p style="text-align:center;">Your submission has been received.</p>
+                                    <span style="text-align:center;">Your Reference ID :
+                                        <t t-esc="ref_id" id="ref_id"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+        <template id="affiliation_request_submit_duplicate" name="Affiliation Request Form Successfully Submitted">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Sorry!!</h1>
+                                    <p style="text-align:center;">You have already submitted the form with Reference ID
+                                        <t t-esc="ref_id" id="ref_id"/>
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

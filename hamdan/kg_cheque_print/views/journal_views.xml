@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="account_journal_form_inherit" model="ir.ui.view">
+        <field name="name">account.journal.form.inherit</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="kg_base.account_journal_id"/>
+        <field name="arch" type="xml">
+            <field name="cheque_leaf_lines" position="before">
+                <group>
+                    <group>
+                        <field name="cheque_layout_id"/>
+                    </group>
+                </group>
+
+            </field>
+        </field>
+    </record>
+
+    <!--Cheque Cancel Wizard-->
+    <record id="view_form_cheque_nullify" model="ir.ui.view">
+        <field name="name">cheque.nullify.wizard.form</field>
+        <field name="model">cheque.nullify.purpose</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="message" readonly="1"/>
+                        <field name="reason_id"/>
+                    </group>
+                    <group>
+                    </group>
+                </group>
+
+                <footer>
+                    <button string="Yes" type="object" name="action_confirm" class="btn-primary"/>
+                    <button string="No" name="cancel" special="cancel" class="oe_highlight"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_wizard_cheque_nullify" model="ir.actions.act_window">
+        <field name="name">Cheque Action</field>
+        <field name="res_model">cheque.nullify.purpose</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_form_cheque_nullify"/>
+        <field name="target">new</field>
+    </record>
+
+    <!--Cheque Cancel Reason-->
+    <record id="view_form_cheque_reason" model="ir.ui.view">
+        <field name="name">cheque.reason.form</field>
+        <field name="model">cheque.cancel.reason</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cheque_cancel" model="ir.actions.act_window">
+        <field name="name">Cheque Cancel Action</field>
+        <field name="res_model">cheque.cancel.reason</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_form_cheque_reason"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

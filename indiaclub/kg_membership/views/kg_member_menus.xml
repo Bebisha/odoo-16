@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="member_category_view_kanban1" model="ir.ui.view">
+        <field name="name">member.category.views.kanban</field>
+        <field name="model">member.category</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="o_modules_kanban">
+                <field name="name"/>
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_module_vignette">
+                            <div class="oe_module_desc">
+                                <h4 class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </h4>
+                                <div class="oe_module_action" style="display:flex;justify-content:space-between; ">
+                                    <div class="row">
+                                        <div class="col-12 o_kanban_card_manage_section o_kanban_manage_view">
+                                            <div role="menuitem">
+                                                <a name="view_members" type="object">View Members</a>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_membership_category_kanban1">
+        <field name="name">Dashboard</field>
+        <field name="res_model">member.category</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('kg_membership.member_category_view_kanban1')})]"/>
+    </record>
+
+    <menuitem name="Dashboard" id="menu_membership_categ_kanban1" sequence="-1"
+              parent="membership.menu_association" action="action_membership_category_kanban1"/>
+
+    <record model="ir.actions.act_window" id="action_main_menu_form">
+        <field name="name">Form</field>
+        <field name="res_model">member.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="action_dependent_renewal" model="ir.actions.act_window">
+        <field name="name">Dependent Renewals</field>
+        <field name="res_model">dependent.renewal</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first dependent renewal
+            </p>
+        </field>
+    </record>
+
+    <!--Request Menu Action-->
+    <record model="ir.actions.act_window" id="action_main_menu_request">
+        <field name="name">Requests</field>
+        <field name="res_model">member.request</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_member_registration">
+        <field name="name">Member Registration</field>
+        <field name="res_model">member.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_dependent_registration">
+        <field name="name">Dependent Registration</field>
+        <field name="res_model">dependent.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!--Membership renewal action-->
+    <record model="ir.actions.act_window" id="action_membership_renewal">
+        <field name="name">Membership Renewal</field>
+        <field name="res_model">membership.renewal</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!--Membership cancellation action-->
+    <record model="ir.actions.act_window" id="action_membership_cancellation">
+        <field name="name">Membership Cancellation</field>
+        <field name="res_model">membership.cancellation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!--Category menu action-->
+    <record model="ir.actions.act_window" id="action_membership_category">
+        <field name="name">Category</field>
+        <field name="res_model">member.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!--    Club guests action-->
+    <record model="ir.actions.act_window" id="action_club_guest">
+        <field name="name">Club Guests</field>
+        <field name="res_model">club.guest</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!--    Document Types action-->
+    <record model="ir.actions.act_window" id="action_document_types">
+        <field name="name">Document Types</field>
+        <field name="res_model">kg.document.types</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!--    Documents action-->
+    <record model="ir.actions.act_window" id="action_menu_documents">
+        <field name="name">Partner Documents</field>
+        <field name="res_model">partner.documents</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_closing_reasons">
+        <field name="name">Closing Reasons</field>
+        <field name="res_model">closing.reasons</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_maid_registration">
+        <field name="name">Maid Registration</field>
+        <field name="res_model">maid.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_profession">
+        <field name="name">Profession</field>
+        <field name="res_model">member.profession</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_occupation">
+        <field name="name">Occupation</field>
+        <field name="res_model">member.occupation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_employer">
+        <field name="name">Employer</field>
+        <field name="res_model">member.employer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_industry">
+        <field name="name">Industry</field>
+        <field name="res_model">member.industry</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_religion">
+        <field name="name">Religion</field>
+        <field name="res_model">member.religion</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_designation">
+        <field name="name">Designation</field>
+        <field name="res_model">job.designation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem name="Operations" id="menu_main_form" sequence="1"
+              parent="membership.menu_association" action="action_main_menu_form"/>
+
+    <menuitem name="Documents" id="menu_documents" sequence="1"
+              parent="membership.menu_association" action="action_menu_documents"/>
+
+    <menuitem name="Membership Requests" id="menu_main_request" sequence="3"
+              parent="menu_main_form" action="action_main_menu_request"/>
+
+    <menuitem name="Member Registration" id="menu_membership_registration" sequence="0"
+              parent="menu_main_form" action="action_member_registration"/>
+
+    <menuitem name="Dependent Registration" id="menu_dependent_registration" sequence="1"
+              parent="menu_main_form" action="action_dependent_registration"/>
+
+    <menuitem name="Membership Renewal" id="menu_membership_renewal" sequence="2"
+              parent="menu_main_form" action="action_membership_renewal"/>
+
+    <menuitem name="Dependent Renewal" id="menu_dependent_renewal" sequence="2"
+              parent="menu_main_form" action="action_dependent_renewal"/>
+
+    <menuitem name="Membership Cancellation" id="menu_membership_cancellation" sequence="3"
+              parent="menu_main_form" action="action_membership_cancellation"/>
+
+    <menuitem name="Maid Registration " id="menu_maid_registrationn" sequence="8"
+              parent="menu_main_form" action="action_maid_registration"/>
+
+
+    <menuitem name="Membership Type and Category" id="menu_membership_type" sequence="4"
+              parent="membership.menu_marketing_config_association" action="action_membership_category"/>
+
+    <menuitem name="Club Guests" id="menu_club_guest" sequence="5"
+              parent="membership.menu_marketing_config_association" action="action_club_guest"/>
+
+    <menuitem name="Document Types" id="menu_document_types" sequence="6"
+              parent="membership.menu_marketing_config_association" action="action_document_types"/>
+
+    <menuitem name="Closing Reasons" id="menu_closing_reason" sequence="7"
+              parent="membership.menu_marketing_config_association" action="action_closing_reasons"/>
+
+    <menuitem name="Profession" id="menu_profession" sequence="8"
+              parent="membership.menu_marketing_config_association" action="action_profession"/>
+
+    <menuitem name="Occupation" id="menu_occupation" sequence="9"
+              parent="membership.menu_marketing_config_association" action="action_occupation"/>
+    <menuitem name="Designation" id="menu_designation" sequence="9"
+              parent="membership.menu_marketing_config_association" action="action_designation"/>
+
+    <menuitem name="Employer" id="menu_employer" sequence="7"
+              parent="membership.menu_marketing_config_association" action="action_employer"/>
+
+    <menuitem name="Industry" id="menu_industry" sequence="7"
+              parent="membership.menu_marketing_config_association" action="action_industry"/>
+
+    <menuitem name="Religion" id="menu_religion" sequence="7"
+              parent="membership.menu_marketing_config_association" action="action_religion"/>
+
+
+    <menuitem id="menu_member_general_settings"
+              name="Settings"
+              parent="membership.menu_marketing_config_association"
+              action="action_member_config_settings"
+    />
+
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="leave_details_wizard_form_view" model="ir.ui.view">
+        <field name="model">leave.details</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <group>
+                    <group>
+                        <field name="leave_type"/>
+<!--                        <field name="partner_ids" widget="many2many_tags"/>-->
+
+                    </group>
+
+                    <group>
+<!--                        <field name="date_to"/>-->
+
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+
+                    </group>
+
+                </group>
+                <br/>
+<!--                <div style="text-align:justify" name="info">-->
+<!--                    <span class="o_form_label">If partner is not selected,then all partners is selected by default .-->
+<!--                    </span>-->
+<!--                </div>-->
+
+                <footer>
+                    <button name="print_ledger_xlsx" string="Print Xlsx" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="leave_details_action" model="ir.actions.act_window">
+        <field name="name">Leave Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">leave.details</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="leave_details_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="leave_details_wizard_menu_action" name="Leave Details"
+              parent="hr_holidays.menu_hr_holidays_report"
+              action="leave_details_action"/>
+
+</odoo>

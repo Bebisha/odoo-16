@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="customer_ledger_invoice_wizard_form_view" model="ir.ui.view">
+        <field name="model">customer.ledger.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+
+                    </group>
+
+                    <group>
+                        <field name="date_to"/>
+
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+
+                    </group>
+
+                </group>
+                <br/>
+                <div style="text-align:justify" name="info">
+                    <span class="o_form_label">If partner is not selected,then all partners is selected by default .
+                    </span>
+                </div>
+
+                <footer>
+                    <button name="print_ledger_xlsx" string="Print Xlsx" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="customer_ledger_invoice_action" model="ir.actions.act_window">
+        <field name="name">Customer Ledger With Invoice</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">customer.ledger.invoice</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="customer_ledger_invoice_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="customer_ledger_invoice_wizard_menu_action" name="Customer Ledger With Invoice"
+              parent="account_reports.account_reports_partners_reports_menu"
+              action="customer_ledger_invoice_action"/>
+
+</odoo>

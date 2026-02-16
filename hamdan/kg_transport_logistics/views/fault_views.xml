@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fault_tree" model="ir.ui.view">
+        <field name="name">fault.tree</field>
+        <field name="model">fault.fault</field>
+        <field name="arch" type="xml">
+            <tree string="Fault" sample="1">
+                <field name="fault_seq"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="vehicle_id"/>
+                <field name="remarks"/>
+                <field name="type"/>
+                <field name="company_id" groups="base.group_multi_company" required="1"/>
+                <field name="job_card" invisible="1"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'done'" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Fault Form-->
+    <record id="fault_form" model="ir.ui.view">
+        <field name="name">fault.form</field>
+        <field name="model">fault.fault</field>
+        <field name="arch" type="xml">
+            <form string="Fault">
+                <header>
+                    <button name="action_confirm" string="Confirm" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['in_progress','done','cancel','release'])]}"/>
+                    <button name="action_done" string="Mark as Done" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','done','cancel','release'])]}"/>
+                    <button name="action_job" string="Create Job Card" class="oe_highlight" type="object"
+                            attrs="{'invisible': ['|',('state','in',['draft','cancel','release']),('create_job','=',True)]}"/>
+                    <button name="action_reset" string="Reset to Draft" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','in_progress','done'])]}"/>
+                    <button name="action_cancel" string="Cancel" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['cancel','release'])]}"/>
+                    <field name="state" widget="statusbar" class="o_field_statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_job_card" type="object" string="Job Cards"
+                                class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo"
+                                attrs="{'invisible': ['|',('state','in',['draft']),('create_job','=',False)]}">
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="fault_seq" placeholder="e.g. Sequence " readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" widget="res_partner_many2one"
+                                   context="{'res_partner_search_mode': 'customer',
+                                   'show_address': 1, 'show_vat': True}"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"
+                                   options="{&quot;always_reload&quot;: True}"/>
+                            <field name="driver_phone"/>
+                            <field name="customer_id"
+                                   attrs="{'invisible': [('type','!=','external')],'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="email"
+                                   attrs="{'invisible': [('type','!=','external')],'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="phone"
+                                   attrs="{'invisible': [('type','!=','external')],'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="doc_no" invisible="1"/>
+                            <label for="vehicle_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <div class="o_row">
+                                <field name="vehicle_id" required="1"
+                                       attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                                <button name="action_show_fault_report"
+                                        type="object" icon="fa-wrench" help="Fault Reports"/>
+                            </div>
+
+                            <field name="vehicle_no" readonly="False" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="type" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="create_job" invisible="1"/>
+                            <field name="branch_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="odometer_reading" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="fault_location" invisible="1"/>
+                            <field name="fault_location_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="location_id" invisible="1"/>
+                            <field name="priority" widget="priority"  attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="job_card" attrs="{'invisible': [('create_job','=',False)],'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="remarks" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Symptoms Note" name="symptoms_note">
+                            <field name="symptoms_note_ids"  attrs="{'readonly': [('state', 'in', ['done'])]}">
+                                <tree editable="bottom">
+                                    <field name="issue_faced" string="Issues" required="1" width="120"/>
+                                    <field name="status" width="150"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <!--                        <page string="Workshop Staff" name="workshop_staff">-->
+                        <!--                            <group>-->
+                        <!--                                <group>-->
+                        <!--                                    <field name="supervisor_id"/>-->
+                        <!--                                    <field name="repairer_id"/>-->
+                        <!--                                    <field name="remarks"/>-->
+                        <!--                                </group>-->
+                        <!--                                <group>-->
+                        <!--                                    <field name="receive_date"/>-->
+                        <!--                                    <field name="completion_date"/>-->
+                        <!--                                    <field name="supervisor_id" string="Send Approval To" invisible="1"/>-->
+                        <!--                                </group>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_fault" model="ir.actions.act_window">
+        <field name="name">Fault Report</field>
+        <field name="res_model">fault.fault</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Your Fault Report
+            </p>
+        </field>
+    </record>
+    <menuitem id="service_menu" parent="enquiry_main_menu" name="Services" sequence="29"/>
+    <menuitem id="fault_form_menu" name="Fault Report" parent="service_menu" action="action_fault" sequence="30"/>
+</odoo>
+
+

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="employee_resignation_tree" model="ir.ui.view">
+        <field name="name">hr.resignation.tree</field>
+        <field name="model">hr.resignation</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Resignation">
+                <field name="name" string="Name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="employee_contract"/>
+                <field name="joined_date" readonly="1"/>
+                <field name="expected_revealing_date"/>
+                <field name="approved_revealing_date"/>
+                <field name="resignation_type"/>
+                <field name="notice_period"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('confirm', 'approved')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_resignation_form" model="ir.ui.view">
+        <field name="name">hr.resignation.form</field>
+        <field name="model">hr.resignation</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Resignation">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <!--                            <button string="Confirm" type="object" name="confirm_resignation" states='draft'-->
+                    <!--                                    class="oe_highlight"/>-->
+
+                    <!--                            <button string="Approve" type="object" groups="hr.group_hr_user" name="approve_resignation"-->
+                    <!--                                    states='confirm'/>-->
+<!--                    <button string="Cancel2" type="object" groups="hr.group_hr_user" name="reject_resignation"-->
+<!--                            states='confirm'/>-->
+                    <button string="Send Email" type="object" name="send_email" states='approved' class="oe_highlight"/>
+                    <button string="Clearance" type="object" name="emp_clearance"  attrs="{'invisible': ['|',('emp_clearance_count', '>', 0),('state', '!=', 'approved')]}"
+                            class="oe_highlight"/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='cancel'/>
+                     <button string="Cancel" type="object" name="cancel_resignation" states='draft,confirm,approved'/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="emp_clearance_button" class="oe_stat_button" icon="fa-id-card-o"
+                                attrs="{'invisible': [('emp_clearance_count', '=', 0)]}">
+                            <field name="emp_clearance_count" widget="statinfo" string="Clearance"/>
+                        </button>
+                    </div>
+                    <div class="oe_button_box" position="after">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Employee Details">
+                            <field name="read_only" invisible="1"/>
+                            <field name="employee_id"
+                                   attrs="{'readonly': ['|',('read_only','=',False),('state','=','approved')]}"/>
+                            <field name="department_id"/>
+                            <field name="employee_contract"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="joined_date" attrs="{'readonly': [('state','=','approved')]}"/>
+                            <field name="resign_confirm_date"
+                                   readonly="1"
+                                   attrs="{'invisible':[('resign_confirm_date','=',False)]}"/>
+                            <field name="expected_revealing_date"
+                                   attrs="{'readonly': [('state','=','approved')]}"/>
+                            <field name="approved_revealing_date"
+                                   groups="hr.group_hr_user" attrs="{'readonly': [('state','=','approved')]}"/>
+                            <field name="notice_period" attrs="{'readonly': [('state','=','approved')]}"/>
+                        </group>
+                        <group string="Resignation Details">
+                            <field name="reason_type_id"
+                                   attrs="{'readonly': [('state','=','approved')]}"/>
+                            <field name="resignation_type" string="Type" groups="hr.group_hr_user"
+                                   attrs="{'readonly': [('state','=','approved')]}"/>
+                            <field name="reason" attrs="{'readonly': [('state','=','approved')]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="view_employee_resignation">
+        <field name="name">Employee Resignation</field>
+        <field name="res_model">hr.resignation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Resignation Form
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem id="employee_resignation_request" parent="hr.menu_hr_employee_payroll" name="Resignation"
+              action="view_employee_resignation" groups="base.group_user" sequence="6"/>
+</odoo>

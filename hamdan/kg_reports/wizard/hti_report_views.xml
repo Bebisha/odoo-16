@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hti_report_wizard_form_view" model="ir.ui.view">
+        <field name="model">hti.report</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <group>
+                    <group>
+                        <field name="year"/>
+                        <field name="branch_id"/>
+                    </group>
+                    <group>
+                        <field name="month"/>
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+                    </group>
+
+                </group>
+                <br/>
+                <footer>
+                    <button name="print_xlsx" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="hti_report_action" model="ir.actions.act_window">
+        <field name="name">HTI report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hti.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="hti_report_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="hti_report_wizard_menu_action" name="HTI Report"
+              parent="kg_transport_logistics.menu_reporting"
+              action="hti_report_action"/>
+</odoo>

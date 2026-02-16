@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="property_booking_form">
+            <field name="name">property.booking.form</field>
+            <field name="model">property.booking</field>
+            <field name="arch" type="xml">
+                <form string="Property Booking">
+                    <header>
+                        <button type="object" name="done" string="Post" class="oe_highlight"
+                                groups="property_management.group_property_manager"
+                                attrs="{'invisible': ['|',('generate_entries', '=', False),('state', '!=', 'draft')]}"/>
+                        <button name="approve" string="Approve" type="object"
+                                class="btn-primary"
+                                attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Request for Approval"/>
+                        <button name="reject" string="Reject" type="object"
+                                attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Reject the Approval"/>
+                        <button name="reset_to_draft" string="Reset to Draft" type="object"
+                                states="cancel"
+                                help="Reset to draft"/>
+                        <field name="is_done" invisible="1"/>
+                        <field name="approval_state" invisible="1"/>
+                        <button id="cancel" states="done" name="%(action_booking_cancel)d" string="Cancel"
+                                type="action" class="oe_highlight" data-hotkey="q"
+                                groups="property_management.group_property_manager"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box">
+                            <field name="approvals_json" readonly="1" widget="approval"/>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="New"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                <field name="customer_id" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                <field name="company_id"/>
+                                <field name="user_id" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                <field name="remarks"/>
+                                <field name="cancellation_reason" attrs="{'invisible': [('state', '!=', 'cancel')]}"/>
+                            </group>
+                            <group>
+                                <field name="book_from" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                <field name="book_to" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                <label for="amount"/>
+                                <div class="o_row">
+                                    <field name="amount" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                    <field name="amount_mode" nolabel="1"
+                                           attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                </div>
+                                <field name="build_id" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"/>
+                                <field name="con_type" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"
+                                       invisible="1"/>
+                                <field name="unit_ids" widget="many2many_tags"
+                                       attrs="{'readonly': [('state', 'in', ('done','cancel'))]}"
+                                       domain="[('property_id','=',build_id)]"/>
+                                <field name="generate_entries"/>
+                                <field name="move_id" readonly="1"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_booking_tree">
+            <field name="name">property.booking.tree</field>
+            <field name="model">property.booking</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date"/>
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="book_from"/>
+                    <field name="book_to"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Property Booking menu action-->
+        <record id="property_booking_action" model="ir.actions.act_window">
+            <field name="name">Property Booking</field>
+            <field name="res_model">property.booking</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Booking.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_property_booking_tree_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="property_booking_tree"/>
+            <field name="act_window_id" ref="property_booking_action"/>
+        </record>
+
+        <record id="action_property_booking_form_view" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="property_booking_form"/>
+            <field name="act_window_id" ref="property_booking_action"/>
+        </record>
+
+        <menuitem id="property_booking_menu" name="Booking" parent="property_management_menu" sequence="0"
+                  action="property_booking_action"/>
+    </data>
+</odoo>

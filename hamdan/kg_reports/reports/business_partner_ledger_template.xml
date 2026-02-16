@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template id="business_partner_ledger_report">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <center>
+                        <!--                        <h1 style="font-size:30px">-->
+                        <!--                            <strong>HTG- -->
+                        <!--                                <t t-esc="form.get('company_id')[1]"/>-->
+                        <!--                            </strong>-->
+                        <!--                        </h1>-->
+                        <h2 style="font-size:26px">
+                            <strong>
+                                Business Partner Ledger Report
+                            </strong>
+                        </h2>
+                        <h3 style="font-size:16px">
+                            From
+                            <t t-esc="form.get('date_from')"
+                               t-options="{'widget': 'date', 'format':'dd/MM/YYYY'}"/>
+                            to
+                            <t t-esc="form.get('date_to')" t-options="{'widget': 'date', 'format':'dd/MM/YYYY'}"/>
+                        </h3>
+                    </center>
+                    <style>
+                        table, td ,th{
+                        <!--                    border: 1px solid;-->
+                        border-collapse: collapse;
+
+                        }
+
+                    </style>
+                    <br/>
+                    <br/>
+                    <t t-if="ledger_list">
+                        <t t-foreach="ledger_list" t-as="partner">
+                            <table width="100%" class="table table-borderless">
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            Type of Business Partner
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        <strong>:</strong>
+                                    </td>
+                                    <td width="50%" style="padding-left:5px">
+                                        <t t-esc="partner['partner_group']"/>
+
+                                    </td>
+                                    <td align="right">
+                                        <strong>Currency</strong>
+                                    </td>
+                                    <td>
+                                        <strong>:</strong>
+                                    </td>
+                                    <td>
+                                        <strong>
+                                            <t t-esc="currency"/>
+
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            Business Partner Group
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        <strong>:</strong>
+                                    </td>
+                                    <td colspan="4" style="padding-left:5px">
+                                        <t t-esc="partner['partner_group']"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            Business Partner
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        <strong>:
+                                        </strong>
+                                    </td>
+                                    <td colspan="4" style="padding-left:5px">
+                                        <t t-esc="partner['partner_id']"/>
+                                    </td>
+                                </tr>
+
+                            </table>
+                            <br/>
+                            <table width="100%" class="table table-borderless">
+                                <thead style="border-top:2px solid;border-bottom:2px solid;">
+                                    <tr>
+                                        <th width="10%">Acct Date</th>
+                                        <th>Trx Date</th>
+                                        <th>DocumentNo./ Inv. No</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td/>
+                                        <td/>
+                                        <td>Opening Balance</td>
+                                        <td align="right">
+                                            <span t-esc="'{0:,.3f}'.format(partner['opening_balance'])"/>
+                                            <t t-set="balance" t-value="partner['opening_balance']"/>
+                                        </td>
+                                        <td/>
+                                        <td align="right">
+                                            <span t-esc="'{0:,.3f}'.format(balance)"/>
+                                        </td>
+                                    </tr>
+                                    <t t-set="total_debit" t-value="balance"/>
+                                    <t t-set="total_credit" t-value="0"/>
+                                    <tr t-foreach="partner['ledger']" t-as="led">
+                                        <td style="padding:5px;" align="center">
+                                            <t t-esc="led['date']"/>
+                                        </td>
+                                        <td style="padding:5px;" align="center">
+                                            <t t-esc="led['date']"/>
+                                        </td>
+                                        <td width="40%" align="left">
+                                            <t t-esc="led['name']"/>
+                                        </td>
+                                        <td width="10%" align="right">
+                                            <t t-if="led['debit']">
+                                                <span t-esc="'{0:,.3f}'.format(led['debit'])"/>
+                                                <t t-set="total_debit" t-value="total_debit+led['debit']"/>
+                                            </t>
+                                        </td>
+                                        <td width="10%" align="right">
+                                            <t t-if="led['credit']">
+                                                <span t-esc="'{0:,.3f}'.format(led['credit'])"/>
+                                                <t t-set="total_credit" t-value="total_credit+led['credit']"/>
+
+                                            </t>
+                                        </td>
+                                        <td align="right">
+                                            <t t-set="balance" t-value="balance+led['debit']-led['credit']"/>
+                                            <span>
+                                                <span t-esc="'{0:,.3f}'.format(balance)"/>Dr
+                                            </span>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td/>
+                                        <td/>
+                                        <td align="right" style="padding-right:25px">
+                                            <strong>Total:</strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <span t-esc="'{0:,.3f}'.format(total_debit)"/>
+                                            </strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <span t-esc="'{0:,.3f}'.format(total_credit)"/>
+                                            </strong>
+                                            <!--                                    <t t-esc="total_credit"/>-->
+
+                                        </td>
+                                        <td/>
+                                        <!--                                    <td/>-->
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:5px;border-top:2px solid;border-bottom:2px solid;"/>
+                                        <td style="padding:5px;border-top:2px solid;border-bottom:2px solid;"/>
+                                        <td align="right"
+                                            style="padding:5px;padding-right:25px;border-top:2px solid;border-bottom:2px solid;">
+                                            <strong>
+                                                Closing Balance :
+                                            </strong>
+                                        </td>
+                                        <td style="padding:5px;border-top:2px solid;border-bottom:2px solid;"
+                                            align="right" colspan="3">
+                                            <strong>
+                                                <span t-esc="'{0:,.3f}'.format(balance)"/>
+
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <br/>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <span>No entries Found for this partners</span>
+                    </t>
+                </div>
+                <div class="footer">
+                    <table width="100%" class="table table-borderless table-condensed table-hover">
+                        <tr>
+                            <td width="33%" align="left">
+                                <small>
+                                    Printed by:
+                                    <span t-esc="form.get('create_uid')[1]"/>
+                                </small>
+                            </td>
+                            <td width="33%" align="center">
+                                <small align="right">
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                            <td align="right" width="33%">
+                                <small>
+                                    Print Date:
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                          align="left"/>
+                                </small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

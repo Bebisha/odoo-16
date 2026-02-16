@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_tree_action_post_reward_order1" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_ygg_orders_order"/>
+            <field name="binding_model_id" ref="model_ygg_orders_order"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+        <record id="view_ygg_orders_order_filter" model="ir.ui.view">
+            <field name="name">ygg.orders.order.filter</field>
+            <field name="model">ygg.orders.order</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Rewards Order">
+                    <field name="ygg_record_id"/>
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="customer_type"/>
+                    <field name="currency_id"/>
+                    <field name="country_id"/>
+                    <field name="payment_status"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                    <filter string="Pre-Paid" name="pre_paid" domain="[('customer_type','=','pre_paid')]"/>
+                    <filter string="Post Paid" name="post_paid" domain="[('customer_type','=','post_paid')]"/>
+                    <filter string="Payment Pending" name="pending" domain="[('payment_status','=','pending')]"/>
+                    <filter string="Paid" name="paid" domain="[('payment_status','=','paid')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Record Created Date" name="create_date" domain="[]"
+                                context="{'group_by': 'create_date'}"/>
+                        <filter string="Order Date" name="created_on" domain="[]"
+                                context="{'group_by': 'created_on'}"/>
+                        <filter string="Corporate" name="customer_id" domain="[]"
+                                context="{'group_by': 'customer_id'}"/>
+                        <filter string="Currency" name="currency_id" domain="[]" context="{'group_by': 'currency_id'}"/>
+                        <filter string="Company" name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                        <filter string="Payment Status" name="payment_status" domain="[]"
+                                context="{'group_by': 'payment_status'}"/>
+                        <filter string="Customer Type" name="customer_type" domain="[]"
+                                context="{'group_by': 'customer_type'}"/>
+                        <filter string="Status" name="state" domain="[]" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ygg_orders_order_tree" model="ir.ui.view">
+            <field name="name">ygg.table.tree</field>
+            <field name="model">ygg.orders.order</field>
+            <field name="arch" type="xml">
+                <tree string="YGG Sales Order" decoration-info="state =='invoice'"
+                      decoration-success="state =='entry_posted'">
+                    <field name="create_date" string="Fetching Time" optional="hide"/>
+                    <field name="name"/>
+                    <field name="ygg_record_id" string="Order ID"/>
+                    <field name="customer_id"/>
+                    <field name="customer_type"/>
+                    <field name="currency_id"/>
+                    <field name="country_id"/>
+                    <field name="created_on" string="Order Date"/>
+                    <field name="modified_on"/>
+                    <field name="amount" sum="Amount"/>
+                    <field name="amount_payable" sum="Amount Payable"/>
+                    <field name="discount_amount_total" string="Base Discount"/>
+                    <field name="base_amount_total" string="Base Amount"/>
+                    <field name="service_fee" sum="Service Fee"/>
+                    <field name="vat_fee" sum="VAT Fee"/>
+                    <field name="payment_status"/>
+                    <field name="status" invisible="1"/>
+                    <field name="state" invisible="0"/>
+                    <field name="corporate_region_id" invisible="1"/>
+                    <field name="company_id"/>
+                </tree>
+            </field>
+        </record>
+        <record id="ygg_orders_order_form" model="ir.ui.view">
+            <field name="name">ygg.orders.order.form</field>
+            <field name="model">ygg.orders.order</field>
+            <field name="arch" type="xml">
+                <form string="Sale Orders">
+                    <header>
+                        <button name="action_reset" string="Reset" type="object"
+                                attrs="{'invisible': [('state', '!=', 'invoice')]}"/>
+                        <button name="action_create_entry" string="Create Entry" class="oe_highlight" type="object"
+                                attrs="{'invisible': [('move_ids', '!=', [])]}"/>
+                        <field name="status" invisible="1"/>
+                        <field name="state" widget="statusbar" statusbar_visible="pending,completed"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" class="oe_button_box">
+                            <button class="oe_stat_button" name="action_view_gifts" icon="fa-gift"
+                                    type="object" attrs="{'invisible': [('ecom_gifts_ids', '=', [])]}" string="Gifts">
+                            </button>
+                            <field name="move_ids" invisible="1"/>
+                            <button class="oe_stat_button" type="object" name="view_entry"
+                                    icon="fa-list" string="Entry" attrs="{'invisible': [('move_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('picking_id', '=', False)]}" string="Delivery">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_ret_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('return_picking_id', '=', False)]}" string="Return">
+                            </button>
+                        </div>
+                        <widget name="web_ribbon" title="Paid"
+                                attrs="{'invisible': [('payment_status', '!=', 'paid')]}"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="ygg_record_id" string="Order ID" readonly="1"/>
+                                <field name="customer_id" options='{"no_open": True}' attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="currency_id" options='{"no_open": True}' attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="country_id" options='{"no_open": True}' attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="created_on" attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="modified_on" attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="sale_id" invisible="1"/>
+                                <field name="ecom_gifts_ids" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="amount" invisible="1"/>
+                                <field name="amount_payable" attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="service_fee" attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="vat_fee" attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="corporate_categ_id" attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}"/>
+                                <field name="ygg_record_id" invisible="1"/>
+                                <field name="db_name" invisible="1"/>
+                                <field name="payment_status" invisible="1"/>
+                                <field name="commission_entry_id" invisible="1"/>
+                                <field name="picking_id" invisible="1"/>
+                                <field name="return_picking_id" invisible="1"/>
+                                <field name="is_inter_company"/>
+                                <field name="company_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="Orderline">
+                                <field name="order_lines" attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}">
+                                    <tree editable="bottom">
+                                        <field name="order_id" invisible="1"/>
+                                        <field name="product_id"/>
+                                        <field name="product_qty"/>
+                                        <field name="price_unit"/>
+                                        <field name="discount_amount_in_base_currency"/>
+                                        <field name="sub_total"/>
+                                        <field name="commission_amount" sum="Commission Total" optional="hide"/>
+                                        <field name="currency_id" optional="show"/>
+                                        <field name="retailer_id" optional="hide" options='{"no_open": True}'/>
+                                        <field name="redemption_date" optional="hide"/>
+                                        <field name="fulfilled_on" optional="hide"/>
+                                        <field name="company_id" optional="hide" options='{"no_open": True}'/>
+                                        <field name="comm_calculated" optional="hide"/>
+                                        <field name="fulfilled_order_id" optional="hide"/>
+                                        <field name="ecom_gifts_ids" widget="many2many_tags" optional="hide"/>
+                                    </tree>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right" colspan="2" name="amount_total">
+                                    <field name="discount_amount_total" colspan="1" readonly="1"/>
+                                    <field name="base_amount_total" colspan="1" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_orders_order" model="ir.actions.act_window">
+            <field name="name">YGG Sales Order</field>
+            <field name="res_model">ygg.orders.order</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_create_ygg_order_entry1" model="ir.actions.server">
+            <field name="name">Create Entry</field>
+            <field name="model_id" ref="model_ygg_orders_order"/>
+            <field name="binding_model_id" ref="model_ygg_orders_order"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_create_entry()
+            </field>
+        </record>
+
+        <record id="ygg_orders_order_line_tree" model="ir.ui.view">
+            <field name="name">ygg.table.line.tree</field>
+            <field name="model">orders.order.line</field>
+            <field name="arch" type="xml">
+                <tree string="YGG Sales Order Line">
+                    <field name="order_id"/>
+                    <field name="record_id"/>
+                    <field name="corporate_id"/>
+                    <field name="product_id"/>
+                    <field name="product_qty"/>
+                    <field name="settlement_currency_id" invisible="1"/>
+                    <field name="price_unit" string="Gift Value (Local Currency)"/>
+                    <field name="amount_in_settlement_currency" widget="monetary" options="{'currency_field': 'settlement_currency_id'}"/>
+                    <field name="commission_amount"/>
+                    <field name="commission_rate"/>
+                    <field name="exchange_rate"/>
+                    <field name="sub_total"/>
+                    <field name="currency_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ygg_orders_order_line_form" model="ir.ui.view">
+            <field name="name">ygg.table.line.form</field>
+            <field name="model">orders.order.line</field>
+            <field name="arch" type="xml">
+                <form string="Sale Orders Line">
+                    <group>
+                        <group>
+                            <field name="product_id" options='{"no_open": True}'/>
+                            <field name="product_qty"/>
+                            <field name="corporate_id"/>
+                            <field name="price_unit"/>
+                            <field name="sub_total"/>
+                            <field name="commission_amount"/>
+                        </group>
+                        <group>
+                            <field name="retailer_id" options='{"no_open": True}'/>
+                            <field name="redemption_date"/>
+                            <field name="fulfilled_on"/>
+                            <field name="fulfilled_order_id"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="complaints_form_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="width: 100%;height: 100%;">
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr>
+                                <td><![CDATA[&nbsp;]]></td>
+                                <td>
+                                    <img t-att-src="image_data_uri(o.company_id.logo)"
+                                         style="width:50px;height:50px"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <h2>
+                            Complaint and Assessment Report
+                        </h2>
+                        <br/>
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr>
+                                <td>
+                                    <strong>Complaint Number :</strong>
+                                </td>
+                                <td t-if="o.name">
+                                    <span t-esc="o.name"/>
+                                </td>
+                                <td>
+                                    <strong>Tenant Name :</strong>
+                                </td>
+                                <td t-if="o.tenant_id.name">
+                                    <span t-esc="o.tenant_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Date :</strong>
+                                </td>
+                                <td t-if="o.request_date">
+                                    <span t-esc="o.request_date"/>
+                                </td>
+                                <td>
+                                    <strong>Contact Number :</strong>
+                                </td>
+                                <td t-if="o.phone">
+                                    <span t-esc="o.phone"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Unit :</strong>
+                                </td>
+                                <td t-if="o.phone">
+                                    <span t-esc="o.unit_id.name"/>
+                                </td>
+                                <td>
+                                    <strong>Property :</strong>
+                                </td>
+                                <td t-if="o.phone">
+                                    <span t-esc="o.property_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Category :</strong>
+                                </td>
+                                <td t-if="o.phone">
+                                    <span t-esc="o.complaint_category_id.name"/>
+                                </td>
+                                <td>
+                                    <strong>Fix Type :</strong>
+                                </td>
+                                <td t-if="o.phone">
+                                    <span t-esc="o.fix_type"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <h4>
+                            COMPLAINT
+                        </h4>
+                        <br/>
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <thead>
+                                <tr>
+                                    <td>
+                                        <span>
+                                            <strong>Sl no</strong>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span>
+                                            <strong>Complaint</strong>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span>
+                                            <strong>Assessment</strong>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="lines" t-value="o.workorder_line_ids"/>
+                                <t t-foreach="lines" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <span t-esc="line_index + 1"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.complaint"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.description"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr>
+                                <td>
+                                    <span>
+                                        <strong>Tenant Signature</strong>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        <strong>Supervisor Signature</strong>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        <strong>Director Approval</strong>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr style="height: 90px;">
+                                <td><![CDATA[&nbsp;]]></td>
+                                <td><![CDATA[&nbsp;]]></td>
+                                <td><![CDATA[&nbsp;]]></td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <h4>
+                            ACCOMPLISHMENT
+                        </h4>
+                        <br/>
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr>
+                                <td>
+                                    <span>
+                                        <strong>Date</strong>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        <strong>Tenant Signature</strong>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        <strong>Supervisor Signature</strong>
+                                    </span>
+                                </td>
+                                <td>
+                                    <span>
+                                        <strong>Director Signature</strong>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr style="height: 90px;">
+                                <td><![CDATA[&nbsp;]]></td>
+                                <td><![CDATA[&nbsp;]]></td>
+                                <td><![CDATA[&nbsp;]]></td>
+                                <td><![CDATA[&nbsp;]]></td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="complaints_reports" model="ir.actions.report">
+        <field name="name">Complaint Request</field>
+        <field name="model">property.maintenance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">property_management.complaints_form_template</field>
+        <field name="report_file">property_management.complaints_form_template</field>
+        <field name="binding_model_id" ref="property_management.model_property_maintenance"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

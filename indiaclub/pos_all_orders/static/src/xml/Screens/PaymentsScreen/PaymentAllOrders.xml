@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="PaymentAllOrders" owl="1">
+        <div class="payment-screen screen" t-att-class="{ oe_hidden: !props.isShown }">
+
+            <div class="screen-content">
+                <div class="top-content">
+                        <div class="button back"
+                             t-on-click="back">
+                            <i class="fa fa-angle-double-left fa-fw"></i>
+                            <span class="back_text">Back</span>
+                        </div>
+                    <div class="top-content-center"><h1>Payment</h1></div>
+                </div>
+                <div class="main-content">
+                    <div class="left-content">
+                        <div class="paymentmethods-container">
+                            <div class="paymentmethods">
+                                <p class="title-category">Payment method</p>
+                                <t t-foreach="payment_methods_from_config" t-as="paymentMethod"
+                                   t-key="paymentMethod.id">
+                                    <div class="button paymentmethod"
+                                         t-on-click="() => this.trigger('new-payment-line', paymentMethod)">
+                                        <div class="payment-name">
+                                            <t t-esc="paymentMethod.name"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                            <PaymentScreenPaymentLines paymentLines="paymentLines"/>
+                        </div>
+                        <div class="button next validation" t-att-class="{ highlight: props.order.amount_total != 0 }" t-on-click="() => this.trigger('pay-button-clicked')">
+                            <div class="pay-circle">
+                                <i class="fa fa-chevron-right" role="img" aria-label="Pay" title="Pay"/>
+                            </div>
+                            <span class="next_text">Pay</span>
+                        </div>
+
+                    </div>
+                    <div class="center-content">
+                            <section class="paymentlines-container">
+                                <h2>Order Amount:<t t-esc="props.order.amount_total"/></h2>
+                            </section>
+
+                        <div class="payment-buttons-container">
+                                <section class="payment-numpad">
+                                    <PaymentScreenNumpad/>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+
+                <!--                    <div class="right-content">-->
+                <!--                        <div class="payment-buttons">-->
+                <!--                            <div class="partner-button">-->
+                <!--                                <div class="button" t-att-class="{ highlight: currentOrder.get_partner() }"-->
+                <!--                                     t-on-click="selectPartner">-->
+                <!--                                    <i class="fa fa-user" role="img" title="Customer"/>-->
+                <!--                                    <t t-set="partner" t-value="currentOrder.get_partner()"/>-->
+                <!--                                    <span>-->
+                <!--                                        <t t-if="partner">-->
+                <!--                                            <t t-esc="partner.name"/>-->
+                <!--                                        </t>-->
+                <!--                                        <t t-if="!partner">-->
+                <!--                                            Customer-->
+                <!--                                        </t>-->
+                <!--                                    </span>-->
+                <!--                                </div>-->
+                <!--                            </div>-->
+                <!--                            <div class="payment-controls">-->
+                <!--                                <div class="button js_invoice"-->
+                <!--                                     t-att-class="{ highlight: currentOrder.is_to_invoice() }"-->
+                <!--                                     t-on-click="toggleIsToInvoice">-->
+                <!--                                    <i class="fa fa-file-text-o"/>-->
+                <!--                                    Invoice-->
+                <!--                                </div>-->
+                <!--                                <div t-if="env.pos.config.tip_product_id" class="button js_tip"-->
+                <!--                                     t-att-class="{ highlight: currentOrder.get_tip() }"-->
+                <!--                                     t-on-click="addTip">-->
+                <!--                                    <i class="fa fa-heart"/>-->
+                <!--                                    Tip-->
+                <!--                                    <t t-if="currentOrder.get_tip() != 0">(<t-->
+                <!--                                            t-esc="env.pos.format_currency(currentOrder.get_tip())"/>)</t>-->
+                <!--                                </div>-->
+                <!--                                <div t-if="env.pos.config.iface_cashdrawer" class="button js_cashdrawer"-->
+                <!--                                     t-on-click="openCashbox">-->
+                <!--                                    <i class="fa fa-archive"/>-->
+                <!--                                    Open Cashbox-->
+                <!--                                </div>-->
+                <!--                                <div t-if="env.pos.config.ship_later" class="button"-->
+                <!--                                     t-att-class="{ highlight: currentOrder.is_to_ship() }"-->
+                <!--                                     t-on-click="toggleIsToShip">-->
+                <!--                                    <i class="fa fa-clock-o"/>-->
+                <!--                                    Ship Later-->
+                <!--                                </div>-->
+                <!--                            </div>-->
+                <!--                        </div>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+                <!--                <t t-if="env.isMobile">-->
+                <!--                    <div class="switchpane">-->
+                <!--                        <button class="btn-switchpane"-->
+                <!--                                t-att-class="{ secondary: !(currentOrder.is_paid() and currentOrder._isValidEmptyOrder()) }"-->
+                <!--                                t-on-click="validate_all_sessions">-->
+                <!--                            <h1>Validate</h1>-->
+                <!--                        </button>-->
+
+<!--                                    </div>-->
+                <!--                </t>-->
+
+    </t>
+
+</templates>

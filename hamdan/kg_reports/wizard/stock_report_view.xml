@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="stock_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">Stock Report</field>
+        <field name="model">kg.stock.report</field>
+        <field name="arch" type="xml">
+            <form string="XLSX report">
+                <group>
+                    <group>
+                        <field name="date_from"
+                               attrs="{'invisible': [('is_as_on_date', '=', True)],'required': [('is_as_on_date', '=', False)]}"/>
+                        <field name="date_to" string="Date"
+                               attrs="{'invisible': [('is_as_on_date', '=', False)],'required': [('is_as_on_date', '=', True)]}"/>
+                        <field name="kg_branch_ids" widget="many2many_tags"/>
+<!--                        <field name="branch_id"/>-->
+                        <field name="location_id" attrs="{'required': [('kg_branch_ids', '=', True)]}"/>
+
+                    </group>
+                    <group>
+                        <field name="date_to"
+                               attrs="{'invisible': [('is_as_on_date', '=', True)],'required': [('is_as_on_date', '=', False)]}"/>
+                        <field name="is_as_on_date"/>
+
+                        <field name="product_ids" widget="many2many_tags"/>
+
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"/>
+                        <field name="company_id" invisible="1"/>
+
+                    </group>
+                </group>
+                <footer>
+                    <button name="xlsx_print" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="stock_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Stock Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">kg.stock.report</field>
+        <field name="view_mode">form,tree</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="stock_report_details_id"
+            name="Stock Report" sequence="2"
+            parent="stock.menu_warehouse_report"
+            action="stock_report_wizard_action"/>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="membership_conversion_tree">
+        <field name="name">membership.conversion.tree</field>
+        <field name="model">membership.conversion</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <tree string="Membership Category Conversion ">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="membership_no"/>
+                <field name="date"/>
+                <field name="membership_category"/>
+                <field name="new_category"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="membership_conversion_form" model="ir.ui.view">
+        <field name="name">membership.conversion.form</field>
+        <field name="model">membership.conversion</field>
+        <field name="arch" type="xml">
+            <form string="Membership Category Conversion">
+                <header>
+                    <button string="Approve" name="action_approve" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <button string="Confirm" name="action_confirm" type="object"
+                            attrs="{'invisible':[('state','not in',['approve_request'])]}"
+                            class="oe_highlight"/>
+                    <button string="Cancel" name="action_cancel" type="object"
+                            attrs="{'invisible':[('state','not in',['draft','approve'])]}"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approve_request,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" icon="fa-pencil-square-o" name="get_sale_order"
+                                string="Sale Order"
+                                attrs="{'invisible': [('sale_id','=',False)]}"/>
+
+
+                        <button class="oe_stat_button" type="object" icon="fa-arrow-right" name="get_invoice"
+                                string="Invoice" attrs="{'invisible': [('sale_id','=',False)]}"
+                        />
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" domain="[('free_member','=',True)]" options='{"no_create": True}'/>
+                            <field name="membership_no"/>
+                            <field name="membership_category"/>
+                            <field name="date"/>
+                            <field name="sale_id" invisible="1"/>
+                            <field name="conversion_id" invisible="1"/>
+                        </group>
+
+                        <group>
+                            <field name="new_category"/>
+                            <field name="membership_expiry"/>
+                            <field name="is_converting"/>
+                            <field name="inactivate_dependents"/>
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Dependent Members" name="dependent"
+                              attrs="{'invisible':[('membership_category','in',['DEPENDENT SON/DAUGHTER','DEPENDENT ADULT'])]}">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="member_name"/>
+                                    <field name="membership_no"/>
+                                    <field name="membership_type"/>
+                                    <field name="expiry"/>
+                                    <!--                                    <field name="expiry"/>-->
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_membership_conversion">
+        <field name="name">Membership Category Conversion</field>
+        <field name="res_model">membership.conversion</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem name="Membership Category Conversion" id="menu_membership_conversion" sequence="3"
+              parent="menu_main_form" action="action_membership_conversion"/>
+</odoo>

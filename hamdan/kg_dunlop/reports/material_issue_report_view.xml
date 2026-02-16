@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="material_issue_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">Material Issue Report</field>
+        <field name="model">kg.material.issue.report</field>
+        <field name="arch" type="xml">
+            <form string="XLSX report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="product_category_id"/>
+                        <field name="company_id"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                        <field name="vehicle_id"/>
+<!--                        <field name="branch_id"/>-->
+
+                    </group>
+                </group>
+                <footer>
+                    <button name="xlsx_print" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="material_issue_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Material Issue Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">kg.material.issue.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="material_issue_report_details_id"
+            name="Material Issue Report"
+            parent="stock.menu_warehouse_report"
+            action="material_issue_report_wizard_action"/>
+</odoo>

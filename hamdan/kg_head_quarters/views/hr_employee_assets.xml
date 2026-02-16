@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    -->
+    <record id="hr_assets_tree" model="ir.ui.view">
+        <field name="name">hr.assets.tree</field>
+        <field name="model">hr.employee.assets</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Assets">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="date_request"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('approved','returned')"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Employee Assets Form View-->
+    <record id="employee_assets_form" model="ir.ui.view">
+        <field name="name">hr.assets.form</field>
+        <field name="model">hr.employee.assets</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Assets">
+                <header>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Request for Approval"/>
+                    <button string="Confirm" type="object" name="request_assets" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Return" type="object" name="return_assets" states='approved'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_assets" states='draft'/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="approval_id" invisible="1"/>
+                            <field name="employee_id" attrs="{'readonly':[('state','in',('approved','returned'))]}"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="date_request"/>
+                            <field name="return_date" attrs="{'readonly':[('state','in',('approved','returned'))]}"/>
+                            <field name="employee_dept_id"/>
+                            <field name="location_id" attrs="{'readonly':[('state','in',('approved','returned'))]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Asset Products" String="Asset Products">
+                            <field name="asset_ids" attrs="{'readonly':[('state','in',('approved','returned'))]}">
+                                <tree editable="bottom">
+                                    <field name="product_id" domain="[('id', 'in', product_ids)]"/>
+                                    <field name="product_ids" invisible="1"/>
+                                    <field name="description"/>
+                                    <field name="location_id"/>
+                                    <field name="quantity"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="Notes" String="Notes">
+                            <field name="notes" attrs="{'readonly':[('state','in',('approved','returned'))]}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Window Action for Employee Assets -->
+    <record model="ir.actions.act_window" id="action_hr_asset_request">
+        <field name="name">Employee Assets</field>
+        <field name="res_model">hr.employee.assets</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Assets
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Employee Assets"
+              parent="menu_hr_services_request"
+              id="menu_hr_asset_request"
+              action="action_hr_asset_request"/>
+</odoo>

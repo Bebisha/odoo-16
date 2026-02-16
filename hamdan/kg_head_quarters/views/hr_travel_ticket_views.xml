@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="hr_travel_ticket_tree" model="ir.ui.view">
+        <field name="name">hr.travel.ticket.tree</field>
+        <field name="model">hr.travel.ticket</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Travel Ticket">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="requesting_date"/>
+                <field name="employee_dept_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('validate',)" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_travel_ticket_form" model="ir.ui.view">
+        <field name="name">hr.travel.ticket.form</field>
+        <field name="model">hr.travel.ticket</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Travel Ticket">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|','|', ('is_done','=',True), ('approval_state', '=', 'reject'),('is_req_for_approval', '=', True)]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|','|', ('is_done','=',True), ('approval_state', '=', 'reject'),('is_req_for_approval', '=', True)]}"
+                            help="Reject the Approval"/>
+                    <button string="Confirm" type="object" name="request_ticket" states='draft'
+                            class="oe_highlight" invisible="1"/>
+                    <button string="Send Enquiry to Travels" type="object" name="validate_ticket"
+                            class="btn-secondary"
+                            attrs="{'invisible':['|',('is_req_for_approval', '=', True),('travel_enquiry_id','!=',False)]}"/>
+
+                    <button string="Cancel" type="object" name="cancel_ticket"
+                            attrs="{'invisible':[('state', '=', 'draft')]}"/>
+
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="approval_id" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" attrs="{'invisible':[('state', '=', 'draft')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm"/>
+                </header>
+                <sheet>
+                    <div name="button_box" position="inside">
+                        <button class="oe_stat_button" type="object" name="get_travel_enquiry" string="Travel Enquiry"
+                                attrs="{'invisible': [('travel_enquiry_id','=', False)]}"
+                                icon="fa-ticket">
+                        </button>
+                    </div>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" required="1"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="company_id"/>
+                            <field name="facilities"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="remarks"/>
+                            <field name="payroll_transaction_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="requesting_date"/>
+                            <field name="effective_date"/>
+                            <field name="purpose_of_travel"/>
+                            <field name="flight_type"/>
+                            <field name="travel_medium"/>
+                            <field name="mode_of_travel" required="1"/>
+                            <field name="travel_sector"/>
+                            <field name="ticket_allowance" widget='monetary'/>
+                            <field name="travel_enquiry_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Notes" String="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Travel Ticket -->
+    <record model="ir.actions.act_window" id="action_hr_travel_request">
+        <field name="name">Employee Travel Ticket</field>
+        <field name="res_model">hr.travel.ticket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Travel Ticket Form
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Employee Self Services"
+              id="menu_base_hr_service_request"
+              parent="hr.menu_hr_root"
+              sequence="24"/>
+
+    <menuitem name="Request Travel Ticket"
+              parent="menu_base_hr_service_request"
+              id="menu_hr_travel_request"
+              action="action_hr_travel_request"/>
+</odoo>

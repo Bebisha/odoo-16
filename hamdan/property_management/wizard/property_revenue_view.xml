@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="wizard_property_cont_revenue" model="ir.ui.view">
+            <field name="name">property.cont.account.wiz.form</field>
+            <field name="model">property.cont.account.wiz</field>
+            <field name="arch" type="xml">
+                <form string="Revenue Booking">
+                   <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                   </group>
+                    <footer>
+                        <button string="Generate" name="revenue_release" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+               </form>
+            </field>
+        </record>
+
+        <record id="action_wizard_property_cont_revenue" model="ir.actions.act_window">
+            <field name="name">Revenue Booking</field>
+            <field name="res_model">property.cont.account.wiz</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="wizard_property_cont_revenue"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="property_revenue_wiz_menu" name="Monthly Closing" parent="property_transaction_menu" sequence="6" action="action_wizard_property_cont_revenue"/>
+       
+    </data>
+</odoo>
+

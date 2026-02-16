@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_form_inherit" model="ir.ui.view">
+        <field name="name">view.account.move.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//field[@name='partner_shipping_id']" position="after">-->
+            <!--                <field name="is_transport" invisible="1"/>-->
+            <!--                <field name="partner_location_id" attrs="{'invisible':[('is_transport','=',False)]}"/>-->
+            <!--                <field name="location_id" attrs="{'invisible':[('is_transport','=',False)]}"/>-->
+            <!--                <field name="current_location_id" attrs="{'invisible':[('is_transport','=',False)]}"/>-->
+            <!--                <field name="stop_location_id" attrs="{'invisible':[('is_transport','=',False)]}"/>-->
+            <!--                <field name="bank_id" attrs="{'readonly': [('state', 'in', ('posted'))]}"/>-->
+            <!--                <field name="invoice_bill_vat_id"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='ref']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('posted'))]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_reference']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('posted'))]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_bank_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('posted'))]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_date_due']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('posted'))]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_incoterm_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('posted'))]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('posted'))]}</attribute>
+            </xpath>
+            <field name="payment_reference" position="after">
+                <field name="is_transport" invisible="1"/>
+                <field name="contract_number" attrs="{'invisible':[('is_transport','!=',True)]}"/>
+                <field name="sale_hti" invisible="1"/>
+                <field name="sale_document_no"
+                       attrs="{'invisible':['|',('sale_hti','!=','sale_document_no'),('is_transport','!=',True)]}"/>
+                <field name="hti_document_no"
+                       attrs="{'invisible':['|',('sale_hti','!=','hti_document_no'),('is_transport','!=',True)]}"/>
+            </field>
+        </field>
+    </record>
+    <record id="account_3way_match_account_move_form_inherit" model="ir.ui.view">
+        <field name="name">view.3way.account.move.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account_3way_match.account_invoice_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='release_to_pay_manual']" position="attributes">
+                <attribute name="attrs">{'readonly': [('state', 'in', ('posted'))]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

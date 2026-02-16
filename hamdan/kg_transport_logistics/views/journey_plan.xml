@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Journey Plan Tree View -->
+    <record id="journey_tree" model="ir.ui.view">
+        <field name="name">journey.tree</field>
+        <field name="model">journey.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Journey" sample="1">
+                <field name="journey_seq"/>
+                <field name="partner_id"/>
+                <field name="time_departure" invisible="1"/>
+                <field name="location_id" invisible="1"/>
+                <field name="time_arrival" invisible="1"/>
+                <field name="location_dest_id" invisible="1"/>
+                <field name="night_drive"/>
+                <field name="vehicle_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state == 'done'" decoration-muted="state == 'open'"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Journey Form-->
+    <record id="journey_form" model="ir.ui.view">
+        <field name="name">journey.form</field>
+        <field name="model">journey.plan</field>
+        <field name="arch" type="xml">
+            <form string="Journey">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|','|', ('is_done','=',False), ('approval_state', '!=', 'request'),('is_req_for_approval', '=', True)]}"
+                            help="Reject the Approval"/>
+                    <button name="action_done" string="Confirm" class="oe_highlight" type="object" invisible="1"/>
+                    <button name="action_complete" string="Mark as Done" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['done','draft','cancel'])]}"/>
+                    <button name="action_reroute" string="Reroute" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','done','sale','cancel'])]}"/>
+                    <button name="action_reset" string="Reset to Draft" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('state','in',['draft','done','open'])]}"/>
+                    <button name="action_hti" string="Create HTI" class="oe_highlight" type="object"
+                            attrs="{'invisible': ['|',('state','in',['draft','open','cancel']),('create_hti','=',True)]}"/>
+                    <button name="action_cancel_journey" string="Cancel" class="btn btn-default" type="object"
+                            attrs="{'invisible': [('state','in',['cancel','draft'])]}"/>
+                    <field name="state" widget="statusbar" class="o_field_statusbar"
+                           statusbar_visible="draft,open,done"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="show_hti" type="object" string="HTI"
+                                class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo"
+                                attrs="{'invisible': [('create_hti','=',False)]}">
+                        </button>
+                    </div>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="journey_seq" placeholder="e.g. Sequence " readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" widget="res_partner_many2one"
+                                   context="{'res_partner_search_mode': 'customer',
+                                   'show_address': 1, 'show_vat': True}"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"
+                                   options="{&quot;always_reload&quot;: True}"/>
+                            <field name="email" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="phone" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="street" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="vehicle_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="route_plan" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="create_hti" invisible="1"/>
+                            <field name="hti" invisible="1"/>
+                            <field name="sale_order_id"
+                                   attrs="{'readonly': ['|',('sale_order_id', '=', True),('state', '=', 'done')]}"/>
+                            <field name="time_departure" invisible="1"/>
+                            <field name="location_id" invisible="1"/>
+                            <field name="purpose" invisible="1"/>
+                            <field name="ivms"
+                                   attrs="{'invisible': [('is_transport','=',False)], 'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="check_list" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <!--                            <field name="tools" attrs="{'readonly': [('state', 'in', ['done'])]}"/>-->
+                            <field name="contract_number"/>
+                            <field name="company_partner_id" groups="base.group_multi_company" invisible="1"/>
+                            <field name="is_transport" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" string="Date" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="time_departure" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="time_arrival" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="location_dest_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="driver_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="night_drive" attrs="{'readonly': [('state', 'in', ['done'])]}" required="1"/>
+                            <field name="night_drive_reason"
+                                   attrs="{'readonly': [('state', 'in', ['done'])], 'invisible':  [('night_drive', '!=', 'yes')]}"/>
+                            <field name="load_type_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="purpose" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="approved_by" attrs="{'readonly': [('state', 'in', ['done'])]}" required="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Vehicles">
+                            <field name="vehicle_ids" string="Vehicle Detail"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}">
+                                <tree string="Vehicle Detail" editable="bottom">
+                                    <field name="vehicle_id"/>
+                                    <field name="vehicle_no"/>
+                                    <field name="driver_id" options="{'no_create': True}"/>
+                                    <field name="driver_mobile"/>
+                                    <field name="is_available" invisible="1"/>
+                                    <button name="action_release" string="Release" class="oe_highlight" type="object"
+                                            attrs="{'invisible': ['|',('parent.state','not in',['open','done']),('is_available','=',True)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Journey Completion Detail">
+                            <field name="journey_completion_ids">
+                                <tree string="Journey Completion Detail" editable="bottom">
+                                    <field name="vehicle_id" options="{'no_create': True}" required="1"/>
+                                    <field name="vehicles_ids" invisible="1"/>
+                                    <field name="driver_id" required="1"/>
+                                    <field name="date_out"/>
+                                    <field name="km_out"/>
+                                    <field name="date_in"/>
+                                    <field name="km_in"/>
+                                    <field name="total_time"/>
+
+
+                                    <!--                                    <field name="total_qty"/>-->
+                                    <!--                                    <field name="total_amount"/>-->
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Passenger Details">
+                            <field name="passenger_ids" string="Passenger Detail"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}">
+                                <tree string="Passenger Detail" editable="bottom">
+                                    <field name="partner_id" invisible="1"/>
+                                    <field name="company_id" groups="base.group_multi_company" invisible="1"/>
+                                    <field name="passenger_name" width="120"/>
+                                    <field name="note" width="150"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="hazards" string="Hazards Detail">
+                            <field name="hazards_ids" attrs="{'readonly': [('state', 'in', ['done'])]}">
+                                <tree string="Hazards Detail" editable="bottom">
+                                    <field name="hazard_id"/>
+                                    <field name="remark"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="stop_places" string="Stop/Resting Places">
+                            <field name="resting_stop_ids" attrs="{'readonly': [('state', 'in', ['done'])]}">
+                                <tree string="Stop/Resting Places" editable="bottom">
+                                    <field name="stop_journey_location_id"/>
+                                    <field name="arrival_time"/>
+                                    <field name="hours_spent" widget="float_time"/>
+                                    <field name="departure_time" invisible="1"/>
+                                    <field name="sleep"/>
+                                    <field name="rest_bool"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Route">
+                            <field name="journey_ids" string="Passenger Detail"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"
+                                   context="{'default_partner_id': partner_id,'default_date':date,'default_route_plan':route_plan,'default_location_id':location_id,'default_location_dest_id':location_dest_id,'default_purpose':purpose,'default_load_type_id':load_type_id,'default_journey_ids':journey_ids,'default_hazards_ids':hazards_ids,'default_resting_stop_ids':resting_stop_ids,'default_night_drive':night_drive,'default_sale_order_id':sale_order_id}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Action for Journey -->
+    <record id="action_journey" model="ir.actions.act_window">
+        <field name="name">Journey Plan</field>
+        <field name="res_model">journey.plan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Your Journey Plan
+            </p>
+        </field>
+    </record>
+    <!--Menu for Journey-->
+    <menuitem id="operations_menu" parent="enquiry_main_menu" name="Operations"/>
+    <menuitem id="journey_form_menu" parent="operations_menu"
+              name="Journey Plan" action="action_journey" sequence="10"/>
+</odoo>

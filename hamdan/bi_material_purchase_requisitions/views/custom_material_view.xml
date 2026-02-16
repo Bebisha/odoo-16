@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="material_purchase_requisition_form_view" model="ir.ui.view">
+        <field name="name">material.purchase.requisition.form.view</field>
+        <field name="model">material.purchase.requisition</field>
+        <field name="arch" type="xml">
+            <form string="Requisition">
+                <header>
+                    <field name="is_head" invisible="1"/>
+                    <!-- Confirm -->
+                    <field name="is_done" invisible="1"/>
+                    <field name="is_issued" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <button name="request" type="object" string="Request for Approval"
+                            attrs="{'invisible': [('approval_state','!=','draft')]}"
+                            class="oe_highlight"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <!--                    <button name="approve" string="Approve" type="object"-->
+                    <!--                            class="btn-primary"-->
+                    <!--                            attrs="{'invisible':['|', ('is_done','=',False), ('approval_state', '!=', 'request')]}"-->
+                    <!--                            help="Request for Approval"/>-->
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
+                            groups="base.group_user" invisible="1"/>
+                    <button name="create_material_issue" string="Create Material Issue" type="object"
+                            class="btn-primary"
+                            groups="base.group_user"
+                            attrs="{'invisible':['|', ('state','not in',['in_progress']), ('is_issued', '=', False)]}"/>
+                    <button name="action_create_pr" string="Create Purchase Requisition" type="object"
+                            class="btn-primary"
+                            groups="base.group_user" states="in_progress"/>
+                    <button name="action_done" string="Done" type="object" class="btn-primary"
+                            groups="base.group_user" states="in_progress"/>
+                    <!--                    <button name="reject" string="Reject" type="object"-->
+                    <!--                            attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"-->
+                    <!--                            help="Reject the Approval"/>-->
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            attrs="{'invisible': [('state', 'in', ['ir_approve','cancel'])]}"
+                            groups="base.group_user"/>
+                    <button name="action_reset_draft" type="object" string="Reset To Draft"
+                            attrs="{'invisible': [('state', 'in', ['ir_approve','new'])]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="delivery_pickings_button" class="oe_stat_button" icon="fa-truck"
+                                attrs="{'invisible': [('delivery_picking_count', '=', 0)]}">
+                            <field name="delivery_picking_count" widget="statinfo" string="Delivery Orders"/>
+                        </button>
+                        <button type="object"
+                                name="action_view_picking"
+                                class="oe_stat_button"
+                                icon="fa-exchange"
+                                attrs="{'invisible': [('picking_count', '=', 0)]}" groups="stock.group_stock_user">
+                            <field name="picking_count" widget="statinfo" string="Transfer"/>
+                        </button>
+                        <button type="object"
+                                name="action_view_pr"
+                                class="oe_stat_button"
+                                icon="fa-shopping-cart"
+                                attrs="{'invisible': [('pr_count', '=', 0)]}" groups="stock.group_stock_user">
+                            <field name="pr_count" widget="statinfo" string="PRs"/>
+                        </button>
+                        <!--                        <button type="object" name="internal_picking_button" class="oe_stat_button" icon="fa-truck"-->
+                        <!--                                attrs="{'invisible': [('internal_picking_count', '=', 0)]}">-->
+                        <!--                            <field name="internal_picking_count" widget="statinfo" string="Material Issue"/>-->
+                        <!--                        </button>-->
+                        <!--                        <button type="object" name="purchase_requisition_button" class="oe_stat_button" icon="fa-book"-->
+                        <!--                                attrs="{'invisible': [('purchase_requisition_count', '=', 0)]}">-->
+                        <!--                            <field name="purchase_requisition_count" widget="statinfo" string="Purchase Requisition"/>-->
+                        <!--                        </button>-->
+                    </div>
+
+                    <div class="oe_title">
+                        <div class="oe_button_box">
+                            <field name="approvals_json" readonly="1" widget="approval"/>
+                        </div>
+                        <h1>
+                            <field name="sequence"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"
+                                   attrs="{'readonly': [('state', 'in', ['cancel'])]}"/>
+                            <!--                            'required': [('is_employee_required', '=', True)]-->
+                            <field name="department_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="department_res_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="depart_responsible_id" invisible="1"/>
+                            <field name="operating_unit_id" string="District" invisible="1"/>
+                            <field name="capital_purchase" invisible="1"/>
+                            <field name="approval_id" invisible="1"/>
+                            <field name="is_stock" invisible="1"/>
+                            <field name="requisition_action" attrs="{'readonly': [('state', 'not in', ['new'])]}"
+                                   required="1" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="picking_count" invisible="1"/>
+                            <!--                            <field name="is_material_issued" invisible="1"/>-->
+                            <field name="is_pr" invisible="1"/>
+                            <field name="requisition_date" string="Date"
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                            <field name="received_date" readonly="1" invisible="1"/>
+                            <field name="requisition_deadline_date" string="Require by"
+                                   attrs="{'readonly': [('state', 'in', ['cancel'])]}"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="currency_id" attrs="{'readonly': [('state', 'in', ['done'])]}"
+                                   invisible="1"/>
+                            <field name="phase_sjr" invisible="1"/>
+                            <field name="is_transport" invisible="1"/>
+                            <field name="analytic_account_id" invisible="1"/>
+                            <field name="requisition_id" invisible="1"/>
+                            <field name="is_employee_required" invisible="1"/>
+                            <field name="vehicle_no" attrs="{'invisible':[('is_transport','=',False)]}"/>
+                            <field name="remarks" invisible="1"/>
+                            <field name="is_issue_location_readonly" force_save="1" invisible="1"/>
+                            <field name="completion_date" attrs="{'invisible': [('state', 'not in', ['done'])]}"/>
+                            <field name="issue_against" attrs="{'readonly': [('state', 'not in', ['new'])]}"
+                                   required="True"/>
+                             <label for="issue_location"/>
+
+                            <div class="o_row">
+                                 <field name="issue_location"
+                                   force_save="1"
+                                   attrs="{'readonly': ['|',('is_issue_location_readonly','=',True),('state', 'not in', ['new'])],'required': [('issue_against', 'in', ['location'])]}"/>
+                                <button name="action_show_location"
+                                        type="object" icon="fa-wrench" help="Show Stock Against the Location"/>
+                            </div>
+
+                        </group>
+                    </group>
+                    <label for="reason_for_requisition"/>
+                    <field name="reason_for_requisition" attrs="{'readonly': [('state', 'in', ['done'])]}" widget="html"
+                           required="1"/>
+                    <notebook>
+                        <page string="Requisitions Lines">
+                            <field name="requisition_line_ids"
+                                   attrs="{'readonly': ['|',('state', 'in', ['in_progress','done']),('approval_state','!=','draft')]}"
+                                   context="{'default_requisition_action': requisition_action}">
+                                <tree string="Requisitions Lines" editable="bottom">
+                                    <field name="requisition_action" invisible="1"/>
+                                    <field name="is_not_available" invisible="1"/>
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="qty" force_save="1"/>
+                                    <field name="issued_qty" force_save="1"/>
+                                    <field name="purchase_quantity" optional="hide" force_save="1"/>
+                                    <field name="balance_qty" optional="hide" force_save="1"/>
+                                    <field name="price_unit" optional="hide"/>
+                                    <!--                                    <field name="workorder_id"/>-->
+                                    <field name="uom_id"/>
+                                    <field name="remarks"/>
+
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="vendor_id" invisible="1"/>
+                                    <field name="total_price" sum="Total" invisible="1"/>
+                                    <button name="action_view_stock" type="object" string="View Stock"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Picking Details" invisible="1"
+                              groups="bi_material_purchase_requisitions.group_purchase_requisition_user,bi_material_purchase_requisitions.group_requisition_department_manager">
+                            <group>
+                                <field name="use_manual_locations"/>
+                            </group>
+                        </page>
+                        <page string="Other Information" invisible="1">
+                            <group>
+                                <group>
+                                    <field name="confirmed_by_id" readonly="1"/>
+                                    <field name="department_manager_id" readonly="1"/>
+                                    <field name="approved_by_id" readonly="1"/>
+                                    <field name="rejected_by" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="confirmed_date"/>
+                                    <field name="department_approval_date"/>
+                                    <field name="approved_date"/>
+                                    <field name="rejected_date"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Comments">
+                            <field name="comments" placeholder="Note here..."
+                                   attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                        </page>
+                    </notebook>
+                    <!--                    <group class="oe_subtotal_footer oe_right">-->
+                    <!--                        <field name="amount_total" string="Total" colspan="2"/>-->
+                    <!--                    </group>-->
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="material_purchase_requisition_tree_view" model="ir.ui.view">
+        <field name="name">material.purchase.requisition.tree.view</field>
+        <field name="model">material.purchase.requisition</field>
+        <field name="arch" type="xml">
+            <tree string="Purchase Requisition">
+                <field name="sequence" string="Number"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="requisition_responsible_id"/>
+                <field name="requisition_date"/>
+                <field name="approval_state" optional="False"/>
+                <field name="next_approval_user_ids" widget="many2many_tags" optional="False"/>
+                <field name="state" widget="badge" decoration-info="state == 'new'"
+                       decoration-success="state == 'done'" decoration-muted="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="material_purchase_requisition_search" model="ir.ui.view">
+        <field name="name">material.purchase.requisition.search</field>
+        <field name="model">material.purchase.requisition</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sequence"/>
+                <filter string="Pending Approvals" name="pending_approvals"
+                        domain="[('next_approval_user_ids', 'in', uid),('state', '=', 'new')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_material_purchase_requisition" model="ir.actions.act_window">
+        <field name="name">Material Requisition</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">material.purchase.requisition</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="material_purchase_requisition_dunlop_seq" model="ir.sequence">
+        <field name="name">Material Requisition Sequence Dunlop</field>
+        <field name="code">material.requisitions.dun</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="material_purchase_requisition_dunlop_azaiba_seq" model="ir.sequence">
+        <field name="name">Material Requisition Sequence Dunlop Azaiba</field>
+        <field name="code">material.requisitions.dun.braka</field>
+        <field name="prefix">MRDLPAZA/%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="material_purchase_requisition_hq_seq" model="ir.sequence">
+        <field name="name">Material Requisition Sequence HQ</field>
+        <field name="code">material.requisitions.hq</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="material_purchase_requisition_transport_seq" model="ir.sequence">
+        <field name="name">Material Requisition Sequence Transport</field>
+        <field name="code">material.requisitions.transport</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="material_purchase_requisition_travel_tourism_seq" model="ir.sequence">
+        <field name="name">Material Requisition Sequence Travel and Tourism</field>
+        <field name="code">material.requisitions.travel.tourism</field>
+        <field name="prefix">%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="material_purchase_requisitionseq" model="ir.sequence">
+        <field name="name">Material Requisition Sequence</field>
+        <field name="code">material.requisitions</field>
+        <field name="prefix">MR%(y)s%(month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="requisition_line_tree_view" model="ir.ui.view">
+        <field name="name">requisition.line.tree.view</field>
+        <field name="model">requisition.line</field>
+        <field name="arch" type="xml">
+            <tree string="Requisition Line">
+                <field name="requisition_action"/>
+                <field name="product_id"/>
+                <field name="description"/>
+                <field name="qty"/>
+                <field name="uom_id"/>
+                <!-- <field name="vendor_id" widget="many2many_tags"/> -->
+                <field name="vendor_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="inherit_po_pr_form" model="ir.ui.view">
+        <field name="name">inherit.purchase.order.pr.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="pr_requisition_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+    <!--    <record id="inherit_bi_hr_employee_form" model="ir.ui.view">-->
+    <!--        <field name="name">inherit.bi.hr.employee.form</field>-->
+    <!--        <field name="model">hr.employee</field>-->
+    <!--        <field name="inherit_id" ref="hr.view_employee_form"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//notebook" position="inside">-->
+    <!--                <page string="Purchase Requisition Settings">-->
+    <!--                    <group>-->
+    <!--                        &lt;!&ndash; <field name="destination_location_id"/> &ndash;&gt;-->
+    <!--                        <field name="destination_location_id" groups="hr.group_hr_manager"/>-->
+    <!--                    </group>-->
+    <!--                </page>-->
+    <!--            </xpath>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="inherit_bi_hr_department_form" model="ir.ui.view">
+        <field name="name">inherit.bi.hr.department.form</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <field name="manager_id" position="after">
+                <field name="destination_location_id"/>
+                <field name="approval_id"/>
+            </field>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_requisition" name="Requisitions"
+              web_icon="bi_material_purchase_requisitions,static/description/icon.png"/>
+    <menuitem id="menu_sub_purchase_requisition"
+              name="Requisitions"
+              parent="menu_requisition"
+              sequence="1"/>
+
+    <menuitem id="menu_material_purchase_requisition" name="Material Requisition" parent="menu_sub_purchase_requisition"
+              action="action_material_purchase_requisition" sequence="1"/>
+
+
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_download_customer_balance_xls_form" model="ir.ui.view">
+        <field name="name">action.download.customer.balance.form</field>
+        <field name="model">customer.balance.summary</field>
+        <field name="arch" type="xml">
+            <form string="Customer Balance Summary">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                          <field name="is_as_on_date" widget="boolean_toggle"/>
+                            <field name="date_from" attrs="{'invisible':[('is_as_on_date','!=',False)]}"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Print" type="object" name="action_download_customer_balance_xls"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_download_customer_balance_xls_wizard" model="ir.actions.act_window">
+        <field name="name">Customer Balance Summary</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">customer.balance.summary</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="action_download_customer_balance_xls_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="menu_customer_report"
+            parent="kg_ygg_database.menu_ygg_reporting"
+            name="Customer Balance Summary"
+            sequence="64"
+            action="action_download_customer_balance_xls_wizard"/>
+
+</odoo>

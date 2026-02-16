@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="template_import_application" name="Import Application">
+        <t t-call="website.layout">
+            <form id="importForm" enctype="multipart/form-data" action="/import/create/application/form" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                <div class="container mt-5" style="font-family: 'Arial', sans-serif;">
+                    <div class="row">
+                        <div class="col-md-6">
+
+                            <div class="form-group d-flex mb-3">
+                                <label for="partner_import" class="font-weight-bold text-secondary"
+                                       style="width: 150px; margin-right: 15px;">
+                                    Company
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select id="partner_import" class="form-control" name="partner_import"
+                                        style="flex-grow: 1; max-width: 300px;" required="1">
+                                    <option value="">Select a Company</option>
+                                    <t t-foreach="partners" t-as="partner">
+                                        <option t-att-value="partner.id">
+                                            <t t-esc="partner.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+
+                            </div>
+
+                            <!-- Customers -->
+                            <div class="form-group d-flex mb-3">
+                                <label for="attention_import" class="font-weight-bold text-secondary"
+                                       style="width: 150px; margin-right: 15px;">
+                                    Customers
+                                </label>
+                                <select id="attention_import"
+                                        class="js-partner-basic-multiple col-xl-12 mb-1 new-get_data"
+                                        multiple="multiple"
+                                        name="attention_import"
+                                        style="border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; flex-grow: 1; max-width: 300px;">
+                                    <option></option>
+                                    <t t-foreach="partners" t-as="partner">
+                                        <option t-att-value="partner.id">
+                                            <t t-esc="partner.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <!-- Service Type -->
+                            <div class="form-group d-flex mb-3">
+                                <label for="service_type_import" class="font-weight-bold text-secondary"
+                                       style="width: 150px; margin-right: 15px;">
+                                    Service Type
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select id="service_type_import" class="form-control" name="service_type_import"
+                                        style="flex-grow: 1; max-width: 300px;" required="1">
+                                    <option value="">Select a Service Type</option>
+                                    <option value="eqm">EQM</option>
+                                    <option value="ecas">ECAS</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Column (Other fields) -->
+                        <div class="col-md-6">
+                            <!-- Section -->
+                            <div class="form-group d-flex mb-3">
+                                <label for="section_import" class="font-weight-bold text-secondary"
+                                       style="width: 150px; margin-right: 15px;">
+                                    Section
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select id="section_import" class="form-control" name="section_import"
+                                        style="flex-grow: 1; max-width: 300px;" required="1">
+                                    <option value="">Select a Section</option>
+                                    <t t-foreach="sections" t-as="section">
+                                        <option t-att-value="section.id">
+                                            <t t-esc="section.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+
+                            <!-- Regulation -->
+                            <div class="form-group d-flex mb-3">
+                                <label for="regulation_import" class="font-weight-bold text-secondary"
+                                       style="width: 150px; margin-right: 15px;">
+                                    Regulation
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select id="regulation_import" class="form-control" name="regulation_import"
+                                        style="flex-grow: 1; max-width: 300px;" required="1">
+                                    <t t-foreach="regulations" t-as="regulation">
+                                        <option t-att-value="regulation.id">
+                                            <t t-esc="regulation.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <!-- Product Category -->
+                            <div class="form-group d-flex mb-3">
+                                <label for="pro_cate_import" class="font-weight-bold text-secondary"
+                                       style="width: 150px; margin-right: 15px;">
+                                    Product Category
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select id="pro_cate_import" class="form-control" name="pro_cate_import"
+                                        style="flex-grow: 1; max-width: 300px;" required="1">
+                                    <option value="">Select a Product Category</option>
+                                    <t t-foreach="prod_categories" t-as="category">
+                                        <option t-att-value="category.id">
+                                            <t t-esc="category.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <!-- Sub Category -->
+                            <div class="form-group d-flex mb-3">
+                                <label for="sub_cate_import" class="font-weight-bold text-secondary"
+                                       style="width: 150px; margin-right: 15px;">
+                                    Sub Category
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select id="sub_cate_import" class="form-control" name="sub_cate_import"
+                                        style="flex-grow: 1; max-width: 300px;" required="1">
+                                    <option value="">Select a Sub Category</option>
+                                    <t t-foreach="sub_categories" t-as="category">
+                                        <option t-att-value="category.id">
+                                            <t t-esc="category.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Upload Section -->
+                    <div class="file-upload-wrapper mt-4 text-center">
+                        <label for="file-upload-create" class="btn btn-success">
+                            <i class="fa fa-upload"></i>
+                            Upload File
+                        </label>
+                        <input id="file-upload-create" name="document" type="file" style="display: none;"/>
+                        <p class="text-muted mt-2">Upload File To Import Applications</p>
+
+                        <!-- Download Sample File -->
+                        <div class="mt-3">
+                            <a href="/kg_sgs_application/static/description/import_sample.xlsx" download="1"
+                               class="text-primary font-weight-bold">
+                                <i class="fa fa-file-excel-o text-success"></i>
+                                Download Sample XLSX File
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Row Limit Field -->
+                    <div class="form-group mt-4 text-center" style="max-width: 400px; margin: 0 auto;">
+                        <label for="row-limit" class="font-weight-bold">Row Limit</label>
+                        <input id="row-limit" type="number" min="1" name="limit" placeholder="Enter max rows to import"
+                               class="form-control"/>
+                    </div>
+
+                    <!-- Table Section -->
+                    <div class="table-responsive mt-5">
+                        <table class="table table-bordered text-center">
+                            <thead class="bg-primary text-white">
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Brand</th>
+                                    <th>Model No.</th>
+                                    <th>Dimension/Size</th>
+                                    <th>Barcode</th>
+                                    <th>Product Name</th>
+                                    <th>Test Report Date</th>
+                                    <th>Test Report</th>
+                                    <th>Factory</th>
+                                    <th>Applicable Standards</th>
+                                    <th>Country of Origin</th>
+
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Dynamic rows here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="row justify-content-center mt-4">
+                        <div class="col-md-6 text-center">
+                            <button type="submit" class="btn btn-success">Submit</button>
+                        </div>
+                    </div>
+                    <br/>
+                </div>
+
+                <script>
+                    document.getElementById("importForm").onsubmit = function(event) {
+                    const fileInput = document.getElementById("file-upload-create");
+                    const rowLimit = document.getElementById("row-limit");
+
+                    if (!fileInput.files.length) {
+                    event.preventDefault();
+                    alert("Please upload a file before submitting.");
+                    return false;
+                    }
+                    if (!rowLimit.value) {
+                    event.preventDefault();
+                    alert("Please enter a row limit.");
+                    return false;
+                    }
+                    };
+                </script>
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"/>
+
+            </form>
+        </t>
+    </template>
+
+</odoo>
+
+
+        <!--     <template id="empty_data_alert_template" name="Empty Data Alert">-->
+        <!--                <t t-call="website.layout">-->
+        <!--                    <div class="alert alert-warning" role="alert">-->
+        <!--                        No data found. Please check and try again.-->
+        <!--                    </div>-->
+        <!--                </t>-->
+        <!--            </template>-->
+
+
+        <!--        <odoo>-->
+        <!--            <template id="template_import_application" name="Import Application">-->
+        <!--                <t t-call="website.layout">-->
+        <!--                    <form enctype="multipart/form-data" action="/import/create/application/form" method="post">-->
+        <!--                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>-->
+        <!--                        <div class="container mt-5" style="font-family: 'Arial', sans-serif;">-->
+        <!--                            &lt;!&ndash;  File Upload Section  &ndash;&gt;-->
+        <!--                            <div class="file-upload-wrapper mt-4" style="max-width: 400px; margin: 0 auto; text-align: center;">-->
+        <!--                                <label for="file-upload-create" class="file-upload-label"-->
+        <!--                                       style="display: inline-block; background-color: #399918; color: white; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold;">-->
+        <!--                                    <i class="fa fa-upload" style="margin-right: 8px;"/>-->
+        <!--                                    Upload File-->
+        <!--                                </label>-->
+        <!--                                <input id="file-upload-create" name="document" type="file" style="display: none;"/>-->
+        <!--                                <p class="file-upload-info mt-2" style="color: #666; font-size: 14px;">Upload File To Import-->
+        <!--                                    Applications-->
+        <!--                                </p>-->
+        <!--                                &lt;!&ndash;  Download Sample XLSX File Section  &ndash;&gt;-->
+        <!--                                <div class="mt-3">-->
+        <!--                                    <a href="/kg_sgs_application/static/description/import_sample.xlsx" download="1"-->
+        <!--                                       style="text-decoration: none; color: #007BFF; font-weight: bold;">-->
+        <!--                                        <i class="fa fa-file-excel-o" style="margin-right: 8px; color: green;"/>-->
+        <!--                                        Download Sample XLSX File-->
+        <!--                                    </a>-->
+        <!--                                </div>-->
+        <!--                            </div>-->
+        <!--                            &lt;!&ndash;  Row Limit Field Centered  &ndash;&gt;-->
+        <!--                            <div class="form-group mt-4" style="max-width: 400px; margin: 0 auto;">-->
+        <!--                                <label for="row-limit"-->
+        <!--                                       style="display: block; font-size: 16px; margin-bottom: 8px; color: #333;">Row Limit-->
+        <!--                                </label>-->
+        <!--                                <input id="row-limit" type="number" min="1" name="limit"-->
+        <!--                                       placeholder="Enter the maximum number of rows to import"-->
+        <!--                                       style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ddd; font-size: 14px;"/>-->
+        <!--                            </div>-->
+        <!--                            &lt;!&ndash;  Table to Display Data  &ndash;&gt;-->
+        <!--                            <div class="table-responsive mt-5" style="overflow-x: auto;">-->
+        <!--                                <table class="table"-->
+        <!--                                       style="width: 100%; margin: 0 auto; border-collapse: collapse; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); font-size: 14px;">-->
+        <!--                                    <thead style="background-color: #007BFF; color: white; font-size: 14px; border-radius: 8px;">-->
+        <!--                                        <tr>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">No.-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Company-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Customers-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Service Type-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Section-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Product Category-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">Sub-->
+        <!--                                                Category-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Payment-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Product Name-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Brand-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">Model-->
+        <!--                                                No.-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">Test-->
+        <!--                                                Report Date-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">Test-->
+        <!--                                                Report-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Factory-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Dimension/Size-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Barcode-->
+        <!--                                            </th>-->
+        <!--                                            <th style="padding: 10px; border: 1px solid #ddd; border-radius: 8px 8px 0 0;">-->
+        <!--                                                Country of origin-->
+        <!--                                            </th>-->
+        <!--                                        </tr>-->
+        <!--                                    </thead>-->
+        <!--                                    <tbody id="table-body">-->
+        <!--                                        &lt;!&ndash;  Dynamic rows will be generated here  &ndash;&gt;-->
+        <!--                                    </tbody>-->
+        <!--                                </table>-->
+        <!--                            </div>-->
+        <!--                            &lt;!&ndash;  Submit Button  &ndash;&gt;-->
+        <!--                            <div class="row justify-content-center mt-4">-->
+        <!--                                <div class="col-md-6 text-center">-->
+        <!--                                    <button type="submit" class="btn btn-primary"-->
+        <!--                                            style="background-color: #399918; border-color: #399918; padding: 12px 25px; font-size: 16px; border-radius: 8px; font-weight: bold; transition: background-color 0.3s ease;">-->
+        <!--                                        Submit-->
+        <!--                                    </button>-->
+        <!--                                </div>-->
+        <!--                            </div>-->
+        <!--                            <br/>-->
+        <!--                            <br/>-->
+        <!--                            &lt;!&ndash;  Include the xlsx library  &ndash;&gt;-->
+        <!--                            <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"/>-->
+        <!--                        </div>-->
+        <!--                    </form>-->
+        <!--                </t>-->
+        <!--            </template>-->
+        <!--        </odoo>-->
+
+
+        <!--        </odoo>-->

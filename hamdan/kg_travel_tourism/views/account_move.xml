@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- journal entry Inherit Form View to Modify it -->
+        <record id="view_move_form_inherit_enquiry" model="ir.ui.view">
+            <field name="name">view.move.form.inherit.enquiry</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+<!--                <field name='ref' position="replace"/>-->
+                <xpath expr="//field[@name='name']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+                <xpath expr="//div[@name='journal_div']" position="after">
+                    <field name="is_travel_tourism" invisible="1"/>
+                    <field name="is_credit_customer" invisible="1"/>
+                    <label for="enquiry_id" string="Enquiry"
+                           attrs="{'invisible': ['|',('is_travel_tourism', '=', False),('move_type','not in', 'out_invoice')]}"/>
+                    <div class="d-flex">
+                        <field name="enquiry_id"
+                               attrs="{'invisible': ['|',('is_travel_tourism', '=', False),('move_type','not in', 'out_invoice')]}"/>
+                    </div>
+                    <field name="ticket_type" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='line_ids']" position="attributes">
+                    <attribute name="context">{'enquiry_id' : enquiry_id}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='invoice_line_ids']" position="attributes">
+                    <attribute name="context">{'enquiry_id' : enquiry_id}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']//tree//field[@name='name']" position="attributes">
+                    <attribute name="string">Narration</attribute>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']//tree//field[@name='tax_ids']" position="attributes">
+                    <attribute name="required">0</attribute>
+                    <attribute name="attrs">{'required': [('parent.is_travel_tourism','=',False)]}
+                    </attribute>
+                </xpath>
+                <xpath expr="//field[@name='invoice_line_ids']//tree//field[@name='partner_id']" position="after">
+                    <field name="enquiry_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="hide"/>
+                    <field name="flight_ticket_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in','out_invoice')]}"
+                           optional="hide"/>
+                    <field name="bus_ticket_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="hide"/>
+                    <field name="rental_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="hide"/>
+                    <field name="ticket_reference"
+                           attrs="{'column_invisible': ['|','|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice'),('parent.ticket_type','in', 'rental')],'required': [('parent.is_travel_tourism','=',True),('parent.ticket_type','in', ['air','bus']),('parent.move_type','in', 'out_invoice')]}"/>
+<!--                    <field name="ticket_reference"-->
+<!--                           attrs="{'required': [('parent.is_travel_tourism','=',True),('parent.ticket_type','in', ['air','bus']),('parent.move_type','in', 'out_invoice')]}"/>-->
+                    <field name="rental_vehicle_no"
+                           attrs="{'column_invisible': ['|','|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice'),('parent.ticket_type','not in', 'rental')]}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='line_ids']//tree//field[@name='partner_id']" position="after">
+                    <field name="enquiry_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="hide"/>
+                    <field name="flight_ticket_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="hide"/>
+                    <field name="bus_ticket_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="hide"/>
+                    <field name="rental_id"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="hide"/>
+                    <field name="ticket_reference"
+                           attrs="{'column_invisible': ['|',('parent.is_travel_tourism', '=', False),('parent.move_type','not in', 'out_invoice')]}"
+                           optional="show"/>
+                </xpath>
+
+                <!--                <xpath expr="//field[@name='bank_id']" position="after">-->
+                <!--                    <field name="invoice_bill_vat_id"/>-->
+                <!--                </xpath>-->
+            </field>
+        </record>
+
+        <record id="view_move_line_tree_inherit_enquiry" model="ir.ui.view">
+            <field name="name">view.move.line.tree.inherit.enquiry_id</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_move_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="enquiry_id" attrs="{'column_invisible': [('parent.is_travel_tourism', '=', False)]}"/>
+                    <field name="flight_ticket_id"
+                           attrs="{'column_invisible': [('parent.is_travel_tourism', '=', False)]}"/>
+                    <field name="bus_ticket_id"
+                           attrs="{'column_invisible': [('parent.is_travel_tourism', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_move_line_order_filter_inherit_enquiry" model="ir.ui.view">
+            <field name="name">move.line.filter.inherit.enquiry_id</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_account_move_line_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group" position="inside">
+                    <filter string="Enquiry" name="enquiry_id" domain="[]" context="{'group_by':'enquiry_id'}"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

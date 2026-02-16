@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="kg_view_batch_pr_requisition_inherit" model="ir.ui.view">
+            <field name="name">batch.pr.requisition.form.inherit</field>
+            <field name="model">batch.pr.requisition</field>
+            <field name="inherit_id" ref="bi_material_purchase_requisitions.view_batch_pr_requisition"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='vendor_ids']" position="after">
+                    <field name="allowed_branch_ids" widget="many2many_tags" invisible="1"/>
+                    <field name="branch_id" options="{'no_create': True}"
+                           domain="[('company_id', '=', company_id), ('id', 'in', allowed_branch_ids)]"/>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

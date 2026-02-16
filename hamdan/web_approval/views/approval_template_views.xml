@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<record id="approval_template_tree_view" model="ir.ui.view">
+			<field name="name">approval.template.tree</field>
+			<field name="model">approval.template</field>
+			<field name="arch" type="xml">
+				<tree string="Approval Templates">
+					<field name="name"/>
+					<field name="type_id"/>
+					<field name="company_id" groups="base.group_multi_company"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="approval_template_form_view" model="ir.ui.view">
+			<field name="name">approval.template.form</field>
+			<field name="model">approval.template</field>
+			<field name="arch" type="xml">
+				<form string="Approval Template">
+					<div class="alert alert-warning">
+							<i class="fa fa-info-circle mr-1"/>
+							Any modification made to the below fields doesn't update the approvals that
+							use this template unless you manually update them.
+						</div>
+					<sheet>
+						<label for="name"/>
+						<h1>
+							<field name="name" default_focus="1" placeholder="e.g. Purchase Order Approval"
+							       nolabel="1"/>
+						</h1>
+						<group>
+							<group>
+								<field name="type_id"/>
+								<field name="company_id" groups="base.group_multi_company"/>
+							</group>
+							<group>
+								<field name="rejection_comment_required"/>
+							</group>
+						</group>
+						<notebook>
+							<page name="Approvers">
+								<field name="approval_lines">
+									<tree string="Approvers" editable="bottom">
+										<field name="res_model_name" invisible="1"/>
+										<field name="res_model_id" invisible="1"/>
+										<field name="sequence" widget="handle"/>
+										<field name="name"/>
+										<field name="user_ids" widget="many2many_tags"/>
+										<field name="group_ids" widget="many2many_tags"/>
+										<field name="res_user_field_ids" widget="many2many_tags"/>
+										<field name="escalation_days"/>
+										<field name="escalation_user_ids" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit': True, 'no_open': True}"/>
+										<field name="domain" widget="domain"
+										       options="{'model': 'res_model_name', 'in_dialog': True}"/>
+									</tree>
+								</field>
+							</page>
+							<page name="Technical">
+								<group>
+									<group>
+										<field name="res_model_id"
+										       attrs="{'invisible': [('res_model_id', '=', False)]}"
+										       options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+										<field name="res_model_name" readonly="1"/>
+									</group>
+								</group>
+								<separator/>
+							</page>
+						</notebook>
+					</sheet>
+				</form>
+			</field>
+		</record>
+
+		<record id="approval_template_action" model="ir.actions.act_window">
+			<field name="name">Approval Templates</field>
+			<field name="res_model">approval.template</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+
+		<menuitem id="menu_approvals" name="Approvals" parent="base.menu_administration" sequence="100"/>
+
+		<menuitem id="menu_approval_template" name="Approval Templates" sequence="1"
+		          action="web_approval.approval_template_action" parent="menu_approvals"/>
+	</data>
+</odoo>

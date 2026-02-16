@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="code_engine_blockcode_tree" model="ir.ui.view">
+            <field name="name">code.engine.blockcode.tree</field>
+            <field name="model">code.engine.blockcode</field>
+            <field name="arch" type="xml">
+                <tree string="Code Engine Blocked Code">
+                    <field name="date_added"/>
+                    <field name="brand_id"/>
+                    <field name="code"/>
+                    <field name="commission_value"/>
+                    <field name="amount"/>
+                    <field name="currency" invisible="1"/>
+                    <field name="currency_id"/>
+                    <field name="expiry_date"/>
+                    <field name="status"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="block_code_blockcode_form" model="ir.ui.view">
+            <field name="name">code.engine.blockcode.form</field>
+            <field name="model">code.engine.blockcode</field>
+            <field name="arch" type="xml">
+                <form string="Code Engine Blocked Code">
+                    <header>
+                        <field name="status" widget="statusbar" statusbar_visible="available,used,expired,cancelled"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="brand_id" placeholder="Brand Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date_added"/>
+                                <field name="brand_id"/>
+                                <field name="code"/>
+                                <field name="expiry_date"/>
+                            </group>
+                            <group>
+                                <field name="commission_value"/>
+                                <field name="amount"/>
+                                <field name="currency" invisible="0"/>
+                                <field name="currency_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_code_engine_blockcode" model="ir.actions.act_window">
+            <field name="name">Code Engine Blocked Code</field>
+            <field name="res_model">code.engine.blockcode</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

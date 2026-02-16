@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record model="ir.module.category" id="application_module_management">
+        <field name="name">Application</field>
+        <field name="description">User access levels for Application module</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="application_engineer_access" model="res.groups">
+        <field name="name">Conformity Engineer</field>
+        <field name="category_id" ref="application_module_management"/>
+    </record>
+    <record id="application_senior_engineer_access" model="res.groups">
+        <field name="name">Senior Conformity Engineer</field>
+        <field name="category_id" ref="application_module_management"/>
+        <field name="implied_ids" eval="[(4, ref('kg_sgs_application.application_engineer_access'))]"/>
+    </record>
+<!--    *******************************multi company rules***********************************-->
+     <record id="application_group_comp_rule" model="ir.rule">
+        <field name="name">Application  multi-company</field>
+        <field name="model_id" ref="model_sgs_application"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+     <record id="product_cate_group_comp_rule" model="ir.rule">
+        <field name="name">Product Category  multi-company</field>
+        <field name="model_id" ref="model_sgs_product_category"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+     <record id="sub_cate_comp_rule" model="ir.rule">
+        <field name="name">Sub Category multi-company</field>
+        <field name="model_id" ref="model_sgs_sub_category"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+     <record id="section_comp_rule" model="ir.rule">
+        <field name="name">Section multi-company</field>
+        <field name="model_id" ref="model_sgs_section"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+     <record id="regulation_comp_rule" model="ir.rule">
+        <field name="name">Regulation multi-company</field>
+        <field name="model_id" ref="model_sgs_regulation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+     <record id="sgs_product_comp_rule" model="ir.rule">
+        <field name="name">Sgs Product multi-company</field>
+        <field name="model_id" ref="model_sgs_product"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sgs_certificate_comp_rule" model="ir.rule">
+        <field name="name">Sgs Certificate multi-company</field>
+        <field name="model_id" ref="model_sgs_certi"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="sgs_evaluation_comp_rule" model="ir.rule">
+        <field name="name">Sgs Evaluation Template multi-company</field>
+        <field name="model_id" ref="model_sgs_evaluation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_sequence_form_inherit_tracking" model="ir.ui.view">
+        <field name="name">ir.sequence.form.inherit.tracking</field>
+        <field name="model">ir.sequence</field>
+        <field name="inherit_id" ref="base.sequence_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="affiliation_request_tree">
+        <field name="name">affiliation.request.tree</field>
+        <field name="model">affiliation.request</field>
+        <field name="arch" type="xml">
+            <tree string="Affiliation Request" default_order="id desc">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="membership_no"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state"/>
+                <field name="city_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_affiliation_request_form" model="ir.ui.view">
+        <field name="name">affiliation.request.form</field>
+        <field name="model">affiliation.request</field>
+        <field name="arch" type="xml">
+            <form string="Affiliation Request">
+                <header>
+                    <button name="action_approve" type="object" states="draft" string="Confirm" class="oe_highlight"
+                            groups="kg_membership.group_affiliation_manager"/>
+                    <button name="action_reject" type="object" states="draft" string="Reject"/>
+                    <button name="action_approve_ceo" type="object" states="confirm" string="CEO Approve"
+                            groups="kg_membership.group_ceo"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Reference" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+
+                            <field name="partner_id" attrs="{'readonly':[('state','=','confirm')]}"
+                                   options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="membership_no" attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <field name="start_date" attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <field name="end_date" attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <field name="affiliation_manager_approve" invisible="1"/>
+                            <field name="aff_date"/>
+
+                        </group>
+                        <group>
+                            <field name="country_id"/>
+                            <field name="state_id"/>
+                            <field name="city_id"/>
+                            <field name="club_id"/>
+                        </group>
+
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_affiliation_request">
+        <field name="name">Affiliation Request</field>
+        <field name="res_model">affiliation.request</field>
+        <!--        <field name="search_view_id" ref="view_guest_filter_kg"/>-->
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem name="Affiliation Request" id="menu_affiliation_request_form" sequence="5"
+              parent="menu_main_form" action="action_affiliation_request"/>
+</odoo>

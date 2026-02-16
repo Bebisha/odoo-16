@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_enquiry_form_view" model="ir.ui.view">
+        <field name="name">sale.enquiry.form.view</field>
+        <field name="model">sale.enquiry</field>
+        <field name="arch" type="xml">
+            <form string="Travel Enquiry">
+                <header>
+
+                    <!-- Confirm -->
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
+                            groups="base.group_user" attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>
+                    <button name="create_quotation" string="Create Quotation" type="object" class="btn-primary"
+                            groups="base.group_user"
+                            attrs="{'invisible': ['|',('state', 'in', ['draft','cancel']),('sale_order_create','=',True)]}"/>
+                    <button name="create_addons_order" string="Create Addons Order"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': ['|',('state', 'not in', ['done']),('addons_line_ids', '=', [])]}"
+                    />
+                    <button name="action_cancel" type="object" string="Cancel"
+                            attrs="{'invisible': [('state', 'in', ['cancel'])]}"
+                            groups="base.group_user"/>
+                    <button name="action_reset_draft" type="object" string="Reset To Draft"
+                            attrs="{'invisible': [('state', 'not in', ['cancel'])]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="Draft,Done,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="viw_flight_tickets" class="oe_stat_button" icon="fa-truck"
+                                attrs="{'invisible': [('flight_ticket_count', '=', 0)]}">
+                            <field name="flight_ticket_count" widget="statinfo" string="Flight Tickets"/>
+                        </button>
+                        <button type="object" name="viw_bus_tickets" class="oe_stat_button" icon="fa-truck"
+                                attrs="{'invisible': [('bus_ticket_count', '=', 0)]}">
+                            <field name="bus_ticket_count" widget="statinfo" string="Bus Tickets"/>
+                        </button>
+                        <button type="object" name="viw_rental_orders" class="oe_stat_button" icon="fa-truck"
+                                attrs="{'invisible': [('rental_order_count', '=', 0)]}">
+                            <field name="rental_order_count" widget="statinfo" string="Rental Orders"/>
+                        </button>
+                        <button type="object" name="viw_sale_orders" class="oe_stat_button" icon="fa-truck"
+                                attrs="{'invisible': [('sale_order_count', '=', 0)]}">
+                            <field name="sale_order_count" widget="statinfo" string="Sale Orders"/>
+                        </button>
+
+                    </div>
+
+                    <div class="oe_title">
+                        <h1 class="d-flex">
+                            <field name="priority" widget="priority" class="me-3"
+                                   attrs="{'invisible': [('name','=','/')]}"/>
+                            <field name="name" attrs="{'invisible': [('name','=','/')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sale_order_create" invisible="1"/>
+                            <field name="enquiry_type" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"
+                                   widget="radio" options="{'horizontal': True}"/>
+                            <field name="partner_id" domain="[('id', 'in', partner_ids)]"
+                                   attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"
+                                   context="{'default_is_company': False}"/>
+                            <field name="partner_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="email" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                            <field name="phone" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="branch_id" options="{'no_create': True}"
+                                   domain="[('company_id', '=', company_id), ('id', 'in', allowed_branch_ids)]"/>
+                            <field name="allowed_branch_ids" invisible="1"/>
+                            <field name="is_sale_confirm" invisible="1"/>
+                            <field name="flight_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="bus_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="rental_ids" widget="many2many_tags" invisible="1"/>
+
+                            <field name="currency_id" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                            <field name="opportunity" invisible="1"/>
+                            <field name="probability" invisible="1"
+                                   attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                            <field name="expected_closing"/>
+                            <field name="salesperson" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                            <field name="tags" widget="many2many_tags"
+                                   attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                            <field name="ticket_type"
+                                   class="flex-grow-1" widget="selection_badge"
+                                   options="{'horizontal': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Transport Information" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}">
+                            <field name="transport_line_ids"
+                                   context="{'default_customer_id':partner_id, 'default_enquiry_type':enquiry_type}"
+                                   attrs="{'readonly': [('state', 'in', ['done','cancel'])]}">
+                                <tree>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="ticket_type" invisible="1"/>
+                                    <field name="mode_of_travel"
+                                           attrs="{'column_invisible': [('parent.ticket_type', '=', 'rental')]}"/>
+                                    <field name="enquiry_type" invisible="1"/>
+                                    <field name="customer_id"
+                                           attrs="{'column_invisible': [('parent.enquiry_type', '=', 'corporate')]}"/>
+                                    <field name="passenger_name"
+                                           attrs="{'column_invisible': [('parent.enquiry_type', '!=', 'corporate')]}"/>
+                                    <field name="civil_id"/>
+                                    <field name="passport_number"/>
+                                    <field name="total_price" widget="monetary"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <h1 class="d-flex">
+                                            <field name="company_id" invisible="1"/>
+                                            <field name="currency_id" invisible="1"/>
+                                            <field name="enquiry_id" invisible="1"/>
+                                            <field name="ticket_type"
+                                                   class="flex-grow-1" widget="selection_badge"
+                                                   options="{'horizontal': True}"/>
+                                        </h1>
+                                        <group>
+                                            <group string="Passenger Details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'air')]}">
+                                                <field name="customer_id"
+                                                       class="flex-grow-1"
+                                                       attrs="{'invisible':[('enquiry_type' ,'in','corporate')]}"/>
+                                                <field name="passenger_name"
+                                                       attrs="{'invisible':[('enquiry_type' ,'in',['individual', 'family'])]}"/>
+                                                <field name="enquiry_type" invisible="1"/>
+                                                <field name="dob"/>
+                                                <field name="passenger_type"
+                                                       attrs="{'required':[('ticket_type' ,'=','air')]}"/>
+                                                <field name="civil_id"/>
+                                                <field name="passport_number"
+                                                       attrs="{'required':[('flight_type' ,'=','inter')]}"/>
+                                                <field name="passport_details" widget="many2many_binary"/>
+                                            </group>
+                                            <group string="Flight Details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'air')]}">
+                                                <field name="flight_type" required="1"/>
+                                                <field name="ticket_class" required="1"/>
+                                                <field name="airline_prfd"/>
+                                                <field name="wheel_chair"/>
+                                                <field name="refundable"/>
+                                                <field name="seat_preference"/>
+                                                <field name="extra_baggage"/>
+                                                <field name="meal_plan"/>
+                                            </group>
+                                            <group string="Travel Details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'air')]}">
+                                                <field name="mode_of_travel" required="1"/>
+                                                <field name="date_of_travel" string="Depart Date"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['round_trip', 'multi_city'])]}"/>
+                                                <field name="from_date" string="Depart Date"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])],'required':[('mode_of_travel', 'in', ['round_trip'])]}"/>
+                                                <field name="to_date" string="Return Date"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])],'required':[('mode_of_travel', 'in', ['round_trip'])]}"/>
+                                                <field name="location_id" string="Flying From"
+                                                       attrs="{'required':[('ticket_type' ,'=','air'),('mode_of_travel', '!=', 'multi_city')], 'invisible': [('mode_of_travel', '=', 'multi_city')]}"/>
+                                                <field name="location_dest_id" string="Flying To"
+                                                       attrs="{'required':[('ticket_type' ,'=','air'),('mode_of_travel', '!=', 'multi_city')], 'invisible': [('mode_of_travel', '=', 'multi_city')]}"/>
+                                                <label for="price" string="Rate"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['round_trip', 'multi_city'])]}"/>
+                                                <div attrs="{'invisible': [('mode_of_travel', 'in', ['round_trip', 'multi_city'])]}">
+                                                    <field name="price" widget="monetary"/>
+                                                </div>
+                                                <field name="create_roundtrip_lines" widget="boolean_toggle"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])]}"/>
+                                            </group>
+                                            <!--                                            <group attrs="{'invisible': [('ticket_type', '!=', 'air')]}">-->
+                                            <!--                                                <button name="action_round_trip" string="Round Trip" type="object"-->
+                                            <!--                                                        class="btn-primary"-->
+                                            <!--                                                        attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])]}"/>-->
+                                            <!--                                            </group>-->
+                                            <!--                                            <notebook attrs="{'invisible': [('ticket_type', '!=', 'air')]}">-->
+                                            <!--                                                <page string="Details"-->
+                                            <!--                                                      attrs="{'invisible': [('mode_of_travel', '=', 'one_way')]}">-->
+                                            <!--                                                    <field name="travel_details"-->
+                                            <!--                                                           create="false">-->
+                                            <!--                                                        <tree editable="bottom">-->
+                                            <!--                                                            <field name="mode_of_travel" invisible="1"/>-->
+                                            <!--                                                            <field name="airline_prfd"/>-->
+                                            <!--                                                            <field name="travel_date" string="Depart date"-->
+                                            <!--                                                                   attrs="{'readonly': [('mode_of_travel', '=', 'round_trip')]}"/>-->
+                                            <!--                                                            <field name="src_loc_id"-->
+                                            <!--                                                                   attrs="{'readonly': [('mode_of_travel', '=', 'round_trip')]}"/>-->
+                                            <!--                                                            <field name="dest_loc_id"-->
+                                            <!--                                                                   attrs="{'readonly': [('mode_of_travel', '=', 'round_trip')]}"/>-->
+                                            <!--                                                            <field name="price"/>-->
+                                            <!--                                                        </tree>-->
+                                            <!--                                                    </field>-->
+                                            <!--                                                </page>-->
+                                            <!--                                            </notebook>-->
+                                            <group string="Passenger Details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'bus')]}">
+                                                <field name="customer_id"
+                                                       class="flex-grow-1"
+                                                       attrs="{'invisible':[('enquiry_type' ,'in','corporate')]}"/>
+                                                <field name="enquiry_type" invisible="1"/>
+                                                <field name="passenger_name"
+                                                       attrs="{'invisible':[('enquiry_type' ,'in',['individual', 'family'])]}"/>
+                                                <field name="civil_id"/>
+                                                <field name="passport_number"/>
+                                            </group>
+                                            <group string="Travel Details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'bus')]}">
+                                                <field name="mode_of_travel" required="1"/>
+                                                <field name="date_of_travel" string="Depart Date"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['round_trip', 'multi_city'])]}"/>
+                                                <field name="from_date" string="Depart Date"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])],'required':[('mode_of_travel', 'in', ['round_trip'])]}"/>
+                                                <field name="to_date" string="Return Date"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])],'required':[('mode_of_travel', 'in', ['round_trip'])]}"/>
+                                                <field name="bus"
+                                                       attrs="{'required':[('ticket_type' ,'=','bus')]}"/>
+                                                <field name="location_id" string="From"
+                                                       attrs="{'required':[('ticket_type' ,'=','bus'),('mode_of_travel', '!=', 'multi_city')], 'invisible': [('mode_of_travel', '=', 'multi_city')]}"/>
+                                                <field name="location_dest_id" string="To"
+                                                       attrs="{'required':[('ticket_type' ,'=','bus'),('mode_of_travel', '!=', 'multi_city')], 'invisible': [('mode_of_travel', '=', 'multi_city')]}"/>
+                                                <!--                                                <field name="location_id" string="From"-->
+                                                <!--                                                       attrs="{'required':[('ticket_type' ,'=','bus')], 'invisible': [('mode_of_travel', '=', 'multi_city')]}"/>-->
+                                                <!--                                                <field name="location_dest_id" string="To"-->
+                                                <!--                                                       attrs="{'required':[('ticket_type' ,'=','bus')], 'invisible': [('mode_of_travel', '=', 'multi_city')]}"/>-->
+
+
+                                                <!--                                                <field name="location_id" string="From"-->
+                                                <!--                                                       attrs="{'required':[('ticket_type' ,'=','bus')]}"/>-->
+                                                <!--                                                <field name="location_dest_id" string="To"-->
+                                                <!--                                                       attrs="{'required':[('ticket_type' ,'=','bus')]}"/>-->
+                                                <label for="price" string="Rate"/>
+                                                <div>
+                                                    <field name="price" widget="monetary"/>
+                                                </div>
+                                                <field name="create_roundtrip_lines" widget="boolean_toggle"
+                                                       attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])]}"/>
+                                                <!--                                                <button name="action_round_trip" string="Round Trip" type="object"-->
+                                                <!--                                                        class="btn-primary"-->
+                                                <!--                                                        attrs="{'invisible': [('mode_of_travel', 'in', ['one_way', 'multi_city'])]}"/>-->
+                                            </group>
+                                            <notebook attrs="{'invisible': [('ticket_type', 'not in', ['air','bus'])]}">
+                                                <page string="Details"
+                                                      attrs="{'invisible': [('mode_of_travel', '=', 'one_way')]}">
+                                                    <field name="travel_details"
+                                                           create="false">
+                                                        <tree editable="bottom">
+                                                            <field name="mode_of_travel" invisible="1"/>
+                                                            <field name="airline_prfd"
+                                                                   attrs="{'column_invisible': [('parent.ticket_type', '!=', 'air')]}"/>
+                                                            <field name="bus_prfd"
+                                                                   attrs="{'column_invisible': [('parent.ticket_type', '!=', 'bus')]}"/>
+                                                            <field name="travel_date" string="Depart date"
+                                                                   attrs="{'readonly': [('mode_of_travel', '=', 'round_trip')]}"/>
+                                                            <field name="src_loc_id"
+                                                                   attrs="{'readonly': [('mode_of_travel', '=', 'round_trip')]}"/>
+                                                            <field name="dest_loc_id"
+                                                                   attrs="{'readonly': [('mode_of_travel', '=', 'round_trip')]}"/>
+                                                            <field name="price"/>
+                                                        </tree>
+                                                    </field>
+                                                </page>
+                                            </notebook>
+                                            <group string="Passenger Details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'rental')]}">
+                                                <field name="customer_id"
+                                                       class="flex-grow-1"
+                                                       attrs="{'invisible':[('enquiry_type' ,'in','corporate')]}"/>
+                                                <field name="enquiry_type" invisible="1"/>
+                                                <field name="passenger_name"
+                                                       attrs="{'invisible':[('enquiry_type' ,'in',['individual', 'family'])]}"/>
+                                                <field name="civil_id"/>
+                                                <field name="passport_number"/>
+                                            </group>
+                                            <group string="Vehicle details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'rental')]}">
+                                                <field name="vehicle_type"/>
+                                                <field name="vehicle_id"
+                                                       attrs="{'required':[('ticket_type' ,'=','rental'),('vehicle_type', '=', 'own')], 'invisible': [('vehicle_type', '!=', 'own')]}"/>
+                                                <field name="ext_vehicle_id"
+                                                       attrs="{'invisible': [('vehicle_type', '!=', 'external')]}"/>
+                                                <field name="odoo_meter_reading_starting"
+                                                       string="Odoo Meter Reading(KM)"/>
+                                            </group>
+                                            <group string="Rental details"
+                                                   attrs="{'invisible': [('ticket_type', '!=', 'rental')]}">
+                                                <field name="rent_type" string="Rent Type"/>
+                                                <label for="rent_start_date" string="Date"/>
+                                                <div>
+                                                    <field name="rent_start_date" class="oe_inline"/>
+                                                    <span>to</span>
+                                                    <field name="rent_end_date" class="oe_inline ms-3"/>
+
+                                                </div>
+                                                <label for="price" string="Price Per Day"
+                                                       attrs="{'invisible': [('rent_type', 'not in', ['day'])]}"/>
+                                                <label for="price" string="Price Per Month"
+                                                       attrs="{'invisible': [('rent_type', 'not in', ['month'])]}"/>
+                                                <label for="price" string="Price Per Year"
+                                                       attrs="{'invisible': [('rent_type', 'not in', ['year'])]}"/>
+                                                <div>
+                                                    <field name="price" widget="monetary"/>
+                                                </div>
+                                                <field name="additional_cost"/>
+                                                <field name="total_price" widget="monetary" readonly="1"/>
+
+                                            </group>
+                                        </group>
+
+                                    </sheet>
+                                </form>
+
+                            </field>
+
+                            <group class="oe_subtotal_footer oe_right" colspan="2" name="total_price">
+                                <div class="oe_inline o_td_label">
+                                    <label for="total_price"/>
+                                </div>
+                                <field name="total_price" nolabel="1"
+                                       widget="monetary"/>
+                                <!--                                <field name="total_price" widget="monetary" nolabel="1" colspan="2" readonly="1"/>-->
+                            </group>
+                            <div class="clearfix"/>
+
+                        </page>
+                        <page string="Addons"
+                              attrs="{'invisible': ['|',('state', 'not in', ['done']),('is_sale_confirm','=',False)]}">
+                            <field name="addons_line_ids">
+                                <tree editable="bottom">
+                                    <field name="ticket_id"
+                                           attrs="{'column_invisible': [('parent.ticket_type', '!=', 'air')]}"/>
+                                    <field name="bus_ticket_id"
+                                           attrs="{'column_invisible': [('parent.ticket_type', '!=', 'bus')]}"/>
+                                    <field name="rental_order_id"
+                                           attrs="{'column_invisible': [('parent.ticket_type', '!=', 'rental')]}"/>
+                                    <field name="product_id"/>
+                                    <field name="flight_ids" widget="many2many_tags" invisible="1"/>
+                                    <field name="bus_ids" widget="many2many_tags" invisible="1"/>
+                                    <field name="rental_ids" widget="many2many_tags" invisible="1"/>
+
+                                    <field name="sale_id" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="amount"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Other Information">
+                            <group>
+
+                                <group>
+                                    <field name="note"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_enquiry_tree_view" model="ir.ui.view">
+        <field name="name">sale.enquiry.tree.view</field>
+        <field name="model">sale.enquiry</field>
+        <field name="arch" type="xml">
+            <tree string="Travel Enquiry" sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="enquiry_type"/>
+                <field name="ticket_type"/>
+                <field name="date"/>
+                <field name="salesperson"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sale_enquiry_action" model="ir.actions.act_window">
+        <field name="name">Travel Enquiry</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.enquiry</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_account_invoice_my_filter" model="ir.ui.view">
+        <field name="name">account.invoice.my.filter</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/group/filter[@name='status']" position="after">
+                <filter string="My Invoices" name="my_invoices" domain="[('user_id', '=', uid)]"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="cash_customer_action" model="ir.actions.act_window">
+        <field name="name">Cash Customer</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_id" ref="account.view_out_invoice_tree"/>
+        <field name="search_view_id" ref="account.view_account_invoice_filter"/>
+        <field name="domain">[('move_type', '=', 'out_invoice')]</field>
+        <field name="context">{'default_move_type': 'out_invoice', 'search_default_my_invoices': 1,'create': False}
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a customer invoice
+            </p>
+            <p>
+                Create invoices, register payments and keep track of the discussions with your customers.
+            </p>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.booking</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="50"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block"
+                     string="Travel &amp; Tourism"
+                     data-string="Travel"
+                     data-key="travel_key">
+                    <div id="travel_id">
+                        <h2>Product Configuration</h2>
+                        <div class="row mt16 o_settings_container" name="travel_setting_container">
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <label for="air_ticket_product_id" string="Air Ticket"
+                                               class="col-3 col-lg-3 o_light_label"/>
+                                        <field name="air_ticket_product_id" class="oe_inline"/>
+                                    </div>
+                                    <div class="mt16">
+                                        <label for="bus_ticket_product_id" string="Bus Ticket"
+                                               class="col-3 col-lg-3 o_light_label"/>
+                                        <field name="bus_ticket_product_id" class="oe_inline"/>
+                                    </div>
+                                    <div class="mt16">
+                                        <label for="rental_ticket_product_id" string="Rental"
+                                               class="col-3 col-lg-3 o_light_label"/>
+                                        <field name="rental_ticket_product_id" class="oe_inline"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="action_travel_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'travel_key','bin_size': False}</field>
+    </record>
+
+
+    <menuitem id="menu_enquiry" name="Travel &amp; Tourism"
+              web_icon="kg_travel_tourism,static/description/icon.png"
+              groups="kg_travel_tourism.group_travel_tourism"/>
+
+    <menuitem id="menu_configuration" name="Configuration"
+              parent="menu_enquiry"
+              groups="kg_travel_tourism.group_travel_tourism" sequence="500"/>
+    <menuitem name="Settings" id="menu_travel_settings"
+              parent="menu_configuration" action="action_travel_config_settings" sequence="1"/>
+
+    <menuitem id="menu_travel_tickets" name="Tickets"
+              parent="menu_enquiry"
+              groups="kg_travel_tourism.group_travel_tourism"/>
+
+    <menuitem id="menu_sale_booking"
+              name="Booking"
+              parent="menu_enquiry"
+              sequence="1"/>
+
+    <menuitem id="menu_sale_enquiry"
+              name="Enquiry"
+              parent="menu_sale_booking"
+              action="sale_enquiry_action"
+              sequence="1"/>
+    <menuitem id="menu_cash_customer"
+              name="Cash Customer"
+              parent="menu_sale_booking"
+              action="cash_customer_action"
+              sequence="1"/>
+
+
+</odoo>

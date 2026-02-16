@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="donation_request_tree" model="ir.ui.view">
+        <field name="name">donation.request.tree</field>
+        <field name="model">donation.request</field>
+        <field name="arch" type="xml">
+            <tree string="Donation Request">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('confirm')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="donation_request_form" model="ir.ui.view">
+        <field name="name">donation.request.form</field>
+        <field name="model">donation.request</field>
+        <field name="arch" type="xml">
+            <form string="Donation Request">
+                <header>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', 'in', ('draft','cancel','reject'))]}"
+                            help="Request for Approval"/>
+                    <button string="Confirm" type="object" name="request_donation" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_donation" states='draft'/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" attrs="{'readonly':[('state','in',('confirm'))]}"/>
+                            <field name="contact_address"/>
+                            <field name="city"/>
+                            <field name="zip"/>
+                            <field name="mobile" widget="phone"/>
+                            <field name="email" widget="email"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly':[('state','in',('confirm'))]}"/>
+                            <field name="donation_amount" attrs="{'readonly':[('state','in',('confirm'))]}"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="credit_account_id" required="1" attrs="{'readonly':[('state','in',('confirm'))]}"/>
+                            <field name="debit_account_id" required="1" attrs="{'readonly':[('state','in',('confirm'))]}"/>
+                            <field name="journal_id" required="1" attrs="{'readonly':[('state','in',('confirm'))]}"/>
+                            <field name="move_id" readonly="1" attrs="{'readonly':[('state','in',('confirm'))]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Donation Request -->
+    <record model="ir.actions.act_window" id="action_hr_donation_request">
+        <field name="name">Donation Request</field>
+        <field name="res_model">donation.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Donation Request
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Donation Request"
+              parent="menu_hr_services_request"
+              id="menu_hr_donation_request"
+              action="action_hr_donation_request"/>
+</odoo>

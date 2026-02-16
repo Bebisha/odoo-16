@@ -1,0 +1,169 @@
+<odoo>
+
+    <record id="view_account_voucher_receipt_tree" model="ir.ui.view">
+        <field name="name">view.account.voucher.receipt.tree</field>
+        <field name="model">account.voucher.receipt</field>
+        <field name="arch" type="xml">
+            <tree string="Account Voucher Receipt">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="amount" sum="Amount" force_save="1"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_voucher_receipt_form" model="ir.ui.view">
+        <field name="name">view.account.voucher.receipt.form</field>
+        <field name="model">account.voucher.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Account Voucher Receipt">
+                <header>
+                    <button name="action_confirm" class="oe_highlight" states="draft" string="Confirm" type="object"/>
+                    <button name="action_cancel" states="done" string="Cancel" type="object"/>
+                    <button name="action_draft" states="cancelled" string="Draft" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="button_open_bank_entry" type="object" class="oe_stat_button" icon="fa-bars" attrs="{'invisible': [('bank_move_id','=', False)]}">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_text">
+                                    <field name="bank_move_id" invisible="1"/>
+                                    <span> Bank Entry</span>
+                                </span>
+                            </div>
+                        </button>
+
+                        <button name="button_open_voucher_entry" type="object" class="oe_stat_button" icon="fa-bars" attrs="{'invisible': [('voucher_move_id','=', False)]}">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_text">
+                                    <field name="voucher_move_id" invisible="1"/>
+                                    <span> Voucher Entry</span>
+                                </span>
+                            </div>
+                        </button>
+
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="available_partner_bank_ids" invisible="1"/>
+                            <field name="voucher_type" readonly="1"/>
+                            <field name="partner_id" options="{'no_create': True}" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="payee_name" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="journal_id" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="amount" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="prepared_by" string="Prepared By" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="partner_bank_id" string="Bank Account" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="account_id" widget="selection" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="currency_id" options="{'no_create': True, 'no_open': True}" groups="base.group_multi_currency" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="company_id" groups="base.group_multi_company" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="opening_balance" readonly="1" force_save="1"/>
+                            <field name="closing_balance" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="invoice_lines" string="Invoice Lines">
+                            <field name="invoice_line_ids">
+                                <tree create="0" editable="bottom">
+                                    <field name="voucher_id" invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="invoice_date_due"/>
+                                    <field name="amount_total" string="Invoice Amount"/>
+                                    <field name="amount_residual" string="Balance Amount" sum="Balance Amount" readonly="1"/>
+                                    <field name="move_id" invisible="1"/>
+                                    <field name="paid_amount" attrs="{'readonly': [('parent.state', '!=', 'draft')]}" sum="Paid Amount"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="date"/>
+                                                <field name="invoice_date_due"/>
+                                            </group>
+                                            <group>
+                                                <field name="amount_total" string="Invoice Amount"/>
+                                                <field name="move_id" readonly="1"/>
+                                                <field name="paid_amount"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+
+                            </field>
+                        </page>
+                    </notebook>
+                    <notebook>
+                        <page name="voucher_line_ids" string="Voucher Lines">
+                            <field name="voucher_line_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                                <tree editable="bottom">
+                                    <field name="voucher_id" invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="account_id"/>
+                                    <field name="analytic_account_id"/>
+                                    <field name="tax_ids" widget="many2many_tags"/>
+                                    <field name="amount" sum="Total Amount" force_save="1"/>
+                                </tree>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="name" readonly="1"/>
+                                                <field name="account_id" readonly="1"/>
+                                                <field name="analytic_account_id" readonly="1"/>
+                                                <field name="tax_ids" widget="many2many_tags" readonly="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="amount" readonly="1" force_save="1"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="o_attachment_preview"/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_voucher_receipt" model="ir.actions.act_window">
+        <field name="name">Account Voucher Receipt</field>
+        <field name="res_model">account.voucher.receipt</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('voucher_type', '=', 'receipt')]</field>
+        <field name="context">{'default_voucher_type': 'receipt'}</field>
+    </record>
+
+    <record id="action_account_voucher_payment" model="ir.actions.act_window">
+        <field name="name">Account Voucher Payment</field>
+        <field name="res_model">account.voucher.receipt</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('voucher_type', '=', 'payment')]</field>
+        <field name="context">{'default_voucher_type': 'payment'}</field>
+    </record>
+
+    <menuitem id="menu_account_voucher" name="Voucher" sequence="90" web_icon="kg_account_voucher,static/description/icon.png"/>
+
+    <menuitem id="menu_account_voucher_receipt" name="Receipt" action="action_account_voucher_receipt" parent="menu_account_voucher" sequence="10"/>
+    <menuitem id="menu_account_voucher_payment" name="Payment" action="action_account_voucher_payment" parent="menu_account_voucher" sequence="20"/>
+
+</odoo>

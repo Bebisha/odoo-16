@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_employee_clearance_tree" model="ir.ui.view">
+        <field name="name">employee.clearance.tree</field>
+        <field name="model">employee.clearance</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Clearance">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="date_of_joining"/>
+                <field name="last_working_date"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_employee_clearance_form" model="ir.ui.view">
+        <field name="name">employee.clearance.form</field>
+        <field name="model">employee.clearance</field>
+        <field name="arch" type="xml">
+            <form string="Employee Clearance">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <button name="employee_settlement" string="Settlement" type="object" class="btn-primary"
+                            attrs="{'invisible':['|',('state','!=', 'approve'), ('emp_settlement_id', '!=', False)]}"
+                            help="Reject the Approval"/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='cancel'/>
+                    <button string="Cancel" type="object"
+                            name="cancel" states="validate,draft,approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="employee_settlement_smart_button" class="oe_stat_button" icon="fa-money"
+                                attrs="{'invisible': [('emp_settlement_count', '=', 0)]}">
+                            <field name="emp_settlement_count" widget="statinfo" string="Settlement"/>
+                        </button>
+                    </div>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>/>
+                            <field name="emp_code"/>
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="date_of_joining"/>
+                            <field name="allowed_approval_user_ids" widget="many2many_tags" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_of_resignation" attrs="{'readonly': [('state','not in',['draft'])]}"/>/>
+                            <field name="last_working_date" attrs="{'readonly': [('state','not in',['draft'])]}"/>/>
+                            <field name="company_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>/>
+                            <field name="branch_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>/>
+                            <field name="emp_resignation_id" invisible="1"/>
+                            <field name="emp_settlement_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="check_list" string="Check List">
+                            <field name="clearance_check_list_ids" create="false" widget="section_and_note_one2many">
+                                <tree editable="bottom"
+                                      decoration-muted="display_type == 'line_section'" default_order="sequence"
+                                      create="0">
+                                    <field name="name"/>
+                                    <field name="heading"/>
+                                    <field name="remarks"/>
+                                    <field name="sequence" readonly="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="recovery_status"/>
+                                    <field name="recovery_if_any"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="is_override" widget="boolean_toggle"
+                                           attrs="{'invisible': [('heading', '=', True)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="approved_users" string="Approvals">
+                            <field name="approval_line_ids" create="false">
+                                <tree editable="bottom" default_order="sequence"
+                                      create="0">
+                                    <field name="name"/>
+                                    <field name="approved_user_id" force_save="1"/>
+                                    <field name="clearance_lines_id" invisible="1"/>
+                                    <field name="sequence" invisible="1"/>
+                                    <button string="Approve" name="approve_check_list" type="object"
+                                            class="btn-primary" attrs="{'invisible':[('state','in',['approved'])]}"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_employee_clearance" model="ir.actions.act_window">
+        <field name="name">Employee Clearance</field>
+        <field name="res_model">employee.clearance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_employee_clearance" parent="hr.menu_hr_employee_payroll" action="action_employee_clearance"
+              name="Employee Clearances"/>
+
+
+</odoo>

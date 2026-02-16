@@ -1,0 +1,55 @@
+<odoo>
+    <data>
+        <record id="account_move_location_crm" model="ir.ui.view">
+            <field name="name">Account Location Inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_vendor_bill_id']" position="after">
+                    <field name="sale_location" widget="selection"/>
+                    <field name="destination_location" widget="selection"/>
+                </xpath>
+                <xpath expr="//field[@name='payment_reference']" position="after">
+                    <field name="description"/>
+                    <field name="sale_order_id" force_save="1" readonly="1"/>
+                    <field name="po_no" force_save="1" readonly="1"/>
+                    <field name="amount_in_words" invisible="1"/>
+                    <field name="tax_amount_in_words" invisible="1"/>
+                </xpath>
+                <xpath expr="//group[@class='oe_invoice_lines_tab']" position="after">
+                    <group>
+                    <group colspan="8">
+                        <field name="declaration" placeholder="Add Declaration..." colspan="2" nolabel="1"/>
+                    </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+        <record id="account_move_line_description" model="ir.ui.view">
+            <field name="name">Account Move Line Inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/sheet/notebook/page/field[@name='invoice_line_ids']/tree/field[@name='name']"
+                       position="after">
+                    <field name="alternate_description" optional="hide"/>
+                    <field name="invoice_description" optional="hide"/>
+                    <field name="product_packaging_qty" optional="hide"/>
+                    <field name="package_id" optional="hide"/>
+                    <field name="tax_amount" invisible="1"/>
+                    <field name="tax_value" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="account_move_line_tree_view_inherit" model="ir.ui.view">
+            <field name="name">Account Move Line Tree Inherit</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account.view_move_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='debit']" position="after">
+                    <field name="sale_line_ids" widget="many2many_tags" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

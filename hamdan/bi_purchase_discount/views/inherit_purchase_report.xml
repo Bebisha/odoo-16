@@ -1,0 +1,1262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="rfq_without_discount_template">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <!--            <t t-call="web.external_layout">-->
+            <t t-call="web.basic_layout">
+                <div class="row py-1 px-0" style="border: 1px solid black;width:100%">
+                    <table>
+                        <tr class="col-12">
+                            <t t-if="o.company_id.company_image_ids">
+                                <t t-foreach="o.company_id.company_image_ids" t-as="img">
+                                    <t t-if="img_index == 0">
+                                        <img t-att-src="image_data_uri(img.image_1920)" class="img-fluid"
+                                             height="10%"/>
+                                    </t>
+                                </t>
+                            </t>
+                        </tr>
+                    </table>
+                </div>
+                <br/>
+                <br/>
+                <div class="page" style="min-height: 500px">
+                    <div class="oe_structure"/>
+                    <center>
+                        <t t-if="o.state != 'draft'">
+                            <t t-if="o.purchase_type =='import'">
+                                <h2 style="font-size:24px;">IMPORT PURCHASE ORDER</h2>
+                            </t>
+                            <t t-if="o.purchase_type =='local'">
+                                <h2 style="font-size:24px;">LOCAL PURCHASE ORDER</h2>
+                            </t>
+                        </t>
+                    </center>
+
+                    <table class="table table-borderless" width="100%" style="border:none;">
+                        <tr>
+                            <td width="45%" style="padding:3px;border:none;" rowspan="5">To:
+                                <br/>
+                                <span t-esc="o.partner_id.name" padding="50px"
+                                />
+                                <br/>
+                                <t t-if="o.partner_id.street">
+                                    <span t-esc="o.partner_id.street" padding="50px"/>
+                                    <br/>
+                                </t>
+                                <t t-if="o.partner_id.street2">
+                                    <span t-esc="o.partner_id.street2" padding="50px"/>
+                                    <br/>
+                                </t>
+                                <t t-if="o.partner_id.city">
+                                    <span t-esc="o.partner_id.city" padding="50px"/>
+                                </t>
+                                <t t-if="o.partner_id.state_id">
+                                    <t t-if="o.partner_id.city">
+                                        <span>
+                                            &amp;nbsp;
+                                            <span t-esc="o.partner_id.state_id.name" padding="50px"/>
+
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span t-esc="o.partner_id.state_id.name" padding="50px"/>
+
+                                    </t>
+
+                                    <br/>
+                                </t>
+                                <t t-if="o.partner_id.country_id">
+                                    <span t-esc="o.partner_id.country_id.name" padding="50px"/>
+                                </t>
+                                <br/>
+                                Zip:
+                                <t t-if="o.partner_id.zip">
+                                    <span t-esc="o.partner_id.zip" padding="50px"/>
+                                </t>
+                            </td>
+                            <td width="15%" style="padding:3px;border:none;"/>
+
+                            <td width="12%" style="padding:3px;border:none;">LPO No
+                            </td>
+                            <td width="2%" style="border:none;">:</td>
+                            <td width="20%" style="border:none;">
+
+                                <t t-if="o.state in ['purchase', 'done']">
+                                    <t t-esc="o.name"/>
+                                </t>
+                            </td>
+                        </tr>
+                        <tr>
+                            <!--                            <td rowspan="4" style="padding:3px;">-->
+                            <!--                                <t t-esc="o.partner_id.name"-->
+                            <!--                                />-->
+                            <!--                                <br/>-->
+                            <!--                                <t t-if="o.partner_id.street">-->
+                            <!--                                    <t t-esc="o.partner_id.street"/>-->
+                            <!--                                    <br/>-->
+                            <!--                                </t>-->
+                            <!--                                <t t-if="o.partner_id.street2">-->
+                            <!--                                    <t t-esc="o.partner_id.street2"/>-->
+                            <!--                                    <br/>-->
+                            <!--                                </t>-->
+                            <!--                                <t t-if="o.partner_id.city">-->
+                            <!--                                    <t t-esc="o.partner_id.city"/>-->
+                            <!--                                </t>-->
+                            <!--                                <t t-if="o.partner_id.state_id">-->
+                            <!--                                    <t t-if="o.partner_id.city">-->
+                            <!--                                        <span>-->
+                            <!--                                            &amp;nbsp;-->
+                            <!--                                            <t t-esc="o.partner_id.state_id.name"/>-->
+
+                            <!--                                        </span>-->
+                            <!--                                    </t>-->
+                            <!--                                    <t t-else="">-->
+                            <!--                                        <t t-esc="o.partner_id.state_id.name"/>-->
+
+                            <!--                                    </t>-->
+
+                            <!--                                    <br/>-->
+                            <!--                                </t>-->
+                            <!--                                <t t-if="o.partner_id.country_id">-->
+                            <!--                                    <t t-esc="o.partner_id.country_id.name"/>-->
+                            <!--                                </t>-->
+                            <!--                            </td>-->
+                            <td width="15%" style="padding:3px;border:none;"/>
+
+                            <td style="padding:3px;border:none;">LPO Date</td>
+                            <td width="2%" style="border:none;">:</td>
+
+                            <td style="border:none;">
+                                <t t-if="o.state in ['purchase', 'done']">
+                                    <t t-esc="o.date_order.strftime('%d/%m/%Y')"/>
+                                </t>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <!--                            <td>-->
+                            <!--                            </td>-->
+
+                            <td width="15%" style="padding:3px;border:none;"/>
+
+                            <td style="padding:3px;border:none;">Ven. Qtn. No.</td>
+                            <td width="2%" style="border:none;">:</td>
+                            <td style="border:none;">
+                                <t t-if="o.partner_ref">
+                                    <span t-esc="o.partner_ref"/>
+                                </t>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <!--                                <td>-->
+                            <!--                                </td>-->
+                            <td width="15%" style="padding:3px;border:none;"/>
+
+                            <td style="padding:3px;border:none;">Ven. Qtn. Date</td>
+                            <td width="2%" style="border:none;border:none;">:</td>
+
+                            <td style="border:none;">
+                                <t t-if="o.vendor_reference_date">
+                                    <span t-esc="o.vendor_reference_date.strftime('%d-%m-%Y')"/>
+                                </t>
+                            </td>
+                        </tr>
+                        <!--                        <tr>-->
+                        <!--                            <td style="height:10px;padding:3px;"/>-->
+                        <!--                            <td style="height:10px;padding:3px;"/>-->
+                        <!--                            <td style="height:10px;padding:3px;"/>-->
+
+                        <!--                        </tr>-->
+
+                        <tr>
+                            <!--                            <td style="padding:3px;">Zip:-->
+                            <!--                                <t t-if="o.partner_id.zip">-->
+                            <!--                                    <t t-esc="o.partner_id.zip"/>-->
+                            <!--                                </t>-->
+                            <!--                            </td>-->
+
+                            <td width="15%" style="padding:3px;border:none;"/>
+
+                            <td style="padding:3px;border:none;">MSR No.</td>
+                            <td width="2%" style="border:none;">:</td>
+
+                            <td style="border:none;">
+                                <t t-if="o.pr_requisition_id and o.pr_requisition_id.mr_ids">
+                                    <span t-esc="', '.join(o.pr_requisition_id.mr_ids.mapped('sequence'))"/>
+
+
+                                </t>
+                            </td>
+                        </tr>
+                        <tr>
+
+                            <td style="padding:3px;border:none;">Phone/Fax:
+                                <t t-if="o.partner_id.phone">
+                                    <t t-esc="o.partner_id.phone"/>
+                                </t>
+                                <t t-if="o.partner_id.phone and o.partner_id.mobile">
+                                    /
+                                </t>
+                                <t t-if="o.partner_id.mobile">
+
+                                    <t t-esc="o.partner_id.mobile"/>
+                                </t>
+                            </td>
+
+                            <td style="padding:3px;border:none;" width="15%"/>
+                            <td style="padding:3px;border:none;">PR No.</td>
+                            <td width="2%" style="border:none;">:</td>
+
+                            <td style="border:none;">
+                                <t t-if="o.pr_requisition_id">
+                                    <t t-esc="o.pr_requisition_id.sequence"/>
+
+                                </t>
+                            </td>
+
+                        </tr>
+                        <br/>
+                        <tr>
+                            <td colspan="2" style="padding:3px;border:none;">VAT ID:
+                                <t t-if="o.partner_id.vat">
+                                    <t t-esc="o.partner_id.vat"/>
+                                </t>
+                            </td>
+                            <td style="padding:3px;border:none;">Currency</td>
+                            <td width="2%" style="border:none;">:</td>
+
+                            <td style="padding:3px;border:none;">
+                                <!--                                :-->
+                                <t t-esc="o.currency_id.name"/>
+                            </td>
+
+                        </tr>
+                        <br/>
+                        <tr>
+                            <td colspan="2" style="padding:3px;border:none;">
+                                Attention:
+                                <t t-esc="o.attention"/>
+                            </td>
+                            <t t-if="o.purchase_type =='import'">
+
+
+                                <td width="15%" style="padding:3px;border:none;">Incoterm
+                                </td>
+                                <td width="2%" style="border:none;">:</td>
+
+                                <td width="20%" style="border:none;">
+                                    <!--                                    :-->
+                                    <t t-if="o.state in ['purchase', 'done'] and o.incoterm_id">
+                                        <t t-esc="o.incoterm_id.name"/>
+                                    </t>
+                                </td>
+                            </t>
+                        </tr>
+                    </table>
+                    <table class="table table-borderless" width="100%" style="border:none;">
+                        <tr>
+                            <td style="padding:3px;border:none;" width="10%">Description
+                            </td>
+                            <td width="2%" style="border:none;">:</td>
+                            <td colspan="4" style="border:none;">
+                                <t t-if="o.description">
+                                    <t t-esc="o.description"/>
+                                </t>
+                            </td>
+                        </tr>
+                        <!--                        <tr>-->
+                        <!--                            <td colspan="3" style="border:none;"/>-->
+                        <!--                            <td style="padding:3px;border:none;">Currency</td>-->
+                        <!--                            <td width="2%" style="border:none;">:</td>-->
+
+                        <!--                            <td style="padding:3px;border:none;">-->
+                        <!--                                &lt;!&ndash;                                :&ndash;&gt;-->
+                        <!--                                <t t-esc="o.currency_id.name"/>-->
+                        <!--                            </td>-->
+
+                        <!--                        </tr>-->
+                        <!--                        <t t-if="o.purchase_type =='import'">-->
+
+                        <!--                            <tr>-->
+                        <!--                                <td width="61%" style="border:none;" colspan="3"/>-->
+
+                        <!--                                <td width="15%" style="padding:3px;border:none;">Incoterm-->
+                        <!--                                </td>-->
+                        <!--                                <td width="2%" style="border:none;">:</td>-->
+
+                        <!--                                <td width="20%" style="border:none;">-->
+                        <!--                                    &lt;!&ndash;                                    :&ndash;&gt;-->
+                        <!--                                    <t t-if="o.state in ['purchase', 'done'] and o.incoterm_id">-->
+                        <!--                                        <t t-esc="o.incoterm_id.name"/>-->
+                        <!--                                    </t>-->
+                        <!--                                </td>-->
+                        <!--                            </tr>-->
+                        <!--                        </t>-->
+                    </table>
+
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        font-size:11px;
+                        border:1px solid black
+
+                        <!--                            padding:2px;-->
+                        }
+                    </style>
+                    <br/>
+
+                    <table class="table table-sm table-bordered text-center border-collapse: collapse;" width="100%"
+                           style="border:1px solid black;">
+                        <thead>
+                            <tr>
+                                <th colspan="1">S.N</th>
+                                <th colspan="2">Item Code</th>
+                                <th colspan="3">Item Description</th>
+                                <th colspan="1">Qty</th>
+                                <th colspan="1">UOM</th>
+                                <th colspan="1">Unit Rate</th>
+                                <th colspan="1">Amount Excl VAT</th>
+                                <th colspan="1">VAT</th>
+                                <th colspan="1">VAT Amount</th>
+                                <th colspan="1">Amount incl VAT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="1"/>
+                            <t t-set="total_qty" t-value="0"/>
+                            <t t-set="total_unit_rate" t-value="0"/>
+                            <t t-set="total_amt_excl_vat" t-value="0"/>
+                            <t t-set="total_vat_amt" t-value="0"/>
+                            <t t-set="total_amt_incl_vat" t-value="0"/>
+                            <t t-foreach="o.order_line" t-as="line">
+                                <t t-if="line.product_qty">
+                                    <tr>
+                                        <td colspan="1" align="center">
+                                            <span t-esc="i"/>
+                                            <t t-set="i" t-value="i+1"/>
+                                        </td>
+
+                                        <td colspan="2" align="left">
+                                            <t t-esc="line.product_id.default_code"/>
+                                        </td>
+                                        <td colspan="3" align="left">
+                                            <t t-esc="line.name"/>
+                                        </td>
+                                        <td colspan="1" align="center">
+                                            <!--                                            <t t-esc="'%.2f'%(line.product_qty)"/>-->
+                                            <t t-esc="line.product_qty"/>
+                                            <t t-set="total_qty" t-value="total_qty+line.product_qty"/>
+
+                                        </td>
+                                        <td colspan="1" align="center">
+                                            <t t-if="line.product_uom">
+                                                <t t-esc="line.product_uom.name"/>
+                                            </t>
+                                            <t t-else="">
+                                                No
+                                            </t>
+                                        </td>
+                                        <td colspan="1" align="right">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_unit"/>
+                                            <!--                                            <t t-esc="'%.3f'%(line.price_unit)"/>-->
+                                            <t t-set="total_unit_rate" t-value="total_unit_rate+line.price_unit"/>
+
+
+                                        </td>
+                                        <td colspan="1" align="right">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_subtotal"/>
+                                            <t t-set="total_amt_excl_vat"
+                                               t-value="total_amt_excl_vat+line.price_subtotal"/>
+
+                                        </td>
+                                        <td colspan="1">
+                                            <!--                                            <t t-esc="'%.0f'%(line.taxes_id.amount)"/>-->
+                                            <t t-esc="', '.join(map(lambda x: (x.description or x.name), line.taxes_id))"/>
+
+
+                                        </td>
+                                        <td colspan="1" align="right">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_tax"/>
+                                            <t t-set="total_vat_amt" t-value="total_vat_amt+line.price_tax"/>
+
+                                            <!--                                            <t t-esc="'%.3f'%(line.price_tax)"/>-->
+                                        </td>
+                                        <td colspan="1" align="right">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_total"/>
+                                            <t t-set="total_amt_incl_vat"
+                                               t-value="total_amt_incl_vat+line.price_total"/>
+
+
+                                            <!--                                            <t t-esc="'%.3f'%(line.price_total)"/>-->
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <tr>
+                                <td colspan="6">
+                                    Total
+                                </td>
+                                <td align="right">
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_qty"/>
+
+                                </td>
+                                <td/>
+
+                                <td align="right">
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_unit_rate"/>
+                                </td>
+                                <td align="right">
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amt_excl_vat"/>
+                                </td>
+                                <td align="right">
+                                    <!--                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_vat_amt"/>-->
+                                </td>
+                                <td align="right">
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_vat_amt"/>
+                                </td>
+                                <td align="right">
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amt_incl_vat"/>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pre-footer" style="page-break-inside: avoid;">
+                    <table width="100%"
+                           style="border:1px solid black; border-bottom: none; font-size:11px;margin: 0; padding: 0;table-layout:fixed"
+                           class="table table-borderless border-collapse: collapse;">
+                        <tr>
+                            <td rowspan="2" colspan="4" style="border:none;padding:5px;font-size:11px;">
+                                Prepared By:
+                                <t t-esc="o.create_uid.name"/>
+                            </td>
+                            <td rowspan="2" colspan="4" style="border:none;padding:5px;font-size:11px;">
+                                Created on:
+                                <t t-esc="o.create_date.strftime('%d/%m/%Y')"/>
+                            </td>
+                            <td colspan="2"
+                                style="border:1px solid black; border-right:none;padding:5px;font-size:11px;">
+                                <spa>Gross</spa>
+                                <br/>
+                                <span>VAT Amount</span>
+                            </td>
+                            <td style="padding:5px;">
+                                <span>:</span>
+                                <br/>
+                                <span>:</span>
+
+                            </td>
+                            <td style="border-right:1px solid black;padding:5px;font-size:11px;text-align: right;">
+                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_untaxed"/>
+                                <br/>
+
+                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_tax"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="border:1px solid black;border-right:none;;padding:5px;">
+                                Net
+                            </td>
+                            <td style="border-top:1px solid black;padding:5px;">
+                                <span>:</span>
+                            </td>
+                            <td style="border:1px solid black;border-left:none;padding:5px;text-align: right;">
+                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_total"/>
+                                <!--                                        <t t-esc="'%.3f'%(o.amount_total)"/>-->
+                            </td>
+                        </tr>
+                        <br/>
+
+                        <tr>
+                            <td colspan="12" style="border:1px solid black;padding:5px;font-size:11px;">Amount in
+                                Words:
+                                <span t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="8" style="border-bottom:1px solid black;padding:5px;font-size:11px;">
+                                Payment Terms:
+                                <span t-esc="o.payment_term_id.name"/>
+                            </td>
+                            <td colspan="1"
+                                style="border-bottom:1px solid black; text-align:right;padding:5px;font-size:11px;">
+                                Deliv.Dt:
+                            </td>
+                            <td colspan="3" class="text-start"
+                                style="border:1px solid black;border-left:none;padding:5px;font-size:11px;">
+                                <t t-if="o.picking_ids">
+                                    <t t-set="count" t-value="0"/>
+                                    <t t-foreach="o.picking_ids" t-as="pick">
+                                        <t t-if="pick.state =='done'">
+                                            <t t-set="count" t-value="count+1"/>
+                                            <t t-if="count==1">
+                                                <t t-esc="pick.date_done.strftime('%d/%m/%Y')"/>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-set="count" t-value="count+1"/>
+                                            <t t-if="count==1">
+
+                                                <t t-esc="pick.scheduled_date.strftime('%d/%m/%Y')"/>
+                                            </t>
+                                        </t>
+                                    </t>
+
+                                </t>
+                                <t t-if="not o.picking_ids">
+                                    <t t-esc="o.date_planned.date()"/>
+                                </t>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="12"
+                                style="border:1px solid black;border-bottom: none; padding:5px;font-size:11px;">Delivery
+                                At:
+                                <t t-esc="o.delivery_at"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <table width="100%"
+                           style="border:1px solid black; border-top:none;font-size:11px;margin: 0; padding: 0; table-layout:fixed;"
+                           class="table table-borderless border-collapse: collapse;">
+                        <t t-if="o.approvals_json and o.approvals_json['approved_vals']">
+                            <tr height="30px">
+                                <t t-foreach="o.approvals_json['approved_vals']" t-as="val">
+                                    <t t-set="val_no" t-value="len(o.approvals_json['approved_vals'])"/>
+                                    <t t-set="usr" t-value="o.env['res.users'].browse(val['approval_user']['id'])"/>
+                                    <t t-set="colspan_no"
+                                       t-value="12 // val_no"/> <!-- Integer division to ensure proper colspan -->
+                                    <td t-attf-colspan="{{colspan_no}}"
+                                        style="border:1px solid black; padding: 0; margin: 0;">
+                                        <table class="table table-borderless text-center" border="0" cellpadding="0"
+                                               cellspacing="0" width="100%"
+                                               style="background-color: white; padding: 0; border-collapse:separate; table-layout:fixed;">
+                                            <tr>
+                                                <td>
+                                                    <b>
+                                                        <span t-esc="val['level']"/>
+                                                    </b>
+                                                </td>
+                                            </tr>
+                                            <tr t-if="usr.sudo().sign_signature" width="100%">
+                                                <td style="padding: 0; margin: 0;">
+                                                    <img t-att-src="image_data_uri(usr.sudo().sign_signature)"
+                                                         style="height: 5mm; width: 30mm; padding: 0; margin: 0;"/>
+                                                </td>
+                                            </tr>
+                                            <tr align="center">
+                                                <td style="text-align:center; padding: 0; margin: 0;">
+                                                    <span style="font-size: 10px;" t-esc="usr.name"/>
+                                                    <br/>
+                                                    <span style="font-size: 9px;"
+                                                          t-esc="context_timestamp(datetime.datetime.strptime(val['approval_time'], '%Y-%m-%d %H:%M:%S')).strftime('%d/%m/%Y %H:%M %p')"/>
+                                                    <hr style="border: 1px solid black; width:30%; margin: 0 auto"/>
+                                                    <span style="font-size: 7px;">
+                                                        <i>Name/Signature/Date</i>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </t>
+
+                            </tr>
+                        </t>
+
+
+                    </table>
+                </div>
+                <div class="footer">
+                    <table class="table table-borderless table-condensed table-hover" style="font-size:11px;"
+                           width="100%">
+                        <tr>
+                            <td width="33.33%" align="left">
+                                <small>
+                                    Printed by:
+                                    <span t-esc="request.env.user.name"
+                                    />
+                                </small>
+                            </td>
+                            <td width="33.33%" align="center">
+                                <small>
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                            <td width="33.33%" align="right">
+                                <small>
+                                    <!--                                        Print Date:-->
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M %p')"
+                                          align="left"/>
+                                </small>
+                            </td>
+
+
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </template>
+
+        <template id="report_purchase_discount_inherit" inherit_id="purchase.report_purchaseorder_document">
+            <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+                <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+                <!--                <t t-call="web.external_layout">-->
+                <t t-call="web.basic_layout">
+                    <div class="row py-1 px-0" style="border: 1px solid black;width:100%">
+                        <table>
+                            <tr class="col-12">
+                                <t t-if="o.company_id.company_image_ids">
+                                    <t t-foreach="o.company_id.company_image_ids" t-as="img">
+                                        <t t-if="img_index == 0">
+                                            <img t-att-src="image_data_uri(img.image_1920)" class="img-fluid"
+                                                 height="10%"/>
+                                        </t>
+                                    </t>
+                                </t>
+                            </tr>
+                        </table>
+                    </div>
+                    <br/>
+                    <br/>
+
+                    <div class="page" style="min-height: 500px">
+                        <div class="oe_structure"/>
+                        <div id="informations" class="row mt-4 mb32" style="display:none">
+                            <div t-if="o.user_id" class="col-3 bm-2">
+                                <strong>Purchase Representative:</strong>
+                                <p t-field="o.user_id" class="m-0"/>
+                            </div>
+                            <div t-if="o.partner_ref" class="col-3 bm-2">
+                                <strong>Your Order Reference:</strong>
+                                <p t-field="o.partner_ref" class="m-0"/>
+                            </div>
+                            <div t-if="o.state in ['purchase','done'] and o.date_approve" class="col-3 bm-2">
+                                <strong>Order Date:</strong>
+                                <p t-field="o.date_approve" class="m-0"/>
+                            </div>
+                            <div t-elif="o.date_order" class="col-3 bm-2">
+                                <strong>Order Deadline:</strong>
+                                <p t-field="o.date_order" class="m-0"/>
+                            </div>
+                        </div>
+                        <center>
+                            <t t-if="o.purchase_type =='import'">
+                                <h2 style="font-size:24px;">IMPORT PURCHASE ORDER</h2>
+                            </t>
+                            <t t-if="o.purchase_type =='local'">
+                                <h2 style="font-size:24px;">LOCAL PURCHASE ORDER</h2>
+                            </t>
+                        </center>
+                        <table class="table table-borderless" width="100%" style="border:none;">
+                            <tr>
+                                <td width="45%" style="padding:3px;border:none;" rowspan="5">To:
+                                    <br/>
+                                    <span t-esc="o.partner_id.name" padding="70px"
+                                    />
+                                    <br/>
+                                    <t t-if="o.partner_id.street">
+                                        <span t-esc="o.partner_id.street" padding="70px"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="o.partner_id.street2">
+                                        <span t-esc="o.partner_id.street2" padding="70px"/>
+                                        <br/>
+                                    </t>
+                                    <t t-if="o.partner_id.city">
+                                        <span t-esc="o.partner_id.city" padding="70px"/>
+                                    </t>
+                                    <t t-if="o.partner_id.state_id">
+                                        <t t-if="o.partner_id.city">
+                                            <span>
+                                                &amp;nbsp;
+                                                <span t-esc="o.partner_id.state_id.name" padding="70px"/>
+
+                                            </span>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-esc="o.partner_id.state_id.name" padding="70px"/>
+
+                                        </t>
+
+                                        <br/>
+                                    </t>
+                                    <t t-if="o.partner_id.country_id">
+                                        <span t-esc="o.partner_id.country_id.name" padding="50px"/>
+                                    </t>
+                                    <br/>
+                                    Zip:
+                                    <t t-if="o.partner_id.zip">
+                                        <span t-esc="o.partner_id.zip" padding="50px"/>
+                                    </t>
+                                </td>
+                                <td width="15%" style="padding:3px;border:none;"/>
+
+                                <td width="12%" style="padding:3px;border:none;">LPO No
+                                </td>
+                                <td width="2%" style="border:none;">:</td>
+                                <td width="20%" style="border:none;">
+
+                                    <t t-if="o.state in ['purchase', 'done']">
+                                        <t t-esc="o.name"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <!--                            <td rowspan="4" style="padding:3px;">-->
+                                <!--                                <t t-esc="o.partner_id.name"-->
+                                <!--                                />-->
+                                <!--                                <br/>-->
+                                <!--                                <t t-if="o.partner_id.street">-->
+                                <!--                                    <t t-esc="o.partner_id.street"/>-->
+                                <!--                                    <br/>-->
+                                <!--                                </t>-->
+                                <!--                                <t t-if="o.partner_id.street2">-->
+                                <!--                                    <t t-esc="o.partner_id.street2"/>-->
+                                <!--                                    <br/>-->
+                                <!--                                </t>-->
+                                <!--                                <t t-if="o.partner_id.city">-->
+                                <!--                                    <t t-esc="o.partner_id.city"/>-->
+                                <!--                                </t>-->
+                                <!--                                <t t-if="o.partner_id.state_id">-->
+                                <!--                                    <t t-if="o.partner_id.city">-->
+                                <!--                                        <span>-->
+                                <!--                                            &amp;nbsp;-->
+                                <!--                                            <t t-esc="o.partner_id.state_id.name"/>-->
+
+                                <!--                                        </span>-->
+                                <!--                                    </t>-->
+                                <!--                                    <t t-else="">-->
+                                <!--                                        <t t-esc="o.partner_id.state_id.name"/>-->
+
+                                <!--                                    </t>-->
+
+                                <!--                                    <br/>-->
+                                <!--                                </t>-->
+                                <!--                                <t t-if="o.partner_id.country_id">-->
+                                <!--                                    <t t-esc="o.partner_id.country_id.name"/>-->
+                                <!--                                </t>-->
+                                <!--                            </td>-->
+                                <td width="15%" style="padding:3px;border:none;"/>
+
+                                <td style="padding:3px;border:none;">LPO Date</td>
+                                <td width="2%" style="border:none;">:</td>
+
+                                <td style="border:none;">
+                                    <t t-if="o.state in ['purchase', 'done']">
+                                        <t t-esc="o.date_order.strftime('%d/%m/%Y')"/>
+                                    </t>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <!--                            <td>-->
+                                <!--                            </td>-->
+
+                                <td width="15%" style="padding:3px;border:none;"/>
+
+                                <td style="padding:3px;border:none;">Ven. Qtn. No.</td>
+                                <td width="2%" style="border:none;">:</td>
+                                <td style="border:none;">
+                                    <t t-if="o.partner_ref">
+                                        <span t-esc="o.partner_ref"/>
+                                    </t>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <!--                                <td>-->
+                                <!--                                </td>-->
+                                <td width="15%" style="padding:3px;border:none;"/>
+
+                                <td style="padding:3px;border:none;">Ven. Qtn. Date</td>
+                                <td width="2%" style="border:none;border:none;">:</td>
+
+                                <td style="border:none;">
+                                    <t t-if="o.vendor_reference_date">
+                                        <span t-esc="o.vendor_reference_date.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <!--                        <tr>-->
+                            <!--                            <td style="height:10px;padding:3px;"/>-->
+                            <!--                            <td style="height:10px;padding:3px;"/>-->
+                            <!--                            <td style="height:10px;padding:3px;"/>-->
+
+                            <!--                        </tr>-->
+
+                            <tr>
+                                <!--                            <td style="padding:3px;">Zip:-->
+                                <!--                                <t t-if="o.partner_id.zip">-->
+                                <!--                                    <t t-esc="o.partner_id.zip"/>-->
+                                <!--                                </t>-->
+                                <!--                            </td>-->
+
+                                <td width="15%" style="padding:3px;border:none;"/>
+
+                                <td style="padding:3px;border:none;">MSR No.</td>
+                                <td width="2%" style="border:none;">:</td>
+
+                                <td style="border:none;">
+                                    <t t-if="o.pr_requisition_id and o.pr_requisition_id.mr_ids">
+                                        <span t-esc="', '.join(o.pr_requisition_id.mr_ids.mapped('sequence'))"/>
+
+
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+
+                                <td style="padding:3px;border:none;">Phone/Fax:
+                                    <t t-if="o.partner_id.phone">
+                                        <t t-esc="o.partner_id.phone"/>
+                                    </t>
+                                    <t t-if="o.partner_id.phone and o.partner_id.mobile">
+                                        /
+                                    </t>
+                                    <t t-if="o.partner_id.mobile">
+
+                                        <t t-esc="o.partner_id.mobile"/>
+                                    </t>
+                                </td>
+
+                                <td style="padding:3px;border:none;" width="15%"/>
+                                <td style="padding:3px;border:none;">PR No.</td>
+                                <td width="2%" style="border:none;">:</td>
+
+                                <td style="border:none;">
+                                    <t t-if="o.pr_requisition_id">
+                                        <t t-esc="o.pr_requisition_id.sequence"/>
+
+                                    </t>
+                                </td>
+
+                            </tr>
+                            <br/>
+                            <tr>
+                                <td colspan="2" style="padding:3px;border:none;">VAT ID:
+                                    <t t-if="o.partner_id.vat">
+                                        <t t-esc="o.partner_id.vat"/>
+                                    </t>
+                                </td>
+                                <td style="padding:3px;border:none;">Currency</td>
+                                <td width="2%" style="border:none;">:</td>
+
+                                <td style="padding:3px;border:none;">
+                                    <!--                                :-->
+                                    <t t-esc="o.currency_id.name"/>
+                                </td>
+
+                            </tr>
+                            <br/>
+                            <tr>
+                                <td colspan="2" style="padding:3px;border:none;">
+                                    Attention:
+                                    <t t-esc="o.attention"/>
+                                </td>
+                                <t t-if="o.purchase_type =='import'">
+
+
+                                    <td width="15%" style="padding:3px;border:none;">Incoterm
+                                    </td>
+                                    <td width="2%" style="border:none;">:</td>
+
+                                    <td width="20%" style="border:none;">
+                                        <!--                                    :-->
+                                        <t t-if="o.state in ['purchase', 'done'] and o.incoterm_id">
+                                            <t t-esc="o.incoterm_id.name"/>
+                                        </t>
+                                    </td>
+                                </t>
+                            </tr>
+                        </table>
+                        <table class="table table-borderless" width="100%" style="border:none;">
+                            <tr>
+                                <td style="padding:3px;border:none;" width="10%">Description
+                                </td>
+                                <td width="2%" style="border:none;">:</td>
+                                <td colspan="4" style="border:none;">
+                                    <t t-if="o.description">
+                                        <t t-esc="o.description"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <!--                        <tr>-->
+                            <!--                            <td colspan="3" style="border:none;"/>-->
+                            <!--                            <td style="padding:3px;border:none;">Currency</td>-->
+                            <!--                            <td width="2%" style="border:none;">:</td>-->
+
+                            <!--                            <td style="padding:3px;border:none;">-->
+                            <!--                                &lt;!&ndash;                                :&ndash;&gt;-->
+                            <!--                                <t t-esc="o.currency_id.name"/>-->
+                            <!--                            </td>-->
+
+                            <!--                        </tr>-->
+                            <!--                        <t t-if="o.purchase_type =='import'">-->
+
+                            <!--                            <tr>-->
+                            <!--                                <td width="61%" style="border:none;" colspan="3"/>-->
+
+                            <!--                                <td width="15%" style="padding:3px;border:none;">Incoterm-->
+                            <!--                                </td>-->
+                            <!--                                <td width="2%" style="border:none;">:</td>-->
+
+                            <!--                                <td width="20%" style="border:none;">-->
+                            <!--                                    &lt;!&ndash;                                    :&ndash;&gt;-->
+                            <!--                                    <t t-if="o.state in ['purchase', 'done'] and o.incoterm_id">-->
+                            <!--                                        <t t-esc="o.incoterm_id.name"/>-->
+                            <!--                                    </t>-->
+                            <!--                                </td>-->
+                            <!--                            </tr>-->
+                            <!--                        </t>-->
+                        </table>
+                        <style>
+                            table, td ,th{
+                            border-collapse: collapse;
+                            font-size:11px;
+                            border:1px solid black
+
+                            <!--                            padding:2px;-->
+                            }
+                        </style>
+                        <br/>
+                        <table class="table table-sm table-bordered text-center border-collapse: collapse;" width="100%"
+                               style="border:1px solid black;">
+                            <thead>
+                                <tr>
+                                    <th colspan="1">
+                                        S.N
+                                    </th>
+                                    <th colspan="2">
+                                        Item Code
+                                    </th>
+                                    <th colspan="3">
+                                        Item Description
+                                    </th>
+                                    <th colspan="1">
+                                        Qty
+                                    </th>
+                                    <th colspan="1">
+                                        UOM
+                                    </th>
+                                    <th colspan="1">
+                                        Unit Rate
+                                    </th>
+                                    <th colspan="1">
+                                        Unit Discount
+                                    </th>
+                                    <th colspan="1">
+                                        Amount Excl VAT
+                                    </th>
+                                    <th colspan="1">
+                                        VAT
+                                    </th>
+                                    <th colspan="1">
+                                        VAT Amount
+                                    </th>
+                                    <th colspan="1">
+                                        Amount incl VAT
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <t t-set="discount" t-value="0"/>
+                                <t t-set="total_qty" t-value="0"/>
+                                <t t-set="total_unit_rate" t-value="0"/>
+                                <t t-set="total_amount_excl_vat" t-value="0"/>
+                                <t t-set="total_vat_amount" t-value="0"/>
+                                <t t-set="total_amt_incl_vat" t-value="0"/>
+                                <t t-foreach="o.order_line" t-as="line">
+                                    <t t-if="line.product_qty">
+                                        <tr>
+                                            <td colspan="1" align="center">
+                                                <span t-esc="i"/>
+                                                <t t-set="i" t-value="i+1"/>
+                                            </td>
+
+                                            <td colspan="2" align="left">
+                                                <t t-esc="line.product_id.default_code"/>
+                                            </td>
+                                            <td colspan="3" align="left">
+                                                <t t-esc="line.name"/>
+                                            </td>
+                                            <td colspan="1" align="center">
+                                                <t t-esc="line.product_qty"/>
+                                                <t t-set="total_qty"
+                                                   t-value="total_qty+line.product_qty"/>
+                                            </td>
+                                            <td colspan="1" align="center">
+                                                <t t-if="line.product_uom">
+                                                    <t t-esc="line.product_uom.name"/>
+                                                </t>
+                                                <t t-else="">
+                                                    No
+                                                </t>
+                                            </td>
+                                            <td colspan="1" align="right">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_without_discount"/>
+                                                <t t-set="total_unit_rate"
+                                                   t-value="total_unit_rate+line.price_without_discount"/>
+
+                                            </td>
+                                            <td colspan="1" align="right">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.discount"/>
+                                                <t t-set="discount"
+                                                   t-value="discount+(line.discount * line.product_qty)"/>
+
+                                            </td>
+                                            <td colspan="1" align="right">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_subtotal"/>
+                                                <t t-set="total_amount_excl_vat"
+                                                   t-value="total_amount_excl_vat+line.price_subtotal"/>
+
+                                            </td>
+                                            <td colspan="1">
+                                                <t t-esc="', '.join(map(lambda x: (x.description or x.name), line.taxes_id))"/>
+                                            </td>
+                                            <td colspan="1" align="right">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_tax"/>
+                                                <t t-set="total_vat_amount"
+                                                   t-value="total_vat_amount+line.price_tax"/>
+                                            </td>
+                                            <td colspan="1" align="right">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_total"/>
+                                                <t t-set="total_amt_incl_vat"
+                                                   t-value="total_amt_incl_vat+line.price_total"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr>
+                                    <td colspan="6">
+                                        <span>Total</span>
+                                    </td>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_qty"/>
+                                    </td>
+                                    <td/>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_unit_rate"/>
+                                    </td>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % discount"/>
+                                    </td>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amount_excl_vat"/>
+                                    </td>
+                                    <td/>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_vat_amount"/>
+
+                                    </td>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amt_incl_vat"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+
+                    </div>
+
+                    <div class="pre-footer" style="page-break-inside: avoid;">
+                        <table width="100%"
+                               style="border:1px solid black; border-bottom: none;font-size:11px;margin: 0; padding: 0;"
+                               class="table table-borderless border-collapse: collapse;">
+                            <tr>
+                                <td rowspan="2" colspan="4" style="border:none;padding:5px;">
+                                    Prepared By:
+                                    <t t-esc="o.create_uid.name"/>
+                                </td>
+                                <td rowspan="2" colspan="4" style="border:none;padding:5px;">
+                                    Created on:
+                                    <t t-esc="o.create_date.strftime('%d/%m/%Y')"/>
+                                </td>
+                                <td colspan="2" style="border:1px solid black; border-right:none;padding:5px;">
+                                    <span>Gross</span>
+                                    <br/>
+                                    <span>Discount</span>
+                                    <br/>
+                                    <span>VAT Amount</span>
+                                </td>
+                                <td style="padding:5px;">
+                                    <span>:</span>
+                                    <br/>
+                                    <span>:</span>
+                                    <br/>
+                                    <span>:</span>
+                                </td>
+
+                                <td style="border-right:1px solid black;padding:5px;text-align: right;">
+
+
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.order_untaxed"/>
+                                    <!--                                        <t t-esc="'%.3f'%(o.order_untaxed)"/>-->
+                                    <br/>
+
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % discount"/>
+                                    <!--                                        <t t-esc="'%.3f'%(discount)"/>-->
+
+                                    <br/>
+
+
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_tax"/>
+                                    <!--                                        <t t-esc="'%.3f'%(o.amount_tax)"/>-->
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="border:1px solid black;border-right:none;;padding:5px;">
+                                    Net
+                                </td>
+                                <td style="border-top:1px solid black;padding:5px;">
+                                    <span>:</span>
+                                </td>
+                                <td style="border:1px solid black;border-left:none;padding:5px;text-align: right;">
+                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_total"/>
+                                    <!--                                        <t t-esc="'%.3f'%(o.amount_total)"/>-->
+                                </td>
+                            </tr>
+                            <br/>
+
+                            <tr>
+                                <td colspan="12" style="border:1px solid black;padding:5px;">Amount in Words:
+                                    <span t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="8" style="border-bottom:1px solid black;padding:5px;">Payment Terms:
+                                    <span t-esc="o.payment_term_id.name"/>
+                                </td>
+                                <td colspan="1" style="border-bottom:1px solid black; text-align:right;padding:5px;">
+                                    Deliv.Dt:
+                                </td>
+                                <td colspan="3" class="text-start" style="border:1px solid black;padding:5px;">
+                                    <t t-if="o.picking_ids">
+                                        <t t-set="count" t-value="0"/>
+                                        <t t-foreach="o.picking_ids" t-as="pick">
+                                            <t t-if="pick.state =='done'">
+                                                <t t-set="count" t-value="count+1"/>
+                                                <t t-if="count==1">
+                                                    <t t-esc="pick.date_done.strftime('%d/%m/%Y')"/>
+                                                </t>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-set="count" t-value="count+1"/>
+                                                <t t-if="count==1">
+
+                                                    <t t-esc="pick.scheduled_date.strftime('%d/%m/%Y')"/>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </t>
+                                    <t t-if="not o.picking_ids">
+                                        <t t-esc="o.date_planned.date()"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="12"
+                                    style="font-size:11px;border: none;">
+                                    Delivery At:
+                                    <t t-esc="o.delivery_at"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table width="100%" style="border:1px solid black;font-size:11px;margin: 0; padding: 0;table-layout:fixed "
+                               class="table table-borderless border-collapse: collapse;">
+
+                            <t t-if="o.approvals_json and o.approvals_json['approved_vals']">
+                                <tr height="30px">
+                                    <t t-foreach="o.approvals_json['approved_vals']" t-as="val">
+                                        <t t-set="val_no" t-value="len(o.approvals_json['approved_vals'])"/>
+                                        <t t-set="usr"
+                                           t-value="o.env['res.users'].browse(val['approval_user']['id'])"/>
+                                        <t t-set="colspan_no" t-value="12/val_no"/>
+                                        <td t-attf-colspan="{{colspan_no}}" style="border:1px solid black;">
+                                            <table class="text-center table table-borderless " border="0"
+                                                   cellpadding="0" cellspacing="0"
+                                                   width="100%"
+                                                   style="background-color: white; padding: 0; border-collapse:separate;table-layout:fixed">
+                                                <tr>
+                                                    <td>
+                                                        <b>
+                                                            <span t-esc="val['level']"/>
+                                                        </b>
+                                                    </td>
+                                                </tr>
+                                                <tr t-if="usr.sudo().sign_signature" width="100%">
+                                                    <td  style="padding: 0; margin: 0;">
+                                                        <!--                                                                <t >-->
+                                                        <img t-att-src="image_data_uri(usr.sudo().sign_signature)"
+                                                             style="height: 5mm; width: 30mm; padding: 0; margin: 0;"/>
+
+                                                        <!--<img t-att-src="image_data_uri(usr.sign_signature)" style="max-height: 4cm; max-width: 4cm;"/>-->
+                                                        <!--                                                                </t>-->
+                                                    </td>
+                                                </tr>
+                                                <tr align="center">
+                                                    <td style="text-align:center;  padding: 0; margin: 0;">
+                                                        <span style="font-size: 10px;" t-esc="usr.name"/>
+                                                        <br/>
+                                                        <span style="font-size: 9px;"
+                                                              t-esc="context_timestamp(datetime.datetime.strptime(val['approval_time'], '%Y-%m-%d %H:%M:%S')).strftime('%d/%m/%Y %H:%M %p')"/>
+                                                        <hr style="border: 1px solid black; width:30%; margin: 0 auto"/>
+                                                        <span style="font-size: 7px;">
+                                                            <i>Name/Signature/Date</i>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+                        </table>
+
+                    </div>
+                    <div class="footer">
+                        <table class="table table-borderless table-condensed table-hover" style="font-size:11px;"
+                               width="100%">
+                            <tr>
+                                <td width="33.33%" align="left">
+                                    <small>
+                                        Printed by:
+                                        <span t-esc="request.env.user.name"
+                                        />
+                                    </small>
+                                </td>
+                                <td width="33.33%" align="center">
+                                    <small>
+                                        <span>Page</span>
+                                        <span class="page"/>
+                                        of
+                                        <span class="topage"/>
+                                    </small>
+                                </td>
+                                <td width="33.33%" align="right">
+                                    <small>
+                                        <!--                                        Print Date:-->
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M %p')"
+                                              align="left"/>
+                                    </small>
+                                </td>
+
+
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </xpath>
+        </template>
+    </data>
+</odoo>

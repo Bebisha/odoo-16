@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+        <template id="purchase_agreement_report_inherit" inherit_id="purchase_requisition.report_purchaserequisitions"
+                  priority="18">
+            <xpath expr="//tr[@t-foreach='o.line_ids']" position="replace">
+                <tr t-foreach="o.line_ids" t-as="line_ids">
+                    <td>
+                        <span t-field="line_ids.product_id.name"/>
+                    </td>
+                    <td>
+                        <span t-field="line_ids.product_description_variants"/>
+                    </td>
+                    <td class="text-end">
+                        <span t-field="line_ids.product_qty"/>
+                    </td>
+                    <t>
+                        <td class="text-center" groups="uom.group_uom">
+                            <span t-field="line_ids.product_uom_id.name"/>
+                        </td>
+                    </t>
+                    <td t-if="o.type_id == env.ref('purchase_requisition.type_single')">
+                        <span t-field="line_ids.price_unit"
+                              t-options='{"widget": "monetary", "display_currency": line_ids.requisition_id.currency_id}'/>
+                    </td>
+                    <td class="text-end">
+                        <span t-field="line_ids.schedule_date"/>
+                    </td>
+                </tr>
+            </xpath>
+        </template>
+    </data>
+</odoo>

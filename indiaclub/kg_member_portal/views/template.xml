@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <template id="portal_renew_membership_header_layout" name="Membership Renewal">
+
+    </template>
+
+    <template id="kg_indiaclub_portal_membership_renewal_template_new" name="Membership Renewal">
+        <t t-call-assets="kg_member_portal.portal_style_asset" t-js="false"/>
+        <t t-call="web.frontend_layout">
+            <t t-set="no_footer" t-value="True"/>
+            <div class="container pt-5">
+                <h1>Membership Renewal</h1>
+
+                <t t-if="partner_id">
+                    <form action="/membership/renew/confirm" id="submit_form" method="post">
+                        <input type="hidden" name="partner_id" t-att-value="partner_id.id"/>
+                        <input type="hidden" name="child" t-att-value="child"/>
+                        <input type="hidden" name="currency_id" t-att-value="currency_id.id"/>
+                        <section class="membership_wrapper">
+                            <div class="membership_lists">
+                                <div class="membership_title">
+                                    <span class="material-icons-outlined">card_membership</span>
+                                    Membership Plans
+                                </div>
+                                <div t-if="error_1">
+
+                                    <div class="error-container">
+                                        <div class="xd-message msg-danger">
+                                            <div class="xd-message-icon">
+                                                <span class="material-icons-outlined">warning</span>
+                                            </div>
+                                            <div class="xd-message-content">
+                                                <p t-esc="error_1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-muted">
+                                    Choose one or more membership plans to create invoice.
+                                </div>
+
+                                <div class="membership_list_wrap d-none">
+                                    <div class="membership_responsive">
+                                        <!--										<div t-attf-class="tr_item#{' selected freeze' if product['is_required'] else ''}"-->
+                                        <!--										<div t-attf-class="tr_item"-->
+
+                                        <div t-attf-class="tr_item#{' selected freeze' if product['is_required']  else ''}"
+
+
+                                             t-foreach="product_list" t-as="product"
+
+                                             t-att-data-pr="product['product'].id" t-att-data-pri="product['price']"
+                                             t-att-data-tx="product['taxes']">
+                                            <div class="td_item item_img">
+                                                <img alt="Product Image"
+                                                     t-att-src="image_data_uri(product['product'].image_128) if product['product'].image_128 else '/kg_member_portal/static/img/no_image.png'"/>
+                                            </div>
+                                            <div class="td_item item_name">
+                                                <label class="main" t-field="product['product'].name"></label>
+                                                <!--												<label class="sub">-->
+                                                <!--													<span t-field="product['product'].description_sale"/>-->
+                                                <!--													(<span class="fw-bold" t-field="partner_id.marital_status"/>)-->
+                                                <!--												</label>-->
+                                            </div>
+                                            <div class="td_item item_color">
+                                                <!--												<label t-field="product['product'].membership_category"></label>-->
+                                            </div>
+                                            <div class="td_item item_qty">
+                                                <select t-attf-name="qty_#{product['product'].id}"
+                                                        t-att-disabled="False if product['has_adult_membership'] else True">
+                                                    <option value="1" selected="selected">1</option>
+                                                    <t t-if="product['has_adult_membership']">
+                                                        <option value="2">2</option>
+                                                        <option value="3">3</option>
+                                                        <option value="4">4</option>
+                                                        <option value="5">5</option>
+                                                        <option value="6">6</option>
+                                                        <option value="7">7</option>
+                                                        <option value="8">8</option>
+                                                    </t>
+                                                </select>
+                                            </div>
+
+                                            <!--                                            <div class="td_item item_qty">-->
+                                            <!--                                                <select t-attf-name="qty_#{product['product'].id}"-->
+                                            <!--                                                        t-att-disabled="True if product['is_required'] or product['restrict_modify_qty'] else False ">-->
+                                            <!--                                                    <option value="1">1</option>-->
+                                            <!--                                                    <option value="2">2</option>-->
+                                            <!--                                                    <option value="3">3</option>-->
+                                            <!--                                                    <option value="4">4</option>-->
+                                            <!--                                                    <option value="5">5</option>-->
+                                            <!--                                                    <option value="6">6</option>-->
+                                            <!--                                                    <option value="7">7</option>-->
+                                            <!--                                                    <option value="8">8</option>-->
+                                            <!--                                                </select>-->
+                                            <!--                                            </div>-->
+
+                                            <div class="td_item item_price">
+                                                <label t-esc="product['price']" widget="monetary"
+                                                       t-options="{'widget': 'monetary', 'display_currency': product['product'].currency_id}">
+                                                </label>
+                                                <input type="hidden" class="price"
+                                                       t-attf-name="price_#{product['product'].id}"
+                                                       t-att-value="product['price']"/>
+                                                <input type="hidden" class="unit_price"
+                                                       t-attf-name="unit_price_#{product['product'].id}"
+                                                       t-att-value="product['price']"/>
+                                                <small class="text-muted fst-italic">(VAT Included)</small>
+                                            </div>
+                                            <div class="td_item item_select">
+                                                <span class="material-icons-outlined">check_box_outline_blank</span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="footer">
+                                        <div class="back_membership">
+                                            <a href="/membership/renew">
+                                                <span class="material-icons-outlined">west</span>
+                                                Change Member
+                                            </a>
+                                        </div>
+                                        <div class="subtotal">
+                                            <label>Total:</label>
+                                            <strong class="total" t-esc="0.0" widget="monetary"
+                                            ></strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="membership_details">
+                                <div class="membership_title">
+                                    Member Details
+                                </div>
+                                <div class="form_row">
+
+                                    <div class="member-details">
+                                        <div class="details">
+                                            <img alt="Membership Image"
+                                                 t-att-src="image_data_uri(partner_id.avatar_128)"/>
+                                        </div>
+                                        <div class="">
+                                            <h3 t-field="partner_id.name"></h3>
+                                            <h6>
+                                                <strong>
+                                                    Card No:
+                                                </strong>
+                                                <span t-field="partner_id.membership_no"/>
+                                            </h6>
+                                            <div class="details-container">
+                                                <div class="details">
+                                                    <span class="material-icons-outlined">business</span>
+                                                    <span>
+                                                        <span t-field="partner_id.street"/>,
+                                                        <span t-field="partner_id.street2"/>,
+                                                        <span t-field="partner_id.city"/>,
+                                                        <span t-field="partner_id.state_id"/>,
+                                                        <span t-field="partner_id.zip"/>
+                                                    </span>
+                                                </div>
+                                                <div class="details">
+                                                    <span class="material-icons-outlined">phone</span>
+                                                    <span t-field="partner_id.phone"/>
+                                                </div>
+                                                <div class="details">
+                                                    <span class="material-icons-outlined">email</span>
+                                                    <span t-field="partner_id.email"/>
+                                                </div>
+                                                <div class="details">
+                                                    <span class="material-icons-outlined">calendar_month</span>
+                                                    <span t-field="partner_id.membership_start"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button disabled="1" class="btn submit-form">
+                                        Checkout
+                                        <span class="material-icons-outlined ml-2">east</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </form>
+                </t>
+                <t t-else="">
+                    <form class="member-search" method="get" action="/membership/renew">
+                        <input type="search" name="mno" placeholder="Enter your membership card number.."
+                               maxlength="6"/>
+                        <button type="submit">
+                            Submit
+                        </button>
+                        <div class="disclaimer">
+                            <p>
+                                Note: Your Member Code will be 6 digits.
+                                If you are having a membership id of 4 digits, append
+                                two zeros(00) as prefix. E.g. If your Membership id is 1234, enter it as 001234.
+                            </p>
+                        </div>
+                        <!--                         <div t-if="error_1">-->
+
+                        <!--                            <div class="error-container">-->
+                        <!--                                <div class="xd-message msg-danger">-->
+                        <!--                                    <div class="xd-message-icon">-->
+                        <!--                                        <span class="material-icons-outlined">warning</span>-->
+                        <!--                                    </div>-->
+                        <!--                                    <div class="xd-message-content">-->
+                        <!--                                        <p t-esc="error_1"/>-->
+                        <!--                                    </div>-->
+                        <!--                                </div>-->
+                        <!--                            </div>-->
+                        <!--                        </div>-->
+                        <div t-if="error">
+                            <div class="error-container">
+                                <div class="xd-message msg-danger">
+                                    <div class="xd-message-icon">
+                                        <span class="material-icons-outlined">warning</span>
+                                    </div>
+                                    <div class="xd-message-content">
+                                        <p t-esc="error"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+
+                </t>
+                <t t-if="partner_id">
+                    <t t-if="not partner_id.membership_type_id.is_single">
+                        <form action="/membership/confirm" method="post">
+                            <input type="hidden" name="partner_id" t-att-value="partner_id.id"/>
+                            <input type="hidden" name="currency_id" t-att-value="currency_id.id"/>
+                            <!-- Include your existing form elements here -->
+                            <button type="submit" class="btn btn-primary">Select the Dependent</button>
+                        </form>
+                    </t>
+
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="kg_indiaclub_portal_membership_confirmation_template_new" name="Membership Confirmation">
+        <t t-call="web.frontend_layout">
+            <t t-set="no_footer" t-value="True"/>
+            <div class="container pt-5">
+                <h1>Membership Confirmation</h1>
+                <div class="confirmation-page-content">
+                    <p>Review your membership renewal details below and confirm to proceed.</p>
+                    <t t-if="partner_id">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3 t-field="partner_id.name"></h3>
+                                <p>
+                                    <strong>Card No:</strong>
+                                    <span t-field="partner_id.membership_no"/>
+                                </p>
+                                <p>
+                                    <strong>Email:</strong>
+                                    <span t-field="partner_id.email"/>
+                                </p>
+                                <p>
+                                    <strong>Phone:</strong>
+                                    <span t-field="partner_id.phone"/>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <h3>Dependent Details</h3>
+                                <div class="child-details-table-container">
+                                    <table class="table  table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Select</th>
+                                                <th>Name</th>
+                                                <th>Age</th>
+                                                <th>Phone</th>
+                                                <th>Membership No</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="partner_id.child_ids" t-as="child">
+                                                <t t-set="age_str" t-value="child.age"/>
+                                                <t t-set="age_years" t-value="age_str.split(' ')[0]"/>
+                                                <t t-if="(int(age_years) > 20) and ((21 &lt;= int(age_years) and int(age_years) &lt;= 24) or (child.dependent_type not in ['son', 'daughter','wife','husband'] ))">
+
+                                                    <tr>
+                                                        <td>
+                                                            <input type="checkbox" name="child_ids"
+                                                                   t-att-value="child.id"/>
+                                                        </td>
+                                                        <td t-esc="child.name"/>
+                                                        <td>
+                                                            <span t-esc="age_years"/>
+                                                        </td>
+                                                        <td>
+                                                            <span t-esc="child.phone"/>
+                                                        </td>
+                                                        <td>
+                                                            <span t-esc="child.membership_no"/>
+                                                        </td>
+                                                        <!-- Add other relevant details as needed -->
+                                                    </tr>
+                                                </t>
+                                            </t>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                    <form action="/membership/renew" method="post">
+                        <input type="hidden" name="mno" t-att-value="partner_id.membership_no"/>
+                        <input type="hidden" name="child"/>
+                        <button type="submit" class="btn btn-primary">Confirm Renewal</button>
+                    </form>
+                </div>
+            </div>
+            <script>
+                document.querySelector('form').addEventListener('submit', function(event) {
+                var selectedIds = [];
+                document.querySelectorAll('input[name="child_ids"]:checked').forEach(function(checkbox) {
+                selectedIds.push(checkbox.value);
+                });
+                document.querySelector('input[name="child"]').value = selectedIds.join(',');
+                });
+            </script>
+        </t>
+        <style>
+            .child-details-table-container {
+            max-height: 300px; /* Adjust height as needed */
+            overflow-y: auto;
+            }
+        </style>
+    </template>
+
+
+</odoo>

@@ -1,0 +1,64 @@
+<odoo>
+    <data>
+        <record id="paperformat_purchase_report" model="report.paperformat">
+            <field name="name">Custom Paper Format</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">297</field>
+            <field name="page_width">210</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">115</field>
+            <field name="margin_bottom">20.00</field>
+            <field name="margin_left">7.0</field>
+            <field name="margin_right">7.0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">110</field>
+            <field name="dpi">125</field>
+        </record>
+
+        <record id="purchase_order_report_action" model="ir.actions.report">
+            <field name="name">Purchase Order Report</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">kg_indiaclub_purchase.purchase_order_report_template</field>
+            <field name="report_file">kg_indiaclub_purchase.purchase_order_report_template</field>
+            <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+            <field name="paperformat_id" ref="kg_indiaclub_purchase.paperformat_purchase_report" />
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="tax_totals_values">
+            <t t-foreach="tax_totals['subtotals']" t-as="subtotal">
+                <tr>
+                    <td style="width=75%"><strong t-esc="subtotal['name']"/></td>
+
+                    <td class="text-end" style="width=25%">
+                        <span
+                            t-att-class="oe_subtotal_footer_separator"
+                            t-esc="subtotal['formatted_amount']"
+                        />
+                    </td>
+                </tr>
+
+                <t t-set="subtotal_to_show" t-value="subtotal['name']"/>
+                <t t-call="account.tax_groups_totals"/>
+            </t>
+
+            <t t-if="'formatted_rounding_amount' in tax_totals and tax_totals['rounding_amount'] != 0">
+                <td style="width=75%">Rounding</td>
+                <td class="text-end" style="width=25%">
+                    <span t-esc="tax_totals['formatted_rounding_amount']"/>
+                </td>
+            </t>
+
+            <!--Total amount with all taxes-->
+            <tr>
+                <td style="width=75%"><strong>Total</strong></td>
+                <td  class="text-end" style="width=25%">
+                    <span t-esc="tax_totals['formatted_amount_total_rounded']" t-if="'formatted_amount_total_rounded' in tax_totals"/>
+                    <span t-esc="tax_totals['formatted_amount_total']" t-else=""/>
+                </td>
+            </tr>
+        </template>
+    </data>
+</odoo>

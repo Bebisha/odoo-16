@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record model="ir.actions.act_window" id="action_main_menu_booking_new">
+        <field name="name">Booking</field>
+        <field name="res_model">member.approval</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_activity">
+        <field name="name">Sports Activity</field>
+        <field name="res_model">sports.activity</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_slot">
+        <field name="name">Sports Slot</field>
+        <field name="res_model">sports.slot</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_court">
+        <field name="name">Sports Court</field>
+        <field name="res_model">sports.court</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_approval">
+        <field name="name">Booking Approval</field>
+        <field name="res_model">member.approval</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_menu_schedules">
+        <field name="name">Activity Schedules</field>
+        <field name="res_model">activity.schedule</field>
+        <field name="domain">[('state', '!=', 'cancel')]</field>
+        <field name="search_view_id" ref="kg_booking.view_activity_schedule_filter_kg"/>
+        <field name="view_mode">calendar,tree,form</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_menu_booking_dashboard">
+        <field name="name">Dashboard</field>
+        <field name="res_model">sports.activity</field>
+        <field name="view_mode">kanban</field>
+    </record>
+
+
+    <menuitem name="Booking" id="root_menu_booking" sequence="85" groups="base.group_user" web_icon="kg_booking,static/description/icon.png"/>
+
+    <menuitem name="Dashboard" id="menu_booking_dashboard" sequence="0"
+              action="action_menu_booking_dashboard" parent="root_menu_booking"/>
+
+    <menuitem name="Bookings" id="menu_booking_main" sequence="1"
+              action="action_main_menu_booking_new" parent="root_menu_booking"/>
+
+    <menuitem name="Reports" id="menu_booking_report" sequence="2"
+              parent="root_menu_booking"/>
+
+    <menuitem name="Court Booking List" id="menu_booking_report_court" sequence="1"
+              parent="menu_booking_report" action="create_report_wizard"/>
+
+    <menuitem name="Members with Penality" id="menu_booking_report_penality" sequence="2"
+              parent="menu_booking_report" action="create_report_penality_wizard"/>
+
+    <menuitem name="Configuration" id="menu_booking_configuration" sequence="100"
+              parent="root_menu_booking" groups="base.group_system"/>
+
+
+    <menuitem id="menu_approval"
+              name="Approval"
+              parent="menu_booking_main"
+              action="action_menu_approval"
+              sequence="1"/>
+    <menuitem id="menu_schedules"
+              name="Schedules"
+              parent="menu_booking_main"
+              action="action_menu_schedules"
+              sequence="2"/>
+    <menuitem id="menu_activity"
+              name="Games"
+              parent="menu_booking_configuration"
+              action="action_menu_activity"
+              sequence="0"/>
+
+    <menuitem id="menu_slot"
+              name="Slot"
+              parent="menu_booking_configuration"
+              action="action_menu_slot"
+              sequence="2"/>
+    <menuitem id="menu_court"
+              name="Court"
+              parent="menu_booking_configuration"
+              action="action_menu_court"
+              sequence="4"/>
+
+</odoo>

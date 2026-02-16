@@ -1,0 +1,28 @@
+<odoo>
+    <data>
+        <record id="passport_withdrawal_email_template_id" model="mail.template">
+            <field name="name">Passport Submission</field>
+            <field name="model_id" ref="kg_head_quarters.model_hr_passport_withdrawal"/>
+            <field name="email_from">{{object.create_uid.email}}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="subject">Reminder: Submit Your Passport Immediately</field>
+            <field name="body_html">
+                <![CDATA[
+                <p>
+                    <br/>
+                    Dear <t t-out="object.employee_id.name"/>,
+                    <br/>
+                    You have exceeded the resubmission date for your passport. Please kindly submit your passport to the
+                    employee manager.
+                    <br/>
+                    <br/>
+                    Best regards,
+                    <br/>
+                    <span t-out="object.env.user.name"/>
+                </p>
+                <br/>
+                ]]>
+            </field>
+        </record>
+    </data>
+</odoo>

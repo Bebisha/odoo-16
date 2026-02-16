@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ygg_proforma_invoice_tree" model="ir.ui.view">
+            <field name="name">ygg.proforma.invoice.tree</field>
+            <field name="model">ygg.proforma.invoice</field>
+            <field name="arch" type="xml">
+                <tree string="YGG Proforma Invoice">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="amount_total"/>
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ygg_proforma_invoice_form" model="ir.ui.view">
+            <field name="name">ygg.proforma.invoice.form</field>
+            <field name="model">ygg.proforma.invoice</field>
+            <field name="arch" type="xml">
+                <form string="Proforma Invoice">
+                    <header>
+                        <button name="action_done" type="object" string="Done" class="oe_highlight"
+                                attrs="{'invisible': [('state','=','done')]}"/>
+                        <button name="action_reset" type="object" string="Reset"
+                                attrs="{'invisible': [('state','=','draft')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id" options="{'no_open': True, 'no_create': True}"
+                                       attrs="{'readonly':[('state','=','done')]}"/>
+                                <field name="customer_name"/>
+                                <field name="currency_id" options='{"no_open": True}'/>
+                                <field name="po_number"/>
+                            </group>
+                            <group>
+                                <field name="company_id" invisible="0"/>
+                                <field name="is_multi_currency" invisible="1"/>
+                                <field name="selected" invisible="1"/>
+                                <field name="payment_term_id"/>
+                                <field name="date" attrs="{'readonly':[('state','=','done')]}"/>
+                                <field name="reference" attrs="{'readonly':[('state','=','done')]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Order Lines">
+                                <field name="proforma_line_ids" attrs="{'readonly':[('state','=','done')]}" context="{'default_converted_currency_id': currency_id}">
+                                    <tree editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="product_id" options="{'no_open': True,'no_create': True}"/>
+                                        <field name="name"/>
+                                        <field name="qty"/>
+                                        <field name="converted_currency_id" string="Brand Currency"/>
+                                        <field name="converted_amount" readonly="0" forcesave="1" widget="monetary" options="{'currency_field': 'converted_currency_id'}" attrs="{'column_invisible': [('parent.is_multi_currency','!=', True)]}"/>
+                                        <field name="exchange_rate" digits="[12,6]" />
+                                        <field name="is_multi_currency" invisible="1"/>
+                                        <field name="amount_in_base_currency" invisible="1"/>
+                                        <field name="price_unit" digits="[12,6]"/>
+                                        <field name="service_charge_per" widget="percentage"/>
+                                        <field name="service_charge" options="{'currency_field': 'converted_currency_id'}"/>
+                                        <field name="tax_id" domain="[('type_tax_use', '=', 'sale'), ('company_id', '=', company_id)]"/>
+                                        <field name="sub_total"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="product_id" options="{'no_open': True,'no_create': True}"/>
+                                                <field name="name"/>
+                                                <field name="qty"/>
+                                                <field name="price_unit"/>
+                                                <field name="sub_total"/>
+                                                <field name="currency_id" invisible="1"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                                <group name="note_group" col="6" class="mt-2 mt-md-0">
+                                    <group colspan="4">
+                                    </group>
+                                    <group class="oe_subtotal_footer oe_right" colspan="2" name="amount_total">
+                                        <field name="amount_total" colspan="2" readonly="1"/>
+                                        <field name="service_charge_total" colspan="2" readonly="1"/>
+                                        <field name="amount_tax" colspan="2" readonly="1"/>
+                                        <field name="subtotal_amount" colspan="2" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_proforma_invoice" model="ir.actions.act_window">
+            <field name="name">Pro-Forma Invoice</field>
+            <field name="res_model">ygg.proforma.invoice</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

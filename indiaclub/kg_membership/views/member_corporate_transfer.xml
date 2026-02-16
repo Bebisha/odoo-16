@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="corporate_transfer_tree">
+        <field name="name">corporate.transfer.tree</field>
+        <field name="model">member.corporate.transfer</field>
+        <field name="arch" type="xml">
+            <tree string="Corporate Transfer" default_order="id desc" create="0">
+                <field name="name"/>
+                <field name="member_id"/>
+                <!--                <field name="corporate_id"/>-->
+                <field name="new_corporate_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_corporate_transfer_form" model="ir.ui.view">
+        <field name="name">corporate.transfer.form</field>
+        <field name="model">member.corporate.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Corporate Transfer" create="0">
+                <header>
+                    <button name="action_approve" type="object" states="draft" string="Approve" class="oe_highlight"/>
+                    <button name="action_reject" type="object" states="draft" string="Reject"/>
+                    <button name="action_cancel" type="object" states="draft,approve,reject" string="Cancel"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="member_id" placeholder="Choose a Member" options="{'no_create': True}"/>
+                        </h1>
+                        <h2>
+                            <field name="name" readonly="1" force_save="1"/>
+                        </h2>
+                        <field name="transfer_by" attrs="{'readonly':[('state','=','approve')]}"/>
+
+                    </div>
+                    <group>
+                        <group name="old_details" string="Member Details">
+                            <!--                            <field name="corporate_id" readonly="1" force_save="1"/>-->
+                            <field name="old_member_id" readonly="1" force_save="1"/>
+                            <field name="old_member_name_id" readonly="1" force_save="1"/>
+                            <field name="new_member_id" attrs="{'readonly':[('state','=','approve')]}" readonly="1"
+                                   force_save="1"/>
+                            <field name="date" readonly="1" force_save="1"/>
+                        </group>
+                        <group name="new_details" string="Corporate Details">
+                            <field name="new_corporate_id" attrs="{'readonly':[('state','=','approve')]}"
+                                   domain="[('corporate_type', '=', 'corporate')]"/>
+                            <field name="max_nos_allowed"/>
+                            <!--                            <field name="maid_membership_no" attrs="{'readonly':[('state','=','approve')]}"/>-->
+
+                        </group>
+                        <field name="remarks" placeholder="Remarks"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="view_corporate_transfer_filter_kg" model="ir.ui.view">
+        <field name="name">member.corporate.transfer.select</field>
+        <field name="model">member.corporate.transfer</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search string="Member">
+                <field name="member_id"
+                       filter_domain="[('member_id.name', 'ilike', self)]" operator="child_of"/>
+            </search>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_corporate_transfer">
+        <field name="name">Corporate Transfer</field>
+        <field name="res_model">member.corporate.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_corporate_transfer_filter_kg"/>
+
+    </record>
+    <menuitem name="Corporate Transfer" id="menu_corporate_transfer" sequence="5"
+              parent="membership.menu_association" action="action_corporate_transfer"/>
+</odoo>

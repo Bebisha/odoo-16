@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_kg_prod_plan_tree" model="ir.ui.view">
+            <field name="name">production.planning.tree</field>
+            <field name="model">production.planning</field>
+            <field name="arch" type="xml">
+                <tree string="Production Planning">
+                    <field name="name"/>
+                    <field name="kg_start_date"/>
+                    <field name="kg_end_date"/>
+                    <field name="kg_sf_id"/>
+                    <field name="is_mo_created" readonly="1" force_save="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_kg_prod_plan_form" model="ir.ui.view">
+            <field name="name">production.planning.form</field>
+            <field name="model">production.planning</field>
+            <field name="arch" type="xml">
+                <form string="Production Planning">
+                    <header>
+                        <!--                        <button name="create_mrp" type="object" string="Create MRP"/>-->
+                        <button name="make_it_done" type="object" string="Done"
+                                attrs="{'invisible':[('state', '!=', 'progress')]}"/>
+                        <button type="object"
+                                name="generate_mat"
+                                string="Create Material Requisition"
+                                class="oe_highlight"
+                                attrs="{'invisible':['|',('state','=','done'),('is_material_req','=',False)]}"/>
+                        <!--                                attrs="{'invisible':['|',('show_raw','=',False),('is_mr_create','=',True)]}"/>-->
+                        <button
+                                type="object"
+                                name="show_raw_materials"
+                                string="Load Raw Materials"
+                                class="oe_highlight" attrs="{'invisible':[('state', '=', 'done')]}"/>
+                        <!--                                class="oe_highlight" attrs="{'invisible':[('show_raw', '=', True)]}"/>-->
+                        <button
+                                type="object"
+                                name="create_pur_req"
+                                string="Purchase Requisition"
+                                attrs="{'invisible':['|','|',('purchase_req_created', '=', True),('show_raw','=',False),('state','=','done')]}"/>
+                        <button
+                                type="object"
+                                name="return_raw_mat"
+                                string="Return Raw Materials"
+                                class="oe_highlight"
+                                attrs="{'invisible':[('state', '!=', 'done')]}"/>
+                        <button
+                                type="object"
+                                name="action_show_dummy_products"
+                                string="Show Dummy Products"
+                                class="oe_highlight"
+                                attrs="{'invisible':['|',('state', '=', 'done'),('show_raw','=',False)]}"
+                                invisible="1"/>
+                        <button
+                                type="object"
+                                name="action_create_mo"
+                                string="Create Manufacturing Order"
+                                class="oe_highlight"
+                                attrs="{'invisible':['|',('state', '!=', 'done'),('mo_balance_check','=',True)]}"/>
+                        <field name="state" widget="statusbar" options="{'clickable': '1'}"
+                               statusbar_visible="new,progress,done"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="action_open_material_requisition"
+                                    icon="fa-book" string="Material Requisition"/>
+                            <button class="oe_stat_button" type="object" name="action_open_purchase_requisition"
+                                    icon="fa-edit" string="Purchase Requisition">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="action_open_manufacturing_order"
+                                    icon="fa-industry" string="Manufacturing Order"/>
+                        </div>
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" readonly="0"/>
+                        </h1>
+                        <group>
+                            <group>
+                                <field name="is_material_req" invisible="1"/>
+                                <field name="is_mr_create" invisible="1"/>
+                                <field name="pending_mo" invisible="1"/>
+                                <field name="mo_check" invisible="1"/>
+                                <field name="kg_start_date" required="1"/>
+                                <field name="kg_start_day" readonly="1" force_save="1"/>
+                                <field name="kg_sf_id" readonly="1" force_save="1" options="{'no_create': True}"/>
+                            </group>
+                            <group>
+                                <field name="kg_end_date" required="1"/>
+                                <field name="purchase_req_created" invisible="1" force_save="1"/>
+                                <field name="kg_date" invisible="1" force_save="1"/>
+                                <field name="kg_end_day" readonly="1" force_save="1"/>
+                                <field name="show_raw" invisible="1" force_save="1"/>
+                                <field name="is_mo_created" invisible="1" force_save="1"/>
+                                <field name="product_transfer_id" options="{'no_create': True}"/>
+                                <field name="mo_balance_check" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Shift">
+                                <field name="kg_shift_lines">
+                                    <tree editable="top" colors="red:kg_over_shift">
+                                        <field name="kg_product" required="1"
+                                               domain="[('kg_internal_type', '=', 'finish')]"
+                                               context="{'default_kg_internal_type': 'finish'}"
+                                               options="{'no_create': True}"/>
+                                        <field name="kg_machine"/>
+                                        <field name="ready_mo" invisible="1"/>
+                                        <field name="kg_date" required="1"/>
+                                        <field name="kg_day" required="1"/>
+                                        <field name="kg_shift_id" required="1" options="{'no_create': True}"/>
+                                        <field name="kg_qty" required="1"/>
+                                        <field name="kg_in_stock" readonly="1" optional="hide"/>
+                                        <field name="kg_can_produce" optional="hide" readonly="1"/>
+                                        <field name="kg_trrt" optional="hide" readonly="1" widget="float_time"/>
+                                        <field name="kg_forecast" optional="hide" readonly="1"/>
+                                        <field name="kg_planned" optional="hide" readonly="1" string="Planned"/>
+                                        <field name="kg_act_prod" optional="show" string="TO DO"
+                                               attrs="{'readonly':[('kg_balance','=',0)]}"/>
+                                        <field name="kg_done_qty" optional="hide"/>
+                                        <field name="kg_balance" optional="hide"/>
+                                        <field name="kg_over_shift" readonly="1" invisible="1"/>
+                                        <field name="kg_start_time" invisible="1"/>
+                                        <field name="kg_end_time" invisible="1"/>
+                                        <field name="production_id" readonly="1"/>
+                                        <field name="kg_remarks" optional="hide"/>
+                                        <field name="raw_material_ids" widget="many2many_tags" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Product Balance Info">
+                                <field name="kg_prod_line">
+                                    <tree>
+                                        <field name="kg_product" required="1"
+                                               domain="[('kg_internal_type', '=', 'raw')]"
+                                               context="{'default_kg_internal_type': 'raw'}"/>
+                                        <field name="kg_forecast" readonly="1"/>
+                                        <field name="kg_planned" readonly="1" string="Planned"/>
+                                        <field name="kg_done_qty"/>
+                                        <field name="kg_balance"/>
+                                        <field name="kg_total_act_prod" invisible="1"/>
+                                        <field name="kg_prod_tot_balance" invisible="1"/>
+                                        <field name="production_id" readonly="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                        <notebook>
+                            <page string="Product Raw Material Info">
+                                <field name="kg_dummy_ids" readonly="1" force_save="1" delete="0"
+                                       string="Product Raw Material Info">
+                                    <tree editable="top" string="Product Raw Material Info">
+                                        <field name="shift_id" force_save="1" string="Shift"/>
+                                        <field name="dummy_line" invisible="1"/>
+                                        <field name="kg_product_id"
+                                               domain="[('kg_internal_type', '=', 'raw')]"
+                                               context="{'default_kg_internal_type': 'raw'}"/>
+                                        <field name="req_qty"/>
+                                        <field name="product_uom_id"/>
+                                        <field name="available_qty" readonly="1" string="Available Quantity"/>
+                                        <field name="user_id" invisible="1"/>
+                                        <field name="prod_id" invisible="1"/>
+                                        <field name="is_dummy" invisible="1"/>
+                                        <field name="production_qty" readonly="1" force_save="1"/>
+                                        <field name="purchase_req_qty" force_save="1" readonly="1"/>
+                                        <field name="is_in_stock" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Dummy Products Info" invisible="0">
+                                <field name="kg_dummy_product_ids" string="Dummy Product Info">
+                                    <tree editable="top" string="Dummy Product Info" delete="0">
+                                        <field name="dummy_line" invisible="1"/>
+                                        <field name="is_updated" invisible="1"/>
+
+                                        <field name="kg_product_ids" invisible="1"/>
+                                        <field name="kg_product_id" options="{'no_create': True}"
+                                               attrs="{'readonly': [('is_updated', '=', True)]}"/>
+                                        <!--                                        <field name="kg_product_id"-->
+                                        <!--                                               domain="['&amp;',('kg_internal_type', '=', 'finish'),('jumbo_roll','=',True)]"-->
+                                        <!--                                               context="{'default_kg_internal_type': 'finish'}" force_save="1"-->
+                                        <!--                                               />-->
+                                        <field name="actual_product_id" force_save="1"
+                                               domain="[('jumbo_roll','=',True)]" options="{'no_create': True}"
+                                               attrs="{'readonly': [('is_updated', '=', True)]}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_kg_prod_plan" model="ir.actions.act_window">
+            <field name="name">Production Planning</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">production.planning</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Create Production Plan
+                </p>
+            </field>
+        </record>
+        <menuitem id="production_planning" parent="mrp.mrp_planning_menu_root" name="Production Planning"
+                  action="action_kg_prod_plan"/>
+
+        <record id="production_planning_wizard" model="ir.ui.view">
+            <field name="name">kg.wizard.production.planning</field>
+            <field name="model">wizard.production.planning</field>
+            <field name="priority">100</field>
+            <field name="arch" type="xml">
+                <tree string="Production Planning">
+                    <field name="kg_product_id"/>
+                    <field name="req_qty"/>
+                    <field name="available_qty" force_save="1" readonly="1"/>
+                    <field name="user_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="action_show_raw_materials" model="ir.actions.act_window">
+            <field name="name">Production Planning Action</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">wizard.production.planning</field>
+            <field name="view_mode">tree</field>
+
+        </record>
+    </data>
+</odoo>

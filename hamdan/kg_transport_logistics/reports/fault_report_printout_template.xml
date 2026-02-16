@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="fault_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <center>
+                            <strong>
+                                <h4 style="font-size:20px">Fault Report</h4>
+                            </strong>
+                        </center>
+                        <br/>
+                        <style>
+                            table, td ,th,tr{
+                            font-size:10px;
+<!--                            border:1px solid black;-->
+                            padding:5px
+                            }
+                        </style>
+                        <table class="table table-borderless" width="100%">
+                            <tr>
+                                <td colspan="6" style="font-size:16px;text-decoration: underline">
+                                    <strong>
+                                        Part-1
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="15%">Document No</td>
+                                <td width="2%">:</td>
+                                <td width="48%">
+                                    <t t-esc="o.fault_seq"/>
+                                </td>
+                                <td width="15%">Created by</td>
+                                <td width="2%">:</td>
+                                <td>
+                                    <t t-esc="o.create_uid.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Vehicle No</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-esc="o.vehicle_no"/>
+                                </td>
+                                <td>Priority</td>
+                                <td>:</td>
+                                <td>
+                                    <t t-if="o.priority=='0' or o.priority=='1'">
+                                        Less
+                                    </t>
+                                    <t t-if="o.priority=='2'">
+                                        Medium
+                                    </t>
+                                    <t t-if="o.priority=='3'">
+                                        Critical
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Location
+                                </td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.branch_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Odometer Reading
+                                </td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.odometer_reading"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="20px" style="border-bottom:1px solid black" colspan="6"/>
+                            </tr>
+                        </table>
+                        <table class="table table-borderless" width="100%">
+                            <tr>
+                                <td colspan="6" style="font-size:16px;text-decoration: underline">
+                                    <strong>
+                                        Part-2
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <t t-set="row_len" t-value="len(o.symptoms_note_ids)"/>
+                                <td width="18%" t-attf-rowspan="{{row_len}}">Symptom of Faults</td>
+                                <td t-attf-rowspan="{{row_len}}" width="2%">:</td>
+                                <!--                                <td colspan="4">-->
+                                <t t-set="fault_count" t-value="0"/>
+                                <t t-foreach="o.symptoms_note_ids" t-as="sy">
+                                    <t t-set="fault_count" t-value="fault_count + 1"/>
+                                    <t t-if="fault_count ==1">
+                                        <td colspan="4">
+                                            <t t-esc="sy.issue_faced"/>
+                                        </td>
+
+                                    </t>
+                                    <t t-if="fault_count>1">
+                                        <tr>
+                                            <td colspan="4">
+                                                <t t-esc="sy.issue_faced"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                </t>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Remarks
+                                </td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.remarks"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Reported By
+                                </td>
+                                <td>:</td>
+                                <td width="330px">
+                                    <t t-esc="o.partner_id.name"/>
+                                </td>
+                                <td>
+                                    Date &amp; Time
+                                </td>
+                                <td width="2%">:</td>
+                                <td>
+                                    <t t-esc="o.date.strftime('%d-%m-%Y %I:%M %p')"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Contact No.
+                                </td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.driver_phone"/>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td class="text-center" align="center" colspan="2">
+                                    <small>
+
+                                        <hr/>
+                                        Supervisor
+                                        <!--                                        <span t-esc="request.env.user.name"/>-->
+
+                                    </small>
+                                </td>
+                                <td colspan="2"/>
+                                <td class="text-center" colspan="2" align="center">
+                                    <small>
+
+                                        <hr/>
+                                        Driver Name
+                                        <!--                                        <span t-esc="request.env.user.name"/>-->
+
+                                    </small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="20px" style="border-bottom:1px solid black" colspan="6"/>
+                            </tr>
+                        </table>
+                        <table class="table table-borderless" width="100%">
+                            <tr>
+                                <td colspan="6" style="font-size:16px;text-decoration: underline">
+                                    <strong>
+                                        Part-3
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="15%">Received Date</td>
+                                <td width="2%">:</td>
+                                <td colspan="4">
+                                    <t t-if="o.job_card.receive_date">
+                                        <t t-esc="o.job_card.receive_date.strftime('%d-%m-%Y %I:%M %p')"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Vehicle State</td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.vehicle_id.state_id.name"/>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td>
+                                    Name of Repairer
+                                </td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.job_card.hr_repairer_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Name of
+                                    Supervisor/Foreman
+                                </td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.job_card.hr_supervisor_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Remarks
+                                </td>
+                                <td>:</td>
+                                <td colspan="4">
+                                    <t t-esc="o.job_card.remarks"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    JobCard No.
+                                </td>
+                                <td>:</td>
+                                <td width="45%">
+                                    <t t-esc="o.job_card.card_seq"/>
+                                </td>
+                                <td width="15%">
+                                    Job Completion Date
+                                </td>
+                                <td width="2%">:</td>
+                                <td>
+                                    <t t-if="o.job_card.completion_date">
+                                        <t t-esc="o.job_card.completion_date.strftime('%d-%b-%Y')"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="20px" style="border-bottom:1px solid black" colspan="6"/>
+                            </tr>
+                        </table>
+
+                    </div>
+                    <div class="footer">
+                        <table width="100%" class="table table-borderless table-condensed table-hover"
+                               style="font-size:11px;">
+                            <tr>
+                                <td width="33%" align="center">
+
+                                    <small>
+
+                                        <hr/>
+                                        WorkShop Supervisor
+
+                                    </small>
+                                </td>
+                                <td width="33%" align="center">
+                                    <!--                                    <small>-->
+                                    <!--                                        <hr/>-->
+                                    <!--                                        WorkShop Manager-->
+                                    <!--                                    </small>-->
+                                </td>
+                                <td align="center" width="33%">
+                                    <small>
+                                        <hr/>
+                                        WorkShop Manager
+                                        <!--                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"-->
+                                        <!--                                              align="left"/>-->
+                                    </small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="30px" colspan="3"/>
+                            </tr>
+                            <tr>
+                                <td width="33%" align="left">
+                                    <small>
+                                        Printed by:
+                                        <span t-esc="o.create_uid.name"/>
+                                    </small>
+                                </td>
+                                <td width="33%" align="center">
+                                    <small align="right">
+                                        <span>Page</span>
+                                        <span class="page"/>
+                                        of
+                                        <span class="topage"/>
+                                    </small>
+                                </td>
+                                <td align="right" width="33%">
+                                    <small>
+                                        Print Date:
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                              align="left"/>
+                                    </small>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

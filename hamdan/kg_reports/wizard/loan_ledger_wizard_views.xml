@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="action_loan_ledger" model="ir.actions.act_window">
+            <field name="name">Loan Ledger</field>
+            <field name="res_model">loan.ledger.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="action_action_loan_ledger_wizard_form" model="ir.ui.view">
+            <field name="name">Loan Ledger</field>
+            <field name="model">loan.ledger.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="start_date"/>
+
+                        </group>
+                        <group>
+                            <field name="company_id"
+                                   options="{'no_create': True}"
+                                   groups="base.group_multi_company"/>
+                            <field name="end_date"/>
+
+                        </group>
+                    </group>
+                    <footer>
+                        <button
+                                name="print_loan_ledger_details"
+                                string="Print Report"
+                                class="oe_highlight"
+                                type="object"/>
+                        <button string="Cancel" class="oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <menuitem id="menu_loan_ledger_wizard"
+                  name="Loan Ledger"
+                  parent="account_reports.account_reports_partners_reports_menu"
+                  action="action_loan_ledger"/>
+    </data>
+
+</odoo>

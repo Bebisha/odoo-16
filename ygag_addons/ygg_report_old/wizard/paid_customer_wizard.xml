@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_download_paid_customer_xls_form" model="ir.ui.view">
+        <field name="name">action.download.paid.customer.form</field>
+        <field name="model">paid.customer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Paid Customer Invoice Report">
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <footer>
+                        <button string="Print" type="object" name="action_download_proforma_xls" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_download_paid_customer_xls_wizard" model="ir.actions.act_window">
+    <field name="name">Paid Customer Invoice</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">paid.customer.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="action_download_paid_customer_xls_form" />
+    <field name="target">new</field>
+</record>
+
+<menuitem
+        id="menu_paid_customer_report"
+        parent="kg_ygg_database.menu_ygg_reporting"
+        name="Paid Customer Invoices"
+        sequence="55"
+        action="action_download_paid_customer_xls_wizard"/>
+
+</odoo>

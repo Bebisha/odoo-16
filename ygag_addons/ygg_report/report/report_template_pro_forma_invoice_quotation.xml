@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_pro_forma_quot">
+        <t t-call="ygg_report.custom_external_layout">
+            <div class="page">
+                <div class="row">
+                    <div style="text-align:right" class="col-12">
+                        <br/>
+                        <h3 style="text-align:right">Pro-Forma Invoice</h3>
+                        <p>Date:
+                            <span t-field="doc.date_order" t-options='{"widget": "date"}'/>
+                            <br/>
+                            Ref#
+                            <span t-field="doc.name"/>
+                        </p>
+                    </div>
+                </div>
+                <table class='table table-borderless table-condensed table-hover'>
+                    <tr width="100%" style="font-size:18px;">
+                        <td width="75%" align="left">
+                            <t t-if="doc.partner_id.alternate_name">
+                                <span t-esc="doc.partner_id.alternate_name"/>
+                            </t>
+                            <t t-else="">
+                                <span t-esc="doc.partner_id.name"/>
+                            </t>
+
+                            <p class="mb-0">
+                                <t t-if="doc.partner_id.street"><span t-esc="doc.partner_id.street"/><br/>
+                                </t>
+                                <t t-if="doc.partner_id.street2"><span t-esc="doc.partner_id.street2"/><br/>
+                                </t>
+                                <t t-if="doc.partner_id.city"><span t-esc="doc.partner_id.city"/>,
+                                </t>
+                                <t t-if="doc.partner_id.state_id.display_name"><span
+                                        t-esc="doc.partner_id.state_id.display_name"/>,
+                                </t>
+                                <t t-if="doc.partner_id.country_id.display_name">
+                                    <span t-esc="doc.partner_id.country_id.display_name"/><br/>
+                                </t>
+                                <t t-if="doc.partner_id.vat">
+                                    <span t-esc="doc.partner_id.vat"/>
+                                </t>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr width="100%" style="font-size:18px;">
+                        <td width="75%" align="right">
+                        </td>
+                    </tr>
+                </table>
+                <table class='table table_cus'>
+                    <!-- Header -->
+                    <thead>
+                        <tr>
+                            <th style="text-align:center;color:white;background-color: #0099CC;border: 1pt solid black;">Sr. No</th>
+                            <th style="text-align:center;color:white;background-color: #0099CC;border: 1pt solid black;">Description</th>
+                            <th style="text-align:center;color:white;background-color: #0099CC;border: 1pt solid black;">Quantity</th>
+                            <th style="text-align:center;color:white;background-color: #0099CC;border: 1pt solid black;">Unit Price</th>
+                            <th style="text-align:center;color:white;background-color: #0099CC;border: 1pt solid black;">Total</th>
+                        </tr>
+                    </thead>
+                    <!-- Body -->
+                    <tbody style="border: 1pt solid black;">
+                        <t t-set="sl" t-value="0"/>
+                        <t t-foreach="doc.order_line" t-as="line">
+                            <tr>
+                                <t t-set="sl" t-value="sl+1"/>
+                                <td>
+                                    <span t-esc="sl"/>
+                                </td>
+                                <td width="40%">
+                                    <span t-field="line.name"/>
+                                </td>
+                                <td style="text-align:center;">
+                                    <span t-field="line.product_uom_qty"/>
+                                </td>
+                                <td style="text-align:right;">
+                                    <span t-field="line.price_unit"/>
+                                </td>
+                                <td style="text-align:right;">
+                                    <span t-field="line.price_subtotal"/>
+                                </td>
+                            </tr>
+                        </t>
+                        <tr style="background-color: #f2f2f2;">
+                            <td colspan="3"/>
+                            <td style="text-align:right;">Vat</td>
+                            <td style="text-align:right;" class="total-amount">
+                                <span t-field="doc.amount_tax"/>
+                            </td>
+                        </tr>
+                        <!-- Total row -->
+                        <tr style="background-color: #f2f2f2;">
+                            <td colspan="3"/>
+                            <td style="text-align:right;">Total</td>
+                            <td style="text-align:right;" class="total-amount">
+                                <span t-field="doc.amount_total"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <t t-set="bank_account"
+                       t-value="request.env['res.partner.bank'].search([('partner_id', '=', doc.company_id.partner_id.id)], limit=1)"/>
+                    <t t-set="company_bank_accounts"
+                       t-value="request.env['res.partner.bank'].sudo().search([('partner_id', '=', doc.company_id.partner_id.id),
+                    ('currency_id', '=', doc.partner_id.base_currency_id.id)])"/>
+
+                    <div class="row mb-1" t-if="bank_account or company_bank_accounts">
+                        <span>
+                            <u>
+                                <b>Bank Account Details</b>
+                            </u>
+                        </span>
+                        <br/>
+                    </div>
+                    <table t-if="bank_account" class='table table_cus' style="width:80%;border:1pt solid black;">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <b>Account Name</b>
+                                </td>
+                                <td>
+                                    <span t-esc="bank_account.account_name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Bank</b>
+                                </td>
+                                <td>
+                                    <span t-esc="bank_account.bank_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Swift Code</b>
+                                </td>
+                                <td>
+                                    <span t-esc="bank_account.swift_code"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Branch Code</b>
+                                </td>
+                                <td>
+                                    <span t-esc="bank_account.branch_code"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+<!--                    <table t-if="company_bank_accounts" class='table table_cus'-->
+<!--                           style="width:80%;border:1pt solid black;">-->
+<!--                        <tbody>-->
+<!--                            <t t-set="sl" t-value="0"/>-->
+
+<!--                            <tr>-->
+<!--                                <td>-->
+<!--                                    <b>Sr. No</b>-->
+<!--                                </td>-->
+<!--                                <td>-->
+<!--                                    <b>Type</b>-->
+<!--                                </td>-->
+<!--                                <td>-->
+<!--                                    <b>Currency</b>-->
+<!--                                </td>-->
+<!--                                <td>-->
+<!--                                    <b>Account Number</b>-->
+<!--                                </td>-->
+<!--                                <td>-->
+<!--                                    <b>IBAN No.</b>-->
+<!--                                </td>-->
+<!--                            </tr>-->
+<!--                            <t t-foreach="company_bank_accounts" t-as="line">-->
+<!--                                <tr>-->
+<!--                                    <t t-set="sl" t-value="sl+1"/>-->
+<!--                                    <td>-->
+<!--                                        <span t-esc="sl"/>-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <span t-field="line.type"/>-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <span t-field="line.currency_id"/>-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <span t-field="line.acc_number"/>-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <span t-field="line.iban_no"/>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                            </t>-->
+<!--                        </tbody>-->
+<!--                    </table>-->
+            </div>
+        </t>
+    </template>
+
+    <template id="ygg_report.report_saleorder_pro_forma_quotation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="ygg_report.report_saleorder_document_pro_forma_quot" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

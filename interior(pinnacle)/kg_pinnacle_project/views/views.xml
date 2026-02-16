@@ -1,0 +1,103 @@
+<odoo>
+    <data>
+        <!-- explicit list view definition -->
+        <!--
+            <record model="ir.ui.view" id="kg_pinnacle_crm.list">
+              <field name="name">kg_pinnacle_crm list</field>
+              <field name="model">kg_pinnacle_crm.kg_pinnacle_crm</field>
+              <field name="arch" type="xml">
+                <tree>
+                  <field name="name"/>
+                  <field name="value"/>
+                  <field name="value2"/>
+                </tree>
+              </field>
+            </record>
+        -->
+
+        <!-- actions opening views on models -->
+        <!--
+            <record model="ir.actions.act_window" id="kg_pinnacle_crm.action_window">
+              <field name="name">kg_pinnacle_crm window</field>
+              <field name="res_model">kg_pinnacle_crm.kg_pinnacle_crm</field>
+              <field name="view_mode">tree,form</field>
+            </record>
+        -->
+
+        <!-- server action to the one above -->
+        <!--
+            <record model="ir.actions.server" id="kg_pinnacle_crm.action_server">
+              <field name="name">kg_pinnacle_crm server</field>
+              <field name="model_id" ref="model_kg_pinnacle_crm_kg_pinnacle_crm"/>
+              <field name="state">code</field>
+              <field name="code">
+                action = {
+                  "type": "ir.actions.act_window",
+                  "view_mode": "tree,form",
+                  "res_model": model._name,
+                }
+              </field>
+            </record>
+        -->
+
+        <!-- Top menu item -->
+        <!--
+            <menuitem name="kg_pinnacle_crm" id="kg_pinnacle_crm.menu_root"/>
+        -->
+        <!-- menu categories -->
+        <!--
+            <menuitem name="Menu 1" id="kg_pinnacle_crm.menu_1" parent="kg_pinnacle_crm.menu_root"/>
+            <menuitem name="Menu 2" id="kg_pinnacle_crm.menu_2" parent="kg_pinnacle_crm.menu_root"/>
+        -->
+        <!-- actions -->
+        <!--
+            <menuitem name="List" id="kg_pinnacle_crm.menu_1_list" parent="kg_pinnacle_crm.menu_1"
+                      action="kg_pinnacle_crm.action_window"/>
+            <menuitem name="Server to list" id="kg_pinnacle_crm" parent="kg_pinnacle_crm.menu_2"
+                      action="kg_pinnacle_crm.action_server"/>
+        -->
+        <menuitem name="Project"
+            id="project.menu_main_pm"
+            groups="project.group_project_manager,project.group_project_user,kg_pinnacle_project.group_project_manager_timesheet"
+            web_icon="project,static/description/icon.svg"
+            sequence="70"/>
+
+        <menuitem id="project.menu_project_config" name="Configuration" parent="project.menu_main_pm"
+                  sequence="100"
+                  groups="project.group_project_manager,kg_pinnacle_project.group_project_manager_timesheet"/>
+
+        <record id="project_form_inherit_timesheet_admin" model="ir.ui.view">
+            <field name="name">project.project.form.timesheet.admin.inherit</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+
+                <!-- Add/extend groups on 'Share Readonly' button -->
+                <xpath expr="//header/button[@name='%(project.project_share_wizard_action)d']" position="attributes">
+                    <attribute name="groups">project.group_project_manager,kg_pinnacle_project.group_project_manager_timesheet
+                    </attribute>
+                </xpath>
+
+                <!-- Modify Share Editable button -->
+                <xpath expr="//header/button[@name='%(project.project_share_wizard_action)d']" position="attributes">
+                    <attribute name="groups">project.group_project_manager,kg_pinnacle_project.group_project_manager_timesheet
+                    </attribute>
+                </xpath>
+                <xpath expr="//button[@name='%(project.project_collaborator_action)d']" position="attributes">
+                    <attribute name="groups">project.group_project_manager,kg_pinnacle_project.group_project_manager_timesheet
+                    </attribute>
+                </xpath>
+                <xpath expr="//button[@name='project_update_all_action']" position="attributes">
+                    <attribute name="groups">
+                        project.group_project_manager,kg_pinnacle_project.group_project_manager_timesheet
+                    </attribute>
+                </xpath>
+<!--                 <xpath expr="//div[@class='o_kanban_card_manage_settings row']" position="attributes">-->
+<!--                    <attribute name="groups">project.group_project_manager,kg_pinnacle_project.group_project_manager_timesheet</attribute>-->
+<!--                </xpath>-->
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

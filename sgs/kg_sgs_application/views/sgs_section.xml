@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="sgs_section_form" model="ir.ui.view">
+        <field name="name">sgs.section.form</field>
+        <field name="model">sgs.section</field>
+        <field name="arch" type="xml">
+            <form string="Sections">
+                <sheet>
+                    <group>
+                        <field name="company_id" invisible="0"/>
+
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="regulation_ids" widget="many2many_tags"/>
+
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="sgs_section_view_tree" model="ir.ui.view">
+        <field name="name">sgs.section.tree</field>
+        <field name="model">sgs.section</field>
+        <field name="arch" type="xml">
+            <tree string="Sections">
+                <!--                <field name="sequence" widget="handle"/>-->
+                <field name="company_id" invisible="0"/>
+
+                <field name="name"/>
+                <field name="regulation_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_sgs_section" model="ir.actions.act_window">
+        <field name="name">Sections</field>
+        <field name="res_model">sgs.section</field>
+        <field name="view_mode">tree,form</field>
+        <!--        <field name="search_view_id" ref="hr_contract_type_view_search"/>-->
+    </record>
+
+    <menuitem id="menu_sgs_section"
+              name="Section"
+              action="action_sgs_section"
+              parent="kg_sgs_application.applications_sub_menu"
+              sequence="20"/>
+
+
+    <record id="sgs_regulation_form" model="ir.ui.view">
+        <field name="name">sgs.regulation.form</field>
+        <field name="model">sgs.regulation</field>
+        <field name="arch" type="xml">
+            <form string="Regulations">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="category_ids" widget="many2many_tags"/>
+
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="sgs_regulation_view_tree" model="ir.ui.view">
+        <field name="name">sgs.regulation.tree</field>
+        <field name="model">sgs.regulation</field>
+        <field name="arch" type="xml">
+            <tree string="Regulations">
+                <!--                <field name="sequence" widget="handle"/>-->
+                <field name="name"/>
+                <field name="category_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_sgs_regulation" model="ir.actions.act_window">
+        <field name="name">Regulations</field>
+        <field name="res_model">sgs.regulation</field>
+        <field name="view_mode">tree,form</field>
+        <!--        <field name="search_view_id" ref="hr_contract_type_view_search"/>-->
+    </record>
+
+    <menuitem id="menu_sgs_regulation"
+              name="Regulation"
+              action="action_sgs_regulation"
+              parent="kg_sgs_application.applications_sub_menu"
+              sequence="30"/>
+
+
+</odoo>

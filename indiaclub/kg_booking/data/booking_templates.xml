@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="email_template_schedules" model="mail.template">
+            <field name="name">Booking Details</field>
+            <field name="model_id" ref="kg_booking.model_member_approval"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">{object.env.context.get("lang")}</field>
+            <field name="subject">Booking Schedules</field>
+        </record>
+
+        <record id="email_template_schedules_cancel" model="mail.template">
+            <field name="name">Booking Cancellation</field>
+            <field name="model_id" ref="kg_booking.model_member_approval"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">${object.env.context.get("lang")}</field>
+            <field name="subject">Booking Cancellation</field>
+        </record>
+
+        <record id="email_template_schedules_not_show" model="mail.template">
+            <field name="name">Booking Not Show</field>
+            <field name="model_id" ref="kg_booking.model_member_approval"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">${object.env.context.get("lang")}</field>
+            <field name="subject">Booking Not Show</field>
+        </record>
+
+        <record id="mail_booking_schedules" model="mail.activity.type">
+            <field name="name">Booking Schedules</field>
+            <field name="icon">fa-sun-o</field>
+        </record>
+        <template id="message_activity_schedules">
+            <div style="margin: 0px; padding: 0px; font-size: 13px;">
+                Dear<span t-field="activity.member_id.name"/>,
+                <br/>
+                <br/>
+                <p>
+                    <span t-field="activity.create_uid.name"/>
+                    has just scheduled your booking:
+                    <ul>
+                        <li>Start Time: "<t t-esc="activity.datetime_from"/>"
+
+                        </li>
+                        <li>End Time: "<t t-esc="activity.datetime_to"/>"
+
+                        </li>
+
+                    </ul>
+                </p>
+            </div>
+        </template>
+
+    </data>
+</odoo>
+

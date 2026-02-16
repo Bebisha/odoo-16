@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_product_reservation_menu" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Product Reservation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="res_model">product.reservation</field>
+
+    </record>
+    <record id="action_product_reservation_menu_form" model="ir.ui.view">
+        <field name="name">product.reservation.form</field>
+        <field name="model">product.reservation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="sequence_number"/>
+                            </h1>
+                        </div>
+                        <group>
+
+                            <field name="name"/>
+                            <field name="customer_id"/>
+                            <field name="user_reservation_id"/>
+                            <field name="reserved_date"/>
+                            <field name="expiry_date" />
+
+                        </group>
+
+                        <notebook>
+                            <page name="order_line" string="Product Line">
+                                <field name="order_line_ids">
+
+                                    <tree string="Order Lines" editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="quantity"/>
+                                        <field name="unit"/>
+                                        <field name="amount"/>
+
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Internal Note" name="internal_notes">
+                                <field name="description" placeholder="Add a description..."
+                                       options="{'collaborative': true}"/>
+                            </page>
+                        </notebook>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_product_reservation_menu_tree" model="ir.ui.view">
+        <field name="name">product.reservation.tree</field>
+        <field name="model">product.reservation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence_number"/>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="expiry_date"/>
+            </tree>
+
+        </field>
+    </record>
+
+    <menuitem id="product_reservation_menu"
+              name="Product Reservation"
+              parent="book_details_menu_customers"
+              action="action_product_reservation_menu"
+              sequence="3"
+    />
+</odoo>

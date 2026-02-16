@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!---->
+<odoo>
+    <template id="sale_register_report">
+        <t t-call="web.internal_layout">
+            <t t-call="web.html_container">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <!--                    <h1 style="font-size:20px;text-align:center;">-->
+                    <!--                        <strong>-->
+                    <!--                            <t t-esc="form.get('organisation_id')[1]"/>-->
+                    <!--                        </strong>-->
+                    <!--                    </h1>-->
+                    <h2 style="font-size:20px;text-align:center;">
+                        <strong>
+                            Sale Register
+                        </strong>
+                    </h2>
+                    <br/>
+                    <br/>
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        }
+                    </style>
+                    <table width="35%">
+                        <tr>
+                            <td style="font-size:12px;">
+                                <strong>From Date :</strong>
+                                <t t-esc="form.get('from_date')"/>
+                            </td>
+                            <td style="font-size:12px;">
+                                <strong>To Date :</strong>
+                                <t t-esc="form.get('to_date')"/>
+                            </td>
+                        </tr>
+                    </table>
+<!--                    <table width="35%">-->
+<!--                        <tr>-->
+<!--                            <td style="font-size:12px;">-->
+<!--                                <strong>-->
+<!--                                    Organization :-->
+<!--                                </strong>-->
+<!--                                <t t-esc="form.get('organisation_id')[1]"/>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+<!--                    </table>-->
+                    <table width="100%" border="1px solid black;" style="text-align:center;font-size:10px;">
+                        <thead>
+                            <tr>
+                                <b>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Sl.no.
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Purchase No.
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Invoice No.
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Invoice Dt.
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Customer Name
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">Qty
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Deliv.Qty.
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Transfers
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Currency
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Inv.Amt in Trans.
+                                        Curr.
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">
+                                        Inv.Amt in Base
+                                        Curr.
+                                    </th>
+                                    <!---->
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">Landed
+                                        Cost
+                                    </th>
+                                    <th style="text-align:center;padding:3px;border:1px solid black;padding:3px;">Net
+                                        Cost in Base
+                                        Curr.
+                                    </th>
+                                </b>
+                            </tr>
+                        </thead>
+                        <t t-set="i" t-value="1"/>
+                        <tbody>
+                            <t t-set="total_qty_delivered" t-value="0"/>
+                            <t t-set="inv_amount" t-value="0"/>
+                            <t t-set="total_landed" t-value="0"/>
+                            <t t-set="net_cost" t-value="0"/>
+                            <!---->
+                            <!---->
+                            <tr t-foreach="sale_register" t-as="o" style="border: 1px solid black;padding:10px;">
+                                <t t-set="total_qty_delivered" t-value="total_qty_delivered + o['qty_delivered']"/>
+                                <t t-set="inv_amount" t-value="inv_amount + o['base_currency']"/>
+                                <t t-set="total_landed" t-value="total_landed + o['landed_cost']"/>
+                                <t t-set="net_cost" t-value="net_cost + (o['landed_cost'] + o['base_currency'])"/>
+                                <!---->
+                                <!---->
+                                <td style="text-align:center;padding:3px;">
+                                    <span t-esc="i"/>
+                                    <t t-set="i" t-value="i+1"/>
+                                </td>
+                                <td style="text-align:left;padding:3px;border:1px solid;">
+                                    <span t-esc="o['sale_no']"/>
+                                </td>
+                                <td style="text-align:left;padding:3px;border:1px solid;">
+                                    <span t-esc="o['invoice_no']"/>
+                                </td>
+                                <td style="text-align:center;padding:3px;border:1px solid;">
+                                    <span t-esc="o['invoice_date']"/>
+                                </td>
+                                <td style="text-align:left;padding:3px;border:1px solid;">
+                                    <span t-esc="o['customer_name']"/>
+                                </td>
+                                <td style="text-align:center;padding:3px;border:1px solid;">
+                                    <span t-esc="o['total_product_qty']"/>
+                                </td>
+                                <td style="text-align:center;padding:3px;border:1px solid;">
+                                    <span t-esc="o['qty_delivered']"/>
+                                </td>
+                                <td style="text-align:left;padding:3px;border:1px solid;">
+                                    <span t-esc="o['transfers']"/>
+                                </td>
+                                <td style="text-align:center;padding:3px;border:1px solid;">
+                                    <span t-esc="o['currency']"/>
+                                </td>
+                                <td style="text-align:right;padding:3px;border:1px solid;">
+                                    <span t-esc="'%.2f' % o['trans_currency_with_symbol']"/>
+                                </td>
+                                <td style="text-align:right;padding:3px;border:1px solid;">
+                                    <span t-esc="'%.2f' % o['base_currency']"/>
+                                </td>
+                                <!---->
+                                <td style="text-align:right;padding:3px;border:1px solid;">
+                                    <span t-esc="'%.2f' % o['landed_cost']"/>
+                                </td>
+                                <td style="text-align:right;padding:3px;border:1px solid;">
+                                    <span t-esc="'%.2f' % (o['landed_cost'] + o['base_currency'])"/>
+                                </td>
+                            </tr>
+                            <tr style="border: 1px solid black;padding:10px;border:1px solid;">
+                                <!--                            <td></td>-->
+                                <td colspan="6">Total</td>
+                                <!--                            <td></td>-->
+                                <!--                            <td></td>-->
+                                <!--                            <td></td>-->
+                                <!--                            <td></td>-->
+                                <td style="border:1px solid;">
+                                    <t t-esc="'%.2f' %total_qty_delivered"/>
+                                </td>
+                                <td/>
+                                <td/>
+                                <td/>
+                                <td style="text-align:right;padding:3px;border:1px solid;">
+                                    <t t-esc="'%.2f' %inv_amount"/>
+                                </td>
+                                <td style="text-align:right;padding:3px;border:1px solid;">
+                                    <t t-esc="'%.2f' % total_landed"/>
+                                </td>
+                                <td style="text-align:right;padding:3px;border:1px solid;">
+                                    <t t-esc="'%.2f' % net_cost"/>
+                                </td>
+                                <!--                            <td></td>-->
+                                <!---->
+                                <!---->
+                            </tr>
+                        </tbody>
+                        <!---->
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+    <record id="paperformat_sale_register" model="report.paperformat">
+        <field name="name">Purchase Register</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">35</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">22</field>
+        <field name="dpi">80</field>
+    </record>
+    <record id="action_print_sale_register_report" model="ir.actions.report">
+        <field name="name">Sale Register Report</field>
+        <field name="model">sale.register</field>
+        <field name="report_name">kg_dunlop.sale_register_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_dunlop.sale_register_report</field>
+        <field name="paperformat_id" ref="kg_dunlop.paperformat_sale_register"/>
+
+        <!---->
+    </record>
+</odoo>

@@ -1,0 +1,160 @@
+<odoo>
+    <template id="portal_my_home_purchase" name="Vendors" customize_show="True"
+              inherit_id="portal.portal_my_home" priority="25">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Vendors</t>
+                <t t-set="url" t-value="'/my_vendor_list'"/>
+                <t t-set="placeholder_count" t-value="'count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="vendor_registered_list_breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'vendors_list_views'" class="breadcrumbs-item" style="margin-left:10px;">/
+                <span
+                        style="margin-left:10px;"> Vendors
+                </span>
+            </li>
+            <li t-if="page_name == 'vendor_registration_portal_form'" class="breadcrumbs-item" style="margin-left:5px;">/
+                <span style="margin-left:10px;">
+                    <a href="/my_vendor_list">Vendors</a>
+                    <span style="margin-left:5px;">/</span>
+                    <span t-field="vendor_form.name" style="margin-left:5px;"/>
+                </span>
+            </li>
+        </xpath>
+    </template>
+    <template id="vendors_list_views" name="My Vendor">
+        <t t-call="portal.portal_layout">
+
+            <t t-call="portal.portal_table">
+
+                <thead>
+                    <tr class="active">
+                        <th class="text-center">Name</th>
+<!--                        <th class="text-center">Mobile</th>-->
+                        <th class="text-center">Phone</th>
+                        <th class="d-none d-md-table-cell text-center">Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="vendors" t-as="vendor">
+                        <tr>
+                            <td class="text-center">
+                                <a t-attf-href="/my_vendor_form#{vendor.id}">
+                                    <t t-out="vendor.name"/>
+                                </a>
+                            </td>
+<!--                            <td class="text-center">-->
+<!--                                <t t-out="vendor.mobile"/>-->
+<!--                            </td>-->
+                            <td class="text-center d-none d-md-table-cell">
+                                <t t-out="vendor.phone"/>
+                            </td>
+                            <td class="text-center d-none d-md-table-cell">
+                                <t t-out="vendor.email"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+    <template id="vendor_registration_portal_form" inherit_id="portal.portal_sidebar">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-if="page_name == 'vendor_registration_portal_form'">
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="card mb-4">
+                            <div class="card-body text-center">
+                                <t t-if="vendor_form.image_1920">
+                                    <img t-attf-src="data:image/png;base64,{{vendor_form.image_1920}}" alt="avatar"
+                                         class="rounded-circle img-fluid" style="width: 150px;"/>
+                                </t>
+                                <t t-else="">
+                                    <img src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_1280.png"
+                                     alt="avatar"
+                                     class="rounded-circle img-fluid" style="width: 150px;">
+                                    </img>
+                                </t>
+                                <h5 class="my-3">
+                                    <span t-field="vendor_form.name"/>
+                                </h5>
+                                <p class="text-muted mb-1">
+                                    <span t-field="vendor_form.mobile"/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Name</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.name"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Email</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.email"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Phone</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.phone"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Mobile</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.mobile"/>
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr>
+                                </hr>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <p class="mb-0">Address</p>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <p class="text-muted mb-0">
+                                            <span t-field="vendor_form.name"/>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="due_payment_report_wizard_form_view" model="ir.ui.view">
+        <field name="model">due.payment.report</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="property_id"/>
+                        <field name="report_type"/>
+                    </group>
+                    <group>
+                        <field name="date_to"/>
+                        <field name="is_commercial" attrs="{'invisible': [('report_type', 'in', [False,'summary','previous_tenant','cased_tenant'])]}"/>
+
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+                    </group>
+
+                </group>
+                <br/>
+                <footer>
+                    <button name="print_pdf" string="Print PDF" type="object" class="btn-primary"/>
+                    <button name="print_xlsx" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="due_payment_report_action" model="ir.actions.act_window">
+        <field name="name">Due Payment Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">due.payment.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="due_payment_report_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="due_payment_report_wizard_menu_action" name="Due Payment Report"
+              parent="property_management.property_report_menu"
+              action="due_payment_report_action"/>
+</odoo>

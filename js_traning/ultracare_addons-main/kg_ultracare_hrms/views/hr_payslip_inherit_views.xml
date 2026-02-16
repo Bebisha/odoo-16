@@ -1,0 +1,33 @@
+<odoo>
+    <data>
+        <record id="hr_payslip_form_inherit" model="ir.ui.view">
+            <field name="name">hr.payslip.inherit.form.view</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <field name="struct_id" position="after">
+                    <field name="total_overtime_hours" force_save="1" readonly="1" widget="float_time"/>
+                </field>
+            </field>
+        </record>
+        <record id="view_hr_payslip_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.payslip.tree.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_tree"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//field[@name='basic_wage']" position="after">
+                        <field name="contract_id" invisible="1"/>
+                        <field name="contract_domain_ids" invisible="1"/>
+                        <field name="housing_allowance" widget="monetary"
+                               options="{'currency_field': 'currency_id'}"/>
+                        <field name="transportation_allowance" widget="monetary"
+                               options="{'currency_field': 'currency_id'}"/>
+                        <field name="other_allowance" widget="monetary"
+                               options="{'currency_field': 'currency_id'}"/>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+    </data>
+</odoo>

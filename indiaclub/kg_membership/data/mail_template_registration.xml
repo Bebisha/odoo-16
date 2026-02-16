@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <data>
+        <!--         <record id="email_template_registration_submission" model="mail.template">-->
+        <!--            <field name="name">Member Registration Confirmation</field>-->
+        <!--            <field name="subject">Thank you for registering with us, ${object.name}!</field>-->
+        <!--            <field name="email_from">${(object.env.user.company_id and object.env.user.company_id.email) or ''}</field>-->
+        <!--            <field name="email_to">${object.email}</field>-->
+        <!--            <field name="model_id" ref="model_member_registration"/>-->
+        <!--            <field name="auto_delete" eval="True"/>-->
+        <!--            <field name="body_html"><![CDATA[-->
+        <!--                <p>Dear ${object.member_name},</p>-->
+        <!--                <p>Thank you for registering with us. Your registration has been received and is being processed.</p>-->
+        <!--                <p>We will contact you shortly with more information about your registration.</p>-->
+        <!--                <p>Thank you again for choosing our services!</p>-->
+        <!--                <p>Best regards,</p>-->
+        <!--                <p>The Registration Team</p>-->
+        <!--            ]]></field>-->
+        <!--        </record>-->
+        <record id="email_template_registration_submission" model="mail.template">
+            <field name="name">Registration Submission</field>
+            <field name="model_id" ref="kg_membership.model_member_registration"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">{{object.env.context.get("lang")}}</field>
+            <field name="subject">Confirmation Email</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <table border="0" cellpadding="0" cellspacing="0"
+                           style="padding-top: 16px; background-color: #f1f1f1; font-family: Verdana, Arial, sans-serif; color: #454748; width: 100%; border-collapse: separate;">
+                        <tbody>
+                            <tr>
+                                <td align="center">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                           style="padding: 16px; background-color: white; color: #454748; border-collapse: separate;">
+                                        <tbody>
+                                            <!-- HEADER -->
+                                            <tr>
+                                                <td align="center" style="min-width: 590px;">
+                                                    <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                                           style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse: separate;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td valign="middle">
+                                                                    <span style="font-size: 10px;"></span>
+                                                                    <span style="font-size: 20px; font-weight: bold;">
+                                                                        Your registration form has been Received
+                                                                    </span>
+                                                                </td>
+                                                                <td valign="middle" align="right">
+                                                                    <img src="/logo.png?company=${object.create_uid.company_id.id}"
+                                                                         style="padding: 0px; margin: 0px; height: auto; width: 80px;"
+                                                                         alt="${object.create_uid.company_id.name}"/>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td colspan="2" style="text-align: center;">
+                                                                    <hr width="100%"
+                                                                        style="background-color: rgb(204, 204, 204); border: medium none; clear: both; display: block; font-size: 0px; min-height: 1px; line-height: 0; margin: 16px 0px 16px 0px;"/>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <!-- CONTENT -->
+                                            <tr>
+                                                <td align="center" style="min-width: 590px;">
+                                                    <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                                           style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse: separate;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td valign="top" style="font-size: 13px;">
+                                                                    <div>
+                                                                        <b>Greetings
+                                                                            <t t-out="object.member_name or ''"></t>
+                                                                        </b>
+                                                                        <br/>
+                                                                        <br/>
+                                                                        Thank you for your Registration
+                                                                        <b>Please note this registration is not yet
+                                                                            Confirmed.
+                                                                        </b>
+
+                                                                        <br/>
+                                                                        <br/>
+                                                                        <br/>
+                                                                        Your Reference Id :
+                                                                        <b>
+                                                                            <t t-out="object.name or ''"></t>
+                                                                        </b>
+                                                                        <br/>
+                                                                        <br/>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="text-align: center;">
+                                                                    <hr width="100%"
+                                                                        style="background-color: rgb(204, 204, 204); border: medium none; clear: both; display: block; font-size: 0px; min-height: 1px; line-height: 0; margin: 16px 0px 16px 0px;"/>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <!--                                             FOOTER -->
+                                            <!--                                            <tr>-->
+                                            <!--                                                <td align="center" style="min-width: 590px;">-->
+                                            <!--                                                    <table border="0" cellpadding="0" cellspacing="0" width="590"-->
+                                            <!--                                                           style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">-->
+                                            <!--                                                        <tr>-->
+                                            <!--                                                            <td valign="middle" align="left">-->
+                                            <!--                                                                ${object.create_uid.company_id.name}-->
+                                            <!--                                                            </td>-->
+                                            <!--                                                        </tr>-->
+                                            <!--                                                        <tr>-->
+                                            <!--                                                            <td valign="middle" align="left" style="opacity: 0.7;">-->
+                                            <!--                                                                ${object.create_uid.company_id.phone}-->
+                                            <!--                                                                % if object.create_uid.company_id.email-->
+                                            <!--                                                                |-->
+                                            <!--                                                                <a href="'mailto:%s' % ${object.create_uid.company_id.email}"-->
+                                            <!--                                                                   style="text-decoration:none; color: #454748;">-->
+                                            <!--                                                                    ${object.create_uid.company_id.email}-->
+                                            <!--                                                                </a>-->
+                                            <!--                                                                % endif-->
+                                            <!--                                                                % if object.create_uid.company_id.website-->
+                                            <!--                                                                |-->
+                                            <!--                                                                <a href="'%s' % ${object.create_uid.company_id.website}"-->
+                                            <!--                                                                   style="text-decoration:none; color: #454748;">-->
+                                            <!--                                                                    ${object.create_uid.company_id.website}-->
+                                            <!--                                                                </a>-->
+                                            <!--                                                                % endif-->
+                                            <!--                                                            </td>-->
+                                            <!--                                                        </tr>-->
+                                            <!--                                                    </table>-->
+                                            <!--                                                </td>-->
+                                            <!--                                            </tr>-->
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- POWERED BY -->
+                            <tr>
+                                <td align="center" style="min-width: 590px;">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="590"
+                                           style="min-width: 590px; background-color: #f1f1f1; color: #454748; padding: 8px; border-collapse: separate;">
+                                        <tbody>
+                                            <tr>
+                                                <td style="text-align: center; font-size: 13px;">
+                                                    <b>
+                                                        <span style="background-color: rgb(255, 255, 255); color: rgb(206, 0, 0); font-family: arial, sans-serif; font-size: 14px; letter-spacing: 0.1px; text-align: left;">
+                                                            THIS IS AN AUTOMATED MESSAGE - PLEASE DO NOT REPLY DIRECTLY
+                                                            TO THIS EMAIL
+                                                        </span>
+                                                    </b>
+                                                    <br/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: center; font-size: 13px;">
+                                                    Powered by
+                                                    <a target="_blank"
+                                                       href="https://www.odoo.com?utm_source=db&amp;utm_medium=auth"
+                                                       style="color: #875a7b;">Odoo
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </field>
+
+        </record>
+
+        <record id="mail_template_chairman_approval" model="mail.template">
+            <field name="name">Approval from chairman</field>
+            <field name="model_id" ref="kg_membership.model_member_registration"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">${object.env.context.get("lang")}</field>
+            <field name="subject">Approval Email</field>
+        </record>
+        <record id="mail_template_manager" model="mail.template">
+            <field name="name">Passport Updation</field>
+            <field name="model_id" ref="kg_membership.model_res_partner"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">${object.env.context.get("lang")}</field>
+            <field name="subject">Updation</field>
+        </record>
+
+        <record id="mail_template_payment_link" model="mail.template">
+            <field name="name">Payment Link</field>
+            <field name="model_id" ref="kg_membership.model_member_registration"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">${object.env.context.get("lang")}</field>
+            <field name="subject">Payment Link Email</field>
+        </record>
+        <record id="mail_template_payment_link_category_conversion" model="mail.template">
+            <field name="name">Payment Link</field>
+            <field name="model_id" ref="kg_membership.model_membership_conversion"/>
+            <field name="email_from">notifications@indiaclubdubai.com</field>
+            <field name="lang">${object.env.context.get("lang")}</field>
+            <field name="subject">Payment Link Email for category Conversion</field>
+        </record>
+
+<!--        <record id="email_template_affiliation_request" model="mail.template">-->
+<!--            <field name="name">Affiliation Request Email Template</field>-->
+<!--            <field name="email_from">{{object.company_id.email}}</field>-->
+<!--            <field name="email_to">{{object.partner_id.email}}</field>-->
+<!--            <field name="subject">Affiliation Request Approval</field>-->
+<!--            <field name="lang">{{object.partner_id.lang}}</field>-->
+<!--            <field name="model_id" ref="model_affiliation_request"/>-->
+<!--            <field name="body_html"><![CDATA[-->
+<!--            <div>-->
+<!--                <p>Dear <t t-out="object.partner_id.name"/>,</p>-->
+<!--                <p>-->
+<!--                Your Affiliation Request has been approved.Please find the attached copy along with this mail</p>-->
+
+<!--                <p>Thanking You</p>-->
+<!--                <p>Kind Regards</p>-->
+<!--                <t t-out="object.ceo.name"/>-->
+<!--                <p>CEO</p>-->
+<!--                <p>Indiaclub,Dubai</p>-->
+<!--            </div>-->
+<!--        ]]></field>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

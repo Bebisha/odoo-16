@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crossovered_budget_form" model="ir.ui.view">
+        <field name="name">crossovered.budget</field>
+        <field name="model">crossovered.budget</field>
+        <field name="inherit_id" ref="account_budget.crossovered_budget_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_title']" position="before">
+                <div class="oe_button_box">
+                    <field name="approvals_json" readonly="1" widget="approval"/>
+                </div>
+            </xpath>
+            <xpath expr="//button[@name='action_budget_confirm']" position="attributes">
+                 <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_budget_confirm']" position="after">
+                <button name="request" string="Request for Approval" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':[('is_button_clicked','=',True)]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|','|',('is_button_clicked','=',False),('is_done','=',True),
+                        ('approval_state', '=', 'reject')]}"
+                        help="Reject the Approval"/>
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|','|','|',('is_button_clicked','=',False),('is_done','=',True),
+                        ('approval_state', '=', 'reject'),('approval_state', '=', 'approve')]}"
+                        help="Request for Approval"/>
+                <field name="is_done" invisible="1"/>
+                <field name="is_button_clicked" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="approval_id" invisible="1"/>
+            </xpath>
+
+
+        </field>
+    </record>
+</odoo>

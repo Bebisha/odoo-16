@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="res_config_settings_clearance_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.clearance</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="55"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="approvals" string="HR Approvals"
+                     groups="base.group_system">
+                    <div class="row mt16 o_settings_container" name="resignation_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box" id="resignation_setting">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Approval Users</span>
+                                <div class="text-muted">
+                                    Set the user for approving/verifying.
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16 row">
+                                        <label for="division_user" string="Current Division"
+                                               class="col-1 col-lg-5 o_light_label"/>
+                                        <field name="division_user" class="oe_inline"/>
+                                    </div>
+                                </div>
+
+                                <div class="content-group">
+                                    <div class="mt16 row">
+                                        <label for="hr_user" string="Employee Relation – Human Resources"
+                                               class="col-1 col-lg-5 o_light_label"/>
+                                        <field name="hr_user" class="oe_inline"/>
+                                    </div>
+                                </div>
+
+
+                                <div class="content-group">
+                                    <div class="mt16 row">
+                                        <label for="it_user" string="Information Technology Department"
+                                               class="col-1 col-lg-5 o_light_label"/>
+                                        <field name="it_user" class="oe_inline"/>
+                                    </div>
+                                </div>
+
+
+                                <div class="content-group">
+                                    <div class="mt16 row">
+                                        <label for="payroll_user" string="Payroll – Human Resources"
+                                               class="col-1 col-lg-5 o_light_label"/>
+                                        <field name="payroll_user" class="oe_inline"/>
+                                    </div>
+                                </div>
+
+                                <div class="content-group">
+                                    <div class="mt16 row">
+                                        <label for="property_user" string="Property - Human Resources"
+                                               class="col-1 col-lg-5 o_light_label"/>
+                                        <field name="property_user" class="oe_inline"/>
+                                    </div>
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16 row">
+                                        <label for="purchase_user" string="Purchase"
+                                               class="col-1 col-lg-5 o_light_label"/>
+                                        <field name="purchase_user" class="oe_inline"/>
+                                    </div>
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16 row">
+                                        <label for="ceo_user" string="CEO" class="col-1 col-lg-5 o_light_label"/>
+                                        <field name="ceo_user" class="oe_inline"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="res_config_settings_inherited_view" model="ir.ui.view">
+        <field name="name">res.config.settings.inherit.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id"
+               ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='employees_setting_container']" position="after">
+                <div class="row mt16 o_settings_container">
+                    <div class="col-lg-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <div class="o_row">
+                                <label for="vehicle_image" class="o_form_label">
+                                    <span class="oe_form_field">Vehicle Image</span>
+                                </label>
+                                <div class="o_form_field">
+                                    <field name="vehicle_image" options="{'size': [100, 100]}" widget="image"
+                                           class="oe_inline"/>
+                                </div>
+                            </div>
+
+                        </div>
+<!--                        <div class="o_setting_right_pane">-->
+<!--                            <div class="content-group">-->
+<!--                                <div class="mt16 row">-->
+<!--                                    <label for="probation_period" string="Probation Period"-->
+<!--                                           class="col-1 col-lg-5 o_light_label"/>-->
+<!--                                    <field name="probation_period" class="oe_inline"/>-->
+<!--                                    Months-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+                        <div class="col-12 col-lg-12 o_setting_box" id="benefits_on_probation_employee_setting">
+                            <div class="o_setting_left_pane">
+                                <field name="allow_probation_benefits"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="allow_probation_benefits"/>
+                                <div class="text-muted">
+                                    Allow employees to take benefits such as loans, advance salary, etc., during the probation period
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <!--            <xpath expr="//div[@name='work_organization_setting_container']" position="after">-->
+            <!--                <h2>Disbursement Accounts</h2>-->
+            <!--                <div class="row mt16 o_settings_container" name="disbursement_setting_container">-->
+            <!--                    &lt;!&ndash; Loan Request Default Accounts (Left Column) &ndash;&gt;-->
+            <!--                    <div class="col-12 col-lg-6 o_setting_box" id="disbursement_schedule_setting_left">-->
+            <!--                        <div class="o_setting_right_pane">-->
+            <!--                            <span class="o_form_label fw-bold">Loan Request Default Accounts</span>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Credit Account" for="loan_cr_account_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="loan_cr_account_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Debit Account" for="loan_deb_account_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="loan_deb_account_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Journal Account" for="loan_journal_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="loan_journal_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+
+            <!--                    &lt;!&ndash; Advance Salary Default Accounts (Right Column) &ndash;&gt;-->
+            <!--                    <div class="col-12 col-lg-6 o_setting_box" id="disbursement_schedule_setting_right">-->
+            <!--                        <div class="o_setting_right_pane">-->
+            <!--                            <span class="o_form_label fw-bold">Advance Salary Default Accounts</span>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Credit Account" for="adv_cr_account_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="adv_cr_account_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Debit Account" for="adv_deb_account_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="adv_deb_account_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Journal Account" for="adv_journal_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="adv_journal_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+
+            <!--                &lt;!&ndash; Employee Settlement Default Accounts (Full Width Below) &ndash;&gt;-->
+
+            <!--                    <div class="col-12 col-lg-6 o_setting_box" id="emp_settlment_setting_left">-->
+            <!--                        <div class="o_setting_right_pane">-->
+            <!--                            <span class="o_form_label fw-bold">Employee Settlement Default Accounts</span>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Credit Account" for="settlement_cr_account_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="settlement_cr_account_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Debit Account" for="settlement_deb_account_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="settlement_deb_account_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                            <div class="content-group">-->
+            <!--                                <div class="row mt16 ms-2">-->
+            <!--                                    <label string="Journal Account" for="settlement_journal_id"-->
+            <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                    <field name="settlement_journal_id" class="col-lg-6 p-0"/>-->
+            <!--                                </div>-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+
+            <!--                &lt;!&ndash; Advance Salary Default Accounts (Right Column) &ndash;&gt;-->
+            <!--                <div class="col-12 col-lg-6 o_setting_box" id="disbursement_wc_setting_right">-->
+            <!--                    <div class="o_setting_right_pane">-->
+            <!--                        <span class="o_form_label fw-bold">Workmen Compensation Default Accounts</span>-->
+            <!--                        <div class="content-group">-->
+            <!--                            <div class="row mt16 ms-2">-->
+            <!--                                <label string="Credit Account" for="wc_cr_account_id"-->
+            <!--                                       class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                <field name="wc_cr_account_id" class="col-lg-6 p-0"/>-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                        <div class="content-group">-->
+            <!--                            <div class="row mt16 ms-2">-->
+            <!--                                <label string="Debit Account" for="wc_deb_account_id"-->
+            <!--                                       class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                <field name="wc_deb_account_id" class="col-lg-6 p-0"/>-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                        <div class="content-group">-->
+            <!--                            <div class="row mt16 ms-2">-->
+            <!--                                <label string="Journal Account" for="wc_journal_id"-->
+            <!--                                       class="col-md-6 p-0 m-0 o_light_label"/>-->
+            <!--                                <field name="wc_journal_id" class="col-lg-6 p-0"/>-->
+            <!--                            </div>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+
+            <!--            </xpath>-->
+
+            <xpath expr="//div[@name='work_organization_setting_container']" position="after">
+                <h2>Disbursement Accounts</h2>
+                <div class="row mt16 o_settings_container" name="disbursement_acc_setting_container">
+                    <!-- Loan Request Default Accounts (Left Column) -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="loan_disbursement_schedule_setting_left">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label fw-bold">Loan Request Default Accounts</span>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Credit Account" for="loan_cr_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="loan_cr_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Debit Account" for="loan_deb_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="loan_deb_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Journal Account" for="loan_journal_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="loan_journal_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advance Salary Default Accounts (Right Column) -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="adv_sal_schedule_setting_right">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label fw-bold">Advance Salary Default Accounts</span>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Credit Account" for="adv_cr_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="adv_cr_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Debit Account" for="adv_deb_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="adv_deb_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Journal Account" for="adv_journal_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="adv_journal_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New row for Employee Settlement and Workmen Compensation -->
+                <div class="row mt16 o_settings_container" name="employee_settlement_acc_container">
+                    <!-- Employee Settlement Default Accounts (Left Column) -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="emp_settlement_setting_left">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label fw-bold">Employee Settlement Default Accounts</span>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Credit Account" for="settlement_cr_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="settlement_cr_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Debit Account" for="settlement_deb_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="settlement_deb_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Journal Account" for="settlement_journal_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="settlement_journal_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Workmen Compensation Default Accounts (Right Column) -->
+                    <div class="col-12 col-lg-6 o_setting_box" id="wc_disbursement_wc_setting_right">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label fw-bold">Workmen Compensation Default Accounts</span>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Credit Account" for="wc_cr_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="wc_cr_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Debit Account" for="wc_deb_account_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="wc_deb_account_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="Journal Account" for="wc_journal_id"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="wc_journal_id" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2>Over Time Rates</h2>
+                <div class="row mt16 o_settings_container" name="ot_rate_setting_container">
+
+                    <div class="col-12 col-lg-6 o_setting_box" id="ot_rate_setting_container_setting_left">
+                        <div class="o_setting_right_pane">
+                            <!--                            <span class="o_form_label fw-bold">Loan Request Default Accounts</span>-->
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="OT Leave Day" for="ot_leve_day_rate"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="ot_leve_day_rate" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="OT Week Day Rate" for="ot_week_day_rate"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="ot_week_day_rate" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                            <div class="content-group">
+                                <div class="row mt16 ms-2">
+                                    <label string="OT Night Rate" for="ot_night_rate"
+                                           class="col-md-6 p-0 m-0 o_light_label"/>
+                                    <field name="ot_night_rate" class="col-lg-6 p-0"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--                    &lt;!&ndash; Advance Salary Default Accounts (Right Column) &ndash;&gt;-->
+                    <!--                    <div class="col-12 col-lg-6 o_setting_box" id="adv_sal_schedule_setting_right">-->
+                    <!--                        <div class="o_setting_right_pane">-->
+                    <!--                            <span class="o_form_label fw-bold">Advance Salary Default Accounts</span>-->
+                    <!--                            <div class="content-group">-->
+                    <!--                                <div class="row mt16 ms-2">-->
+                    <!--                                    <label string="Credit Account" for="adv_cr_account_id"-->
+                    <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+                    <!--                                    <field name="adv_cr_account_id" class="col-lg-6 p-0"/>-->
+                    <!--                                </div>-->
+                    <!--                            </div>-->
+                    <!--                            <div class="content-group">-->
+                    <!--                                <div class="row mt16 ms-2">-->
+                    <!--                                    <label string="Debit Account" for="adv_deb_account_id"-->
+                    <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+                    <!--                                    <field name="adv_deb_account_id" class="col-lg-6 p-0"/>-->
+                    <!--                                </div>-->
+                    <!--                            </div>-->
+                    <!--                            <div class="content-group">-->
+                    <!--                                <div class="row mt16 ms-2">-->
+                    <!--                                    <label string="Journal Account" for="adv_journal_id"-->
+                    <!--                                           class="col-md-6 p-0 m-0 o_light_label"/>-->
+                    <!--                                    <field name="adv_journal_id" class="col-lg-6 p-0"/>-->
+                    <!--                                </div>-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+                </div>
+
+            </xpath>
+
+
+        </field>
+    </record>
+
+    <record id="res_config_settings_inheit_view" model="ir.ui.view">
+        <field name="name">res.config.settings.inherit.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id"
+               ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]/div[@data-key='hr_attendance']/div[@name='overtime_settings']"
+                   position="inside">
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_right_pane">
+                        <label for="buffer_period"/>
+                        <div class="row">
+                            <div class="text-muted col-lg-10">
+                                Allow a period of time (around working hours) where extra time will not be counted
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="mt16">
+                                <span>Time Period</span>
+                                <field name="buffer_period" class="text-center"
+                                       style="width: 10%; min-width: 4rem;"
+                                />
+                                <span>Minutes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_inheit_view_payroll_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.inherit.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='hr_payroll_localization']" position="inside">
+
+                <div class="col-lg-6 col-12 o_setting_box">
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <span class="o_form_label fw-bold">Default Salary Rules</span>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="Loan Salary Rule" for="loan_salary_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="loan_salary_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="Gratuity Salary Rule" for="gratuity_salary_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="gratuity_salary_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="Advance Salary Rule" for="advance_salary_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="advance_salary_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="Leave Salary Rule" for="leave_salary_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="leave_salary_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="Advance Salary Refund Rule" for="adv_sal_rule_refund_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="adv_sal_rule_refund_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="Leave Salary Refund Rule" for="leave_sal_rule_refund_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="leave_sal_rule_refund_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="OT Leave Day Salary Rule" for="ot_leave_day_salary_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="ot_leave_day_salary_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="OT Week Day Salary Rule" for="ot_week_salary_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="ot_week_salary_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="OT Night Salary Rule" for="ot_night_salary_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="ot_night_salary_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="GSM Salary Rule" for="gsm_sal_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="gsm_sal_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="AirTicket Salary Rule" for="ticket_sal_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="ticket_sal_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                        <div class="content-group">
+                            <div class="row mt16 ms-2">
+                                <label string="Employee Bonus Rule" for="bonus_sal_rule_id"
+                                       class="col-md-6 p-0 m-0 o_light_label"/>
+                                <field name="bonus_sal_rule_id" class="col-lg-6 p-0"/>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!--                    <div class="col-lg-6 col-12 o_setting_box">-->
+                    <!--                        <div class="o_setting_right_pane">-->
+                    <!--                            <span class="o_form_label">Advance Salary Rule</span>-->
+                    <!--                            <field name="advance_salary_rule_id"/>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+                    <!--                    <div class="col-lg-6 col-12 o_setting_box">-->
+                    <!--                        <div class="o_setting_right_pane">-->
+                    <!--                            <span class="o_form_label">Gratuity Salary Rule</span>-->
+                    <!--                            <field name="gratuity_salary_rule_id"/>-->
+                    <!--                        </div>-->
+                    <!--                    </div>-->
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="res_config_settings_view_form_inherit_hr_emp_manager" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.emp.manager</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='presence_reporting_setting']" position="inside">
+                <div class="o_setting_right_pane mt-4">
+                    <label for="employee_manager_id"/>
+                    <div class="d-flex mt-2">
+                        <field name="employee_manager_id" placeholder="Select an Employee Manager"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>
+

@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="invoice_dotmatrix_template">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <!--                <div class="row py-1 px-0" style="border: 1px solid black;width:100%">-->
+                    <!--                    <table>-->
+                    <!--                        <tr class="col-12">-->
+                    <!--                            <t t-if="o.company_id.company_image_ids">-->
+                    <!--                                <t t-foreach="o.company_id.company_image_ids" t-as="img">-->
+                    <!--                                    <t t-if="img_index == 0">-->
+                    <!--                                        <img t-att-src="image_data_uri(img.image_1920)" class="img-fluid"-->
+                    <!--                                             height="10%"/>-->
+                    <!--                                    </t>-->
+                    <!--                                </t>-->
+                    <!--                            </t>-->
+                    <!--                        </tr>-->
+                    <!--                    </table>-->
+                    <!--                </div>-->
+                    <!--                <br/>-->
+                    <div class="page">
+                        <center>
+                            <table class="table table-borderless">
+                                <tbody>
+                                    <tr>
+                                        <th class="text-center"
+                                            style="font-size:15px; vertical-align: middle; width: 30mm; height:7mm;">
+                                            <t t-if="o.move_type=='out_invoice'">
+                                                <span>TAX INVOICE</span>
+
+                                            </t>
+                                            <t t-if="o.move_type=='out_refund'">
+
+                                            </t>
+
+                                            <t t-if="o.move_type=='in_invoice'">
+                                                <span>BILL</span>
+
+                                            </t>
+                                            <t t-if="o.move_type=='in_refund'">
+
+                                            </t>
+                                        </th>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </center>
+
+                        <br/>
+
+                        <table class="table table-borderless"
+                               style="height: 30mm; width: 190mm; border-radius: 25px; border-spacing: 0;
+       font-size: 15px; table-layout: fixed;">
+<!--                            <tbody>-->
+<!--                                <tr style="font-size:14px">-->
+<!--                                    <td style="padding:7px;">-->
+
+<!--                                    </td>-->
+<!--                                    <td style="padding:7px;">-->
+<!--                                        REF. No.-->
+<!--                                        <span t-field='o.name'/>-->
+
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                                <tr style="font-size:14px">-->
+<!--                                    <td style="padding:7px; text-align: center;">-->
+<!--                                        <t t-if='o.partner_id'>-->
+<!--                                            <span t-field='o.partner_id.name'/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+<!--                                        <t t-if='o.partner_id.street'>-->
+<!--                                            <span t-field='o.partner_id.street'/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+<!--                                        <t t-if='o.partner_id.street2'>-->
+<!--                                            <span t-field='o.partner_id.street2'/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+<!--                                        <t t-if='o.partner_id.city'>-->
+<!--                                            <span t-field='o.partner_id.city'/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+<!--                                        <t t-if='o.partner_id.state_id'>-->
+<!--                                            <span t-field='o.partner_id.state_id'/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+<!--                                        <t t-if='o.partner_id.zip'>-->
+<!--                                            <span t-field='o.partner_id.zip'/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+<!--                                        <t t-if='o.partner_id.country_id'>-->
+<!--                                            <span t-field='o.partner_id.country_id'/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+<!--                                        VATIN:-->
+<!--                                        <span t-field='o.partner_id.vat'/>-->
+
+<!--                                    </td>-->
+<!--                                    <td style="padding:7px;width:50%;">-->
+<!--                                        Invoice Date :-->
+<!--                                        <t t-if="o.invoice_date">-->
+<!--                                            <t t-esc="o.invoice_date.strftime('%d-%b-%y').upper()"/>-->
+<!--                                        </t>-->
+<!--                                        <br/>-->
+<!--                                        Delivery Date :-->
+<!--                                        <t t-if="o.is_pos_order">-->
+<!--                                            <t t-esc="o.invoice_date.strftime('%d-%b-%y').upper()"/>-->
+<!--                                        </t>-->
+<!--                                        <t t-else="">-->
+<!--                                            <t t-set="delivery_dates"-->
+<!--                                               t-value="o.invoice_line_ids.mapped('sale_line_ids.move_ids').filtered(lambda m: m.state == 'done' and m.picking_id.picking_type_id.code == 'outgoing').mapped('date')"/>-->
+<!--                                            <span t-esc="delivery_dates and min(delivery_dates).date().strftime('%d-%b-%y').upper() or ''"/>-->
+<!--                                        </t>-->
+<!--                                        <br/>-->
+
+<!--                                        Payment Period:-->
+<!--                                        <span t-field='o.invoice_payment_term_id'/>-->
+<!--                                        <br/>-->
+<!--                                        Branch :-->
+<!--                                        <span t-field="o.branch_id.name"/>-->
+<!--                                        <br/>-->
+<!--                                        Salesperson :-->
+<!--                                        <span t-field="o.invoice_user_id.name"/>-->
+
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                                &lt;!&ndash;                                <tr>&ndash;&gt;-->
+<!--                                &lt;!&ndash;                                    <td class="text-center"&ndash;&gt;-->
+<!--                                &lt;!&ndash;                                        style="padding:7px;border-right:1px solid black">&ndash;&gt;-->
+<!--                                &lt;!&ndash;                                    </td>&ndash;&gt;-->
+<!--                                &lt;!&ndash;                                    <td class="text-center"&ndash;&gt;-->
+<!--                                &lt;!&ndash;                                        style="padding:7px;">&ndash;&gt;-->
+
+<!--                                &lt;!&ndash;                                    </td>&ndash;&gt;-->
+<!--                                &lt;!&ndash;                                </tr>&ndash;&gt;-->
+<!--                            </tbody>-->
+
+
+                            <tr>
+                                <!-- First row: Left large cell and right small cell split into two rows -->
+                                <td rowspan="2" width="60%">
+                                    <!-- Content for the large left cell goes here -->
+
+                                    <t t-if="o.partner_id">
+                                            <span t-field="o.partner_id.name"/>
+                                            <br/>
+                                        </t>
+                                        <t t-if="o.partner_id.street">
+                                            <span t-field="o.partner_id.street"/>
+                                            <br/>
+                                        </t>
+
+<!--                                        <t t-if="o.partner_id.street2">-->
+<!--                                            <span t-field="o.partner_id.street2"/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+                                        <t t-if="o.partner_id.city">
+                                            <span t-field="o.partner_id.city"/>
+                                            <br/>
+                                        </t>
+
+<!--                                        <t t-if="o.partner_id.state_id">-->
+<!--                                            <span t-field="o.partner_id.state_id"/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+<!--                                        <t t-if="o.partner_id.zip">-->
+<!--                                            <span t-field="o.partner_id.zip"/>-->
+<!--                                            <br/>-->
+<!--                                        </t>-->
+
+                                        <t t-if="o.partner_id.country_id">
+                                            <span t-field="o.partner_id.country_id"/>
+                                            <br/>
+                                        </t>
+                                        VATIN:
+                                        <span t-field="o.partner_id.vat"/>
+
+
+
+                                </td>
+                                <td width="40%">
+                                    <!-- Content for the top-right cell goes here -->
+<!--                                    REF. No.-->
+                                    <span t-field="o.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="40%">
+                                    <!-- Content for the bottom-right cell goes here -->
+
+
+                                    Invoice Date :
+                                        <t t-if="o.invoice_date">
+                                            <t t-esc="o.invoice_date.strftime('%d-%b-%y').upper()"/>
+                                        </t>
+                                        <br/>
+                                        Delivery Date :
+                                        <t t-if="o.is_pos_order">
+                                            <t t-esc="o.invoice_date.strftime('%d-%b-%y').upper()"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-set="delivery_dates" t-value="o.invoice_line_ids.mapped('sale_line_ids.move_ids').filtered(lambda m: m.state == 'done' and m.picking_id.picking_type_id.code == 'outgoing').mapped('date')"/>
+                                            <span t-esc="delivery_dates and min(delivery_dates).date().strftime('%d-%b-%y').upper() or ''"/>
+                                        </t>
+                                        <br/>
+
+                                        Payment Period:
+                                        <span t-field="o.invoice_payment_term_id"/>
+                                        <br/>
+                                        Branch :
+                                        <span t-field="o.branch_id.name"/>
+                                        <br/>
+                                        Salesperson :
+                                        <span t-field="o.invoice_user_id.name"/>
+
+
+                                </td>
+                            </tr>
+
+
+                        </table>
+
+                        <br/>
+                        <table class="table table-borderless"
+                               style="border-radius: 25px; border-spacing: 0; width: 190mm;height: 137mm">
+                            <!--                            <thead>-->
+                            <!--                                <tr>-->
+                            <!--                                    <th style="width:1px;padding:10px;width: 10mm"-->
+                            <!--                                        class="text-center"-->
+                            <!--                                        rowspan="2">-->
+                            <!--                                        S.NO-->
+                            <!--                                    </th>-->
+                            <!--                                    <th style="padding:10px;width: 94mm"-->
+                            <!--                                        class="text-center"-->
+                            <!--                                        rowspan="2">-->
+                            <!--                                        DESCRIPTION-->
+                            <!--                                    </th>-->
+                            <!--                                    <th style="width:2px;padding:10px;width: 15mm"-->
+                            <!--                                        class="text-center"-->
+                            <!--                                        rowspan="2">-->
+                            <!--                                        QTY-->
+                            <!--                                    </th>-->
+                            <!--                                    <th style="width:6px;padding:10px;width: 20mm"-->
+                            <!--                                        class="text-center"-->
+                            <!--                                        rowspan="2">-->
+                            <!--                                        RATE-->
+                            <!--                                    </th>-->
+
+                            <!--                                    <th style="width:1px;width:1%;padding:10px;width: 18mm"-->
+                            <!--                                        class="text-center"-->
+                            <!--                                        rowspan="2">-->
+                            <!--                                        DISCOUNT-->
+                            <!--                                    </th>-->
+                            <!--                                    <th style="width:1px;padding:10px;width: 31mm"-->
+                            <!--                                        class="text-center"-->
+                            <!--                                        rowspan="2">-->
+                            <!--                                        AMOUNT-->
+                            <!--                                    </th>-->
+                            <!--                                </tr>-->
+                            <!--                            </thead>-->
+                            <tbody>
+                                <t t-set="i" t-value="0"/>
+                                <t t-foreach="o.invoice_line_ids" t-as="line">
+                                    <t t-set="i" t-value="i+1"/>
+                                    <tr style="height:5mm;">
+                                        <td style="text-align:left;">
+                                            <t t-esc="i"/>
+                                        </td>
+                                        <td style="text-align:left;">
+                                            <t t-esc="line.name"/>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <t t-esc="line.quantity"/>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_unit"/>
+                                        </td>
+                                        <td style="text-align:right;">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.discount_amt"/>
+                                        </td>
+                                        <!--                                        <td style="border-right:1px solid #484848;text-align:left;"/>-->
+                                        <td style="text-align:right;">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_total"/>
+
+                                        </td>
+
+                                    </tr>
+                                </t>
+
+
+                            </tbody>
+                        </table>
+                        <br/>
+                        <table class="table table-borderless" style="width: 190mm;">
+                            <tr style="width:100%; font-size:13px">
+                                <td style="width:80%">
+                                    <!--                                    IN WORDS:-->
+                                    <span t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                    only
+
+
+                                </td>
+                                <td/>
+                                <td/>
+                                <td style="width:50%">
+                                    <!--                                    TOTAL-->
+                                    <!--                                    <span t-esc="o.currency_id.name"/>-->
+                                    <span text-align="right"
+                                          t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_total"/>
+
+
+                                </td>
+
+                            </tr>
+                            <tr style="width:100%;font-size:13px">
+                                <td style="width:80%">
+                                </td>
+                                <td/>
+                                <td/>
+
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+
+                        <div style="page-break-inside: avoid;">
+                            <table class="table table-borderless" align="left"
+                                   style="width:100%; border-radius: 25px; border-spacing: 0;  page-break-inside: avoid; width:190mm;">
+                                <tr style="font-size:15px; height: 90px;">
+                                    <td class="roundedCorners"
+                                        style="width:55%; border-radius: 25px; padding-left:10px; padding-top:10px; padding-bottom:10px;">
+                                        <div>
+
+                                        </div>
+                                    </td>
+                                    <td style="border-top:none;border-bottom:none;width:5%; height: 30px;"/>
+                                    <td class="roundedCorners"
+                                        style="width:45%; height: 30px; border-radius: 25px;  text-align:center; vertical-align: bottom;">
+                                        <!--                                        <span style="font-weight:bold;font-size:13px" text-align="center">FOR HAMDAN-->
+                                        <!--                                            TRADING GROUP LLC-->
+                                        <!--                                        </span>-->
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_invoice_dot_matrix" model="report.paperformat">
+        <field name="name">Invoice dot matrix</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">280</field>
+        <field name="page_width">216</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">15</field>
+        <field name="margin_right">15</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">50</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="action_invoice_dotmatrix_print" model="ir.actions.report">
+        <field name="name">Dot matrix</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_dunlop.invoice_dotmatrix_template</field>
+        <field name="report_file">kg_dunlop.invoice_dotmatrix_template</field>
+        <field name="paperformat_id" ref="paperformat_invoice_dot_matrix"/>
+        <field name="print_report_name">'Dot matrix - %s' % object.name</field>
+<!--        <field name="binding_model_id" eval="False"/>-->
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_stock_move_form" model="ir.ui.view">
+        <field name="name">view.stock.picking.order</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object" name="action_view_landed_cost" class="oe_stat_button"
+                        icon="fa-dollar" groups="account.group_account_manager" string="Landed Cost"
+                        attrs="{'invisible': [('landed_cost_count','=',0)]}">
+                </button>
+            </xpath>
+            <field name="partner_id" position="after">
+                <field name="landed_cost_count" class="o_stat_value" invisible="1"/>
+            </field>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']"
+                   position="before">
+                <field name="cost" groups="kg_dunlop.group_stock_move_cost"/>
+            </xpath>
+            <xpath expr="//field[@name='backorder_id']" position="after">
+                <field name="supplier_reference" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                <field name="supplier_date" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="stock_valuation_adjustment_tree" model="ir.ui.view">
+        <field name="name">stock.valuation.adjustment.lines</field>
+        <field name="model">stock.valuation.adjustment.lines</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc" create="0">
+                <field name="cost_line_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="additional_landed_cost" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_stock_picking_forms" model="ir.ui.view">
+        <field name="name">view.stock.picking.holding</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="is_dunlop" invisible="1"/>
+                <field name="landed_cost"/>
+
+                <field name="stock_hold_id" attrs="{'invisible':[('is_dunlop','=',False)]}"/>
+                <field name="invoice_ref" attrs="{'invisible':[('picking_type_code','!=','incoming')]}"/>
+                <field name="invoice_date" attrs="{'invisible':[('picking_type_code','!=','incoming')]}"/>
+                <field name="invoice_attachment" attrs="{'invisible':[('picking_type_code','!=','incoming')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

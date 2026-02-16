@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+
+    <t t-name="OrderListScreen" t-inherit="sh_pos_order_list.OrderListScreen" t-inherit-mode="extension" owl="1">
+        <xpath expr="//table[hasclass('sh_order_list')]//thead//tr" position="inside">
+            <t t-if="env.pos.user.groups_id.indexOf(env.pos.config.allow_sh_pos_cancel[0]) != -1">
+                <th></th>
+            </t>
+        </xpath>
+        <xpath expr="//tbody[hasclass('template-list-contents')]//tr" position="inside">
+            <t t-if="env.pos.user.groups_id.indexOf(env.pos.config.allow_sh_pos_cancel[0]) != -1">
+                <td class="td_cancel_fronted_order">
+                    <t t-if='env.pos.company.pos_operation_type == "cancel_draft"'>
+                        <t t-if="(pos_order.state != 'draft')">
+                            <span title="Cancel-Draft" ><i class="fa fa-file-o sh_cancel_draft" aria-hidden="true" t-on-click="click_draft"></i></span>
+                        </t>
+                    </t>
+                    <t t-if='env.pos.company.pos_operation_type == "cancel_delete"'>
+                        <span title="Cancel - Delete"><i class="fa fa-trash sh_cancel_delete" aria-hidden="true" t-on-click="click_delete"></i></span>
+                    </t>
+                    <t t-if='env.pos.company.pos_operation_type == "cancel"'>
+<!--                        <span title="Cancel"><i class="fa fa-times-circle sh_cancel_delete" aria-hidden="true" t-on-click="click_cancel"></i></span>-->
+                        <span title="Cancel"><i class="fa fa-times-circle sh_cancel_delete" aria-hidden="true" t-on-click="click_popup"></i></span>
+                    </t>
+                </td>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

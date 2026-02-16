@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="court_blocking_tree">
+        <field name="name">court.blocking.tree</field>
+        <field name="model">court.blocking</field>
+        <field name="arch" type="xml">
+            <tree string="Slot">
+                <field name="handle_seq" widget="handle"/>
+                <field name="name"/>
+                <field name="sports_ids"/>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="court_ids"/>
+                <field name="slot_ids"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_court_blocking" model="ir.ui.view">
+        <field name="name">court.blocking.form</field>
+        <field name="model">court.blocking</field>
+        <field name="arch" type="xml">
+            <form string="Court Blocking">
+                <header>
+                    <button name="action_assign" string="Assign"
+                            type="object" class="oe_highlight" attrs="{'invisible':[('state', '!=', 'draft')]}"/>
+                    <button name="action_done" string="Done"
+                            type="object" class="oe_highlight" attrs="{'invisible':[('state', '!=', 'in_progress')]}"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" class="oe_highlight"
+                            attrs="{'invisible':[('state', 'in', ['draft','cancel'])]}"/>
+                    <button name="action_draft" string="Reset to Draft"
+                            type="object" class="oe_highlight"
+                            attrs="{'invisible':[('state', '!=', 'cancel')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" required="1" placeholder="Reason"
+                                   attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                        </h1>
+                    </div>
+                    <group attrs="{'readonly':[('state', '!=', 'draft')]}">
+                        <group>
+                            <field name="from_date"
+                                   attrs="{'readonly':[('state', '!=', 'draft')],'invisible':[('is_multiple_date','=',True)],'required':[('is_multiple_date','=',False)]}"/>
+                        </group>
+                        <group>
+                            <field name="to_date"
+                                   attrs="{'readonly':[('state', '!=', 'draft')],'invisible':[('is_multiple_date','=',True)],'required':[('is_multiple_date','=',False)]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="sports_ids" widget="many2many_tags" attrs="{'readonly':[('state', '!=', 'draft')]}"
+                               required="1"/>
+                        <field name="court_ids" widget="many2many_tags"
+                               attrs="{'readonly':[('state', '!=', 'draft')]}" required="1"/>
+                        <field name="slot_ids" widget="many2many_tags" attrs="{'readonly':[('state', '!=', 'draft')]}"
+                               required="1"/>
+                        <field name="is_multiple_date" string="Multiple Dates" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                    </group>
+                    <notebook>
+                        <page string="Block Lines" name="block_line"
+                              attrs="{'invisible':[('is_multiple_date', '!=', True)]}" >
+                            <field name="block_line_ids" attrs="{'readonly':[('state', '!=', 'draft')]}">
+                                <tree string="Block Lines" editable="bottom" >
+                                    <field name="start_date"/>
+                                    <field name="end_date" />
+                                    <field name="blocked_days" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record model="ir.actions.act_window" id="action_court_blocking">
+        <field name="name">Court Blocking</field>
+        <field name="res_model">court.blocking</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_blocking_court"
+              name="Court Blocking"
+              parent="menu_booking_configuration"
+              action="action_court_blocking"
+              sequence="6"/>
+
+    <record id="auto_block_expiry" model="ir.cron">
+        <field name="name">Court Block Expiration</field>
+        <field name="model_id" ref="model_court_blocking"/>
+        <field name="state">code</field>
+        <field name="code">model.court_block_expiring()</field>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>days</field>
+        <field name="numbercall">-1</field>
+    </record>
+
+</odoo>

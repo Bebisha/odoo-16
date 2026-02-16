@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id='fleet.fleet_vehicle_action' model='ir.actions.act_window'>
+        <field name="name">Vehicles</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">tree,kanban,form,pivot,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Ready to manage your fleet more efficiently ?
+            </p>
+            <p>
+                Let's create your first vehicle.
+            </p>
+        </field>
+    </record>
+
+    <record id='fleet.fleet_vehicle_view_tree' model='ir.ui.view'>
+        <field name="name">fleet.vehicle.tree</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <tree string="Vehicle"
+                  decoration-warning="contract_renewal_due_soon and not contract_renewal_overdue"
+                  decoration-danger="contract_renewal_overdue"
+                  multi_edit="1"
+                  sample="1">
+                <field name="active" invisible="1"/>
+                <field name="license_plate" readonly="1"/>
+                <field name="model_id" widget="many2one_avatar" readonly="1"/>
+                <field name="category_id" optional="hide"/>
+                <field name="manager_id" optional="hide"/>
+                <field name="driver_id" widget="many2one_avatar" readonly="1" optional="show"/>
+                <field name="future_driver_id" widget="many2one_avatar" readonly="1" optional="hide"/>
+                <field name="log_drivers" invisible="1"/>
+                <field name="vin_sn" readonly="1" optional="hide"/>
+                <field name="co2" string="CO2 Emissions g/km" optional="hide" readonly="1"/>
+                <field name="acquisition_date" readonly="1"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" readonly="1"/>
+                <field name="state_id" widget="badge" readonly="1" optional="show"/>
+                <field name="contract_renewal_due_soon" invisible="1"/>
+                <field name="contract_renewal_overdue" invisible="1"/>
+                <field name="contract_renewal_total" invisible="1"/>
+                <field name="contract_state" widget="badge" decoration-info="contract_state == 'open'"
+                       decoration-danger="contract_state == 'expired'" optional="hide"/>
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_forms" model="ir.ui.view">
+        <field name="name">fleet.vehicle.forms</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button class="oe_stat_button" type="object" name="fault_vehicles"
+                        icon="fa-close" attrs="{'invisible': [('fault_vehicles_count', '=', 'False')]}">
+                    <field string="Fault" name="fault_vehicles_count" widget="statinfo"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="material_issue"
+                        icon="fa-truck" attrs="{'invisible': [('material_issue_count', '=', 'False')]}">
+                    <field string="Material Issue" name="material_issue_count" widget="statinfo"/>
+                </button>
+                <button type="object" class="oe_stat_button" id="show_quotation"
+                        icon="fa-pencil-square-o" name="action_view_quotation"
+                        attrs="{'invisible': [('order_id', '=', False)]}">
+                    <field name="order_count" widget="statinfo" string="Sale Order"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]/button[@name='return_action_to_open']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='next_assignation_date']" position="after">
+                <field name="order_id"/>
+                <field name="is_transport"/>
+                <!--                <field name="site_id"/>-->
+                <field name="first_trip_date"/>
+                <field name="last_trip_date"/>
+                <field name="static_speed_limit"/>
+            </xpath>
+            <!--            <xpath expr="//field[@name='category_id']" position="after">-->
+            <!--                <field name="attachment_expiry_date"/>-->
+            <!--                <field name="mulqiya_no"/>-->
+            <!--            </xpath>-->
+            <xpath expr="//field[@name='future_driver_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!--            <xpath expr="//group/group[2]/field[@name='company_id']" position="attributes">-->
+            <!--                <attribute name="invisible">1</attribute>-->
+            <!--            </xpath>-->
+            <xpath expr="//group" position="inside">
+                <group string="Inventory" groups="base.group_no_one">
+                    <field name="fleet_location_id" readonly="1" groups="base.group_no_one"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='plan_to_change_car']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobility_card']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[1]" position="attributes">
+                <attribute name='invisible'>1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='write_off_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="mulqiya_no"/>
+                <field name="attachment_expiry_date"/>
+                <field name="ivms_vehicle_id" attrs="{'invisible': [('is_transport','=',False)]}"/>
+                <field name="ivms_document" widget="many2many_binary"
+                       attrs="{'invisible': [('is_transport','=',False)]}"/>
+                <field name="opal_sticker"/>
+                <field name="is_scrap"/>
+                <field name="remarks" attrs="{'invisible': [('is_scrap', '=', False)]}"/>
+                <field name="rented_vehicle"/>
+                <field name="partner_id" attrs="{'required': [('rented_vehicle', '=', True)]}"/>
+                <field name="destination_location_id"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="fleet_vehicle_state_view_tree" model="ir.ui.view">
+        <field name="name">fleet.vehicle.state.tree</field>
+        <field name="model">fleet.vehicle.state</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_state_view_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="is_available"/>
+                <field name="is_inuse"/>
+                <field name="is_vor"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_drivers" model="ir.actions.act_window">
+        <field name="name">Drivers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter"/>
+        <field name="domain">[('is_driver','=',True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Driver
+            </p>
+        </field>
+    </record>
+
+    <record id="stock_location_view_form" model="ir.ui.view">
+        <field name="name">stock.location.view.form.inherited</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='return_location']" position="after">
+                <field name="is_fleet"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_create_fleet_virtual_location">
+        <field name="name">Update Fleet Location</field>
+        <field name="model_id" ref="fleet.model_fleet_vehicle"/>
+        <field name="binding_model_id" ref="fleet.model_fleet_vehicle"/>
+        <field name="state">code</field>
+        <field name="code">
+            if records:
+            records.create_fleet_location()
+        </field>
+    </record>
+
+    <menuitem id="drivers_menu" name="Drivers" parent="fleet.fleet_vehicles"
+              action="kg_transport_logistics.action_drivers" sequence="1"/>
+
+</odoo>

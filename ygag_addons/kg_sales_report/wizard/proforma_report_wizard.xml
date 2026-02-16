@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_download_proforma_xls_form" model="ir.ui.view">
+        <field name="name">action.download.proforma_xls.form</field>
+        <field name="model">proforma.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Proforma Invoice Report">
+                <sheet>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <footer>
+                        <button string="Download XLS" type="object" name="action_download_proforma_xls" class="btn-primary"/>
+<!--                        <button string="Download Product" type="object" name="action_download_product_xls" class="btn-primary"/>-->
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_download_proforma_xls_wizard" model="ir.actions.act_window">
+    <field name="name">Download Proforma Invoice</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">proforma.report.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="action_download_proforma_xls_form" />
+    <field name="target">new</field>
+</record>
+
+<menuitem
+        id="menu_proforma_report"
+        parent="sale.menu_sale_report"
+        name="List of Proforma"
+        sequence="90"
+        action="action_download_proforma_xls_wizard"/>
+
+</odoo>

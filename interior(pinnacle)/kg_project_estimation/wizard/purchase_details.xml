@@ -1,0 +1,118 @@
+<odoo>
+    <!-- form view of purchase details wizard   -->
+    <record id="purchase_details_wizard_form_id" model="ir.ui.view">
+        <field name="name">patient report wizard</field>
+        <field name="model">purchase.details.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="is_purchase_details" invisible="1"/>
+                    <field name="project_id" invisible="1"/>
+
+
+                    <field name="purchase_details_ids" nolabel="1"
+                           attrs="{'invisible':[('is_purchase_details','=',False)]}">
+                        <tree editable="bottom" style="width:100%">
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="amount_total" sum="Total Amount"/>
+                            <field name="due_amount" sum="Total Due Amount"/>
+                            <field name="paid_amount" sum="Total Paid Amount"/>
+                            <field name="balance_amount" sum="Total Balance Amount"/>
+                            <!--                            <field name="invoice_status"/>-->
+                            <field name="billing_status"/>
+                            <field name="payment_state"/>
+                            <field name="bill_approval_state"/>
+                            <field name="state"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="project_rel_id" invisible="1"/>
+                        </tree>
+                    </field>
+
+                    <notebook>
+                        <page string="Estimation Category" attrs="{'invisible':[('is_purchase_details','=',True)]}">
+                            <field name="category_line_ids" nolabel="1">
+                                <tree editable="bottom" decoration-danger="percentage > 90" create="False"
+                                      default_order='estimation_id' style="width:100%">
+                                    <field name="seq" widget="handle"/>
+                                    <field name="estimation_id"/>
+                                    <field name="category_id"/>
+                                    <field name="sequence" placeholder="Input a single character"/>
+                                    <field name="margin" string="margin"/>
+                                    <field name="total_amount" string="Total Amount" sum="Total"/>
+                                    <field name="discount" string="Discount" optional="hide"/>
+                                    <field name="discount_perc" optional="hide" readonly="1" force_save="1"/>
+                                    <field name="sub_total" sum="Sub  Total" readonly="1" force_save="1"/>
+                                    <field name="budget"
+                                           groups="project.group_project_manager,purchase.group_purchase_manager,account.group_account_invoice"
+                                           string="Budget Estimated" sum="Total"/>
+                                    <field name="budget_tot" invisible="1"/>
+                                    <field name="budget_utilized"
+                                           groups="project.group_project_manager,purchase.group_purchase_manager,account.group_account_invoice"
+                                           optional="hide" force_save="1" sum="Total"/>
+                                    <field name="budget_balance"
+                                           groups="project.group_project_manager,purchase.group_purchase_manager,account.group_account_invoice"
+                                           optional="hide" sum="Total"/>
+                                    <field name="percentage" optional="hide"/>
+                                    <field name="po_id" optional="hide" string="PO Reference" readonly="1"
+                                           force_save="1"
+                                           widget="many2many_tags"/>
+                                    <button name="view_category_lines" type="object" string="View"
+                                            class="oe_highlight"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <notebook>
+                        <page string="Estimation Variation" attrs="{'invisible':[('is_purchase_details','=',True)]}">
+                            <field name="variation_category_line_ids" nolabel="1">
+                                <tree editable="bottom" decoration-danger="percentage > 90" create="False"
+                                      default_order='estimation_id' style="width:100%">
+                                    <field name="seq" widget="handle"/>
+                                    <field name="estimation_id"/>
+                                    <field name="category_id"/>
+                                    <field name="sequence" placeholder="Input a single character"/>
+                                    <field name="margin" string="margin"/>
+                                    <field name="total_amount" string="Total Amount" sum="Total"/>
+                                    <field name="discount" string="Discount" optional="hide"/>
+                                    <field name="discount_perc" optional="hide" readonly="1" force_save="1"/>
+                                    <field name="sub_total" sum="Sub  Total" readonly="1" force_save="1"/>
+                                    <field name="budget"
+                                           groups="project.group_project_manager,purchase.group_purchase_manager,account.group_account_invoice"
+                                           string="Budget Estimated" sum="Total"/>
+                                    <field name="budget_tot" invisible="1"/>
+                                    <field name="budget_utilized"
+                                           groups="project.group_project_manager,purchase.group_purchase_manager,account.group_account_invoice"
+                                           optional="hide" force_save="1" sum="Total"/>
+                                    <field name="budget_balance"
+                                           groups="project.group_project_manager,purchase.group_purchase_manager,account.group_account_invoice"
+                                           optional="hide" sum="Total"/>
+                                    <field name="percentage" optional="hide"/>
+                                    <field name="po_id" optional="hide" string="PO Reference" readonly="1"
+                                           force_save="1"
+                                           widget="many2many_tags"/>
+                                    <button name="view_category_lines" type="object" string="View"
+                                            class="oe_highlight"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <button string="Close" type="object" class="btn-primary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- action of purchase details wizard  -->
+    <record id="action_purchase_details_wizard_id" model="ir.actions.act_window">
+        <field name="name">Purchase Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.details.wizard</field>
+        <field name="view_mode">form,tree</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

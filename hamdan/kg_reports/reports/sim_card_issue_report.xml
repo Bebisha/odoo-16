@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="gsm_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+
+                    <div class="page" style="width: 100%;height: 100%; border: 1px solid black;">
+                        <br/>
+                        <br/>
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%">
+                            <tr>
+
+                                <td>
+                                    <img t-att-src="image_data_uri(o.company_id.logo)"
+                                         style="width:60%;height:60px;"/>
+                                </td>
+                                <td style="width:80%;font-size: 28px;">
+                                    <strong>Human Resource &amp; Personnel Department</strong>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <tr>
+                            <td>
+                                <center>
+                                    <strong style="font-size: 20px;">
+                                        <u>Undertaking for receipt of GSM SIM Card</u>
+                                    </strong>
+                                </center>
+                            </td>
+                        </tr>
+
+                        <br/>
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%">
+                            <tr>
+                                <td>
+                                    <strong style="padding-left:30px;">Date of Issue:</strong>
+                                    <span t-esc="o.requesting_date"/>
+                                </td>
+                            </tr>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <tr>
+                                <td>
+                                    <strong style="padding-left:30px;">Name:</strong>
+                                    <span t-esc="o.employee_id.name"/>
+                                </td>
+                                <td>
+                                    <strong style="padding-left:30px;">Employee ID:</strong>
+                                    <span t-esc="o.id_of_employee"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong style="padding-left:30px;">Designation:</strong>
+                                    <span t-esc="o.employee_id.job_id.name"/>
+                                </td>
+                                <td>
+                                    <strong style="padding-left:30px;">Division:</strong>
+                                    <span t-esc="o.employee_dept_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong style="padding-left:30px;">GSM Number:</strong>
+                                    <span t-esc="o.mobile_number"/>
+
+                                </td>
+                                <td>
+                                    <strong style="padding-left:30px;">Monthly Limit:</strong>
+                                    <span t-esc="o.monthly_limit"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong style="padding-left:30px;">PIN 1:</strong>
+                                    <span t-esc="o.pin_1"/>
+                                </td>
+                                <td>
+                                    <strong style="padding-left:30px;">PIN 2:</strong>
+                                    <span t-esc="o.pin_2"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong style="padding-left:30px;">PUK 1:</strong>
+                                    <span t-esc="o.puk_1"/>
+                                </td>
+                                <td>
+                                    <strong style="padding-left:30px;">PUK 2:</strong>
+                                    <span t-esc="o.puk_2"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <p style="padding-left:10px;">
+                            I the undersigned have been allotted the company paid GSM no. _________________ and my
+                            maximum usage limit is fixed at OMR.
+                            ____________ per month by the company, on the understanding that I shall make only
+                            official
+                            &amp;
+                            productive calls in the interest of the company.
+                        </p>
+                        <br/>
+                        <p style="padding-left:10px;">
+                            In case of excess bill against my usage limit of OMR_________________,
+                            it is obligatory on my part to bear the bill amount in excess of limit and accordingly,
+                            I agree to deduct from my salary.
+                        </p>
+                        <br/>
+                        <p style="padding-left:10px;">
+                            It has been submitted without any prejudice and burden upon me.
+                        </p>
+                        <br/>
+                        <p style="padding-left:10px;">
+                            Thanking you,
+                        </p>
+                        <br/>
+                        <br/>
+                        <table style="width:100%">
+                            <tr>
+                                <td style="width:50%;">
+                                    <strong style="padding-left:10px;">Signature of Recipient</strong>
+                                </td>
+                                <td style="width:50%;">
+                                    <strong style="padding-left:250px;">Signature of Approver</strong>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <br/>
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="sim_card_issue_report" model="ir.actions.report">
+        <field name="name">Sim Card issue</field>
+        <field name="model">hr.gsm.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_reports.gsm_template</field>
+        <field name="report_file">kg_reports.gsm_template</field>
+        <field name="binding_model_id" ref="kg_head_quarters.model_hr_gsm_request"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

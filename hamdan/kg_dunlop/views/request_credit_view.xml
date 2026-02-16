@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_request_credit_form" model="ir.ui.view">
+        <field name="name">view.request.credit</field>
+        <field name="model">request.credit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('approval_state', '=', 'approve')]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Request for Approval"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" attrs="{'invisible':[('state', '=', 'done')]}"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>+
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="partner_id"/>
+                            <field name="approval_id" invisible="1"/>
+                            <field name="email"/>
+                            <field name="phone" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="date"/>
+                            <field name="company_id"/>
+                            <field name="sale_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_request_credit_tree" model="ir.ui.view">
+        <field name="name">view.request.credit.tree</field>
+        <field name="model">request.credit</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="amount"/>
+                <field name="date"/>
+                <field name="phone"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="request_credit_actions" model="ir.actions.act_window">
+        <field name="name">Request Credit limit</field>
+        <field name="res_model">request.credit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+            id="request_credit_action_menus"
+            name="Credit Requests"
+            parent="sale.menu_sale_config"
+            action="kg_dunlop.request_credit_actions"
+            sequence="21"/>
+</odoo>

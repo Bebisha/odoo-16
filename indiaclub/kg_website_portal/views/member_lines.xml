@@ -1,0 +1,102 @@
+<odoo>
+    <data>
+        <template id="kg_website_portal_member_add">
+            <div id="myModaldependentmember" class="modal fade" role="dialog">
+                <div class="modal-dialog modal-full-height">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">
+                                Add Dependent Member
+                            </h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+<!--                            <input type="hidden" name="opr_id"/>-->
+                            <t t-call="kg_website_portal.member_renewal_common_fields_details"/>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" id="add_dependent_member" class="btn btn-primary save_data">Save
+                            </button>
+                            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                                Cancel
+                            </button>
+                            <!--                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="member_renewal_common_fields_details">
+            <div class="form-group col-lg-6">
+                <label for="sel1">
+                    <i class="fa fa-asterisk color_red" aria-hidden="true"></i>
+                    Member Name
+                </label>
+                <select name="member" class="form-control" required="True" id="depend_partner">
+                    <option value="">--Select--</option>
+                    <t t-foreach="partners" t-as="partner">
+                        <option t-att-value="partner.id" t-att-name="partner.name" id="depend_partner">
+                            <t t-esc="partner.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+            <div class="form-group col-lg-6">
+                <label for="">
+                    <i class="fa fa-asterisk color_red" aria-hidden="true"></i>
+                    Member No
+                </label>
+                <input type="text" name="member_no" class="form-control" id="depend_member_no"/>
+            </div>
+            <div class="form-group col-lg-6">
+                <label for="">
+                    <i class="fa fa-asterisk color_red" aria-hidden="true"></i>
+                    New Member No
+                </label>
+                <input type="text" name="new_member_no" class="form-control" id="dep_new_member_no"/>
+            </div>
+            <div class="form-group col-lg-6">
+                <label for="">
+                    <i class="fa fa-asterisk color_red" aria-hidden="true"></i>
+                    Age
+                </label>
+                <input type="Number" class="form-control" name="age"
+                       id="dep_age"
+                       t-att-value="age"
+                       required="1"/>
+            </div>
+            <div class="form-group col-lg-6">
+                <label for="sel1">
+                    <i class="fa fa-asterisk color_red" aria-hidden="true"></i>
+                    Member Type
+                </label>
+                <select name="member_type" class="form-control " required="True" id="dep_member_type">
+                    <option value="">--Select--</option>
+                    <t t-foreach="categories" t-as="category">
+                        <option t-att-value="category.id">
+                            <t t-esc="category.name"/>
+                        </option>
+                    </t>
+                </select>
+            </div>
+            <div class="form-group col-lg-6">
+                <label for="">Expiry Date</label>
+                <div class="date">
+                    <div class="input-group input-append date" id="expiry_date">
+                        <div class="input-group-addon" style="background: lightgrey;font-size: 16px;padding: 5px;">
+                            <span class="input-group-addon add-on">
+                                <span class="input-group-addon add-on">
+                                    <span class="fa fa-calendar"></span>
+                                </span>
+                            </span>
+                        </div>
+                        <input type="date" name="expiry_date" class="form-control"/>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </data>
+</odoo>

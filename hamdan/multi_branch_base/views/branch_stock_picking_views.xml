@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_stock_picking_form_inherit" model="ir.ui.view">
+            <field name="name">stock_picking.form.inherit</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="branch_id" domain="[('company_id', '=', company_id)]" options="{'no_create': True}"
+                           attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                    <field name="mail_sent" invisible="1"/>
+                    <field name="branch_picking" invisible="1"/>
+                </xpath>
+                <xpath expr="//div[hasclass('oe_title')]/h1" position="before">
+                    <h2>
+                        <field name="branch_transfer_id" readonly="1" attrs="{'invisible': [('branch_transfer_id', '=', False)]}"/>
+                    </h2>
+                </xpath>
+                <xpath expr="//field[@name='picking_type_id']" position="attributes">
+                    <attribute name="domain">['|', ('branch_id', '=', branch_id), ('branch_id', '=', False)]</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_confirm']" position="after">
+                    <button name="action_acknowledgement" type="object" string="Send Acknowledgment"
+                            class="oe_highlight" groups="base.group_user"
+                            attrs="{'invisible': ['|',  '|', '|',('state', 'in', ('waiting','confirmed')), ('show_validate', '=', False),('mail_sent','=',True),('branch_picking','=',False)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_picking_internal_search_inherit" model="ir.ui.view">
+            <field name="name">picking.internal.search.inherit</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search/group" position="inside">
+                    <filter string="Branch" name="Branch" context="{'group_by':'branch_id'}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_picking_type_form_inherit" model="ir.ui.view">
+            <field name="name">view_picking.type.form.inherit</field>
+            <field name="model">stock.picking.type</field>
+            <field name="inherit_id" ref="stock.view_picking_type_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="branch_id" options="{'no_create': True}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

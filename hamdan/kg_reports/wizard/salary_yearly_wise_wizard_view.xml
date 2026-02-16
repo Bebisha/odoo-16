@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="action_division_wise_yearly_salary" model="ir.actions.act_window">
+            <field name="name">Division Wise Yearly Salary</field>
+            <field name="res_model">salary.yearly.wise.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="action_division_wise_yearly_salary_form" model="ir.ui.view">
+            <field name="name">Division Wise Yearly Salary</field>
+            <field name="model">salary.yearly.wise.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <field name="company_ids"
+                               options="{'no_create': True}"
+                               groups="base.group_multi_company" widget="many2many_tags"/>
+                        <field name="year_field"/>
+                    </group>
+                    <footer>
+                        <button
+                                name="print_division_wise_yearly_salary_report"
+                                string="Print Report"
+                                class="oe_highlight"
+                                type="object"/>
+                        <button string="Cancel" class="oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <menuitem id="menu_division_wise_yearly_salary"
+                  name="Yearly Wise Salary Report"
+                  parent="hr.hr_menu_hr_reports"
+                  action="action_division_wise_yearly_salary"/>
+    </data>
+
+</odoo>

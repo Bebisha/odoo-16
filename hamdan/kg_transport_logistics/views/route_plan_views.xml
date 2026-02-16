@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="route_plan_tree_view" model="ir.ui.view">
+        <field name="model">route.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Journey Location">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="kms"/>
+            </tree>
+        </field>
+    </record>
+    <record id="route_plan_form_view" model="ir.ui.view">
+        <field name="name">route.plan.form</field>
+        <field name="model">route.plan</field>
+        <field name="arch" type="xml">
+            <form string="Route Plan">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Name" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="kms"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="stop_places" string="Stop/Resting Places">
+                            <field name="resting_stop_ids">
+                                <tree string="Stop/Resting Places" editable="bottom">
+                                    <field name="stop_journey_location_id" required="1"/>
+                                    <field name="hours_spent" widget="float_time"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="route_plan_action" model="ir.actions.act_window">
+        <field name="name">Route Plan</field>
+        <field name="res_model">route.plan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="route_plan_menu_action" name="Route Plan" parent="config_menu" action="route_plan_action"/>
+
+</odoo>

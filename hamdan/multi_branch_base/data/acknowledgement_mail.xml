@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+        <record id="picking_email_acknowledgment" model="mail.template">
+            <field name="name">Branch Transfer Acknowledgement</field>
+            <field name="model_id"
+                   ref="stock.model_stock_picking"/>
+             <field name="email_from">"{{ object.company_id.name }}" &lt;{{ (object.company_id.email or user.email) }}&gt;</field>
+            <field name="subject">{{ object.company_id.name }} Branch Transfer  (Ref {{ object.name or 'n/a' }}) Processed</field>
+             <field name="partner_to">{{ object.partner_id.email and object.partner_id.id or object.partner_id.parent_id.id }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <div style="margin: 0px; padding: 0px;">
+                        <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                            Dear <t t-out="object.partner_id.name or ''">Brandon Freeman</t>,<br/><br/>
+                             We are glad to inform you that your order <strong t-out="object.name or ''"/> has been Processed.
+                            <br/>
+                            <br/>
+                            Regards,
+                            <br/>
+                            <t t-out="object.company_id.name"/>
+                        </p>
+                    </div>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

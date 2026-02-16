@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="material_form_inherit" model="ir.ui.view">
+        <field name="name">view.purchase.requisition</field>
+        <field name="model">material.purchase.requisition</field>
+        <field name="inherit_id" ref="bi_material_purchase_requisitions.material_purchase_requisition_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='requisition_action']" position="after">
+                <field name="petty_cash_based" invisible="1"/>
+                <field name="is_transport" invisible="1"/>
+                <field name="vehicle_id" attrs="{'invisible': [('is_transport','=',False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='requisition_deadline_date']" position="before">
+                <field name="jobcard_number"
+                       attrs="{'invisible': [('is_transport','=',False)], 'readonly': [('state', '!=', 'new')]}"
+                       options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="/form/sheet/notebook/page/field[@name='requisition_line_ids']/tree/field[@name='qty']"
+                   position="after">
+                <field name="jc_qty" optional="hide" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_form_inherit" model="ir.ui.view">
+        <field name="name">view.purchase.order.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="petty_cash_based" invisible="1"/>
+                <field name="quotation_id" invisible="1"/>
+                <field name="is_transport" invisible="1"/>
+            </xpath>
+            <xpath expr="//label[@for='date_planned']" position="replace">
+                <label for="date_planned" string="RFQ/Tender closing date"
+                       attrs="{'invisible': [('is_transport','=',False)]}"/>
+                <label for="date_planned" string="Expected Arrival"
+                       attrs="{'invisible': [('is_transport','=',True)]}"/>
+            </xpath>
+<!--            <xpath expr="//field[@name='currency_id']" position="after">-->
+<!--                <field name="approval_id" domain="[('type_id', '=', 21)]"-->
+<!--                       attrs="{'required': [('is_transport','=',True)], 'readonly': [('state','not in', ['draft', 'sent'])]}"/>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+</odoo>

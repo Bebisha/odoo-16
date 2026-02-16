@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="gift_bulk_pay_tree" model="ir.ui.view">
+            <field name="name">gift.bulk.pay.tree</field>
+            <field name="model">gift.bulk.pay</field>
+            <field name="arch" type="xml">
+                <tree string="Bulk Pay">
+                    <field name="name"/>
+                    <field name="gateway_partner_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="state" widget="badge" decoration-info="state == 'draft'"
+                           decoration-success="state == 'posted'" decoration-danger="state == 'canceled'"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="gift_bulk_pay_form" model="ir.ui.view">
+            <field name="name">gift.bulk.pay.form</field>
+            <field name="model">gift.bulk.pay</field>
+            <field name="arch" type="xml">
+                <form string="Group Gift Bulk Pay">
+                    <header>
+                        <button name="compute_contributions" string="Compute" type="object" class="oe_highlight" states="draft"/>
+                        <button name="action_payment_received" string="Payment Received" type="object" class="oe_highlight" states="draft"/>
+                        <button name="action_cancel" string="Cancel" type="object" states="posted"/>
+                        <button name="action_reset" string="Reset" type="object" states="canceled"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_journal_entries"
+                                    class="oe_stat_button" type="object" string="Journal Entries"
+                                    icon="fa-balance-scale" states="posted"/>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date_from" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="payment_journal_id" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="gateway_partner_id" domain="[('is_gateway', '=', True)]" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            </group>
+                            <group>
+                                <field name="date_to" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="payment_date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="Contributions">
+                                <button name="action_unselect" string="Unselect All" type="object"/>
+                                <button name="action_select" string="select All" type="object"/>
+                                <field name="contribution_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                                    <tree editable="bottom">
+                                        <field name="contribution_line_id"/>
+                                        <field name="name"/>
+                                        <field name="brand_id" options='{"no_open": True}'/>
+                                        <field name="payment_gateway_id"/>
+                                        <field name="currency_id" options='{"no_open": True}'/>
+                                        <field name="process_fees" sum="Total Processing Fee"/>
+                                        <field name="vat_amount" sum="Total Vat Amount"/>
+                                        <field name="commission_amount" sum="Total Commission Amount"/>
+                                        <field name="amount" sum="Total Amount"/>
+                                        <field name="receivable_amount" sum="Total Receivable"/>
+                                        <field name="select_order"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_gift_bulk_pay" model="ir.actions.act_window">
+            <field name="name">Group Gift Bulk Pay</field>
+            <field name="res_model">gift.bulk.pay</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

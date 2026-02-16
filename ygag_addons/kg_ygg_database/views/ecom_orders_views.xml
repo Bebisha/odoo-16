@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_bulk_ecom_order" model="ir.actions.server">
+            <field name="name">Create Entry</field>
+            <field name="model_id" ref="model_ecom_orders"/>
+            <field name="binding_model_id" ref="model_ecom_orders"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.create_entry_tree()
+            </field>
+        </record>
+
+        <record id="action_tree_action_post_ecom_order" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_ecom_orders"/>
+            <field name="binding_model_id" ref="model_ecom_orders"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+
+        <record id="view_ecom_orders_filter" model="ir.ui.view">
+            <field name="name">ecom.orders.filter</field>
+            <field name="model">ecom.orders</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search ECOM Order">
+                    <field name="number"/>
+                    <field name="name"/>
+                    <field name="ecom_payment_gateway_id"/>
+                    <field name="region_id"/>
+                    <field name="order_status"/>
+                    <field name="status"/>
+                    <field name="company_id"/>
+                    <filter string="Unaccounted" name="unaccounted" domain="[('order_status','=','unaccounted')]"/>
+                    <filter string="Draft" name="draft" domain="[('order_status','=','draft')]"/>
+                    <filter string="Partially Accounted" name="partial" domain="[('order_status','=','partial')]"/>
+                    <filter string="Accounted" name="accounted" domain="[('order_status','=','accounted')]"/>
+                    <filter string="Paid" name="paid" domain="[('order_status','=','paid')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Payment Gateway" name="ecom_payment_gateway_id" domain="[]" context="{'group_by': 'ecom_payment_gateway_id'}"/>
+                        <filter string="Company" name="company_id" domain="[]" context="{'group_by': 'company_id'}"/>
+                        <filter string="Order Status" name="order_status" domain="[]" context="{'group_by': 'order_status'}"/>
+                        <filter string="Status" name="status" domain="[]" context="{'group_by': 'status'}"/>
+                        <filter string="Date Placed" name="date_placed" domain="[]" context="{'group_by': 'date_placed'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ecom_orders_tree" model="ir.ui.view">
+            <field name="name">ecom.orders.tree</field>
+            <field name="model">ecom.orders</field>
+            <field name="arch" type="xml">
+                <tree string="Ecom Order" decoration-info="order_status == 'draft'" decoration-warning="order_status == 'partial'" decoration-success="order_status in ['accounted', 'paid']">
+                    <field name="create_date" string="Fetching Time" optional="hide"/>
+                    <field name="name"/>
+                    <field name="number"/>
+                    <field name="user_name"/>
+                    <field name="sold_on"/>
+                    <field name="date_placed"/>
+                    <field name="sales_type"/>
+                    <field name="region_id"/>
+                    <field name="currency_id"/>
+                    <field name="total_incl_tax"/>
+                    <field name="total_extra_charge" string="Process Fee/Handling Fee" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                    <field name="total_tax_amount" string="VAT Amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                    <field name="ecom_payment_gateway_id"/>
+                    <field name="gateway_currency_id"/>
+                    <field name="total_incl_tax_in_gateway_currency"/>
+                    <field name="is_journal_created" invisible="1"/>
+                    <field name="status"/>
+                    <field name="move_ids" invisible="1"/>
+                    <field name="order_status"/>
+                    <field name="company_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ecom_orders_form" model="ir.ui.view">
+            <field name="name">ecom.orders.form</field>
+            <field name="model">ecom.orders</field>
+            <field name="arch" type="xml">
+                <form string="Ecom Orders">
+                    <header>
+                        <button name="action_done" type="object" string="Done" class="oe_highlight" attrs="{'invisible':[('status','=','Completed')]}"/>
+                        <button name="action_confirm" type="object" string="Generate Entry" class="oe_highlight"
+                                attrs="{'invisible':[('order_status','!=','unaccounted')]}"/>
+                        <button name="action_reset" type="object" string="Reset"
+                                attrs="{'invisible':[('order_status','in',['unaccounted', 'accounted', 'partial'])]}"/>
+                        <field name="status" widget="statusbar" statusbar_visible="Pending,Completed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" name="action_view_gifts" icon="fa-gift"
+                                    type="object" attrs="{'invisible': [('ecom_gifts_ids', '=', [])]}" string="Gifts">
+                            </button>
+                            <button name="action_view_journal_entries"
+                                    class="oe_stat_button" type="object" string="Journal Entries"
+                                    icon="fa-balance-scale" />
+                            <button name="action_view_payments"
+                                    class="oe_stat_button" type="object" string="Pay Details"
+                                    icon="fa-money" attrs="{'invisible':[('payment_details_ids','=',False)]}"/>
+                            <field name="payment_details_ids" invisible="1"/>
+                            <button class="oe_stat_button" name="action_view_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('picking_id', '=', False)]}" string="Delivery">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_ret_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('return_picking_id', '=', False)]}" string="Return">
+                            </button>
+                        </div>
+                        <widget name="web_ribbon" title="Payment Received" bg_color="bg-success"
+                                attrs="{'invisible': [('payment_generated', '=', False)]}"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="ecom_gifts_ids" invisible="1"/>
+                                <field name="number" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="user_name" invisible="1"/>
+                                <field name="user_email" invisible="1"/>
+                                <field name="user_phone" invisible="1"/>
+                                <field name="process_fee" invisible="1"/>
+                                <field name="quantity" invisible="1"/>
+                                <field name="shipping_method" invisible="1"/>
+                                <field name="shipping_code" invisible="1"/>
+                                <field name="guest_email" invisible="1"/>
+                                <field name="date_placed" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="sold_on" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="sales_type" invisible="1"/>
+                                <field name="company_id" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                            </group>
+                            <group>
+                                <field name="date_updated" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="is_journal_created" invisible="1"/>
+                                <field name="payment_generated" invisible="1"/>
+                                <field name="is_visited" invisible="1"/>
+                                <field name="picking_id" invisible="1"/>
+                                <field name="return_picking_id" invisible="1"/>
+                                <field name="order_reference" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="owner" invisible="1"/>
+                                <field name="region_id" options='{"no_open": True}' attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="currency_id" options='{"no_open": True}' attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_base_amount" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_extra_charge" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_tax_amount" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_incl_tax" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_excl_tax" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="shipping_incl_tax" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="shipping_excl_tax" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                            </group>
+                            <group string="Gateway">
+                                <field name="order_status" invisible="1"/>
+                                <field name="ecom_payment_gateway_id" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="gateway_currency_id" options='{"no_open": True}' attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_base_amount_in_gateway_currency" widget="monetary"
+                                       options="{'currency_field': 'gateway_currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_extra_charge_in_gateway_currency" widget="monetary"
+                                       options="{'currency_field': 'gateway_currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_incl_tax_in_gateway_currency" widget="monetary"
+                                       options="{'currency_field': 'gateway_currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="total_tax_in_gateway_currency" widget="monetary"
+                                       options="{'currency_field': 'gateway_currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="conversion_rate_gateway_currency" widget="monetary"
+                                       options="{'currency_field': 'gateway_currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                                <field name="receivable_amount" widget="monetary"
+                                       options="{'currency_field': 'gateway_currency_id'}" attrs="{'readonly': [('order_status', '!=', False)]}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="OrderLine">
+                                <field name="line_ids" attrs="{'readonly': [('order_status', '!=', False)]}">
+                                    <tree editable="bottom">
+                                        <button name="action_view_qty_details"
+                                                class="oe_highlight" type="object" string=""
+                                                icon="fa-list"/>
+                                        <field name="product_id" options='{"no_open": True}'/>
+                                        <field name="partner_id" options='{"no_open": True}'/>
+                                        <field name="retailer_id" options='{"no_open": True}'/>
+                                        <field name="line_reference" optional="hide"/>
+                                        <field name="quantity"/>
+                                        <field name="currency_id"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="line_price_incl_tax" sum="Price Incl Tax"/>
+                                        <field name="line_price_excl_tax" sum="Price Excl Tax" optional="hide"/>
+                                        <field name="line_price_before_discounts_incl_tax"
+                                               sum="Price Before Discounts Inc Tax" optional="hide"/>
+                                        <field name="line_price_before_discounts_excl_tax"
+                                               sum="Price Before Discounts Excl Tax" optional="hide"/>
+                                        <field name="unit_price_incl_tax" sum="Price Incl Tax" optional="hide"/>
+                                        <field name="unit_price_excl_tax" sum="Price Excl Tax" optional="hide"/>
+                                        <field name="order_id" optional="hide"/>
+                                        <field name="ecom_gifts_ids" widget="many2many_tags" optional="hide"/>
+                                        <field name="created_on" optional="hide"/>
+                                        <field name="modified_on" optional="hide"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ecom_orders" model="ir.actions.act_window">
+            <field name="name">Ecom Order</field>
+            <field name="res_model">ecom.orders</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[("ecom_payment_gateway_id", "!=", False)]</field>
+        </record>
+
+        <record id="ecom_orders_line_tree" model="ir.ui.view">
+            <field name="name">ecom.orders.line.tree</field>
+            <field name="model">ecom.orders.line</field>
+            <field name="arch" type="xml">
+                <tree string="YGG Sales Order Line">
+                    <field name="ecom_order_id" optional="hide"/>
+                    <field name="order_id"/>
+                    <field name="product_id"/>
+                    <field name="retailer_id"/>
+                    <field name="partner_id"/>
+                    <field name="line_reference"/>
+                    <field name="quantity"/>
+                    <field name="currency_id"/>
+                    <field name="line_price_incl_tax" string="Gift Value (Local Currency)"/>
+                    <field name="ecom_gifts_ids" widget="many2many_tags" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ecom_orders_line_form" model="ir.ui.view">
+            <field name="name">ecom.orders.line.form</field>
+            <field name="model">ecom.orders.line</field>
+            <field name="arch" type="xml">
+                <form string="Ecom Orders Line">
+                    <group>
+                        <group>
+                            <field name="product_id" options='{"no_open": True}'/>
+                            <field name="partner_id" options='{"no_open": True}'/>
+                            <field name="line_reference"/>
+                            <field name="quantity"/>
+                            <field name="line_price_incl_tax"/>
+                            <field name="line_price_excl_tax"/>
+                            <field name="line_price_before_discounts_incl_tax"/>
+                            <field name="line_price_before_discounts_excl_tax"/>
+                        </group>
+                        <group>
+                            <field name="unit_price_incl_tax"/>
+                            <field name="unit_price_excl_tax"/>
+                            <field name="order_id" optional="hide"/>
+                            <field name="created_on" optional="hide"/>
+                            <field name="modified_on" optional="hide"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="ecom_gift_order_payment_tree" model="ir.ui.view">
+            <field name="name">gift.order.payment.tree</field>
+            <field name="model">gift.order.payment</field>
+            <field name="arch" type="xml">
+                <tree string="Ecom Payment Details">
+                    <field name="name"/>
+                    <field name="currency_id"/>
+                    <field name="payment_method"/>
+                    <field name="processing_fee" widget="monetary"/>
+                    <field name="paid_amount" widget="monetary"/>
+                    <field name="gateway_charge" widget="monetary"/>
+                    <field name="settlement_entity"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ecom_pay_details_form" model="ir.ui.view">
+            <field name="name">gift.order.payment.form</field>
+            <field name="model">gift.order.payment</field>
+            <field name="arch" type="xml">
+                <form string="Ecom Payment Details">
+                    <header>
+                        <button name="action_create_entry" type="object" string="Create Entry" class="oe_highlight"
+                                attrs="{'invisible':[('is_journal_created','=',True)]}"/>
+                        <field name="payment_status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_journal_entries"
+                                    class="oe_stat_button" type="object" string="Journal Entries"
+                                    icon="fa-balance-scale" attrs="{'invisible':[('is_journal_created','!=',True)]}"/>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="currency_id" options='{"no_open": True}'/>
+                                <field name="is_journal_created" invisible="1"/>
+                                <field name="payment_method"/>
+                                <field name="processing_fee" widget="monetary"/>
+                                <field name="paid_amount" widget="monetary"/>
+                            </group>
+                            <group>
+                                <field name="order_id" invisible="1"/>
+                                <field name="gateway_charge" widget="monetary"/>
+                                <field name="settlement_entity"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="ecom_gift_order_qty_tree" model="ir.ui.view">
+            <field name="name">gift.quantity.details.tree</field>
+            <field name="model">gift.quantity.details</field>
+            <field name="arch" type="xml">
+                <tree string="Ecom Orderline Qty Details">
+                    <field name="denomination_in_cart_currency"/>
+                    <field name="denomination_in_denomination_currency"/>
+                    <field name="denomination_in_reporting_currency"/>
+                    <field name="extra_charge_in_cart_currency"/>
+                    <field name="extra_charge_in_denomination_currency"/>
+                    <field name="extra_charge_in_reporting_currency"/>
+                    <field name="price_in_cart_currency"/>
+                    <field name="price_in_denomination_currency"/>
+                    <field name="price_in_reporting_currency"/>
+                    <field name="tax_rate_in_cart_currency"/>
+                    <field name="tax_rate_in_denomination_currency"/>
+                    <field name="tax_rate_in_reporting_currency"/>
+                    <field name="conversion_rate"/>
+                    <field name="conversion_rate_cart_currency"/>
+                    <field name="payment_gateway_charge"/>
+                    <field name="extra_charge_in_denomination_currency_before_pay"/>
+                    <field name="price_in_denomination_currency_before_pay"/>
+                    <field name="tax_rate_in_denomination_currency_before_pay"/>
+                    <field name="delivery_method"/>
+                    <field name="currency_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ecom_qty_details_form" model="ir.ui.view">
+            <field name="name">gift.quantity.details.form</field>
+            <field name="model">gift.quantity.details</field>
+            <field name="arch" type="xml">
+                <form string="Ecom Orderline Qty Details">
+                    <sheet>
+                        <group>
+                            <group string="In Reporting Currency">
+                                <field name="currency_id" options='{"no_open": True}'/>
+                                <field name="denomination_in_reporting_currency" string="Denomination"/>
+                                <field name="extra_charge_in_reporting_currency" string="Extra Charge"/>
+                                <field name="price_in_reporting_currency" string="Price"/>
+                                <field name="tax_rate_in_reporting_currency" string="Tax Rate"/>
+                            </group>
+                            <group string="In Cart Currency">
+                                <field name="denomination_in_cart_currency" string="Denomination"/>
+                                <field name="extra_charge_in_cart_currency" string="Extra Charge"/>
+                                <field name="price_in_cart_currency" string="Price"/>
+                                <field name="tax_rate_in_cart_currency" string="Tax Rate"/>
+                                <field name="conversion_rate_cart_currency" string="Conversion Rate"/>
+                            </group>
+                            <group string="In Denomination Currency">
+                                <field name="denomination_in_denomination_currency" string="Denomination"/>
+                                <field name="extra_charge_in_denomination_currency" string="Extra Charge"/>
+                                <field name="price_in_denomination_currency" string="Price"/>
+                                <field name="tax_rate_in_denomination_currency" string="Tax Rate"/>
+                                <field name="extra_charge_in_denomination_currency_before_pay" string="Extra Charge Before Pay"/>
+                                <field name="price_in_denomination_currency_before_pay" string="Price Before Pay"/>
+                                <field name="tax_rate_in_denomination_currency_before_pay" string="Tax Rate Before Pay"/>
+                            </group>
+                            <group string="Other Details">
+                                <field name="conversion_rate"/>
+                                <field name="payment_gateway_charge"/>
+                                <field name="delivery_method"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

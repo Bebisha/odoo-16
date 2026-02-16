@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="action_customer_invoice_cogs_wizard" model="ir.actions.act_window">
+        <field name="name">Customer Ledger with Invoice COGS</field>
+        <field name="res_model">customer.invoice.cogs.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="customer_invoice_cogs_wizard_view" model="ir.ui.view">
+        <field name="name">Customer Ledger with Invoice COGS</field>
+        <field name="model">customer.invoice.cogs.wizard</field>
+        <field name="arch" type="xml">
+            <form name="Report Options">
+                <group>
+                    <group name="main_info">
+                        <field name="is_as_on_date"/>
+                        <field name="date_start"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                    </group>
+                    <group name="dates">
+                        <field name="date_end"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="date_end" string="As on Date"
+                               attrs="{'invisible':[('is_as_on_date','=',False)], 'required':[('is_as_on_date','=',True)]}"/>
+                        <field name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="print_xlsx"
+                            string="XLSX"
+                            class="oe_highlight"
+                            type="object"
+                    />
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <menuitem id="customer_invoice_cogs_wizard_menu"
+              name="Customer Ledger with COGS"
+              action="action_customer_invoice_cogs_wizard"
+              parent="account_reports.account_reports_partners_reports_menu"
+              sequence="2"/>
+
+</odoo>

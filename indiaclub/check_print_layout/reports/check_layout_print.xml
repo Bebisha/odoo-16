@@ -1,0 +1,269 @@
+<odoo>
+
+    <record id="paperformat_check_layout" model="report.paperformat">
+        <field name="name">Check layout</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">290</field>
+        <field name="page_width">220</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_check_layout_new" model="ir.actions.report">
+        <field name="name">Cheque</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">check_print_layout.check_layout_content_report</field>
+        <field name="report_file">check_print_layout.check_layout_content_report</field>
+        <field name="paperformat_id" ref="check_print_layout.paperformat_check_layout"/>
+<!--        <field name="binding_model_id" ref="account.model_account_payment"/>-->
+        <field name="binding_model_id" eval="False"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="check_layout_content_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <link href="https://fonts.googleapis.com/css?family=Times New Roman" rel="stylesheet"/>
+<!--<t t-if="o.layout_id.name=='"-->
+                <div class="page" t-attf-style="font-size: {{o.layout_id.font_size}}px;"
+                     style="height:25cm;width:22cm;margin-top:-50px;font-family:Times New Roman;font-size:15px;">
+                    <style>
+                        .oe_inline .word-spacing {
+                        margin-right: 40px;
+                        font-family:Times New Roman;
+                        }
+
+                    </style>
+                    <!--                    <div t-attf-style="padding-top: {{o.layout_id.ac_payee_padding_top}}mm;margin-left: {{o.layout_id.ac_payee_margin_left}}mm;position: absolute;-webkit-transform: rotate({{o.layout_id.rotation_text}}deg);">-->
+
+                    <!--                        A/C Payee-->
+
+                    <!--                    </div>-->
+                    <table style="height:2cm;width:22cm;font-family:Times New Roman;">
+                        <tr>
+                            <div t-attf-style="position: absolute;padding-top: {{o.layout_id.date_top_padding}}mm;margin-left: {{o.layout_id.date_left_margin}}mm;">
+
+                                <span t-field="o.cheque_date" t-field-options="{&quot;format&quot;:&quot;dd/mm/yyyy&quot;}"/>
+
+
+                            </div>
+
+                            <div t-attf-style="position: absolute;padding-top: {{o.layout_id.ben_top_padding}}mm;margin-left: {{o.layout_id.ben_left_margin}}mm;">
+
+                                <span t-field="o.partner_id"/>
+
+                            </div>
+
+                            <div t-attf-style="position: absolute;padding-top: {{o.layout_id.amt_top_padding}}mm;margin-left: {{o.layout_id.amt_left_margin}}mm;">
+
+                                <span t-esc="'{:,.2f}'.format(o.amount)"
+                                />
+                            </div>
+
+                            <div t-attf-style="position: absolute;max-width: {{o.layout_id.amt_words_max_width}}mm;line-height: {{o.layout_id.amt_words_line_height}}mm;padding-top: {{o.layout_id.amt_words_top_padding}}mm;margin-left: {{o.layout_id.amt_words_left_margin}}mm;">
+
+                                <span t-field="o.check_amount_in_words"/>
+
+                            </div>
+                            <tr>
+                                <div class="oe_inline" style="padding-top:345px;padding-left:290px;">
+                                    <span class="word-spacing">Authorized Signatory</span>
+                                    <span class="word-spacing">Authorized Signatory</span>
+
+                                </div>
+                            </tr>
+                        </tr>
+                    </table>
+
+                    <table style="width:18cm;border: 1pt solid white;margin-left:60px;padding-top:50px;font-family:Times New Roman;">
+                        <tr style="text-align: center;height:1cm;width:18cm;">
+                            <td colspan="4">
+                                <table style="border:1px solid white;">
+                                    <tr>
+                                        <td class="text-left">Paid To</td>
+                                        <td class="text-left">:</td>
+                                        <td class="text-left" style="white-space: nowrap;">
+                                            <span t-esc="o.partner_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left">Cheque No</td>
+                                        <td class="text-left">:</td>
+                                        <td class="text-left">
+                                            <span t-esc="o.check_number"/>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left">Cheque Date</td>
+                                        <td class="text-left">:</td>
+                                        <td class="text-left">
+                                            <span t-field="o.cheque_date"/>
+
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td colspan="2">
+                                <table style="border:1px solid white;">
+                                    <tr>
+                                        <td class="text-left">Currency</td>
+                                        <td class="text-left">:</td>
+                                        <td class="text-left">
+                                            <span t-esc="o.currency_id.name"/>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left">Voucher No</td>
+                                        <td class="text-left">:</td>
+                                        <td class="text-left">
+                                            <span t-esc="o.move_id.name"/>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-left">Voucher Date</td>
+                                        <td class="text-left">:</td>
+                                        <td class="text-left">
+                                            <span t-field="o.move_id.date"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+
+                        <tr style="height:10cm;width:18cm;border:1px solid white;padding-left:2cm;">
+                            <td colspan="6">
+                                <table align="center"
+                                       style="height:8cm;width:18cm;border:1px solid black;border-collapse:collapse;">
+                                    <tr>
+                                        <td colspan="4"
+                                            style="text-align: center;width:18cm;height:2cm;border:1px solid black;"> <!-- Adjust the width as needed -->
+                                            Payment Voucher
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width:6cm;border:1px solid black;padding-left:10px;padding-top:5px;"> <!-- Adjust the width as needed -->
+                                            A/C Name
+                                        </td>
+                                        <td style="width:3cm;border:1px solid black;padding-left:10px;padding-top:5px"> <!-- Adjust the width as needed -->
+                                            Debit
+                                        </td>
+                                        <td style="width:3cm;border:1px solid black;padding-left:10px;padding-top:5px"> <!-- Adjust the width as needed -->
+                                            Credit
+                                        </td>
+                                        <td style="width:6cm;border:1px solid black;padding-left:10px;padding-top:5px"> <!-- Adjust the width as needed -->
+                                            A/C Narration
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="o.move_id.line_ids" t-as="line">
+                                        <tr>
+                                            <td style="width:7cm;border:1px solid black;padding-left:10px;">
+                                                <span t-esc="line.account_id.name"/>
+                                            </td>
+                                            <td style="width:2cm;border:1px solid black;text-align:right;"> <!-- Adjust the width as needed -->
+                                                <t t-if="line.debit == 0.0">
+                                                    <span></span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-esc="'{:,.2f}'.format(line.debit)"/>
+                                                </t>
+                                            </td>
+                                            <td style="width:2cm;border:1px solid black;text-align:right">
+                                                <t t-if="line.credit == 0.0">
+                                                    <span></span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-esc="'{:,.2f}'.format(line.credit)"/>
+                                                </t>
+                                            </td>
+                                            <td style="width:7cm;border:1px solid black;padding-left:10px;">
+                                                <span t-esc="line.name"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td style="width:7cm;border:1px solid black;"> <!-- Adjust the width as needed -->
+
+                                        </td>
+                                        <td style="width:2cm;border:1px solid black;text-align:right;padding-top:5px;height:1cm;"> <!-- Adjust the width as needed -->
+                                            <span t-esc="'{:,.2f}'.format(sum(line.debit for line in o.move_id.line_ids))"/>
+
+                                        </td>
+                                        <td style="width:2cm;border:1px solid black;text-align:right;padding-top:5px;height:1cm;"> <!-- Adjust the width as needed -->
+                                            <span t-esc="'{:,.2f}'.format(sum(line.credit for line in o.move_id.line_ids))"/>
+
+                                        </td>
+                                        <td style="width:7cm;border:1px solid black;"> <!-- Adjust the width as needed -->
+
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4"
+                                            style="width:18cm;height:10px;border:1px solid black;"> <!-- Adjust the width as needed -->
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4"
+                                            style="width:18cm;height:2cm;border:1px solid black;padding-left:10px;"> <!-- Adjust the width as needed -->
+                                            <span t-if="o.currency_id"
+                                                  t-esc="o.currency_id.amount_to_text(o.amount)"/>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </td>
+                        </tr>
+                        <br/>
+                        <br/>
+                        <br/>
+
+                        <tr>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-top:50px;">----------------
+                            </td>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-top:50px;padding-left:30px;">
+                                -----------------------
+                            </td>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-top:50px;padding-left:30px;">
+                                -------------
+                            </td>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-top:50px;padding-left:30px;">
+                                -----------------------
+                            </td>
+                            <td style="height:2px;font-size:13px;padding-top:50px;padding-left:50px;">
+                                ---------------------
+                            </td>
+                            <td style="height:2px;font-size:13px;text-align:left;padding-top:50px;">------------------
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="height:2px;font-size:13px;text-align:center">Accountant</td>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-left:30px;">Finance Manager
+                            </td>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-left:30px;">CEO</td>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-left:30px;">Internal
+                                Auditor
+                            </td>
+                            <td style="height:2px;font-size:13px;text-align:center;padding-left:30px;">Hon Treasurer
+                            </td>
+                            <td style="height:2px;font-size:13px;text-align:left">Received By</td>
+                        </tr>
+
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
+

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="custom_internal_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <t t-if="not company">
+            <!-- Multicompany -->
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+            <div class="row">
+                <div class="col-3 mb4">
+                    <img t-if="company.favicon" t-att-src="image_data_uri(company.favicon)" style="max-height: 75px;" alt="Logo"/>
+                    <br/>
+                    <span style="padding-left:20px;">HAMDAN</span><br/>
+                    <span style="font-size:12px;">TRADING GROUP LLC</span>
+                </div>
+                <div class="col-9 mb4 text-left">
+                    <br/>
+                    <h4><b>HAMDAN</b> TRADING GROUP LLC / <b t-esc="company.name"/></h4><br/>
+<!--                    <span t-esc="company.street"/>,<span t-esc="company.street2"/>,<span t-esc="company.city"/>,<span t-esc="company.state_id.name"/>,<span t-esc="company.country_id.name"/>,<span t-esc="company.phone"/>,<span t-esc="company.email"/>-->
+                </div>
+            </div>
+        </div>
+
+        <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout {{  'o_report_layout_background' if company.layout_background in ['Geometric', 'Custom']  else  '' }}" t-attf-style="background-image: url({{ 'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else '/base/static/img/bg_background_template.jpg' if company.layout_background == 'Geometric' else ''}});" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+    </template>
+
+    <template id="bank_payment_voucher_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="kg_reports.custom_internal_layout">
+                    <div class="page">
+                        <div class="row col-12">
+                            <table class="table">
+                                <tr style="font-size:21px !important;background-color:#CC0000;">
+                                        <td class="text-center" style="color:white;border-radius: 30px 0px 30px 0px;">
+                                            <b>Bank Payment Voucher</b>
+                                        </td>
+
+                                    </tr>
+                            </table>
+                        </div>
+                        <div class="row col-12">
+                            <table class="table">
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-left" colspan="2" style="border:1px solid black;">
+                                        Bank Name &amp; Account :<span style="padding-left:10px;" t-field="o.journal_id.bank_id"/> <span style="padding-left:5px;" t-field="o.journal_id.bank_account_id"/>
+                                    </td>
+                                </tr>
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Debit A/C:
+                                    </td>
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Doc No :<span style="padding-left:10px;" t-esc="o.name"/>
+                                    </td>
+                                </tr>
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Payee Name :<span style="padding-left:10px;" t-esc="o.cheque_payee_name"/>
+                                    </td>
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Transaction Date :<span style="padding-left:10px;" t-field="o.date"/>
+                                    </td>
+                                </tr>
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Cheque No :<span style="padding-left:10px;" t-field="o.cheque_leaf_no"/>
+                                    </td>
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Cheque Date: :<span style="padding-left:10px;" t-field="o.date"/>
+                                    </td>
+                                </tr>
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Cheque Amount :<span style="padding-left:10px;" t-esc="o.amount" t-options='{"widget": "float", "precision": 3}'/>
+                                    </td>
+                                    <td class="text-left" style="border:1px solid black;">
+                                        Currency :<span style="padding-left:10px;" t-field="o.currency_id"/>
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </div>
+                        <div class="row col-12">
+                            <table class="table">
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-center" style="border:1px solid black;">
+                                        Ref. No.
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        Doc.Date
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        Description
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        Doc.Amount
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        Paid Amount
+                                    </td>
+                                </tr>
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-center" rowspan="2" style="border:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <span t-field="o.ref"/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                    </td>
+                                    <td class="text-center" rowspan="2" style="border:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <span t-field="o.date"/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <span t-field="o.ref"/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <span t-esc="o.amount" t-options='{"widget": "float", "precision": 3}'/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <span t-esc="o.amount" t-options='{"widget": "float", "precision": 3}'/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-right" style="border:1px solid black;">
+                                        Total
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        <span t-esc="o.amount" t-options='{"widget": "float", "precision": 3}'/>
+                                    </td>
+                                    <td class="text-center" style="border:1px solid black;">
+                                        <span t-esc="o.amount" t-options='{"widget": "float", "precision": 3}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="row col-12">
+                            <table class="table">
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-left" colspan="2" style="border:1px solid black;">
+                                        Amount in Words <span style="padding-left:50px;" t-esc="o.currency_id.amount_to_text(o.amount)"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="row col-12">
+                            <table class="table table-sm">
+                                <tr style="font-size:14px !important;border:1px solid black;">
+                                    <td class="text-center" colspan="1" style="border-top:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        ------------------<br/>
+                                        Audited By
+                                    </td>
+                                    <td class="text-center" colspan="1" style="border-top:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        ------------------<br/>
+                                        Prepared By
+                                    </td>
+                                    <td class="text-center" colspan="1" style="border-top:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        ------------------<br/>
+                                        Verified By
+                                    </td>
+                                    <td class="text-center" colspan="1" style="border-top:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        ------------------<br/>
+                                        Authorized By
+                                    </td>
+                                    <td class="text-center" colspan="1" style="border-top:1px solid black;">
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                        ------------------<br/>
+                                        Received By
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <footer>
+
+                    </footer>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="bank_payment_voucher_report" model="ir.actions.report">
+        <field name="name">Bank Payment Voucher</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_reports.bank_payment_voucher_template</field>
+        <field name="report_file">kg_reports.bank_payment_voucher_template</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>
+
+

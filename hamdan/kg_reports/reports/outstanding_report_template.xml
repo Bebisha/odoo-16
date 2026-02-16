@@ -1,0 +1,453 @@
+<odoo>
+    <!--    <template id="outstanding_html_container">-->
+    <!--        <t t-set="body_classname" t-value="'container'"/>-->
+    <!--        <html t-att-lang="lang and lang.replace('_', '-')"-->
+    <!--              t-att-data-report-margin-top="data_report_margin_top"-->
+    <!--              t-att-data-report-header-spacing="data_report_header_spacing"-->
+    <!--              t-att-data-report-dpi="data_report_dpi"-->
+    <!--              t-att-data-report-landscape="data_report_landscape"-->
+    <!--              t-att-web-base-url="web_base_url">-->
+    <!--            <head>-->
+    <!--                <meta charset="utf-8"/>-->
+    <!--                <meta name="viewport" content="initial-scale=1"/>-->
+    <!--                <title><t t-esc="title or 'Odoo Report'"/></title>-->
+    <!--                <t t-call-assets="web.report_assets_common" t-js="false"/>-->
+    <!--                &lt;!&ndash;The following is kind of a hack&ndash;&gt;-->
+    <!--                &lt;!&ndash;in an iframe, we don't want the session to perform qweb_templates rpc&ndash;&gt;-->
+    <!--                <script type="text/javascript">-->
+    <!--                    window.odoo = {};-->
+    <!--                    window.odoo.__session_info__ = {is_report: true};-->
+    <!--                </script>-->
+    <!--                <t t-call-assets="web.assets_common" t-css="false"/>-->
+    <!--                <t t-call-assets="web.report_assets_common" t-css="false"/>-->
+    <!--            </head>-->
+    <!--            <body t-att-class="'container' if not full_width else 'container-fluid'">-->
+    <!--                <div id="wrapwrap">-->
+    <!--                    <main>-->
+    <!--                        <t t-out="0"/>-->
+    <!--                    </main>-->
+    <!--                </div>-->
+    <!--            </body>-->
+    <!--               <div class="footer">-->
+    <!--                <table width="100%" class="table table-borderless table-condensed table-hover"-->
+    <!--                       style="text-align:center;font-size:10px;">-->
+    <!--                    <tr>-->
+    <!--                        <td width="33%" align="left">-->
+
+    <!--                            <small>-->
+    <!--                                Printed by:-->
+    <!--                                <span t-esc="form.get('create_uid')[1]"/>-->
+    <!--                            </small>-->
+    <!--                        </td>-->
+    <!--                        <td width="33%" align="center">-->
+    <!--                            <small align="right">-->
+    <!--                                <span>Page</span>-->
+    <!--                                <span class="page"/>-->
+    <!--                                of-->
+    <!--                                <span class="topage"/>-->
+    <!--                            </small>-->
+    <!--                        </td>-->
+    <!--                        <td align="right" width="33%">-->
+    <!--                            <small>-->
+    <!--                                <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y  %H:%M %p')"-->
+    <!--                                   align="left"/>-->
+    <!--                            </small>-->
+    <!--                        </td>-->
+    <!--                    </tr>-->
+    <!--                </table>-->
+    <!--            </div>-->
+    <!--        </html>-->
+
+    <!--    </template>-->
+
+
+    <template id="outstanding_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+
+                    <div class="oe_structure"/>
+                    <table width="100%" style="border:none; margin-top:-45px" class="table table-borderless">
+                        <tr style="border:none;">
+                            <td style="font-size:20px;border:none;" align="center">
+                                <t t-if="form.get('account_type')=='asset_receivable'">
+                                    <strong>Customer Outstanding Report
+                                    </strong>
+                                </t>
+                                <t t-if="form.get('account_type')=='liability_payable'">
+                                    <strong>Vendor Outstanding Report
+                                    </strong>
+                                </t>
+                                <t t-if="form.get('account_type')=='both'">
+                                    <strong>Partner Outstanding Report
+                                    </strong>
+                                </t>
+
+                            </td>
+                        </tr>
+                    </table>
+                    <!--                    <br/>-->
+
+
+                    <style>
+                        table, td ,th{
+                        border: 1px solid;
+                        padding:5px
+
+                        }
+
+                    </style>
+                    <table style="width:100%;border-collapse: collapse;border:none;font-size:13px"
+                           class="table table-borderless">
+                        <tr>
+                            <t t-if="form.get('is_as_on_date')">
+
+                                <span>
+                                    <td width="10%" style="border:none;">
+                                        <strong>
+                                            Date :
+                                        </strong>
+                                    </td>
+                                    <td style="border:none;">
+                                        <t t-esc="form.get('date_end')"
+                                           t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                    </td>
+                                </span>
+                            </t>
+                            <t t-else="">
+                                <td width="10%" style="border:none;">
+                                    <strong>
+                                        Date :
+                                    </strong>
+                                </td>
+                                <td width="20%" style="border:none;">
+                                    <t t-esc="form.get('date_start')"
+                                       t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </td>
+                                <td width="10%" style="border:none;">to</td>
+                                <td style="border:none;">
+                                    <t t-esc="form.get('date_end')"
+                                       t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </td>
+                            </t>
+
+                        </tr>
+                    </table>
+
+                    <t t-if="out_list">
+                        <t t-foreach="out_list" t-as="partner">
+                            <table class="table table-borderless table-sm table-reports"
+                                   style="width:100%;border-collapse: collapse;border:none;font-size:13px;padding:2px;">
+                                <tr>
+                                    <td width="10" style="border:none;">
+                                        <strong>
+                                            Business:
+                                        </strong>
+                                    </td>
+                                    <td style="border:none;">
+                                        <t t-esc="partner['partner']"/>
+
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table style="width:100%;border-collapse: collapse;border:none; font-size:11px;padding:2px;">
+
+                                <thead>
+                                    <tr>
+                                        <th width="10%">Doc Date</th>
+                                        <th width="10%">Inv. No.</th>
+                                        <th width="20%">Description/Reference no.</th>
+                                        <t t-if="form.get('account_type')=='liability_payable' or form.get('account_type')=='both'">
+                                            <th width="20%">Vendor Reference</th>
+                                        </t>
+                                        <th width="10%">Debit</th>
+                                        <th width="10%">Credit</th>
+                                        <th width="10%">Excl VAT Amt</th>
+                                        <th width="10%">VAT Amt</th>
+                                        <th width="10%">PDC Payment</th>
+                                        <!--                                        <th width="10%">Total Amt</th>-->
+                                        <th width="10%">Total Due Amt</th>
+                                        <th width="10%">Days Due
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="total_debit" t-value="0"/>
+                                    <t t-set="total_credit" t-value="0"/>
+                                    <t t-set="total_excl_vat_amt" t-value="0"/>
+                                    <t t-set="total_vat_amt" t-value="0"/>
+                                    <t t-set="total_pdc_amount" t-value="0"/>
+                                    <t t-set="total_amt" t-value="0"/>
+                                    <t t-set="total_due_amt" t-value="0"/>
+                                    <tr t-foreach="partner['invoice']" t-as="inv">
+                                        <td align="center">
+                                            <t t-esc="inv['doc_date']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="inv['doc_no']"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="inv['desc']"/>
+                                        </td>
+
+                                        <t t-if="form.get('account_type')=='liability_payable' or form.get('account_type')=='both'">
+                                            <td>
+                                                <t t-esc="inv['vendor_ref']"/>
+                                            </td>
+                                        </t>
+                                        <td align="right">
+                                            <t t-esc="'{:,.3f}'.format(inv['debit'])"/>
+
+                                            <t t-set="total_debit" t-value="total_debit+inv['debit']"/>
+
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="'{:,.3f}'.format(inv['credit'])"/>
+
+                                            <t t-set="total_credit" t-value="total_credit+inv['credit']"/>
+
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="'{:,.3f}'.format(inv['amount_untaxed'])"/>
+
+                                            <t t-set="total_excl_vat_amt"
+                                               t-value="total_excl_vat_amt+inv['amount_untaxed']"/>
+
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="'{:,.3f}'.format(inv['amount_tax'])"/>
+                                            <t t-set="total_vat_amt" t-value="total_vat_amt+inv['amount_tax']"/>
+
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="'{:,.3f}'.format(inv['pdc_amount'])"/>
+                                            <t t-set="total_pdc_amount" t-value="total_pdc_amount+inv['pdc_amount']"/>
+
+                                        </td>
+                                        <!--                                        <td align="right">-->
+                                        <!--                                            <t t-esc="'{:,.3f}'.format(inv['amount_total'])"/>-->
+                                        <!--                                            <t t-set="total_amt" t-value="total_amt+inv['amount_total']"/>-->
+
+                                        <!--                                        </td>-->
+                                        <td align="right">
+                                            <t t-esc="'{:,.3f}'.format(inv['amount_residual'])"/>
+                                            <t t-set="total_due_amt" t-value="total_due_amt+inv['amount_residual']"/>
+
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="inv['days_due']"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" align="center">
+                                            <strong>Total</strong>
+                                        </td>
+                                        <t t-if="form.get('account_type')=='liability_payable' or form.get('account_type')=='both'">
+                                            <td>
+                                            </td>
+                                        </t>
+                                        <td align="right">
+                                            <strong>
+                                                <t t-esc="'{:,.3f}'.format(total_debit)"/>
+
+                                            </strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <t t-esc="'{:,.3f}'.format(total_credit)"/>
+
+                                            </strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <t t-esc="'{:,.3f}'.format(total_excl_vat_amt)"/>
+
+                                            </strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <t t-esc="'{:,.3f}'.format(total_vat_amt)"/>
+
+                                            </strong>
+                                        </td>
+                                        <td align="right">
+                                            <strong>
+                                                <t t-esc="'{:,.3f}'.format(total_pdc_amount)"/>
+                                            </strong>
+                                        </td>
+                                        <!--                                        <td align="right">-->
+                                        <!--                                            <strong>-->
+                                        <!--                                                <t t-esc="'{:,.3f}'.format(total_amt)"/>-->
+                                        <!--                                            </strong>-->
+                                        <!--                                        </td>-->
+                                        <td align="right">
+                                            <strong>
+                                                <t t-esc="'{:,.3f}'.format(total_due_amt)"/>
+
+
+                                            </strong>
+                                        </td>
+                                        <td align="right">
+
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+                            <!--                        </t>-->
+                            <!--                        <t t-else="">-->
+                            <!--                            <p>No entries Found</p>-->
+                            <!--                        </t>-->
+                            <br/>
+                            <!--                        <br/>-->
+                        </t>
+
+                    </t>
+                    <br/>
+                    <br/>
+                    <t t-if="unallocated_pdcs">
+                        <div style="page-break-inside: avoid; width:100%">
+                            <table width="100%" style="border:none;">
+                                <tr style="border:none;">
+                                    <td style="font-size:20px;border:none;" align="center">
+                                        <strong>PDC</strong>
+
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <table style="width:100%;border-collapse: collapse;border:none; font-size:11px;padding:2px;">
+                                <thead>
+                                    <tr>
+                                        <th width="15%">PDC Name</th>
+                                        <th width="15%">Partner</th>
+                                        <th width="10%">Date</th>
+                                        <th width="12.5%">Invoices</th>
+                                        <th width="10%">Cheque Ref</th>
+                                        <th width="12.5%">Cheque Issued Bank</th>
+                                        <th width="17%">Memo</th>
+                                        <th width="8%">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="total_unlctd_amt" t-value="0"/>
+
+                                    <tr t-foreach="unallocated_pdcs" t-as="pdc">
+                                        <td align="center">
+                                            <t t-esc="pdc['name']"/>
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="pdc['partner']"/>
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="pdc['payment_date']"/>
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="pdc['invoices']"/>
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="pdc['cheque_ref']"/>
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="pdc['cheque_issued_bank']"/>
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="pdc['desc']"/>
+                                        </td>
+                                        <td align="center">
+                                            <t t-esc="'{:,.3f}'.format(pdc['amount'])"/>
+                                            <t t-set="total_unlctd_amt" t-value="total_unlctd_amt+pdc['amount']"/>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="7" align="center">
+                                            <strong>Total</strong>
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="'{:,.3f}'.format(total_unlctd_amt)"/>
+                                        </td>
+                                    </tr>
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-if="not out_list and not unallocated_pdcs">
+                        <p>No entries found for these partners</p>
+                    </t>
+
+                </div>
+
+
+                <!--            <odoo>-->
+                <!--                <template id="report_user_and_date" inherit_id="web.report_layout">-->
+                <!--                    <xpath expr="//head" position="after">-->
+                <!--                        <t t-if="format != 'your.model.name'">-->
+                <!--                            <div class="footer">-->
+                <!--                                <div style="text-align:right;font-size:10px">-->
+                <!--                                    <span t-esc="user_id.name"/>\-->
+                <!--                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y  %H:%M %p')"/>-->
+                <!--                                </div>-->
+                <!--                            </div>-->
+                <!--                        </t>-->
+                <!--                    </xpath>-->
+                <!--                </template>-->
+                <!--            </odoo>-->
+                <div class="footer">
+                    <div class="row">
+                        <div class="col col-md-auto" align="left">
+                            <small>
+                                Print Date:
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y')"
+                                      align="left"/>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="col col-md-auto" align="right">
+                        <small align="right">
+                            <span>Page</span>
+                            <span class="page"/>
+                            of
+                            <span class="topage"/>
+                        </small>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="paperformat_outstanding_report" model="report.paperformat">
+        <field name="name">Outstanding statement</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">60</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">50</field>
+        <field name="dpi">80</field>
+    </record>
+    <record id="outstanding_statement_action_print" model="ir.actions.report">
+        <field name="name">Outstanding Statement</field>
+        <field name="model">customer.outstanding.statement.wizard</field>
+        <field name="report_name">kg_reports.outstanding_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_reports.outstanding_report</field>
+        <field name="binding_model_id" ref="kg_reports.model_customer_outstanding_statement_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_reports.paperformat_outstanding_report"/>
+
+    </record>
+
+
+</odoo>

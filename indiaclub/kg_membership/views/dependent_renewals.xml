@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_dependent_renewal" model="ir.actions.act_window">
+        <field name="name">Dependent Renewals</field>
+        <field name="res_model">dependent.renewal</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first dependent renewal
+            </p>
+        </field>
+    </record>
+
+    <record id="view_dependent_renewal_tree" model="ir.ui.view">
+        <field name="name">dependent.renewal.tree</field>
+        <field name="model">dependent.renewal</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc" string="Dependent Renewals">
+                <field name="partner_id"/>
+                <!--                <field name="dependent_ids" widget="many2many_tags"/>-->
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'confirm'" decoration-success="state == 'invoiced'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dependent_renewal_form" model="ir.ui.view">
+        <field name="name">dependent.renewal.form</field>
+        <field name="model">dependent.renewal</field>
+        <field name="arch" type="xml">
+            <form string="Dependent Renewal">
+
+                <header>
+                    <button name="action_create_proforma" type="object" string="Create Proforma"
+                            class="btn-primary" states="draft"/>
+                    <button name="action_create_invoice_and_pay" type="object" string="Create Invoice"
+                            class="btn-primary" states="confirm"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirm,invoiced" readonly="1"/>
+                </header>
+
+                <sheet>
+
+                    <!-- Smart Buttons Section -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-invoice-dollar"
+                                string="Invoices"/>
+                    </div>
+
+                    <group>
+                        <field name="partner_id" attrs="{'readonly':[('state','!=','draft')]}"/>
+                        <field name="dependent_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                        <field name="membership_type_id"/>
+                        <field name="sale_id" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Membership Products">
+                            <field name="product_line_ids_dep" attrs="{'readonly':[('state','!=','draft')]}">
+                                <tree editable="bottom">
+                                    <field name="dependent_id" domain="[('id', 'in', parent.dependent_ids)]"/>
+                                    <field name="available_product_ids" invisible="1"/>
+                                    <field name="dependent_type"/>
+                                    <field name="product_id" domain="[('id', 'in', available_product_ids)]"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit" readonly="1"/>
+                                    <field name="sub_total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dependent_renewal_search" model="ir.ui.view">
+        <field name="name">dependent.renewal.search</field>
+        <field name="model">dependent.renewal</field>
+        <field name="arch" type="xml">
+            <search string="Search Renewals">
+                <field name="partner_id"/>
+                <field name="dependent_ids"/>
+                <filter string="This Month" name="this_month"
+                        domain="[('create_date','&gt;=', (context_today().replace(day=1)))]"/>
+                <filter string="Today" name="today" domain="[('create_date', '=', context_today())]"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

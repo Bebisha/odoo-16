@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="delivery_note_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <!--                <t t-foreach="transfer" t-as="i">-->
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <!--                        <center>-->
+                    <table style="width: 100%;">
+                        <tr>
+                            <!-- Centered Company Details -->
+                            <td style="text-align: center; padding-left: 80px;">
+                                <h1>Hamdan Trading Group LLC</h1>
+                                <strong>
+                                    <span t-esc="o.company_id.street"/>
+                                    <span t-esc="o.company_id.street2"/>
+                                    <span t-esc="o.company_id.city"/>
+                                    <span t-esc="o.company_id.state_id.display_name"/>
+                                    <span t-esc="o.company_id.country_id.display_name"/>
+                                </strong>
+                            </td>
+
+                            <!-- Logo on the Right -->
+                            <td style="text-align: right; vertical-align: top;">
+                                <img t-if='o.company_id.logo'
+                                     t-att-src='image_data_uri(o.company_id.logo)'
+                                     style="height: 100px; margin-top: 10px;"
+                                     alt='Logo'/>
+                            </td>
+                        </tr>
+                    </table>
+
+
+                    <!--                        </center>-->
+                    <center>
+                        <table style="width: 20%; border: 1px solid black; height:30px;">
+                            <tbody>
+                                <tr>
+                                    <th class="text-center" style="font-size:20px;">
+                                        DELIVERY NOTE
+                                    </th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </center>
+                    VATIN:
+                    <span t-field='o.partner_id.vat'/>
+                    <br/>
+                    <table class="roundedCorners"
+                           style="width:100%; height: 50px;
+                            border-radius: 25px; border:1px solid black; border-collapse: none; border-spacing: 0;
+                            border-collapse: separate;">
+                        <tbody>
+                            <tr>
+                                <td class="text-center"
+                                    style="padding:10px;border-right:1px solid black; border-bottom:none;">
+                                </td>
+                                <td class="text-center"
+                                    style="padding:10px;border-bottom:1px solid black;width:20%">
+                                    REF.NO.
+                                    <span t-field='o.name'/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding:10px;border-right:1px solid black; border-bottom:none;text-align: center;">
+                                    <t t-if='o.partner_id'>
+                                        <span t-field='o.partner_id.name'/>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if='o.partner_id.street'>
+                                        <span t-field='o.partner_id.street'/>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if='o.partner_id.street2'>
+                                        <span t-field='o.partner_id.street2'/>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if='o.partner_id.city'>
+                                        <span t-field='o.partner_id.city'/>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if='o.partner_id.state_id'>
+                                        <span t-field='o.partner_id.state_id'/>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if='o.partner_id.zip'>
+                                        <span t-field='o.partner_id.zip'/>
+                                        <br/>
+                                    </t>
+
+                                    <t t-if='o.partner_id.country_id'>
+                                        <span t-field='o.partner_id.country_id'/>
+                                        <br/>
+                                    </t>
+
+                                </td>
+                                <td style="padding:10px;
+                                     border-left:1px; border-bottom:none;width:50%;">
+                                    Delivery Date:
+                                    <span t-field="o.commitment_date"/>
+
+                                    <br/>
+                                    <br/>
+                                    Payment Period:
+                                    <span t-field='o.payment_term_id'/>
+                                    <br/>
+                                    <br/>
+                                    Sales Person:
+                                    <span t-field='o.user_id.name'/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"
+                                    style="padding:10px;border-right:1px solid black">
+                                </td>
+                                <td class="text-center"
+                                    style="padding:10px;">
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <table class="roundedCorners"
+                           style="border-radius: 25px; border:1px solid black;border-spacing: 0;
+                            border-collapse: separate;width:100%">
+                        <thead>
+                            <tr>
+                                <th style="width:1px;border-right:1px solid black;border-bottom:1px solid black;padding:10px;"
+                                    class="text-center"
+                                    rowspan="2">
+                                    S.NO
+                                </th>
+                                <th style="padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                    class="text-center"
+                                    rowspan="2">
+                                    DESCRIPTION
+                                </th>
+                                <th style="width:1px;padding:10px;border-bottom:1px solid black;"
+                                    class="text-center"
+                                    rowspan="2">
+                                    QTY
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="1"/>
+                            <tr t-foreach="o.order_line" t-as="lines">
+                                <t t-if="lines.product_template_id.detailed_type=='product'">
+                                    <td style="height:5px;border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                        <span t-esc="i"/>
+                                        <t t-set="i" t-value="i+1"/>
+                                    </td>
+                                    <td style="border-right:1px solid black;text-align:left;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                        <span t-field="lines.name"/>
+                                    </td>
+                                    <td style="text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                        <span t-field="lines.product_uom_qty"/>
+                                        <br/>
+                                        <span/>
+                                    </td>
+                                </t>
+                            </tr>
+                              <t t-if="len(o.order_line)&lt;10">
+                                 <tr t-foreach="range(10-len(o.order_line))" t-as="k"
+                                        style="height: 30px">
+                                    <td style="border-right:1px solid #484848;text-align:left;"/>
+                                    <td style="border-right:1px solid #484848;text-align:left;"/>
+                                    <td style="text-align:left;"/>
+                                </tr>
+                            </t>
+
+                        </tbody>
+                    </table>
+                    <br/>
+
+                    <br/>
+                    <br/>
+                    <table class="roundedCorners" align="left"
+                           style="width:100%;
+                            border-radius: 25px; border-collapse: none; border-spacing: 0;
+                            border-collapse: separate;">
+                        <tr style="width=100%; height: 90px;">
+                            <td class="roundedCorners"
+                                style="width:55%; border-radius: 25px; border: 1px solid black;">
+                                <div>
+                                    Order Date:
+                                    <span t-field="o.date_order"/>
+                                    <br/>
+                                    Order Reference:
+                                    <span t-field="o.lpo"/>
+                                    <br/>
+                                    Desc:
+                                    <span t-field="o.desc"/>
+                                </div>
+                            </td>
+                            <td style="border-top:none;border-bottom:none;width:5%;"/>
+                            <td class="roundedCorners"
+                                style="width:45%; border-radius: 25px; border: 1px solid black;text-align:center">
+
+                                <span style="font-weight:bold;" text-align="center">FOR HAMDAN TRADING GROUP LLC
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <!--                </t>-->
+            </t>
+        </t>
+    </template>
+    <!--    <record id="paperformat_dunlop_delivery_note" model="report.paperformat">-->
+    <!--        <field name="name">Delivery Note</field>-->
+    <!--        <field name="default" eval="True"/>-->
+    <!--        <field name="format">A4</field>-->
+    <!--        <field name="page_height">0</field>-->
+    <!--        <field name="page_width">0</field>-->
+    <!--        <field name="orientation">Portrait</field>-->
+    <!--        <field name="margin_top">20</field>-->
+    <!--        <field name="margin_bottom">20</field>-->
+    <!--        <field name="margin_left">10</field>-->
+    <!--        <field name="margin_right">10</field>-->
+    <!--        <field name="header_line" eval="False"/>-->
+    <!--        <field name="header_spacing">30</field>-->
+    <!--        <field name="dpi">80</field>-->
+    <!--    </record>-->
+
+    <record id="action_report_delivery_note" model="ir.actions.report">
+        <field name="name">Delivery Note</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_dunlop.delivery_note_report</field>
+        <field name="report_file">kg_dunlop.delivery_note_report</field>
+        <!--         <field name="paperformat_id" ref="paperformat_dunlop_delivery_note"/>-->
+        <field name="print_report_name">'Delivery Note - %s' % object.name</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+</odoo>

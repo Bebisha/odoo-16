@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="property_revenue_form">
+            <field name="name">property.cont.account.form</field>
+            <field name="model">property.cont.account</field>
+            <field name="arch" type="xml">
+                <form string="Property Revenue">
+                    <header>
+                        <button name="%(action_wizard_property_cont_revenue)d" string="Revenue Booking" type="action"
+                                class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="date" readonly="1"/>
+                                <field name="revenue" readonly="1"/>
+                                <field name="partner_id" readonly="1"/>
+                                <field name="cont_id" readonly="1"/>
+                                <field name="move_id" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_revenue_tree">
+            <field name="name">property.cont.account.tree</field>
+            <field name="model">property.cont.account</field>
+            <field name="arch" type="xml">
+                <tree editable='top'>
+                    <field name="name" readonly="1"/>
+                    <field name="date" readonly="1"/>
+                    <field name="cont_id" readonly="1"/>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="unit_id" widget="many2many_tags" readonly="1"/>
+                    <field name="revenue" readonly="1"/>
+                    <button type="object" name="revenue_move" string="Post" class="oe_highlight"/>
+                    <field name="move_id" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="property_revenue_calendar" model="ir.ui.view">
+            <field name="name">property.cont.account.calendar</field>
+            <field name="model">property.cont.account</field>
+            <field name="arch" type="xml">
+                <calendar string="Revenue" color="revenue" date_start="date">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="revenue"/>
+                    <field name="cont_id"/>
+                </calendar>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_revenue_pivot">
+            <field name="name">property.cont.account.pivot</field>
+            <field name="model">property.cont.account</field>
+            <field name="arch" type="xml">
+                <pivot string="Revenue">
+                    <field name="name"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_revenue_graph">
+            <field name="name">property.cont.account.graph</field>
+            <field name="model">property.cont.account</field>
+            <field name="arch" type="xml">
+                <graph string="Revenue">
+                    <field name="name"/>
+                </graph>
+            </field>
+        </record>
+
+
+        <!--Facility Building menu action-->
+        <record id="property_revenue_action" model="ir.actions.act_window">
+            <field name="name">Property Revenue</field>
+            <field name="res_model">property.cont.account</field>
+            <field name="view_mode">tree,calendar,pivot,graph</field>
+            <!--            <field name="search_view_id" ref="view_property_revenue_search"/>-->
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    No Record to show.
+                </p>
+            </field>
+        </record>
+        <menuitem id="property_revenue_menu" name="Revenue Sheet" parent="property_transaction_menu" sequence="2"
+                  action="property_revenue_action"/>
+    </data>
+</odoo>

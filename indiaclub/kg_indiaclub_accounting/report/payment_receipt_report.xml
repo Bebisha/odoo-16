@@ -1,0 +1,110 @@
+<odoo>
+    <template id="report_payment_receipt_document_kg" inherit_id="account.report_payment_receipt_document">
+         <xpath expr="//h3" position="replace">
+            <t t-if="o.payment_type == 'outbound'">
+                <h3>
+                    <strong>Payment Voucher:
+                        <span t-field="o.name"/>
+                    </strong>
+                </h3>
+            </t>
+            <t t-if="o.payment_type == 'inbound'">
+
+                <h3>
+                    <strong>Receipt Voucher:
+                        <span t-field="o.name"/>
+                    </strong>
+                </h3>
+            </t>
+        </xpath>
+        <xpath expr="//div[@class='col-6'][2]/span" position="replace">
+            <span t-field="o.payment_method_line_id.name"/>
+        </xpath>
+        <xpath expr="//div[@class='row']" position="inside">
+            <div class="col-6" t-if="o.narration">
+                Narration:
+                <span t-field="o.narration"/>
+            </div>
+
+
+        </xpath>
+        <xpath expr="//div[@class='row'][3]" position="after">
+            <div class="row">
+                <div class="col-6" t-if="o.check_number">
+                    Cheque Number:
+                    <span t-field="o.check_number"/>
+                </div>
+                <div class="col-6" t-if="o.cheque_date">
+                    Cheque Date:
+                    <span t-field="o.cheque_date"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@class='row'][4]" position="after">
+            <div class="row">
+                <div class="col-6" t-if="o.journal_id">
+                    Journal Name:
+                    <span t-field="o.journal_id.name"/>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@class='page']" position="after">
+            <div class="row">
+            </div>
+            <br/>
+            <br/>
+            <br/>
+            <br/>
+            <div class="row">
+                <div class="col-3">
+                    ............................
+
+                </div>
+                <div class="col-3" style="margin-left:40px;">
+                    ...................................
+                </div>
+                <div class="col-3" style="margin-left:40px;">
+                    ............................
+
+                </div>
+                <div class="col-3" style="margin-left:40px;">
+                    ...................................
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <strong>Prepared by</strong>
+
+                </div>
+                <div class="col-3" style="margin-left:40px;">
+                    <strong>Finance Manager</strong>
+                </div>
+                <div class="col-3"  style="margin-left:80px;">
+                    <strong>CEO</strong>
+
+                </div>
+                <div class="col-3">
+                    <strong>Internal Auditor</strong>
+                </div>
+            </div>
+            <br/>
+            <br/>
+            <br/>
+            <br/>
+            <div class="row">
+                <div class="col-3">
+                    ............................
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-3">
+                    <strong>Received By</strong>
+
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

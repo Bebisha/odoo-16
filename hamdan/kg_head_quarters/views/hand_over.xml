@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="hand_over_form">
+            <field name="name">hand.over.form</field>
+            <field name="model">hand.over</field>
+            <field name="arch" type="xml">
+                <form string="Hand Over">
+                    <header>
+                        <button string="Confirm" type="object" name="request_handover_action" states='draft'
+                                class="oe_highlight"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                                attrs="{'invisible': [('active', '=', True)]}"/>
+                        <div class="oe_title">
+                            <field name="active" invisible="1"/>
+                            <h1>
+                                <field name="name" default_focus="1" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+
+                            <group string="Handover">
+<!--                                <field name="by_partner"/>-->
+                                <field name="employee_id"/>
+                                <field name="location"/>
+                                <field name="work_location_id"/>
+                                <field name="designation"/>
+                                <field name="type" invisible="1"/>
+                                <field name="date" widget="date"/>
+                                <field name="user_id"/>
+                                <field name="reporting_authority"/>
+                                <field name="reporting_authority_id"/>
+                                <field name="reporting_authority_designation"/>
+                                <field name="company_id"/>
+                                <field name="attachment_ids" widget="many2many_binary"/>
+                            </group>
+                            <group string="Takeover">
+<!--                                <field name="takeover_by_partner"/>-->
+                                <field name="takeover_employee_id"/>
+                                <field name="takeover_location"/>
+                                <field name="takeover_work_location_id"/>
+                                <field name="takeover_designation"/>
+                                <field name="takeover_reporting_authority"/>
+                                <field name="takeover_reporting_authority_id"/>
+                                <field name="takeover_reporting_authority_designation"/>
+
+                            </group>
+                        </group>
+                        <group>
+                            <field name="outstanding_issues" placeholder="Outstanding Issues"/>
+                            <field name="imp_business_contact" placeholder="Important Business contact in your possession"/>
+                            <field name="imp_documents" placeholder="List Important Documents In Your Possession"/>
+                            <field name="immediate_actionable_if_any" placeholder="Immediate Actionable If Any"/>
+                            <field name="notes" placeholder="Internal Notes"/>
+
+                        </group>
+                        <notebook>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="hand_over_tree">
+            <field name="name">hand.over.tree</field>
+            <field name="model">hand.over</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="by_partner"/>
+                    <field name="employee_id"/>
+                    <field name="work_location_id" optional="hide"/>
+                    <field name="designation" optional="hide"/>
+                    <field name="user_id"/>
+                    <field name="reporting_authority"/>
+                    <field name="reporting_authority_designation" optional="hide"/>
+                    <field name="reporting_authority" optional="hide"/>
+                    <field name="company_id"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--property contract search-->
+        <record id="hand_over_search" model="ir.ui.view">
+            <field name="name">hand.over.search</field>
+            <field name="model">hand.over</field>
+            <field name="arch" type="xml">
+                <search string="Property maintenance">
+                    <field name="name" string="name" filter_domain="[('name','ilike',self)]"/>
+                    <field string="By" name="by_partner"/>
+                    <field string="Employee" name="employee_id"/>
+                    <field string="Responsible" name="user_id"/>
+                    <field string="State" name="state"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Property Contract menu action-->
+        <record id="hand_over_action" model="ir.actions.act_window">
+            <field name="name">Hand Over</field>
+            <field name="res_model">hand.over</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('type','=','hand_over')]</field>
+            <field name="context">{'default_type': 'hand_over'}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new hand over.
+                </p>
+            </field>
+        </record>
+        <!--        <record id="take_over_action" model="ir.actions.act_window">-->
+        <!--            <field name="name">Take Over</field>-->
+        <!--            <field name="res_model">hand.over</field>-->
+        <!--            <field name="view_mode">tree,form</field>-->
+        <!--            <field name="domain">[('type','=','take_over')]</field>-->
+        <!--            <field name="context">{'default_type': 'take_over'}</field>-->
+        <!--            <field name="help" type="html">-->
+        <!--                <p class="oe_view_nocontent_create">-->
+        <!--                    Click to add new take over.-->
+        <!--                </p>-->
+        <!--            </field>-->
+        <!--        </record>-->
+        <menuitem id="hand_over_menu" name="Hand-Over &amp; Take-Over" parent="menu_hr_services_request" sequence="1"
+                  action="hand_over_action"/>
+        <!--        <menuitem id="take_over_menu" name="Take Over" parent="menu_hr_services_request" sequence="2"-->
+        <!--                  action="take_over_action"/>-->
+
+    </data>
+</odoo>

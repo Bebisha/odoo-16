@@ -1,0 +1,133 @@
+<odoo>
+    <data>
+
+        <record id="sale_tree_inherit_onboarding" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//field[@name='activity_ids']" position='before'>
+                    <field name="date_order" string="Quotation Date"/>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position='after'>
+                    <field name="project_id"/>
+                    <field name="variation_ids" widget="many2many_tags" force_save="1"/>
+                </xpath>
+                <xpath expr="//field[@name='state']" position='after'>
+                    <field name="invoice_state"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_status']" position='attributes'>
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_tree_inherit_state" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='amount_total']" position='after'>
+                    <field name="invoice_state"/>
+                </xpath>
+                <xpath expr="//field[@name='invoice_status']" position='attributes'>
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position='after'>
+                    <field name="project_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@id='create_invoice']" position='replace'>
+                </xpath>
+                <xpath expr="//button[@id='create_invoice_percentage']" position='replace'>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position='after'>
+                    <field name="estimation_id" string="Estimation" optional="hide"/>
+                    <field name="category_id" string="Category" optional="hide"/>
+                    <field name="desc" string="Desc" optional="hide"/>
+                    <field name="discount" string="Discount" optional="hide"/>
+                </xpath>
+                <xpath expr="//button[@name='action_confirm']" position="before">
+                    <button name="print_xlsx" type="object" string="Pro Reg Xlsx"
+                            class="oe_highlight" invisible="1"/>
+                </xpath>
+                <field name="source_id" position="after">
+                    <field name="estimation_id" string="Estimation"/>
+                    <field name="revision_number" readonly="1" force_save="1"/>
+                    <field name="invoice_state" invisible="1"/>
+                </field>
+                <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='tax_id']"
+                           position="after">
+                    <field name="line_task_completion" widget="progressbar" optional="hide"/>
+                    <field name="percentage_check" widget="percentage"  invisible="1"/>
+
+
+                </xpath>
+                 <xpath expr="//group[@name='note_group']" position="after">
+
+                            <field name="note"
+                                   placeholder="Terms and conditions..."/>
+
+                 </xpath>
+
+                <xpath expr="//page[@name='other_information']" position='before'>
+                    <page name="sale_milestone" string="Payment Milestones">
+                        <field name="milestone_line_ids" attrs="{'readonly':[('state','!=','draft')]}">
+                            <tree editable="bottom">
+                                <field name="milestone"/>
+                                <field name="sale_line_id" string="Sale order Item"
+                                       domain="[('order_id','=',parent.id)]"/>
+                                <field name="percentage" widget="percentage"/>
+                                <field name="deadline"/>
+                            </tree>
+                        </field>
+                        <field name="set_values" invisible="1"/>
+                        <span><b>Invoice History</b></span>
+                    <field name="inv_line_ids"  force_save="1">
+                        <tree editable="bottom" create="False" delete="False">
+                            <field name="sale_id" invisible="1"/>
+<!--                             <field name="product_id" />-->
+                            <field name="date" string="Date"/>
+                            <field name="move_id" string="Reference"/>
+                            <field name="percent" string="Percentage"  sum="total" widget="percentage"/>
+                            <field name="amount"  sum="total" string="Amount"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                    </page>
+                    <page name="earlier_revisions" string="Estimation Earlier Revisions">
+                        <field name="earlier_revisions_summ_sale_ids" editable="bottom">
+                            <tree>
+                                <field name="name"/>
+                                <field name="earlier_revisions"/>
+                                <field name="remarks"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        <record id="mail_inherit" model="ir.ui.view">
+            <field name="name">mail.compose.message.inherit</field>
+            <field name="model">mail.compose.message</field>
+            <field name="inherit_id" ref="mail.email_compose_message_wizard_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='subject']" position='before'>
+                    <field name="email_cc" widget="many2many_tags_email" context="{'force_email':True, 'show_email':True}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.menu" id="sale.sale_menu_root">
+            <field name="name">Quotation</field>
+        </record>
+
+    </data>
+</odoo>

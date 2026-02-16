@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="kg_view_account_payment_register">
+        <field name="name">kg.account.payment.register</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_method_line_id']" position="after">
+                <field name="cheque_series"
+                       attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'required': [('payment_method_code', '=', 'check_printing')]}"/>
+                <field name="cheque_leaf_no"
+                       attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'required': [('payment_method_code', '=', 'check_printing')]}"
+                       options="{'no_create_edit': True, 'no_create': True}"/>
+                <field name="cheque_transaction_date" attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'required': [('payment_method_code', '=', 'check_printing')]}"/>
+                <field name="cheque_payee_name"
+                       attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')]}"/>
+                <field name="journal_type" invisible="1"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_account_payment_id_inherit" model="ir.ui.view">
+        <field name="name">account.payment.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_bank_id']" position="after">
+                <field name="is_real_estate" invisible="1"/>
+                <field name="property_id" attrs="{'invisible':[('is_real_estate','=',False)]}"/>
+                <field name="unit_id" attrs="{'invisible':[('is_real_estate','=',False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

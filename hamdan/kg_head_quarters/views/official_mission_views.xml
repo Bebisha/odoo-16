@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_official_mission_tree" model="ir.ui.view">
+        <field name="name">official.mission.tree</field>
+        <field name="model">official.mission</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Clearance">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="category"/>
+                <field name="facilities"/>
+                <field name="ticket_type"/>
+                <field name="company_id"/>
+                <field name="approval_state" optional="hide"/>
+                <field name="next_approval_user_ids" widget="many2many_tags" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state in ('draft','validate')"
+                       decoration-success="state in ('approve')" decoration-danger="state in ('reject','cancel')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_official_mission_form" model="ir.ui.view">
+        <field name="name">official.mission.form</field>
+        <field name="model">official.mission</field>
+        <field name="arch" type="xml">
+            <form string="Employee Clearance">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset" states='cancel'/>
+                    <button string="Cancel" type="object"
+                            name="cancel" states="validate,draft,approve"/>
+                    <button string="Amendment" type="object" groups="kg_head_quarters.group_official_mission_amendments"
+                            name="button_amendment" states="approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="category"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="dept_head_id"/>
+                            <field name="document_no" readonly="1"/>
+                            <field name="approval_id" domain="[('res_model_name', '=', 'official.mission')]"
+                                   attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="ticket_type" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="dest_location" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="travel_start_date" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+
+
+                            <field name="from_location_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="start_date" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="reason" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+
+                        </group>
+                        <group>
+
+                            <field name="facilities" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="is_domestic_international" widget="radio"
+                                   attrs="{'readonly': [('state', 'not in', ['draft'])]}"/>
+
+                            <!-- First region_id field (Only visible when 'international') -->
+                            <field name="region_id"
+                                   attrs="{'readonly': [('state', 'not in', ['draft'])],
+              'required': [('is_domestic_international', '=', 'international')],
+              'invisible': [('is_domestic_international', '=', 'domestic')]}"/>
+
+                            <!-- Label for region_id (Only visible when 'domestic') -->
+                            <label for="region_id"
+                                   attrs="{'invisible': [('is_domestic_international', '=', 'international')]}"/>
+
+                            <!-- Empty row containing region_id (Only visible when 'domestic') -->
+                            <div class="o_row"
+                                 attrs="{'invisible': [('is_domestic_international', '=', 'international')]}">
+                                <field name="region_id" invisible="1"/>
+                            </div>
+
+                            <field name="travel_mode" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="date" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="cost_center_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+
+<!--                            <field name="allowance"/>-->
+                            <field name="company_currency_id" invisible="1"/>
+
+                            <field name="alw_per_day"/>
+                            <field name="financial_class" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="travel_end_date" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="to_location_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="end_date" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+
+                            <field name="company_id"/>
+                              <field name="alw_combination_id" invisible="1"/>
+                            <field name="approval_user_ids" widget="many2many_tags" invisible="1"/>
+
+                        </group>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_official_mission" model="ir.actions.act_window">
+        <field name="name">Official Mission</field>
+        <field name="res_model">official.mission</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Main menu item -->
+    <menuitem id="menu_official_mission_main_menu" web_icon="kg_head_quarters,static/description/icon2.jpg" groups="kg_head_quarters.group_official_mission"
+              name="Official Mission"/>
+
+    <!-- Sub-menu under Main Menu -->
+    <menuitem id="menu_official_mission_sub_menu"
+              parent="menu_official_mission_main_menu"
+              name="Official Mission" sequence="0"/>
+
+    <!-- Child menu under Sub-menu -->
+    <menuitem id="menu_official_mission"
+              parent="menu_official_mission_sub_menu"
+              action="action_official_mission"
+              name="Official Mission"/>
+
+    <!-- Configuration Menu under Official Mission -->
+    <menuitem id="menu_official_mission_configuration"
+              parent="menu_official_mission_main_menu"
+              name="Configuration"
+              sequence="10"/>
+
+
+</odoo>

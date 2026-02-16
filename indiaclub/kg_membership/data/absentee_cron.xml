@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_absentee" model="ir.cron">
+        <field name="name">Absentee Reminder</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_member_request"/>
+        <field name="code">model._cron_absentee()</field>
+        <field name="state">code</field>
+    </record>
+
+    <record id="ir_cron_absentee" model="ir.cron">
+        <field name="name">Membership Renewal Reminder</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="code">model._cron_membership_renewal()</field>
+        <field name="state">code</field>
+    </record>
+
+    <record id="ir_cron_membership_conversion" model="ir.cron">
+        <field name="name">Membership Conversion</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="code">model.cron_membership_conversion()</field>
+        <field name="state">code</field>
+    </record>
+    <record id="ir_cron_membership_inactive" model="ir.cron">
+        <field name="name">Membership Inactive</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_dependent_registration"/>
+        <field name="code">model.cron_to_inactive()</field>
+        <field name="state">code</field>
+    </record>
+<!--    <record id="ir_cron_membership_not_paid_inactive" model="ir.cron">-->
+<!--        <field name="name">Expired Membership Inactive</field>-->
+<!--        <field name="interval_number">1</field>-->
+<!--        <field name="interval_type">days</field>-->
+<!--        <field name="numbercall">-1</field>-->
+<!--        <field name="doall" eval="False"/>-->
+<!--        <field name="model_id" ref="model_res_partner"/>-->
+<!--        <field name="code">model.cron_to_members_inactive()</field>-->
+<!--        <field name="state">code</field>-->
+<!--    </record>-->
+    <record id="ir_cron_membership_notification_kg" model="ir.cron">
+        <field name="name">Notifictaion before one month in renewal</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_res_partner"/>
+        <field name="code">model.send_membership_renewal_notifications()</field>
+        <field name="state">code</field>
+    </record>
+
+</odoo>

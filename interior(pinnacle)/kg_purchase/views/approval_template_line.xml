@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Adding a field in approval template lines  -->
+    <record id="approval_template_line_inherit_id_inherit" model="ir.ui.view">
+        <field name="name">Approval Template</field>
+        <field name="model">approval.template</field>
+        <field name="inherit_id" ref="web_approval.approval_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='approval_lines']/tree/field[@name='user_ids']" position="after">
+                <field name="is_approval"/>
+                <field name="reject_notify"/>
+                <field name="internal_approval"/>
+            </xpath>
+            <xpath expr="//page" position="after">
+                <page string="Internal Project">
+                    <field name="int_approval_lines" context="{'default_internal_approval':True}">
+                        <tree editable="bottom">
+                            <field name="order"/>
+                            <field name="name"/>
+                            <field name="user_ids" widget="many2many_tags"/>
+                            <field name="is_approval"/>
+                        </tree>
+                    </field>
+
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

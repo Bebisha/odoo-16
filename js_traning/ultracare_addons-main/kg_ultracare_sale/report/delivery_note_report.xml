@@ -1,0 +1,364 @@
+<odoo>
+    <data>
+        <template id="delivery_note_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <div class="header">
+                            <center>
+                                <h5>
+                                    <b>DELIVERY NOTE</b>
+                                </h5>
+                            </center>
+                        </div>
+
+                        <table style="width:100%;margin:5pt;padding-right:5px;">
+                            <tr>
+                                <td align="left" rowspan="3"
+                                    style="border:1px solid black;width:50%;padding-left:5px;padding-top:10px;">
+                                    <table style="border-10px;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;padding-right:5px;">
+                                        <tr style="border-10px;border-radius: 5px 5px 5px 5px;padding-right:5px;padding-left:5px;">
+                                            <span>
+                                                <b>Delivered To</b>
+                                            </span>
+                                            <br/>
+                                            <t t-if="doc.partner_id.parent_id.id">
+                                                <b>
+                                                    <span t-field="doc.partner_id.parent_id.name"/>
+                                                </b>
+                                                <br/>
+                                                <br/>
+                                                <t t-if="doc.partner_id.parent_id.street">
+                                                    <span t-field="doc.partner_id.parent_id.street"
+                                                          style="font-size:13"/>,
+                                                </t>
+                                                <t t-if="doc.partner_id.parent_id.street2">
+                                                    <span t-field="doc.partner_id.parent_id.street2"
+                                                          style="font-size:13"/>,
+                                                </t>
+                                                <t t-if="doc.partner_id.parent_id.city">
+                                                    <span t-field="doc.partner_id.parent_id.city" style="font-size:13"/>
+                                                </t>
+                                                <br/>
+                                                <t t-if="doc.partner_id.parent_id.state_id.name">
+                                                    <span t-field="doc.partner_id.parent_id.state_id.name"
+                                                          style="font-size:13"/>,
+                                                </t>
+                                                <t t-if="doc.partner_id.parent_id.country_id.name">
+                                                    <span t-field="doc.partner_id.parent_id.country_id.name"
+                                                          style="font-size:13"/>;
+                                                </t>
+                                                <t t-if="doc.partner_id.parent_id.phone">
+                                                    <br/>
+                                                    <span style="font-size:13">
+                                                        Tel:
+                                                        <span t-field="doc.partner_id.parent_id.phone"/>;
+                                                        <span t-field="doc.partner_id.parent_id.mobile"/>
+                                                    </span>
+                                                </t>
+                                                <t t-if="doc.partner_id.parent_id.email">
+                                                    <span style="font-size:13">
+                                                        <br/>
+                                                        <br/>
+                                                        <b>Email:
+                                                            <span t-field="doc.partner_id.parent_id.email"/>
+                                                        </b>
+                                                    </span>
+                                                </t>
+                                            </t>
+                                            <t t-else="">
+                                                <b>
+                                                    <span t-field="doc.partner_id.name"/>
+                                                </b>
+                                                <br/>
+                                                <br/>
+                                                <t t-if="doc.partner_id.street">
+                                                    <span t-field="doc.partner_id.street" style="font-size:13"/>,
+                                                </t>
+                                                <t t-if="doc.partner_id.street2">
+                                                    <span t-field="doc.partner_id.street2" style="font-size:13"/>,
+                                                </t>
+                                                <t t-if="doc.partner_id.city">
+                                                    <span t-field="doc.partner_id.city" style="font-size:13"/>
+                                                </t>
+                                                <br/>
+                                                <t t-if="doc.partner_id.state_id.name">
+                                                    <span t-field="doc.partner_id.state_id.name"
+                                                          style="font-size:13"/>,
+                                                </t>
+                                                <t t-if="doc.partner_id.country_id.name">
+                                                    <span t-field="doc.partner_id.country_id.name"
+                                                          style="font-size:13"/>;
+                                                </t>
+                                                <t t-if="doc.partner_id.phone">
+                                                    <br/>
+                                                    <span style="font-size:13">
+                                                        Tel:
+                                                        <span t-field="doc.partner_id.phone"/>;
+                                                        <span t-field="doc.partner_id.mobile"/>
+                                                    </span>
+                                                </t>
+                                                <t t-if="doc.partner_id.email">
+                                                    <span style="font-size:13">
+                                                        <br/>
+                                                        <br/>
+                                                        <b>Email:
+                                                            <span t-field="doc.partner_id.email"/>
+                                                        </b>
+                                                    </span>
+                                                </t>
+                                            </t>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td align="left" style="width:1%" rowspan="3"/>
+                                <td align="left" style="border:1px solid black;width:49%" rowspan="3">
+                                    <table style="border-10px;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;">
+                                        <tr style="border-10px;border-radius: 5px 5px 5px 5px;">
+                                            <td style="border:10px;width:46%">
+                                                <span>
+                                                    <b>Delivery Note No</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:10px;width:5%">
+                                                <span>
+                                                    <b>:</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:10px;width:49%">
+                                                <span t-field="doc.name"/>
+                                            </td>
+                                        </tr>
+                                        <tr style="border:none">
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>Date</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>:</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span t-field="doc.scheduled_date"
+                                                      t-options='{"widget": "date"}'/>
+                                            </td>
+                                        </tr>
+                                        <tr style="border:none">
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>Emirate</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>:</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span t-field="doc.destination"/>
+                                            </td>
+                                        </tr>
+                                        <tr style="border:none">
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>Buyer's Ref</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>:</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <t t-if="doc.invoice_document.po_no">
+                                                    <span t-field="doc.invoice_document.po_no"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-field="doc.sale_id.po_reference"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                        <tr style="border:none">
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>Supplier Ref</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>:</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <t t-if="doc.invoice_document.sale_order_id.id">
+                                                    <span t-field="doc.invoice_document.sale_order_id.name"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-field="doc.sale_id.name"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                        <tr style="border:none">
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>Payment Terms</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span>
+                                                    <b>:</b>
+                                                </span>
+                                            </td>
+                                            <td style="border:none;">
+                                                <span t-field="doc.sale_id.payment_term_id"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="height:10px;" width="100%">
+                            <tr width="100%">
+                                <td width="100%"/>
+                            </tr>
+                        </table>
+                        <table style="border-collapse:collapse;border-radius: 5px 5px 5px 5px;width:100%;margin:5pt;border-bottom: 1px solid black;border-top: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                            <thead>
+                                <tr width="100%"
+                                    style="border:1px solid black;vertical-align: middle;font-size: 11pt;padding-right:5px;padding-left:5px;padding-top:5px;padding-bottom:5px;">
+                                    <td align="center"
+                                        style="border:1px solid black;vertical-align: middle;font-size: 10pt;"
+                                        height="30px;">
+                                        <b>Sl No</b>
+                                    </td>
+                                    <td align="center"
+                                        style="border:1px solid black;vertical-align: middle;font-size: 10pt;">
+                                        <b>Item Description</b>
+                                    </td>
+                                    <td align="center"
+                                        style="border:1px solid black;vertical-align: middle;font-size: 10pt;">
+                                        <b>Qty</b>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <t t-set="j" t-value="1"/>
+                            <t t-foreach="doc.move_ids_without_package" t-as="line">
+                                <tr>
+                                    <td align="center"
+                                        style="border-left:1px solid #484848;border-right:1px solid #484848;vertical-align: middle;font-size: 10pt;"
+                                        height="30px;">
+                                        <span t-esc="j"/>
+                                        <t t-set="j" t-value="j+1"/>
+                                    </td>
+                                    <td align="left"
+                                        style="border-left:1px solid #484848;border-right:1px solid #484848;vertical-align: middle;font-size: 10pt;padding-left:5px;">
+                                        <span t-field="line.product_id.name"/>
+                                    </td>
+                                    <td align="center"
+                                        style="border-left:1px solid #484848;border-right:1px solid #484848;vertical-align: middle;font-size: 10pt;">
+                                        <span t-esc="'{:,.2f}'.format(line.quantity_done)"/>
+                                        <br/>
+                                    </td>
+                                </tr>
+                            </t>
+
+                            <t t-if="len(doc.move_ids_without_package)&lt;20">
+                                <tr t-foreach="range(20-len(doc.move_ids_without_package))" t-as="k"
+                                    style="height:33px">
+                                    <td style="border-right:1px solid #484848;border-left:1px solid #484848;text-align:left;"/>
+                                    <td style="border-right:1px solid #484848;text-align:left;"/>
+                                    <td style="border-right:1px solid #484848;text-align:left;"/>
+                                </tr>
+                            </t>
+                            <tr>
+                                <td align="center"
+                                    style="border:1px solid black;vertical-align: middle;font-size: 10pt;"
+                                    height="30px;"/>
+                                <td align="left"
+                                    style="border:1px solid black;vertical-align: left;font-size: 10pt;">
+                                    <span>
+                                        <b>Total :</b>
+                                    </span>
+                                </td>
+                                <td align="center"
+                                    style="border:1px solid black;vertical-align: middle;font-size: 10pt;">
+                                    <b>
+                                        <t t-esc="'%.2f'%sum([vl['quantity_done'] for vl in doc.move_ids_without_package])"/>
+                                    </b>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="border-collapse:collapse;width:100%;margin:5pt;">
+                            <tr>
+                                <td>
+                                    <span>
+                                        <strong>NOTE</strong>
+                                    </span>
+                                    <br/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span style="color: red; font-size:11pt;">
+                                        <b>
+                                            <t t-if="doc.note">
+                                                <span t-field="doc.note"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span>Delivery Damage should be reported in writing within 3 days from
+                                                    receipt of goods.
+                                                </span>
+                                            </t>
+                                        </b>
+                                    </span>
+                                    <br/>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="border-collapse:collapse;width:100%;margin:5pt;">
+                            <tr style="height:15pt;">
+                                <td colspan="5"/>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span>
+                                        GOODS DELIVERED BY:
+                                    </span>
+                                    <br/>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="border-collapse:collapse;width:100%;margin:5pt;">
+                            <tr style="height:7pt;">
+                                <td colspan="5"/>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span>
+                                        ASSESSED, RECEIVED AND QUANTITY CONFIRMED BY:
+                                    </span>
+                                    <br/>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="border-collapse:collapse;width:100%;margin:5pt;">
+                            <tr style="height:15pt;">
+                                <td colspan="5"/>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span>
+                                        RECEIPT DATE:
+                                    </span>
+                                    <br/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="member_duplicate_card_wizard" model="ir.actions.server">
+            <field name="name">Genereate New Card</field>
+            <field name="model_id" ref="kg_membership.model_member_duplicate_card_wizard"/>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_wizard()</field>
+        </record>
+    <record model="ir.ui.view" id="wizard_dupicate_card">
+        <field name="name">duplicate.card.form</field>
+        <field name="model">member.duplicate.card.wizard</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Lost Cards">
+
+                <group>
+                    <field name="member_id" options="{'no_create': True}"/>
+                    <field name="issuance_date"/>
+                    <field name="card_type" widget="radio"/>
+                    <field name="reason"/>
+                </group>
+
+                <footer>
+                    <button name="action_submit" string="Save" type="object"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+    <record id="member_wizard_action" model="ir.actions.act_window">
+
+        <field name="name">Membership Wizard</field>
+
+        <field name="type">ir.actions.act_window</field>
+
+        <field name="res_model">member.duplicate.card.wizard</field>
+
+        <field name="view_mode">form</field>
+
+        <field name="view_id" ref="wizard_dupicate_card"/>
+
+        <field name="target">new</field>
+
+    </record>
+    <menuitem id="member_wizard_menu_action"
+              sequence="10"
+              name="Lost Cards" action="member_wizard_action"/>
+</odoo>
+

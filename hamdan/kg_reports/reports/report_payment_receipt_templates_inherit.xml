@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_payment_receipt_templates_inherit" inherit_id="account.report_payment_receipt_document">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-foreach="docs" t-as="o">
+                <!--                <t t-esc="o"/>-->
+                <div class="page">
+                    <style>
+                        tr,table,td,th{
+                        border:1px solid black;
+                        font-size:14px;
+                        border-collapse: collapse;
+                        padding:5px
+
+                        }
+                    </style>
+                    <header>
+                        <table width="100%" class="table table-borderless" style="border:none;">
+                            <tr style="border:none;">
+                                <td align="center" width="15%" style="border:none;">
+                                    <img t-if="o.company_id.hamdan_trading_group_image"
+                                         t-att-src="image_data_uri(o.company_id.hamdan_trading_group_image)" alt="Logo"
+                                         style="height: 50px; margin-top: 10px;"/>
+                                    <!--                                    <img t-if='o.company_id.logo'-->
+                                    <!--                                         t-att-src='image_data_uri(o.company_id.logo)'-->
+                                    <!--                                         style="height: 50px; margin-top: 10px;"-->
+                                    <!--                                         alt='Logo'/>-->
+                                </td>
+                                <td align="center" style="font-size:20px;border:none;">
+                                    <t t-if="o.payment_type == 'inbound'">
+                                        <b>Receipt Voucher</b>
+                                    </t>
+                                    <t t-if="o.payment_type == 'outbound'">
+                                        <b>Payment Voucher</b>
+                                    </t>
+                                </td>
+                                <td width="15%" style="border:none;"/>
+                            </tr>
+                        </table>
+                    </header>
+                    <br/>
+                    <table width="100%" class="table table-borderless" style="border:none;">
+                        <tr style="border:none;">
+                            <td width="18%" style="border:none;">
+                                <strong>Organization</strong>
+                            </td>
+                            <td width="2%" style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td style="border:none;">
+                                <t t-esc="o.company_id.name"/>
+                            </td>
+                            <td style="border:none;">
+                                <strong>Party</strong>
+                            </td>
+                            <td style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td style="border:none;">
+                                <span t-field="o.partner_id"/>
+                            </td>
+                        </tr>
+                        <tr style="border:none;">
+                            <td style="border:none;">
+                                <strong>Document No</strong>
+                            </td>
+                            <td style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td width="25%" style="border:none;">
+                                <t t-esc="o.name"/>
+                            </td>
+                            <td style="border:none;">
+                                <strong>Journal</strong>
+                            </td>
+                            <td style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td width="25%" style="border:none;">
+                                <t t-esc="o.journal_id.name"/>
+                            </td>
+
+                        </tr>
+                        <tr style="border:none;">
+                            <td width="20%" style="border:none;">
+                                <strong>Transaction Date</strong>
+                            </td>
+                            <td style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td style="border:none;">
+                                <t t-esc="o.date" t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                            </td>
+                            <td width="16%" style="border:none;">
+                                <strong>Cheque Date</strong>
+                            </td>
+                            <td width="2%" style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td style="border:none;">
+                                <t t-if="o.payment_method_code =='check_printing'">
+                                    <span t-field="o.cheque_transaction_date"/>
+                                </t>
+                            </td>
+                        </tr>
+                        <tr style="border:none;">
+                            <td style="border:none;">
+                                <strong>Description</strong>
+                            </td>
+                            <td style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td style="border:none;">
+                                <t t-esc="o.ref"/>
+                            </td>
+                            <td style="border:none;">
+                                <strong>Cheque No</strong>
+                            </td>
+                            <td style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td style="border:none;">
+                                <t t-if="o.payment_method_code =='check_printing'">
+                                    <span t-field="o.cheque_leaf_no"/>
+                                </t>
+                            </td>
+
+                        </tr>
+                        <tr style="border:none;">
+                            <td style="border:none;">
+                                <strong>Branch</strong>
+                            </td>
+                            <td style="border:none;">
+                                <strong>:</strong>
+                            </td>
+                            <td colspan="4" style="border:none;">
+                                <t t-esc="o.branch_id.name"/>
+                            </td>
+
+                        </tr>
+                    </table>
+                        <t t-if="not o.is_internal_transfer">
+                        <table width="100%" class="table table-bordered"
+                               style="border-bottom:none;border-left:none;border-right:none">
+                            <thead>
+                                <tr>
+                                    <th>Account name</th>
+                                    <th>Debit</th>
+                                    <th>Credit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="credit" t-value="0"/>
+                                <t t-set="debit" t-value="0"/>
+                                <tr t-foreach="o.move_id.line_ids" t-as="line">
+                                    <td>
+                                        <t t-esc="line.account_id.name"/>
+                                    </td>
+                                    <td align="right">
+                                        <!--                                    <t t-esc="line.debit"/>-->
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.debit"/>
+
+                                        <t t-set="debit" t-value="debit+line.debit"/>
+
+                                    </td>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.credit"/>
+
+                                        <!--                                    <t t-esc="line.credit"/>-->
+                                        <t t-set="credit" t-value="credit+line.credit"/>
+
+                                    </td>
+                                </tr>
+                                <tr style="border:none;">
+                                    <td style="border:none">
+                                        <strong>Status:
+                                        </strong>
+                                        <t t-esc="dict(o.fields_get(allfields=['state'])['state']['selection'])[
+                        o.state]"/>
+                                    </td>
+                                    <td align="right" style="border:none">
+                                        <strong>
+                                            <!--                                        <t t-esc="debit"/>-->
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % debit"/>
+
+                                        </strong>
+
+                                    </td>
+                                    <td align="right" style="border:none">
+                                        <strong>
+                                            <!--                                        <t t-esc="credit"/>-->
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % credit"/>
+
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/>
+                    </t>
+
+                    <t t-if="o.is_internal_transfer">
+                        <table width="100%" class="table table-bordered"
+                               style="border-bottom:none;border-left:none;border-right:none">
+                            <thead>
+                                <tr>
+                                    <th>Account name</th>
+                                    <th>Debit</th>
+                                    <th>Credit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="debit" t-value="0"/>
+                                <tr>
+                                    <td>
+                                        <t t-esc="o.journal_id.default_account_id.name"/>
+                                    </td>
+                                    <td align="right">
+                                        <!--                                    <t t-esc="line.debit"/>-->
+<!--                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount"/>-->
+
+<!--                                        <t t-set="debit" t-value="debit+line.debit"/>-->
+
+                                    </td>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount"/>
+
+                                        <!--                                    <t t-esc="line.credit"/>-->
+<!--                                        <t t-set="credit" t-value="credit+line.credit"/>-->
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                     <td>
+                                        <t t-esc="o.destination_journal_id.name"/>
+                                    </td>
+                                    <td align="right">
+                                        <!--                                    <t t-esc="line.debit"/>-->
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount"/>
+
+                                        <t t-set="debit" t-value="debit+o.amount"/>
+
+                                    </td>
+                                    <td align="right">
+<!--                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount"/>-->
+
+                                        <!--                                    <t t-esc="line.credit"/>-->
+<!--                                        <t t-set="credit" t-value="credit+line.credit"/>-->
+
+                                    </td>
+                                </tr>
+
+                                <tr style="border:none;">
+                                    <td style="border:none">
+                                        <strong>Status:
+                                        </strong>
+                                        <t t-esc="dict(o.fields_get(allfields=['state'])['state']['selection'])[
+                        o.state]"/>
+                                    </td>
+                                    <td align="right" style="border:none">
+                                        <strong>
+                                            <!--                                        <t t-esc="debit"/>-->
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % debit"/>
+
+                                        </strong>
+
+                                    </td>
+                                    <td align="right" style="border:none">
+                                        <strong>
+                                            <!--                                        <t t-esc="credit"/>-->
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount"/>
+
+                                        </strong>
+                                    </td>
+                                </tr>
+
+
+                            </tbody>
+                        </table>
+                        <br/>
+                    </t>
+
+                    <t t-if="o.is_intercompany_transfer and o.fund_transfer_ids">
+                        <table width="100%" class="table table-bordered"
+                               style="border-bottom:none;border-left:none;border-right:none">
+                            <center>
+                            <h4>Payment Against Company</h4></center>
+                            <thead>
+                                <tr>
+                                    <th>company</th>
+                                    <th>Payment For</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.fund_transfer_ids" t-as="line">
+                                    <td>
+                                        <t t-esc="line.company_id.name"/>
+                                    </td>
+                                    <td align="left">
+                                        <t t-esc="line.company_account_id.name"/>
+
+                                    </td>
+                                    <td align="left">
+                                        <t t-esc="line.description"/>
+                                    </td>
+                                    <td align="right">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.amount"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </t>
+                </div>
+                <div class="footer">
+                    <table width="100%" class="table table-borderless" style="font-size:14px;">
+                        <t t-if="o.payment_type == 'inbound'">
+                            <tr>
+                                <td colspan="4" style="padding-bottom:50px">
+                                    <strong>Audited By</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4">
+                                    <strong>Amt In Words<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>:</strong>
+                                    <t t-esc="o.check_amount_in_words"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="25%" style="padding-bottom:50px">
+                                    <strong>Prepared By</strong>
+                                </td>
+                                <td width="25%" align="center">
+                                    <strong>Verified By</strong>
+                                </td>
+                                <td width="25%" align="center">
+                                    <strong>Authorized By</strong>
+                                </td>
+                                <td width="25%" align="center">
+                                    <strong>Received By</strong>
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-else="">
+                            <tr>
+                                <tr>
+                                    <td colspan="4">
+                                        <strong>Amt In Words<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]>:
+                                        </strong>
+                                        <t t-esc="o.check_amount_in_words"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" style="padding-bottom:50px">
+                                        <strong>Audited By</strong>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td align="right" style="padding-bottom:50px">
+                                        <strong>Reviewed by Divisional A/c Head</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" style="padding-bottom:50px">
+                                        <strong>Prepared By Site Accountant</strong>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td align="right" style="padding-bottom:50px">
+                                        <strong>Approved by Divisional GM</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" align="center">
+                                        <strong>Budget approved by Corporate Finance</strong>
+                                    </td>
+
+                                </tr>
+
+                            </tr>
+                        </t>
+                        <tr>
+                            <td>
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                      align="left"/>
+                            </td>
+                            <td colspan="2" align="center">
+                                <small>
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                        </tr>
+
+                    </table>
+                </div>
+            </t>
+
+        </xpath>
+
+    </template>
+
+    <record id="paperformat_payment_printout_report" model="report.paperformat">
+        <field name="name">Payment Printout Report</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">70</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">10</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="account.action_report_payment_receipt" model="ir.actions.report">
+        <field name="name">Payment</field>
+        <!--        <field name="model">account.payment</field>-->
+        <!--        <field name="report_type">qweb-pdf</field>-->
+        <!--        <field name="report_name">account.report_payment_receipt</field>-->
+        <!--        <field name="report_file">account.report_payment_receipt</field>-->
+        <!--        <field name="binding_model_id" ref="model_account_payment"/>-->
+        <!--        <field name="binding_type">report</field>-->
+        <field name="paperformat_id" ref="kg_reports.paperformat_payment_printout_report"/>
+
+
+    </record>
+</odoo>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="employee_accommodation_tree" model="ir.ui.view">
+        <field name="name">hr.accommodation.tree</field>
+        <field name="model">hr.accommodation</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Clearance">
+                <field name="employee_id"/>
+                <field name="employee_designation_id"/>
+                <field name="employee_dept_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('confirm', 'approve')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_accommodation_form" model="ir.ui.view">
+        <field name="name">hr.accommodation.form</field>
+        <field name="model">hr.accommodation</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Accommodation">
+                <header>
+                    <button string="Confirm" type="object" name="request_accommodation_expense" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Cancel" type="object" name="cancel_accommodation_expense" states='draft'/>
+                    <button string="Approve" type="object" groups="hr.group_hr_user"
+                            name="approve_accommodation_expense"
+                            states='request'/>
+                    <button string="Reject" type="object" groups="hr.group_hr_user" name="reject_accommodation_expense"
+                            states='request'/>
+                    <button string="Approve" type="object" groups="account.group_account_manager"
+                            name="approve_account_manager"
+                            states='validate'/>
+                    <button string="Reject" type="object" groups="account.group_account_manager"
+                            name="reject_account_manager"
+                            states='validate'/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='validate'/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+
+                        </group>
+                        <group>
+                            <field name="joining_date"/>
+                            <field name="employee_dept_id"/>
+                            <field name="company_id"/>
+                            <field name="employee_account_id"
+                                   attrs="{'required':[('state','in',('validate'))],'invisible':[('state','in',('draft','cancel','reject','request',))], 'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="debit_account_id"
+                                   attrs="{'required':[('state','in',('validate'))],'invisible':[('state','in',('draft','cancel','reject','request',))], 'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="journal_id"
+                                   attrs="{'required':[('state','in',('validate'))],'invisible':[('state','in',('draft','cancel','reject','request',))], 'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Accommodation Details">
+                            <group>
+                                <field name="accommodation_address"
+                                       attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                <field name="location"
+                                       attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                <field name="rent" widget="monetary" options="{'currency_field': 'currency_id'}"
+                                       attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                                <field name="rent_paid" invisible="1"/>
+                                <field name="acc_date"
+                                       attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Accommodation -->
+    <record model="ir.actions.act_window" id="action_employee_accommodation">
+        <field name="name">Employee Accommodation</field>
+        <field name="res_model">hr.accommodation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Accommodation Form
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Services Requests"
+              id="menu_hr_services_request"
+              parent="hr.menu_hr_root"
+              sequence="24"/>
+
+
+    <menuitem id="employee_accommodation" parent="menu_hr_services_request" name="Accommodation"
+              action="action_employee_accommodation" groups="base.group_user" sequence="10"/>
+</odoo>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_affiliation_request" model="ir.actions.report">
+        <field name="name">Affiliation Facility Form</field>
+        <field name="model">affiliation.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_membership.affiliation_request</field>
+        <field name="report_file">kg_membership.affiliation_request</field>
+        <field name="binding_model_id" ref="model_affiliation_request"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_membership.paperformat_registration_form"/>
+
+    </record>
+    <template id="affiliation_request">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <t t-if="o.ceo_approve">
+
+                            <table width="100%"
+                                   style="font-size: 20px; border-collapse: collapse;border:1px solid white;">
+                                <tr style="border:1px solid white;">
+                                    <td width="50%" align="center" style="border:1px solid white;">
+                                        <img t-att-src="image_data_uri(o.company_id.logo_web)"
+                                             style="height:90px;width:150px;margin-top:-70px;"
+                                             alt="Company Logo"/>
+                                    </td>
+                                </tr>
+                                <tr style="border:1px solid white;">
+                                    <td align="center" style="border:1px solid white;">
+                                        <strong>
+
+                                            <h2 align="center">Request For Affiliation Facility</h2>
+                                            <br/>
+
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <br/>
+                                <tr style="border:1px solid white;">
+                                    <td align="right"
+                                        style="padding-left:30px;padding-right:30px; border:1px solid white">
+                                        Date :
+                                        <span t-esc="' '.join([x.capitalize() for x in o.aff_date.strftime('%d %B %y').split(' ')])"/>
+                                    </td>
+
+                                </tr>
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px; border:1px solid white;">
+                                        <strong>
+                                            <t t-esc="o.club_id.name"/>
+                                        </strong>
+                                        <br/>
+                                        <t t-esc="o.club_id.address"/>
+                                        <br/>
+                                        <br/>
+                                        <t t-esc="o.club_id.street_1"/>
+                                        <br/>
+                                        <t t-esc="o.club_id.street_2"/>
+                                        <!--                                        <br/>-->
+                                        <!--                                        Juhu, Mumbai - 400049-->
+
+                                    </td>
+                                </tr>
+                                <br/>
+                                <br/>
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;padding-top:30px; border:1px solid white;">
+                                        Attn
+                                        <strong>
+                                            <t t-esc="o.club_id.partner_id.name"/>
+                                            <br/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr style="border:1px solid white;">
+                                    <td style=" padding-left:92px; border:1px solid white;">
+                                        <strong>
+                                            <t t-esc="o.club_id.designation_id.name"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;padding-top:30px; border:1px solid white;">
+                                        Dear Mr
+                                        <span>
+                                            <t t-esc="o.club_id.partner_id.name"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <br/>
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;padding-top:30px;padding-right:50px; border:1px solid white;">
+                                        This has reference to your letter dated
+                                        <span>
+                                            <t t-esc="o.club_id.confirm_date"/>
+                                        </span>
+                                        confirming reciprocal
+                                        relationship between our Clubs.
+                                    </td>
+                                </tr>
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;padding-top:30px;padding-right:50px; border:1px solid white;">
+                                        I would like to request you to kindly extend the affiliation facilities to:
+                                    </td>
+                                </tr>
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;padding-top:30px; border:1px solid white;">
+                                        <span style="margin-right: 117px;">Name</span>
+                                        <strong>
+                                            <span style="padding-top:30px;" t-esc="o.partner_id.name"/>
+                                        </strong>
+                                        <br/>
+                                        <br/>
+                                        <span style="margin-right:24px;padding-top:60px;">
+                                            Membership No
+                                        </span>
+                                        <strong>
+                                            <span style="padding-top:60px;" t-esc="o.membership_no"/>
+                                        </strong>
+                                        <br/>
+                                        <br/>
+                                        <span style="margin-right: 120px;">From</span>
+                                        <strong>
+                                            <span style="padding-top:30px;" t-esc="o.start_date.strftime('%d/%m/%Y')"/>
+                                        </strong>
+                                        to
+                                        <strong>
+                                            <span t-esc="o.end_date.strftime('%d/%m/%Y')"/>
+                                        </strong>
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <br/>
+                                <tr style="border:1px solid white;">
+                                    <br/>
+                                    <td style="padding-left:50px;padding-top:30px;padding-right:50px; border:1px solid white;">
+                                        He and his family will be visiting your Club during their visit. Please ensure
+                                        all
+                                        facilities are extended to him at your Club upon checking the relevant
+                                        documents.
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;padding-top:30px;padding-right:50px;border:1px solid white;">
+                                        We assure you that all the rules and regulations set down by your Club will be
+                                        followed.
+                                    </td>
+                                </tr>
+
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;padding-top:20px;border:1px solid white;">
+                                        Thanking You
+                                        <br/>
+                                        Kind Regards
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr style="border:1px solid white;">
+                                    <td style="padding-left:50px;border:1px solid white;">
+                                        <t t-if="o.sudo().ceo.sign_signature">
+                                            <img t-att-src="image_data_uri(o.sudo().ceo.sign_signature)"
+                                                 style="max-height: 4cm; max-width: 6cm;"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="o.ceo.name"/>
+                                        </t>
+                                        <br/>
+                                        CEO
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <table align="center" width="100%" style="font-size:25px;border:1px solid white;">
+                                <tr>
+                                    <td align="center" style="border:1px solid white;">
+                                        <p>To download the report, your Affiliation Request needs to be approved</p>
+
+                                    </td>
+                                </tr>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

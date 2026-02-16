@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_download_unrealized_gain_xls_form" model="ir.ui.view">
+        <field name="name">action.download.realized.gain.form</field>
+        <field name="model">unrealized.gain.report</field>
+        <field name="arch" type="xml">
+            <form string="Unrealized Exchange Gain Loss Report">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="date_from" />
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Print" type="object" name="action_download_unrealized_gain_xls"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_download_unrealized_gain_xls_wizard" model="ir.actions.act_window">
+        <field name="name">Unrealized Exchange Gain Loss Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">unrealized.gain.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="action_download_unrealized_gain_xls_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="menu_unrealized_gain_report"
+            parent="kg_ygg_database.menu_ygg_reporting"
+            name="Unrealized Exchange Gain Loss Report"
+            sequence="69"
+            action="action_download_unrealized_gain_xls_wizard"/>
+
+</odoo>

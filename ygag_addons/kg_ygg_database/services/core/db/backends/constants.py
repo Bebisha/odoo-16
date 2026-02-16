@@ -1,0 +1,5 @@
+# Default supporting db backends
+MSSQL_BACKEND = "mssql"
+MYSQL_BACKEND = "mysql"
+POSTGRES_BACKEND = "psql"
+DATABASES = [MSSQL_BACKEND, MYSQL_BACKEND, POSTGRES_BACKEND]

@@ -1,0 +1,199 @@
+<odoo>
+    <data>
+        <template id="daily_payment_report_temp">
+            <t t-call="web.html_container">
+
+                <div class="page">
+                    <style>
+                        .table-borderless td,
+                        .table-borderless th {
+                        border: 0;
+                        }
+                    </style>
+                    <div class="header">
+                        <table class='table table-borderless table-condensed table-hover'>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <span style="font-size:25px;">
+                                        <b>
+                                            Daily Payment Report
+                                        </b>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <b>
+                                        <span t-esc="company_name" style="font-size:20px;"/>
+                                    </b>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <b>
+                                        <span>From</span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <span t-esc="date_from" t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                </td>
+                                <td width="5%" align="right" style="font-size:13px;">
+                                    <b>
+                                        <span>To</span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <span t-esc="date_to" t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                </td>
+                                <td width="15%" align="right" style="font-size:13px;">
+                                    <b>
+                                        <span>Journal Type</span>
+                                    </b>
+                                </td>
+                                <td width="5%" align="left" style="font-size:13px;">
+                                    <span t-esc="journal_code"/>
+                                </td>
+                                <td width="60%" align="left" style="font-size:13px;">
+                                    <span t-esc="journal_name"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <table style='border-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;'>
+                        <thead>
+                            <tr style="border-bottom: 1px solid black;width:100%">
+                                <td style="border-bottom: 1px solid black;" colspan="10"/>
+                            </tr>
+                            <tr width="100%">
+                                <!--                                <td width="10%" align="left" style="font-size:10px;">-->
+                                <!--                                    <b>-->
+                                <!--                                        <span>-->
+                                <!--                                            Journal Date-->
+                                <!--                                        </span>-->
+                                <!--                                    </b>-->
+                                <!--                                </td>-->
+                                <td width="20%" align="left" style="font-size:13px;">
+                                    <b>
+                                        <span>
+                                            Name
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="20%" align="left" style="font-size:13px;">
+                                    <b>
+                                        <span>
+                                            Account
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="30%" align="left" style="font-size:13px;">
+                                    <b>
+                                        <span>
+                                            Label
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="10%" align="left" style="font-size:13px;">
+                                    <b>
+                                        <span>
+                                            Debit
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="10%" align="left" style="font-size:13px;">
+                                    <b>
+                                        <span>
+                                            Credit
+                                        </span>
+                                    </b>
+                                </td>
+                                <td width="10%" align="right" style="font-size:13px;">
+                                    <b>
+                                        <span>
+                                            Balance
+                                        </span>
+                                    </b>
+                                </td>
+
+                            </tr>
+
+                            <tr style="border-bottom: 1px solid black;width:100%">
+                                <td style="border-bottom: 1px solid black;" colspan="10"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="10" width="100%"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="10" width="100%"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3"/>
+                                <td colspan="2" align="right">Starting Balance:
+                                </td>
+                                <td colspan="1" align="right">
+                                    <strong t-esc="'{:,.2f}'.format(starting_balance)">
+                                    </strong>
+                                </td>
+                                <td>
+                                    <span t-esc="display_currency"/>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="10" width="100%"/>
+                            </tr>
+                            <t t-foreach="values" t-as="data">
+                                <tr width="100%">
+                                    <td width="25%" align="left" style="font-size:13px;">
+                                        <span t-esc="data['journal_number']"/>-
+                                        <span t-esc="data['journal_date']"/>
+
+                                    </td>
+                                    <td width="25%" align="left" style="font-size:13px;">
+                                        <span t-esc="data['account_code']"/>
+                                        <span t-esc="data['partner_id']"/>
+                                    </td>
+                                    <td width="20%" align="left" style="font-size:13px;">
+                                        <span t-esc="data['account_name']"/>
+                                    </td>
+
+                                    <td width="10%" align="right" style="font-size:13px;">
+                                        <t t-if="data['debit']">
+                                            <span t-esc="'{:,.2f}'.format(data['debit'])"/>
+                                        </t>
+                                    </td>
+                                    <td width="10%" align="right" style="font-size:13px;">
+                                        <t t-if="data['credit']">
+                                            <span t-esc="'{:,.2f}'.format(data['credit'])"/>
+                                        </t>
+                                    </td>
+                                    <td width="10%" align="right" style="font-size:13px;">
+                                        <!--                                        <span t-esc="values['starting_balance']" widget="monetary"-->
+                                        <!--                                           options="{'currency_field': 'currency_id'}"/>-->
+
+                                    </td>
+
+                                </tr>
+
+                            </t>
+                            <tr>
+                                <td colspan="3"/>
+                                <td colspan="2" align="right">Ending Balance:
+                                </td>
+
+                                <td colspan="1" align="right">
+                                    <strong t-esc="'{:,.2f}'.format(ending_balance)"/>
+                                </td>
+                                <td>
+                                    <span t-esc="display_currency"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+
+        </template>
+    </data>
+</odoo>

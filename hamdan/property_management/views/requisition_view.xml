@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="material_requisition_view" model="ir.ui.view">
+            <field name="name">Property Material Requisition</field>
+            <field name="model">material.purchase.requisition</field>
+            <field name="inherit_id" ref="bi_material_purchase_requisitions.material_purchase_requisition_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='capital_purchase']" position="before">
+                    <field name="is_real_estate" invisible="1"/>
+                    <field name="property_id" attrs="{'invisible':[('is_real_estate','=',False)]}"/>
+                    <field name="project_id" attrs="{'invisible':[('is_real_estate','=',False)]}"/>
+                </xpath>
+                <xpath expr="//field[@name='analytic_account_id']" position="after">
+<!--                                        <field name="unit_id" attrs="{'invisible':[('is_real_estate','=',False)]}"/>-->
+
+                    <label for="unit_id" attrs="{'readonly': [('state', 'in', ['done'])], 'invisible':[('is_real_estate','=',False)]}"/>
+                    <div class="o_row" attrs="{'invisible':[('is_real_estate','=',False)]}">
+                        <field name="unit_id" attrs="{'readonly': [('state', 'in', ['done'])]}"/>
+                        <button name="action_show_units"
+                                type="object" icon="fa-wrench" help="Show Material issues with this units"/>
+                    </div>
+
+                    <field name="workorder_id" attrs="{'invisible':[('is_real_estate','=',False)]}" readonly="1"/>
+                    <field name="complaints_id" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="purchase_requisition_view_kg" model="ir.ui.view">
+            <field name="name">Purchase Material Requisition</field>
+            <field name="model">purchase.requisitions</field>
+            <field name="inherit_id" ref="bi_material_purchase_requisitions.purchase_requisition_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='department_res_id']" position="after">
+                    <field name="is_real_estate" invisible="1"/>
+                    <field name="property_id" attrs="{'invisible':[('is_real_estate','=',False)]}"/>
+                    <field name="unit_id" attrs="{'invisible':[('is_real_estate','=',False)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

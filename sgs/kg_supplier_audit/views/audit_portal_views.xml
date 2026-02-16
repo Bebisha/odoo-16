@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="menu_view_audit_schedule" model="website.menu">
+        <field name="name">View Audit Schedule</field>
+        <field name="url">/view/audit/schedule</field>
+        <field name="parent_id" ref="website.main_menu"/>
+    </record>
+
+
+    <template id="view_audit_calendar_form" name="View Audit">
+        <t t-call="website.layout">
+            <!--            <t t-call="kg_supplier_audit.audit_calendar"/>-->
+            <div class="container">
+                <div class="col-md-12">
+                    <section id='audi_calendar_form'>
+                        <br/>
+                        <br/>
+                        <form id="audi_calendar" method="post">
+                            <div id="slots_availabilities" class="mb-3">
+                                <div id="calendar"
+                                     t-attf-class="px-0 #{'d-none' if month_first_available is False else ''}">
+                                    <t t-set="displayed_month_id"
+                                       t-value="month_kept_from_update if month_kept_from_update is not False else month_first_available"/>
+                                    <div t-foreach="slots" t-as="month" t-attf-id="month-#{month['id']}"
+                                         t-attf-class="o_audit_month #{'d-none' if month['id'] != displayed_month_id else ''}">
+                                        <div id="calendarHeader"
+                                             class="d-inline-flex align-items-baseline container-fluid">
+                                            <button t-if="month['id'] > 0" type="button" id="prevCal"
+                                                    t-attf-class="btn btn-primary o_js_calendar_navigate">
+                                                <i class="fa fa-arrow-left"/>
+                                            </button>
+                                            <span t-if="month['nb_slots_previous_months'] and audit_type.category == 'custom'"
+                                                  class="badge bg-o-color-2 rounded-circle align-self-start mt-n1 ml-n2"
+                                                  t-out="month['nb_slots_previous_months']"/>
+                                            <br/>
+                                            <h4 t-out="month['month']"
+                                                class="o_audit_month_name col text-center"/>
+                                            <button t-if="len(slots) > month['id'] + 1" type="button" id="nextCal"
+                                                    t-attf-class="btn btn-primary o_js_calendar_navigate ms-1">
+                                                <i class="fa fa-arrow-right"/>
+                                            </button>
+                                            <span t-if="month['nb_slots_next_months'] and audit_type.category == 'custom'"
+                                                  class="badge bg-o-color-2 rounded-circle align-self-start mt-n1 ml-n2"
+                                                  t-out="month['nb_slots_next_months']"/>
+                                        </div>
+                                        <table class="table mt-2">
+                                            <tr class="active">
+                                                <t t-foreach="formated_days" t-as="day">
+                                                    <th class="text-center p-md-2 p-1 align-middle" t-out="day"/>
+                                                </t>
+                                            </tr>
+                                            <tr t-foreach="month['weeks']" t-as="weeks" class="o_audit_days">
+
+                                                <t t-foreach="weeks" t-as="day">
+                                                    <t t-set="month_day"
+                                                       t-value="month['month_only']+str(day['day'].day)"/>
+                                                    <div t-att-id="'month_day%s' % (day['day'].day)"
+                                                         style="border: none;">
+                                                        <td t-attf-class="align-middle p-md-2 p-1 text-center#{day['slots'] and ' o_day' or ''} #{day['weekend_cls']} #{day['today_cls']}"
+                                                            t-attf-title="#{day['today_cls'] and 'Today' or ''}">
+                                                            <div t-out="day['day'].day"
+                                                                 t-attf-class="open_column o_day_wrapper mx-auto px-1 px-md-2 py-2 w-75 w-md-50 #{day['mute_cls']}"
+                                                                 t-att-month="month['month_only']"
+                                                                 t-att-day="day['day'].day"
+                                                                 t-att-title="day['mute_cls']"/>
+                                                        </td>
+                                                    </div>
+
+                                                    <div t-att-id="'hidden_box%s' % (month_day)" class="modal fade"
+                                                         style="height:60%;">
+                                                        <div class="modal-dialog modal-content">
+                                                            <main class="modal-body" id="sign-dialog" style="padding: 20px;">
+                                                                <div class="modal-header modal-header-primary py-3 border-0 rounded-top text-light">
+                                                                    <h5 class="modal-title"/>
+                                                                    <button type="button" class="btn-primary close_view"
+                                                                            t-att-month="month['month_only']"
+                                                                            t-att-day="day['day'].day"
+                                                                            data-bs-dismiss="modal">
+                                                                        <span aria-label="Close">×</span>
+                                                                    </button>
+                                                                </div>
+                                                                <form t-att-id="'audi_calendar_form_%s' % (day['day'].day)"
+                                                                      method="post">
+                                                                    <!--                                                                    <t t-set="start_date" t-value="month['start'].replace(day=day['day'].day)"/>-->
+                                                                    <t t-set="audits"
+                                                                       t-value="request.env['supplier.audit'].get_audits(day['day'].day, month['start'])"/>
+                                                                    <input type="hidden" name="day" id="day"
+                                                                           t-att-value="day['day'].day"/>
+                                                                    <input type="hidden" name="month" id="month"
+                                                                           t-att-value="month['month']"/>
+                                                                    <t t-if="audits">
+                                                                        <div class="mb-3">
+                                                                                <div class="row col-12">
+                                                                                    <div class="col-2" style="border:1px solid black;">
+                                                                                        <strong style="text-align:center;">
+                                                                                            Audit No
+                                                                                        </strong>
+
+                                                                                    </div>
+                                                                                    <div class="col-3" style="border:1px solid black;">
+                                                                                        <strong style="text-align:center;">
+                                                                                            Customer
+                                                                                        </strong>
+                                                                                    </div>
+                                                                                    <div class="col-3" style="border:1px solid black;">
+                                                                                        <strong style="text-align:center;">
+                                                                                            Supplier
+                                                                                        </strong>
+
+                                                                                    </div>
+                                                                                    <div class="col-2" style="border:1px solid black;">
+                                                                                        <strong style="text-align:center;">
+                                                                                            Assessor
+                                                                                        </strong>
+
+                                                                                    </div>
+                                                                                    <div class="col-2" style="border:1px solid black;">
+                                                                                        <strong style="text-align:center;">
+                                                                                            Status
+                                                                                        </strong>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                                <div class="row col-12">
+                                                                                    <t t-foreach="audits" t-as="a">
+                                                                                        <div class="col-2" style="border:1px solid black;">
+                                                                                        <span t-out="a.name"/>
+
+                                                                                    </div>
+                                                                                    <div class="col-3" style="border:1px solid black;">
+                                                                                        <span t-out="a.partner_id.name"/>
+                                                                                    </div>
+                                                                                    <div class="col-3" style="border:1px solid black;">
+                                                                                        <span t-out="a.supplier_id.name"/>
+
+                                                                                    </div>
+                                                                                    <div class="col-2" style="border:1px solid black;">
+                                                                                        <span t-out="a.assessor_id.name"/>
+
+                                                                                    </div>
+                                                                                    <div class="col-2" style="border:1px solid black;">
+                                                                                        <span t-field="a.state"/>
+                                                                                    </div>
+                                                                                    </t>
+                                                                                </div>
+                                                                        </div>
+                                                                    </t>
+                                                                    <t t-else="">
+                                                                        <h3 style="text-align:center;">No audits
+                                                                            available
+                                                                        </h3>
+                                                                    </t>
+
+
+                                                                </form>
+
+                                                            </main>
+                                                        </div>
+                                                    </div>
+
+                                                </t>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <br/>
+                        <br/>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

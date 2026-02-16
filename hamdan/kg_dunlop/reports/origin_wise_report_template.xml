@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="origin_wise_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+
+                <div class="page">
+                    <div class="oe_structure"/>
+
+                    <h2 style="font-size:28px;text-align:center;">
+                        <strong>
+                            Origin Wise Purchase and Sales Report
+                        </strong>
+                    </h2>
+                    <style>
+                        table, td ,th{
+                        border-collapse: collapse;
+                        border:1px solid;
+                        padding:3px;
+                        }
+
+                    </style>
+                    <table width="100%" style="font-size:14px;border:none;">
+                        <t t-set="result" t-value="(len(months) * 4)+2"/>
+                        <t t-if="result%3!= 0">
+                            <t t-set="size" t-value="result+3-(result % 3)"/>
+                        </t>
+                        <t t-else="">
+                            <t t-set="size" t-value="result"/>
+                        </t>
+                        <tr>
+                            <td t-att-colspan="size/3" style="font-size:14px;">
+                                <strong>
+                                    From:
+                                </strong>
+                                <t t-esc="start_month_abbr"/>-
+                                <t t-esc="form.get('year')"/>
+                            </td>
+                            <!--                            <td/>-->
+                            <td t-att-colspan="size/3" style="font-size:14px;">
+                                <strong>
+                                    To:
+                                </strong>
+                                <t t-esc="end_month_abbr"/>-
+                                <t t-esc="form.get('year')"/>
+
+                            </td>
+                            <!--                            <td t-att-colspan="size/4"/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <!--                            <td/>-->
+                            <td t-att-colspan="size/3" style="font-size:14px;">
+                                <strong>* Value in
+                                    <t t-esc="currency"/>
+                                </strong>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td rowspan="3" style="text-align:center;vertical-align: middle;">Sl No.</td>
+                            <td rowspan="3" style="text-align:center;vertical-align: middle;">Origin</td>
+                            <t t-foreach="months" t-as="month">
+                                <td colspan="4" style="text-align:center;"><t t-esc="month[1]"/>-
+                                    <t t-esc="form.get('year')"/>
+                                </td>
+                            </t>
+
+                        </tr>
+                        <tr>
+                            <t t-foreach="months" t-as="month">
+                                <td colspan="2" style="text-align:center;">Purchase</td>
+                                <td colspan="2" style="text-align:center;">Sale</td>
+                            </t>
+                        </tr>
+                        <tr>
+                            <t t-foreach="months" t-as="month">
+                                <td style="text-align:center;">
+                                    Qty
+                                </td>
+                                <td style="text-align:center;">
+                                    Value
+                                </td>
+                                <td style="text-align:center;">
+                                    Qty
+                                </td>
+                                <td style="text-align:center;">
+                                    Value
+                                </td>
+                            </t>
+                        </tr>
+                        <t t-set="index" t-value="0"/>
+                        <t t-set="purchase_qty" t-value="0"/>
+                        <t t-set="purchase_value" t-value="0"/>
+                        <t t-set="sale_qty" t-value="0"/>
+                        <t t-set="sale_value" t-value="0"/>
+                        <tr t-foreach="list_monthly_data" t-as="origin">
+
+                            <td style="text-align:center;">
+                                <t t-set="index" t-value="index+1"/>
+                                <t t-esc="index"/>
+                            </td>
+                            <td style="text-align:left;">
+                                <t t-esc="origin['origin']"/>
+
+                            </td>
+                            <t t-foreach="origin['months']" t-as="month">
+                                <t t-foreach="month_value" t-as="month_data">
+                                    <td style="text-align:right;">
+                                        <t t-esc="month_data_value or ''"/>
+                                    </td>
+
+                                </t>
+                            </t>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:center;">Total</td>
+
+                            <t t-foreach="list_month_total[0]" t-as="total">
+                                <t t-foreach="total_value" t-as="total_data">
+
+                                    <td style="text-align:right;">
+                                        <t t-esc="total_data_value or ''"/>
+                                    </td>
+                                </t>
+                            </t>
+
+                        </tr>
+                    </table>
+
+                </div>
+                <div class="footer">
+                    <table width="100%" class="table table-borderless table-condensed table-hover">
+                        <tr>
+                            <td width="33%" align="left">
+                                <small>
+                                    Printed by:
+                                    <span t-esc="form.get('create_uid')[1]"/>
+                                </small>
+                            </td>
+                            <td width="33%" align="center">
+                                <small align="right">
+                                    <span>Page</span>
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </small>
+                            </td>
+                            <td align="right" width="33%">
+                                <small>
+                                    Print Date:
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                          align="left"/>
+                                </small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+    <record id="paperformat_origin_wise_summary" model="report.paperformat">
+        <field name="name">Origin Wise Summary</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">297</field>
+        <field name="page_width">340</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">80</field>
+        <field name="margin_bottom">23</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">70</field>
+        <field name="dpi">100</field>
+    </record>
+    <record id="action_print_origin_wise_sale_purchase_report" model="ir.actions.report">
+        <field name="name">Origin-wise Purchase and Sale Report</field>
+        <field name="model">origin.wise.wizard</field>
+        <field name="report_name">kg_dunlop.origin_wise_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_dunlop.origin_wise_report</field>
+        <field name="paperformat_id" ref="kg_dunlop.paperformat_origin_wise_summary"/>
+
+    </record>
+
+</odoo>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="audit_checklist_temp_tree" model="ir.ui.view">
+            <field name="name">audit.checklist.template.tree</field>
+            <field name="model">audit.checklist.template</field>
+            <field name="arch" type="xml">
+                <tree string="Audit Checklist Template">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+        <record id="audit_checklist_temp_form" model="ir.ui.view">
+            <field name="name">audit.checklist.template.form</field>
+            <field name="model">audit.checklist.template</field>
+            <field name="arch" type="xml">
+                <form string="Audit Checklist Template">
+                    <header>
+                        <button name="action_import_lines" type="object"
+                                string="Import Checklist"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="e.g. Checklist Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date_from"/>
+                                <field name="partner_id"/>
+                            </group>
+                            <group>
+                                <field name="date_to"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Checklist">
+                                <field name="checklist_line_ids" widget="section_and_note_one2many">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create string="Add a line"/>
+                                            <create string="Add a section"
+                                                    context="{'default_display_type': 'line_section'}"/>
+                                            <create name="add_note_control"
+                                                string="Add a note"
+                                                context="{'default_display_type': 'line_note'}"/>
+                                        </control>
+                                        <field name="display_type" invisible="1"/>
+                                        <field name="checklist_temp_id" invisible="1"/>
+                                        <field name="item"/>
+                                        <field name="name" widget="section_and_note_text"/>
+                                        <field name="is_ko"/>
+                                        <field name="observations"/>
+                                        <field name="non_conformity"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_audit_checklist_temp" model="ir.actions.act_window">
+            <field name="name">Checklist Template</field>
+            <field name="res_model">audit.checklist.template</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+        <record id="audit_checklist_tree" model="ir.ui.view">
+            <field name="name">audit.checklist.tree</field>
+            <field name="model">audit.checklist</field>
+            <field name="arch" type="xml">
+                <tree string="Audit Checklist">
+                    <field name="name"/>
+                    <field name="audit_id"/>
+                    <field name="partner_id"/>
+                    <field name="date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        <record id="audit_checklist_form" model="ir.ui.view">
+            <field name="name">audit.checklist.form</field>
+            <field name="model">audit.checklist</field>
+            <field name="arch" type="xml">
+                <form string="Audit Checklist">
+                    <header>
+                        <button name="action_import_lines" type="object"
+                                string="Import Checklist"/>
+                        <button name="action_start_audit" type="object" class="oe_highlight" states="new"
+                                string="Start Audit"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="e.g. Checklist Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="supplier_id"/>
+                                <field name="supplier_ids" invisible="1"/>
+                                <field name="date"/>
+                            </group>
+                            <group>
+                                <field name="audit_id"/>
+                                <field name="template_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Checklist">
+                                <field name="checklist_line_ids" widget="section_and_note_one2many">
+                                    <tree editable="bottom" decoration-success="meet_requirement == 'A'"
+                                          decoration-warning="meet_requirement == 'B'"
+                                          decoration-info="meet_requirement == 'C'"
+                                          decoration-danger="meet_requirement == 'D'"
+                                          decoration-bf="meet_requirement == 'Major'"
+                                          decoration-muted="meet_requirement == 'NA'">
+                                        <control>
+                                            <create string="Add a line"/>
+                                            <create string="Add a section"
+                                                    context="{'default_display_type': 'line_section'}"/>
+                                            <create name="add_note_control"
+                                                string="Add a note"
+                                                context="{'default_display_type': 'line_note'}"/>
+                                        </control>
+                                        <field name="display_type" invisible="1"/>
+                                        <field name="checklist_id" invisible="1"/>
+                                        <field name="item"/>
+                                        <field name="name" widget="section_and_note_text"/>
+                                        <field name="is_ko"/>
+                                        <field name="observations"/>
+                                        <field name="meet_requirement"/>
+                                        <field name="score"/>
+                                        <field name="non_conformity"/>
+                                        <field name="document_ids" widget="many2many_binary"/>
+                                        <field name="warnings"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="CAPA">
+                                <field name="capa_line_ids">
+                                    <tree editable="bottom" create="0" delete="0"
+                                          decoration-success="meet_requirement == 'A'"
+                                          decoration-warning="meet_requirement == 'B'"
+                                          decoration-info="meet_requirement == 'C'"
+                                          decoration-danger="meet_requirement == 'D'"
+                                          decoration-bf="meet_requirement == 'Major'"
+                                          decoration-muted="meet_requirement == 'NA'">
+                                        <field name="checklist_id" invisible="1"/>
+                                        <field name="item" string="Requirement Number" readonly="1"/>
+                                        <field name="name" string="Requirement" readonly="1"/>
+                                        <field name="is_ko" readonly="1"/>
+                                        <field name="meet_requirement" string="Rating" readonly="1"/>
+                                        <field name="non_conformity" readonly="1"/>
+                                        <field name="root_cause"/>
+                                        <field name="corrective_action"/>
+                                        <field name="responsibility"/>
+                                        <field name="date_implementation"/>
+                                        <field name="review_acceptance"/>
+                                        <field name="warnings"/>
+                                        <field name="technical_status"/>
+                                        <field name="capa_status" string="Status"/>
+                                        <!--                                        <field name="document" widget="image"/>-->
+                                        <field name="document_ids" widget="many2many_binary"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="audit_checklist_line_graph_view">
+            <field name="name">audit.checklist.line.graph</field>
+            <field name="model">audit.checklist.line</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="CAPA Report" type="pie">
+                    <field name="meet_requirement" group="True"/>
+                    <field name="score"/>
+<!--                    <field name="item"/>-->
+                </graph>
+            </field>
+        </record>
+
+        <record id="sgs_import_xlsx" model="ir.ui.view">
+            <field name="name">Import Checklist</field>
+            <field name="model">sgs.import.xlsx</field>
+            <field name="arch" type="xml">
+                <form string="Import Checklist">
+                    <group>
+                        <group>
+                            <field name="file_name" invisible="1" />
+                            <field name="file" filename="filename" />
+                        </group>
+                        <group>
+                            <field name="checklist_id" invisible="1"/>
+                            <field name="checklist_temp_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <footer>
+                        <button name="import_file" string="Import" type="object" default_focus="1"
+                                class="oe_highlight"/>
+                        <button class="oe_highlight" string="Download Sample Template" type="object"
+                                name="button_download_sample_file" icon="fa-download" />
+                        <button string="Cancel" class="btn btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_sgs_import_lines" model="ir.actions.server">
+            <field name="name">Import Lines</field>
+            <field name="type">ir.actions.server</field>
+            <field name="model_id" ref="model_audit_checklist"/>
+            <field name="binding_model_id" ref="model_audit_checklist"/>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                action = records.action_import_lines()
+            </field>
+        </record>
+
+    </data>
+</odoo>

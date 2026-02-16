@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="custom_general_ledger_htg_tree_view" model="ir.ui.view">
+        <field name="name">general.ledger.tree</field>
+        <field name="model">account.move.line</field>
+        <field name="arch" type="xml">
+            <tree string="General Ledger HTG" create="false" edit="true" expand="context.get('expand', False)"
+                  multi_edit="1" sample="1">
+                <field name="move_id" invisible="1"/>
+                <field name="date" readonly="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1" optional="hide"/>
+                <field name="journal_id" readonly="1" options='{"no_open":True}' optional="show"/>
+                <field name="move_name" string="Journal Entry" widget="open_move_widget"/>
+                <field name="account_id" options="{'no_open': True, 'no_create': True}"
+                       domain="[('company_id', '=', company_id)]" groups="account.group_account_readonly"/>
+                <field name="partner_id" optional="show" attrs="{'readonly':[('move_type', '!=', 'entry')]}"/>
+                <field name="ref" optional="hide" readonly="False"/>
+                <field name="product_id" readonly="1" optional="hide"/>
+                <field name="name" optional="show"/>
+                <field name="tax_ids" widget="many2many_tags" width="0.5" optional="hide" readonly="1"/>
+                <field name="amount_currency" groups="base.group_multi_currency" optional="show" readonly="1"
+                       attrs="{'invisible':[('is_same_currency', '=', True)]}"/>
+                <field name="currency_id" readonly="1" groups="base.group_multi_currency" optional="hide"
+                       string="Currency" attrs="{'invisible':[('is_same_currency', '=', True)]}"/>
+                <field name="debit" sum="Total Debit" readonly="1"/>
+                <field name="credit" sum="Total Credit" readonly="1"/>
+                <field name="tax_tag_ids" string="Tax Grids" widget="many2many_tags" width="0.5" optional="hide"/>
+                <field name="discount_date" string="Discount Date" optional="hide"/>
+                <field name="discount_amount_currency" string="Discount Amount" optional="hide"/>
+                <field name="tax_line_id" string="Originator Tax" optional="hide" readonly="1"/>
+                <field name="date_maturity" readonly="1" optional="hide"/>
+                <field name="balance" sum="Total Balance" optional="hide" readonly="1"/>
+                <field name="matching_number" readonly="1" optional="show"/>
+                <field name="amount_residual" sum="Total Residual" string="Residual" readonly="1" optional="hide"
+                       attrs="{'invisible':[('is_account_reconcile', '=', False)]}"/>
+                <field name="amount_residual_currency" sum="Total Residual in Currency" string="Residual in Currency"
+                       readonly="1" optional="hide"
+                       attrs="{'invisible':['|', ('is_same_currency', '=', True), ('is_account_reconcile', '=', False)]}"/>
+                <field name="analytic_distribution" widget="analytic_distribution"
+                       groups="analytic.group_analytic_accounting"
+                       optional="show"
+                       options="{'product_field': 'product_id', 'account_field': 'account_id', 'force_applicability': 'optional'}"
+                />
+
+                <field name="move_type" invisible="1"/>
+                <field name="parent_state" invisible="1"/>
+                <field name="account_type" invisible="1"/>
+                <field name="statement_line_id" invisible="1"/>
+                <field name="company_currency_id" invisible="1"/>
+                <field name="is_same_currency" invisible="1"/>
+                <field name="is_account_reconcile" invisible="1"/>
+                <field name="sequence" invisible="1"/>
+<!--                <groupby name="partner_id">-->
+<!--                    <button name="edit" type="edit" icon="fa-edit" title="Edit"/>-->
+<!--                </groupby>-->
+            </tree>
+        </field>
+    </record>
+</odoo>

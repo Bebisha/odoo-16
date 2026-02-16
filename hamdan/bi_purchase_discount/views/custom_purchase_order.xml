@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="purchase_order_without_discount_template">
+            <t t-call="web.html_container">
+                <!--                <t t-call="web.external_layout">-->
+                <t t-call="web.basic_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <div class="row py-1 px-0" style="border: 1px solid black;width:100%">
+                            <table>
+                                <tr class="col-12">
+                                    <t t-if="o.company_id.company_image_ids">
+                                        <t t-foreach="o.company_id.company_image_ids" t-as="img">
+                                            <t t-if="img_index == 0">
+                                                <img t-att-src="image_data_uri(img.image_1920)" class="img-fluid"
+                                                     height="10%"/>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </tr>
+                            </table>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="page">
+                            <div class="row" style="text-align:center;border: 2px solid black;font-size:25px;">
+                                <br/>
+                                <div class="col-12">
+                                    <strong>
+                                        <span>Purchase Inquiry / Vendor Quote Form</span>
+                                    </strong>
+
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="border-right: 2px solid black;border-left: 2px solid black;font-size:14px; padding-top:10px;">
+                                <div class="col-1" style="text-align: left; padding-left:10px;">
+                                    <span>PI No :</span>
+                                </div>
+                                <div class="col-1" style="text-align: center">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-4">
+
+                                </div>
+                                <div class="col-2" style="text-align: left">
+                                    <span>Ven. Qtn. No.</span>
+                                </div>
+                                <div class="col-1" style="text-align: left">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-3" style="text-align: left">
+                                    <span t-esc="o.rfq_sequence"/>
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="font-size:14px;border-right: 2px solid black;border-left: 2px solid black">
+                                <div class="col-1" style="text-align: left; padding-left:10px;">
+                                    <span>PI Date</span>
+                                </div>
+                                <div class="col-1" style="text-align: center">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-4">
+                                    <t t-foreach="o.pr_requisition_ids" t-as="req">
+                                        <span t-esc="req.display_name"/>
+                                    </t>
+                                </div>
+                                <div class="col-2" style="text-align: left">
+                                    <span>Ven. Qtn. Date</span>
+                                </div>
+                                <div class="col-1" style="text-align: left">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-3">
+                                    <t t-if="o.vendor_reference_date">
+                                        <span t-esc="o.vendor_reference_date.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="font-size:14px;border-right: 2px solid black;border-left: 2px solid black">
+                                <div class="col-1" style="text-align: left; padding-left:10px;">
+                                    <span>PR No. :</span>
+                                </div>
+                                <div class="col-1" style="text-align: center">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-4">
+                                    <t t-foreach="o.pr_requisition_ids" t-as="req">
+                                        <span t-esc="req.display_name"/>
+                                    </t>
+                                </div>
+                                <div class="col-2" style="text-align: left">
+                                    <span>Currency</span>
+                                </div>
+                                <div class="col-1" style="text-align: left">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-3">
+                                    <span t-esc="o.currency_id.name"/>
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="font-size:14px;border-right: 2px solid black;border-left: 2px solid black">
+                                <div class="col-1" style="text-align: left; padding-left:10px;">
+                                    <span>PR Date</span>
+                                </div>
+                                <div class="col-1" style="text-align: center">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-4">
+                                    <span t-esc="o.create_date.strftime('%d-%m-%Y')"/>
+                                </div>
+                                <div class="col-6"/>
+                            </div>
+                            <div class="row"
+                                 style="font-size:14px;border-right: 2px solid black;border-left: 2px solid black;">
+                                <table class="table table-bordered"
+                                       style="border-top: 2px solid black;border-bottom: 2px solid black; padding:0 !important">
+                                    <thead style="display: table-row-group">
+                                        <tr>
+                                            <th class="text-center" style="width: 3%;border-right: 1px solid black;"
+                                                scope="col">S.N
+                                            </th>
+                                            <th class="text-center" style="width: 7%;border-right: 1px solid black;"
+                                                scope="col">Item code
+                                            </th>
+                                            <th class="text-center" style="width: 20%;border-right: 1px solid black;"
+                                                scope="col">Description
+                                            </th>
+                                            <th class="text-center" style="width: 10%;border-right: 1px solid black;"
+                                                scope="col">Brand
+                                            </th>
+                                            <th class="text-center" style="width: 5%;border-right: 1px solid black;"
+                                                scope="col">UOM
+                                            </th>
+                                            <th class="text-center" style="width: 5%;border-right: 1px solid black;"
+                                                scope="col">Qty
+                                            </th>
+                                            <th class="text-center" style="width: 10%;border-right: 1px solid black;"
+                                                scope="col">Unit Rate
+                                            </th>
+                                            <!--                                            <th class="text-center" style="width: 10%" scope="col">Unit Discount</th>-->
+                                            <th class="text-center" style="width: 10%;border-right: 1px solid black;"
+                                                scope="col">Amount
+                                            </th>
+                                            <th class="text-center" style="width: 20%;" scope="col">Remarks</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="i" t-value="1"/>
+                                        <t t-set="total_qty" t-value="0"/>
+                                        <t t-set="total_unit_rate" t-value="0"/>
+                                        <t t-set="total_amt" t-value="0"/>
+                                        <!--                                        <t t-set="net_amt" t-value="0"/>-->
+                                        <t t-foreach="o.order_line" t-as="line">
+                                            <tr>
+                                                <td align="center" style="border-right: 1px solid black;">
+                                                    <span t-esc="i"/>
+                                                    <t t-set="i" t-value="i+1"/>
+                                                </td>
+
+                                                <td align="center"
+                                                    style="border-right: 1px solid black;text-align: left;">
+                                                    <t t-esc="line.product_id.default_code"/>
+                                                </td>
+                                                <td align="left" style="border-right: 1px solid black;">
+                                                    <t t-esc="line.name"/>
+                                                </td>
+                                                <td align="left" style="border-right: 1px solid black;">
+                                                    <t t-esc="line.branch_id.name"/>
+                                                </td>
+                                                <td align="left" style="border-right: 1px solid black;">
+                                                    <t t-if="line.product_uom">
+                                                        <t t-esc="line.product_uom.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        No
+                                                    </t>
+                                                </td>
+                                                <td align="center" style="border-right: 1px solid black;">
+                                                    <t t-esc="line.product_qty"/>
+                                                    <t t-set="total_qty" t-value="line.product_qty+total_qty"/>
+                                                </td>
+                                                <td align="right" style="border-right: 1px solid black;">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_unit"/>
+                                                    <t t-set="total_unit_rate"
+                                                       t-value="line.price_unit+total_unit_rate"/>
+                                                    <!--                                                    <t t-esc="'%.3f'%(line.price_unit)"/>-->
+                                                </td>
+                                                <td align="right" style="border-right: 1px solid black;">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_subtotal"/>
+                                                    <t t-set="total_amt" t-value="line.price_subtotal+total_amt"/>
+
+
+                                                    <!--                                                    <t t-esc="'%.3f'%(line.price_subtotal)"/>-->
+
+                                                </td>
+                                                <td align="left">
+                                                    <t t-esc="line.remarks"/>
+                                                </td>
+                                                <!--                                                <t t-set="net_amt"-->
+                                                <!--                                                   t-value="net_amt + (line.price_unit * line.product_qty)"/>-->
+                                            </tr>
+                                        </t>
+                                        <tr>
+                                            <td colspan="5" style="border-right:1px solid black" align="center">Total
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_qty"/>
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_unit_rate"/>
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amt"/>
+                                            </td>
+                                            <td/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row"
+                                 style="font-size:15px;border-right: 2px solid black;border-left: 2px solid black;">
+                                <div class="row" style="padding:5px;">
+                                    <div class="col-11" style="text-align:right;  ">
+                                        <span style="font-size:17px;">Gross Amount :</span>
+                                    </div>
+                                    <div class="col-1" style="padding-left:5px;padding-top:2px;">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_untaxed"/>
+
+                                        <!--                                        <span t-esc="'%.3f'%(o.amount_total)"/>-->
+                                    </div>
+                                </div>
+                                <div class="row" style="padding:5px;"/>
+
+                            </div>
+                            <div class="row" style="border: 2px solid black;padding:17px;">
+                                <div class="col-3" style="text-align:right">
+                                    <span>
+                                        Quote Submission Date :
+                                    </span>
+                                </div>
+                                <div class="col-3">
+                                    <span t-esc="o.date_order.strftime('%d-%m-%Y')"/>
+
+                                </div>
+                                <div class="col-3" style="text-align:right">
+                                    <span>
+                                        Expected Delivery Date :
+                                    </span>
+                                </div>
+                                <div class="col-3">
+                                    <t t-if="o.date_planned">
+                                        <span t-esc="o.date_planned.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="border-left: 2px solid black;border-right: 2px solid black;padding:17px;">
+                                <div class="col-3" style="text-align:right">
+                                    <span>
+                                        Payment Terms :
+                                    </span>
+                                </div>
+                                <div class="col-3">
+                                    <span t-esc="o.payment_term_id.name"/>
+                                </div>
+                            </div>
+                            <div class="row" style="padding:35px;text-align:left;border: 2px solid black;">
+                                <span>Comments :</span>
+                                <span t-esc="o.description"/>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+
+        </template>
+        <template id="purchase_order_with_discount_template">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <div class="row py-1 px-0" style="border: 1px solid black;width:100%">
+                            <table>
+                                <tr class="col-12">
+                                    <t t-if="o.company_id.company_image_ids">
+                                        <t t-foreach="o.company_id.company_image_ids" t-as="img">
+                                            <t t-if="img_index == 0">
+                                                <img t-att-src="image_data_uri(img.image_1920)" class="img-fluid"
+                                                     height="10%"/>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </tr>
+                            </table>
+                        </div>
+                        <br/>
+                        <br/>
+                        <div class="page">
+                            <div class="row" style="text-align:center;border: 2px solid black;font-size:25px;">
+                                <br/>
+                                <div class="col-12">
+                                    <strong>
+                                        <span>Purchase Inquiry / Vendor Quote Form</span>
+                                    </strong>
+
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="border-right: 2px solid black;border-left: 2px solid black;font-size:14px;">
+                                <div class="col-1" style="text-align: left;padding-left:10px;padding-top:8px;">
+                                    <span>PI No :</span>
+                                </div>
+                                <div class="col-1" style="text-align: center; padding-top:8px;">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-5" style="padding-top:8px;">
+                                    <span t-esc="o.rfq_sequence"/>
+                                </div>
+                                <div class="col-2" style="text-align: left; padding-top:8px;">
+                                    <span>Ven. Qtn. No.</span>
+                                </div>
+                                <div class="col-1" style="text-align: left; padding-top:8px;">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-2" style="text-align: left; padding-top:8px;">
+                                    <t t-if="o.partner_ref">
+                                        <span t-esc="o.partner_ref"/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="font-size:14px;border-right: 2px solid black;border-left: 2px solid black">
+                                <div class="col-1" style="text-align: left; padding-left:10px;">
+                                    <span>PI Date</span>
+                                </div>
+                                <div class="col-1" style="text-align: center; ">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-5">
+                                    <t t-foreach="o.pr_requisition_ids" t-as="req">
+                                        <span t-esc="o.date_order.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                </div>
+                                <div class="col-2" style="text-align: left">
+                                    <span>Ven. Qtn. Date</span>
+                                </div>
+                                <div class="col-1" style="text-align: left">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-2">
+                                    <t t-if="o.vendor_reference_date">
+                                        <span t-esc="o.vendor_reference_date.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="font-size:14px;border-right: 2px solid black;border-left: 2px solid black; padding-bottom:10px;">
+                                <div class="col-1" style="text-align: left;padding-left:10px;">
+                                    <span>PR No. :</span>
+                                </div>
+                                <div class="col-1" style="text-align: center">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-5">
+                                    <t t-foreach="o.pr_requisition_ids" t-as="req">
+                                        <span t-esc="req.display_name"/>
+                                    </t>
+                                </div>
+                                <div class="col-2" style="text-align: left">
+                                    <span>Currency</span>
+                                </div>
+                                <div class="col-1" style="text-align: left">
+                                    <span>:</span>
+                                </div>
+                                <div class="col-2">
+                                    <span t-esc="o.currency_id.name"/>
+                                </div>
+                            </div>
+
+                            <div class="row"
+                                 style="font-size:14px;border-right: 2px solid black;border-left: 2px solid black;">
+                                <table class="table table-bordered"
+                                       style="border-top: 2px solid black;border-bottom: 2px solid black; padding:0 !important">
+                                    <thead style="display: table-row-group">
+                                        <tr>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                S.N
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Item code
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Description
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Brand
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                UOM
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Qty
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Unit Rate
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Unit Discount
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Amount
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Amount Excl VAT
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                VAT
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                VAT Amount
+                                            </th>
+                                            <th class="text-center" scope="col" style="border-right: 1px solid black;">
+                                                Amount incl VAT
+                                            </th>
+                                            <th class="text-center" scope="col" style="border:right:none">Remarks</th>
+
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="i" t-value="1"/>
+                                        <!--                                        <t t-set="net_amt" t-value="0"/>-->
+                                        <t t-set="discount" t-value="0"/>
+                                        <t t-set="total_qty" t-value="0"/>
+                                        <t t-set="total_unit_rate" t-value="0"/>
+                                        <t t-set="total_amt" t-value="0"/>
+                                        <t t-set="total_amt_excl_vat" t-value="0"/>
+                                        <t t-set="total_vat_amt" t-value="0"/>
+                                        <t t-set="total_amt_incl_vat" t-value="0"/>
+
+                                        <t t-foreach="o.order_line" t-as="line">
+                                            <tr>
+                                                <td align="center" style="border-right: 1px solid black;">
+                                                    <span t-esc="i"/>
+                                                    <t t-set="i" t-value="i+1"/>
+                                                </td>
+
+                                                <td align="center"
+                                                    style="border-right: 1px solid black; text-align: left;">
+                                                    <t t-esc="line.product_id.default_code"/>
+                                                </td>
+                                                <td align="left" style="border-right: 1px solid black;">
+                                                    <t t-esc="line.name"/>
+                                                </td>
+                                                <td align="left" style="border-right: 1px solid black;">
+                                                    <t t-esc="line.branch_id.name"/>
+                                                </td>
+                                                <td align="left" style="border-right: 1px solid black;">
+                                                    <t t-if="line.product_uom">
+                                                        <t t-esc="line.product_uom.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        No
+                                                    </t>
+                                                </td>
+                                                <td align="center" style="border-right: 1px solid black;">
+                                                    <t t-esc="line.product_qty"/>
+                                                    <t t-set="total_qty" t-value="total_qty+line.product_qty"/>
+
+                                                </td>
+                                                <td align="right" style="border-right: 1px solid black;">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_without_discount"/>
+                                                    <!--                                                    <t t-esc="'%.3f'%(line.price_without_discount)"/>-->
+                                                    <t t-set="total_unit_rate"
+                                                       t-value="total_unit_rate+line.price_without_discount"/>
+
+                                                </td>
+                                                <td align="center" style="border-right: 1px solid black;">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.discount"/>
+
+                                                    <!--                                                   <t t-esc="'%.3f'%(line.discount)"/>-->
+                                                    <t t-set="discount"
+                                                       t-value="discount+(line.discount * line.product_qty)"/>
+
+                                                </td>
+                                                <td align="right" style="border-right: 1px solid black;">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_subtotal"/>
+                                                    <t t-set="total_amt" t-value="total_amt+line.price_subtotal"/>
+
+                                                    <!--                                                    <t t-esc="'%.3f'%(line.price_subtotal)"/>-->
+
+                                                </td>
+                                                <td colspan="1" style="border-right: 1px solid black;" align="right">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_subtotal"/>
+                                                    <t t-set="total_amt_excl_vat"
+                                                       t-value="total_amt_excl_vat+line.price_subtotal"/>
+
+
+                                                    <!--                                                    <t t-esc="'%.3f'%(line.price_subtotal)"/>-->
+                                                </td>
+                                                <td colspan="1" style="border-right: 1px solid black;">
+                                                    <t t-esc="', '.join(map(lambda x: (x.description or x.name), line.taxes_id))"/>
+                                                </td>
+                                                <td colspan="1" style="border-right: 1px solid black;" align="right">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_tax"/>
+                                                    <t t-set="total_vat_amt" t-value="total_vat_amt+line.price_tax"/>
+
+                                                    <!--<t t-esc="'%.3f'%(line.price_tax)"/>&ndash;&gt;-->
+                                                </td>
+                                                <td align="right" style="border-right: 1px solid black;">
+                                                    <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_total"/>
+                                                    <t t-set="total_amt_incl_vat"
+                                                       t-value="total_amt_incl_vat+line.price_total"/>
+                                                    <!--                                                    <t t-esc="'%.3f'%(line.price_total)"/>-->
+                                                </td>
+                                                <td align="left">
+                                                    <t t-esc="line.remarks"/>
+                                                </td>
+                                                <!--                                                <t t-set="net_amt"-->
+                                                <!--                                                   t-value="net_amt + (line.price_unit * line.product_qty)"/>-->
+                                            </tr>
+                                        </t>
+                                        <tr>
+                                            <td align="center" colspan="5" style="border-right:1px solid black">
+                                                <span>Total</span>
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_qty"/>
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_unit_rate"/>
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % discount"/>
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amt"/>
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amt_excl_vat"/>
+                                            </td>
+                                            <td style="border-right:1px solid black"/>
+
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_vat_amt"/>
+
+                                            </td>
+                                            <td align="right" style="border-right:1px solid black">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amt_incl_vat"/>
+                                            </td>
+                                            <td/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="row"
+                                 style="font-size:15px;border-right: 2px solid black;border-left: 2px solid black;">
+                                <div class="row" style="padding:5px;">
+                                    <div class="col-11" style="text-align:right;  ">
+                                        <span style="font-size:17px;">Gross Amount :</span>
+                                    </div>
+                                    <div class="col-1" style="padding-left:5px;padding-top:2px;text-align: right;">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_untaxed"/>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding:5px;"/>
+                            </div>
+                            <div class="row"
+                                 style="font-size:15px;border-right: 2px solid black;border-left: 2px solid black;">
+                                <div class="row" style="padding:5px;">
+                                    <div class="col-11" style="text-align:right; ">
+                                        <span style="font-size:17px;">Total Discount :</span>
+                                    </div>
+                                    <div class="col-1" style="padding-left:5px;padding-top:2px;text-align: right;">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % discount"/>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding:5px;"/>
+                            </div>
+                            <div class="row"
+                                 style="font-size:15px;border-right: 2px solid black;border-left: 2px solid black;">
+                                <div class="row" style="padding:5px;">
+                                    <div class="col-11" style="text-align:right; ">
+                                        <span style="font-size:17px;">VAT Amount :</span>
+                                    </div>
+                                    <div class="col-1" style="padding-left:5px;padding-top:2px;text-align: right;">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_tax"/>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding:5px;"/>
+                            </div>
+                            <div class="row"
+                                 style="font-size:15px;border-right: 2px solid black;border-left: 2px solid black;">
+                                <div class="row" style="padding:5px;">
+                                    <div class="col-11" style="text-align:right; ">
+                                        <span style="font-size:17px;">Net Amount :</span>
+                                    </div>
+                                    <div class="col-1" style="padding-left:5px;padding-top:2px;text-align: right;">
+                                        <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_total"/>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding:5px;"/>
+                            </div>
+
+
+                            <div class="row" style="border: 2px solid black;padding:17px;">
+                                <div class="col-3" style="text-align:right">
+                                    <span>
+                                        Quote Submission Date :
+                                    </span>
+                                </div>
+                                <div class="col-3">
+                                    <span t-esc="o.date_order.strftime('%d-%m-%Y')"/>
+
+                                </div>
+                                <div class="col-3" style="text-align:right">
+                                    <span>
+                                        Expected Delivery Date :
+                                    </span>
+                                </div>
+                                <div class="col-3">
+                                    <t t-if="o.date_planned">
+                                        <span t-esc="o.date_planned.strftime('%d-%m-%Y')"/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="row"
+                                 style="border-left: 2px solid black;border-right: 2px solid black;padding:17px;">
+                                <div class="col-3" style="text-align:right">
+                                    <span>
+                                        Payment Terms :
+                                    </span>
+                                </div>
+                                <div class="col-3">
+                                    <span t-esc="o.payment_term_id.name"/>
+                                </div>
+                            </div>
+                            <div class="row" style="padding:20px;text-align:left;border: 2px solid black;">
+                                <span>Comments :</span>
+                                <span t-esc="o.description"/>
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+
+        </template>
+        <!--        <record id="paperformat_purchase_order_cutom" model="report.paperformat">-->
+        <!--            <field name="name">Purchase Order</field>-->
+        <!--            <field name="default" eval="True"/>-->
+        <!--            <field name="format">A4</field>-->
+        <!--            <field name="page_height">0</field>-->
+        <!--            <field name="page_width">0</field>-->
+        <!--            <field name="orientation">Portrait</field>-->
+        <!--            <field name="margin_top">8</field>-->
+        <!--            <field name="margin_bottom">5</field>-->
+        <!--            <field name="margin_left">5</field>-->
+        <!--            <field name="margin_right">5</field>-->
+        <!--            <field name="header_line" eval="False"/>-->
+        <!--            <field name="header_spacing">45</field>-->
+        <!--            <field name="dpi">80</field>-->
+        <!--        </record>-->
+
+
+    </data>
+</odoo>

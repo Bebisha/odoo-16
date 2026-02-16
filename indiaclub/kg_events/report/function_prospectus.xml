@@ -1,0 +1,563 @@
+<odoo>
+    <data>
+        <template id="fp_report_template">
+
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+
+                        <div class="header">
+                            <table class="table table-borderless table-condensed table-hover"
+                                   style="width:100%;margin:5pt; font-size:18px;">
+                                <tr width="100%">
+                                    <td width="50%">
+                                        <strong style="font-size:22px; text-transform:uppercase;">
+                                            <span t-esc="doc.company_id.name"/>
+                                        </strong>
+                                        <br/>
+                                        <span t-esc="doc.company_id.street"/>,<span t-esc="doc.company_id.street2"/>,
+                                        <span t-esc="doc.company_id.city"/>
+                                        <br/>
+                                        <span t-esc="doc.company_id.state_id.name"/>
+                                        -
+                                        <span t-esc="doc.company_id.country_id.name"/>
+                                        <br/>
+                                        Phone:
+                                        <span t-esc="doc.company_id.phone"/>
+                                    </td>
+                                    <td width="50%">
+                                        <img t-att-src="image_data_uri(doc.company_id.logo_web)"
+                                             style="height:90px;width:150px; margin-left: 220px" alt="Company Logo"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="text-align:center;">
+                                        <strong>
+                                            Function Prospectus For Event:<span t-esc="doc.event_sequence"/>(<span
+                                                t-esc="doc.stage_id.name"/>)
+                                            <br/>
+                                            (Account Holder:<span t-esc="request.env.user.name"
+                                                                  style="text-transform:uppercase;"/>)
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="border-bottom: 2px solid black;"/>
+                                </tr>
+                            </table>
+                        </div>
+                        <div>
+                            <table class="table table-borderless table-condensed table-hover"
+                                   style="font-size:20px;border-collapse:collapse;border-radius: 5px 5px 5px 5px;width:100%;border-bottom: 2px solid black;border-top: 2px solid black;border-left: 2px solid black;border-right: 2px solid black;">
+                                <tr width="100%">
+                                    <td width="20%" style="padding-top:10px;padding-left:10px;">Client Name:</td>
+                                    <td width="30%" style="padding-top:10px;">
+                                        <span t-esc="doc.client" style="text-transform:uppercase;"/>
+                                    </td>
+                                    <td width="20%" style="padding-top:10px;">Contact Person Name:</td>
+                                    <td width="30%" style="padding-top:10px;">
+                                        <span t-esc="doc.member_id.name" style="text-transform:uppercase;"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="20%" style="padding-left:10px;">Client Address:</td>
+                                    <td width="30%">
+                                        <t t-if="doc.client_address">
+                                            <span t-esc="doc.client_address"/>
+                                        </t>
+                                    </td>
+                                    <td width="20%">Contact Person Email:</td>
+                                    <td width="30%">
+                                        <span t-esc="doc.member_id.email"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="20%" style="padding-left:10px;">TRN No.:</td>
+                                    <td width="30%">
+                                        <span t-esc="doc.trn_no"/>
+                                    </td>
+                                    <td width="20%">Contact Person Phone:</td>
+                                    <td width="30%">
+                                        <span t-esc="doc.member_id.phone"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="20%"/>
+                                    <td width="30%"/>
+                                    <td width="20%">FAX:</td>
+                                    <td width="30%">
+                                        <span t-esc="doc.member_id.fax"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="20%"/>
+                                    <td width="30%"/>
+                                    <td width="20%">Telephone:</td>
+                                    <td width="30%">
+                                        <span t-esc="doc.member_id.phone"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class="table table-borderless table-condensed table-hover"
+                                   style="margin-top:10px; font-size:20px;border-collapse:collapse;border-radius: 5px 5px 5px 5px;width:100%;border-bottom: 2px solid black;border-top: 2px solid black;border-left: 2px solid black;border-right: 2px solid black;">
+                                <tr width="100%">
+                                    <td width="25%" style="padding-left:10px;padding-top:10px;">Booking Source:</td>
+                                    <td width="75%" style="padding-top:10px;">
+                                        <span t-esc="doc.booking_source" style="text-transform:uppercase;"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table class="table table-borderless table-condensed table-hover"
+                                   style="margin-top:50px; font-size:20px;border-collapse:collapse;border-radius: 5px 5px 5px 5px;width:100%;border-bottom: 2px solid black;border-top: 2px solid black;border-left: 2px solid black;border-right: 2px solid black;">
+                                <tr style="background-color:#eae9f1; border-bottom: 2px solid black;">
+                                    <td colspan="4" style="padding-left:10px;padding-top:10px;border:2px solid black">
+                                        FUNCTION:
+                                        <span t-esc="doc.name" style="text-transform:uppercase;"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4"
+                                        style="padding-left:10px;padding-top:20px;border-right: 2px solid black;">
+                                        <strong>Summary Information</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="30%" style="padding-left:20px; padding-top:10px;">
+                                        <span>DATE OF FUNCTION</span>
+
+                                    </td>
+                                    <td colspan="3" style="border-right: 2px solid black;">:
+                                        <span t-esc="doc.date_begin.strftime('%d/%m/%Y')"/>
+
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td style="padding-left:20px;padding-top:10px;">
+                                        <span>TIME OF FUNCTION</span>
+                                    </td>
+                                    <td style="padding-top:10px;border-right: 2px solid black;" colspan="3">
+                                        : FROM
+                                        <span t-esc="(doc.date_begin + datetime.timedelta(hours=4)).strftime('%H:%M')"/>
+                                        TO
+                                        <span t-esc="(doc.date_end + datetime.timedelta(hours=4)).strftime('%H:%M')"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-left:20px;padding-top:10px;">
+                                        <span>VENUE</span>
+                                    </td>
+                                    <td style="padding-top:10px;border-right: 2px solid black;" colspan="3">:
+                                        <t t-foreach="doc.hall_id" t-as="hall">
+                                            <span t-esc="hall.name"
+                                                  style="text-transform:uppercase; margin-right:10px;"/>,
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-left:20px;padding-top:10px;">
+                                        <span>NO. OF PAX</span>
+                                    </td>
+                                    <td colspan="3" style="border-right: 2px solid black;">
+                                        :
+                                        <span t-esc="doc.pax_no" style="padding-top:10px;"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-left:20px;padding-top:10px;">
+                                        <span>EXPECTED PAX</span>
+                                    </td>
+                                    <td colspan="3" style="border-right: 2px solid black;">
+                                        :
+                                        <span t-esc="doc.expected_pax" style="padding-top:10px;"/>
+                                    </td>
+                                </tr>
+                                <t t-if="doc.hall_id">
+                                    <tr>
+                                        <td style="padding-left:20px; padding-top:10px;">
+                                            <span>SEATING ARRANGEMENT</span>
+                                        </td>
+                                        <td style=" padding-top:10px;border-right: 2px solid black;">:
+                                            <t t-foreach="doc.hall_id" t-as="hall">
+                                                <span t-esc="hall.type_of_sitting"
+                                                      style="padding-right:20px; text-transform:uppercase;"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td style="padding-left:20px; padding-top:10px;">
+                                        <span>PRICING DETAILS</span>
+                                    </td>
+                                    <td style="padding-top:10px;border-right: 2px solid black;" colspan="3">
+                                        : Venue Rental - [AED]
+                                        <span t-esc="doc.venue_rental"/>
+                                        (Inclusive of Tax)
+                                        <br/>
+                                        <span style="padding-left:10px">F&amp;B Charges - [AED]
+                                            <span t-esc="doc.fnb_charges"/>
+                                            (Inclusive of Tax)
+                                            <br/>
+                                        </span>
+                                        <span style="padding-left:10px">F&amp;B Charges Per Pax - [AED]
+                                            <span t-esc="doc.fnb_charges_per_pax"/>
+                                            (Inclusive of Tax)
+                                            <br/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <t t-if="doc.created_by">
+                                    <tr>
+                                        <td style="padding-left:20px; padding-top:10px;">
+                                            <span>CREATED BY</span>
+                                        </td>
+                                        <td style=" padding-top:10px;border-right: 2px solid black;">:
+                                            <span t-esc="dict(doc.fields_get(allfields=['created_by'])['created_by']['selection'])[doc.created_by]"
+                                                style="padding-right:20px; text-transform:uppercase;"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="doc.supervisor">
+                                    <tr>
+                                        <td style="padding-left:20px; padding-top:10px;">
+                                            <span>SUPERVISOR</span>
+                                        </td>
+                                        <td style=" padding-top:10px;border-right: 2px solid black;">:
+                                            <span t-esc="dict(doc.fields_get(allfields=['supervisor'])['supervisor']['selection'])[doc.supervisor]"
+                                                style="padding-right:20px; text-transform:uppercase;"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="doc.setup_notes">
+                                    <tr>
+                                        <td style="padding-left:20px; padding-top:10px;">
+                                            <span>SETUP NOTES</span>
+                                        </td>
+                                        <td style=" padding-top:10px;border-right: 2px solid black;" colspan="3">
+                                            :
+                                            <span t-esc="doc.setup_notes" style=" text-transform:uppercase;"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="doc.board_display">
+                                    <tr>
+                                        <td style="padding-left:20px; padding-top:10px;">
+                                            <span>BOARD DISPLAY</span>
+                                        </td>
+                                        <td style=" padding-top:10px;border-right: 2px solid black;" colspan="3">
+                                            :
+                                            <span t-esc="doc.board_display" style=" text-transform:uppercase;"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="doc.package_ids">
+                                    <tr>
+                                        <td style="padding-left:10px;padding-top:20px;border-right: 2px solid black;"
+                                            colspan="4">
+                                            <strong>Food &amp; Beverage Details</strong>
+                                        </td>
+                                    </tr>
+                                    <tr style="height: 30px;border: 1px solid black;margin:10px;">
+                                        <td style="font-weight:bold; border-right:1px solid black;text-align:center;">
+                                            Product
+                                        </td>
+                                        <td style="font-weight:bold; border-right:2px solid black;text-align:center;">
+                                            Description
+                                        </td>
+                                    </tr>
+                                    <t t-set="items" t-value="list(doc.package_ids)"/>
+                                    <!--    <t t-foreach="items" t-as="chunk">-->
+                                    <!--      <t t-set="valid_rows" t-value="[p for p in chunk if (p.products_id and p.products_id.name) or p.product_name or (p.name and p.name.strip())]"/>-->
+                                    <!--     </t>-->
+                                    <tr t-foreach="items" t-as="pck" style="border-right:2px solid black;margin:10px;">
+                                        <t t-if="pck.display_type == 'line_section'">
+                                            <tr>
+                                                <td style="padding-left:20px;padding-top:10px;border: 1px solid black;background-color:#eae9f1border-right:2px solid black"
+                                                    colspan="24">
+                                                    <t t-if="pck.name">
+                                                        <span t-esc="pck.name" style="text-transform:uppercase;"/>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <t t-else="">
+                                            <tr>
+                                                <td style="padding-left:20px;padding-top:10px;border: 1px solid black;border-right:1px solid black">
+                                                    <t t-if="pck.products_id">
+                                                        <span t-esc="pck.products_id.name"
+                                                              style="text-transform:uppercase;"/>
+                                                    </t>
+                                                    <t t-if="pck.product_name">
+                                                        <span t-esc="pck.product_name"
+                                                              style="text-transform:uppercase;"/>
+                                                    </t>
+                                                </td>
+                                                <td style="padding-left:20px;padding-top:10px;border: 1px solid black;border-right:2px solid black">
+                                                    <t t-if="pck.name">
+                                                        <span t-esc="pck.name"/>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        <!--</t>-->
+                                    </tr>
+                                </t>
+
+                                <!--    <tr>-->
+                                <!--        <td style="padding-left:20px;padding-right:20px;padding-top:10px;" colspan="2">-->
+                                <!-- Prepare items -->
+                                <!--            <t t-set="items" t-value="list(doc.package_ids)"/>-->
+
+                                <!-- We keep chunks only to avoid splitting inside a table -->
+                                <!--            <t t-set="chunks" t-value="[items[i:i+18] for i in range(0, len(items), 18)]"/>-->
+
+                                <!--            <t t-foreach="chunks" t-as="chunk">-->
+                                <!--                <t t-set="valid_rows" t-value="[p for p in chunk if (p.products_id and p.products_id.name) or p.product_name or (p.name and p.name.strip())]"/>-->
+                                <!--                <t t-if="valid_rows">-->
+                                <!--                    <table class="table table-borderless" width="100%" style="border: 1px solid black;border-collapse: collapse; page-break-inside: avoid;">-->
+                                <!--                        <thead>-->
+                                <!--                            <tr width="100%">-->
+                                <!--                                <th align="left" width="40%" style="padding-left:20px;padding-top:10px;border: 1px solid black;">-->
+                                <!--                                    Product-->
+                                <!--                                </th>-->
+                                <!--                                <th align="left" width="60%" style="padding-left:20px;padding-top:10px;border: 1px solid black;">-->
+                                <!--                                    Description-->
+                                <!--                                </th>-->
+                                <!--                            </tr>-->
+                                <!--                        </thead>-->
+                                <!--                        <tbody>-->
+                                <!--                            <t t-foreach="valid_rows" t-as="pck">-->
+                                <!--                                <t t-if="pck.display_type == 'line_section'">-->
+                                <!--                                    <tr>-->
+                                <!--                                        <td style="padding-left:20px;padding-top:10px;border: 1px solid black;background-color:#eae9f1" colspan="2">-->
+                                <!--                                            <t t-if="pck.name">-->
+                                <!--                                                <span t-esc="pck.name" style="text-transform:uppercase;"/>-->
+                                <!--                                            </t>-->
+                                <!--                                        </td>-->
+                                <!--                                    </tr>-->
+                                <!--                                </t>-->
+                                <!--                                <t t-else="">-->
+                                <!--                                    <tr>-->
+                                <!--                                        <td style="padding-left:20px;padding-top:10px;border: 1px solid black;">-->
+                                <!--                                            <t t-if="pck.products_id">-->
+                                <!--                                                <span t-esc="pck.products_id.name" style="text-transform:uppercase;"/>-->
+                                <!--                                            </t>-->
+                                <!--                                            <t t-if="pck.product_name">-->
+                                <!--                                                <span t-esc="pck.product_name" style="text-transform:uppercase;"/>-->
+                                <!--                                            </t>-->
+                                <!--                                        </td>-->
+                                <!--                                        <td style="padding-left:20px;padding-top:10px;border: 1px solid black;">-->
+                                <!--                                            <t t-if="pck.name">-->
+                                <!--                                                <span t-esc="pck.name"/>-->
+                                <!--                                            </t>-->
+                                <!--                                        </td>-->
+                                <!--                                    </tr>-->
+                                <!--                                </t>-->
+                                <!--                            </t>-->
+                                <!--                        </tbody>-->
+                                <!--                    </table>-->
+                                <!--                </t>-->
+                                <!--            </t>-->
+                                <!--        </td>-->
+                                <!--    </tr>-->
+                                <!--    </t>-->
+                                <t t-if="doc.additional_item_ids">
+                                    <tr>
+                                        <td style="padding-left:10px;padding-top:20px;border-right:2px solid black"
+                                            colspan="2">
+                                            <strong>Additional Items</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="padding-top:10px;border-right:2px solid black">
+                                            <table width="100%" style="padding-left:180px; font-size:18px;">
+                                                <tr>
+                                                    <td width="40%">
+                                                        <strong>Item</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Quantity</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Rate</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>
+                                                            Amount(AED)
+                                                            <br/>
+                                                            (Inclusive of Tax)
+                                                        </strong>
+                                                    </td>
+                                                </tr>
+                                                <t t-foreach="doc.additional_item_ids" t-as="add">
+                                                    <tr>
+                                                        <td width="40%">
+                                                            <span t-esc="add.products_id.name"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="add.qty"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="'{:,.2f}'.format(add.products_id.lst_price)"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="'{:,.2f}'.format(add.price)"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="doc.function_task_ids">
+                                    <tr>
+                                        <td style="padding-left:10px;padding-top:20px;border-right:2px solid black"
+                                            colspan="2">
+                                            <strong>Function Tasks</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" style="border-right:2px solid black">
+                                            <table width="100%"
+                                                   style="padding-left:30px; font-size:18px;border-right:2px solid black">
+                                                <tr>
+                                                    <td width="20%">
+                                                        <strong>From</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Till</strong>
+                                                    </td>
+                                                    <td width="25%">
+                                                        <strong>Task</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Note</strong>
+                                                    </td>
+                                                    <td width="15%">
+                                                        <strong>Department</strong>
+                                                    </td>
+                                                </tr>
+                                                <t t-foreach="doc.function_task_ids" t-as="fun">
+                                                    <tr>
+                                                        <td width="20%">
+                                                            <span t-esc="fun.date_from.strftime('%d/%m/%Y %H:%M')"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="fun.date_till.strftime('%d/%m/%Y %H:%M')"/>
+                                                        </td>
+                                                        <td width="25%">
+                                                            <span t-esc="fun.task"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="fun.note"/>
+                                                        </td>
+                                                        <td width="15%">
+                                                            <span t-esc="fun.department_id.name"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-if="doc.note">
+                                    <tr>
+                                        <td style="padding-left:10px;padding-top:20px;border-right:2px solid black"
+                                            colspan="4">
+                                            <strong>Special Instructions</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding-left:10px;padding-top:20px;border-right:2px solid black"
+                                            colspan="4">
+                                            <span t-esc="doc.note"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                            <t t-if="doc.payment_ids">
+                                <table class="table table-borderless table-condensed table-hover"
+                                       style="margin-top:60px; font-size:20px;border-collapse:collapse;border-radius: 5px 5px 5px 5px;width:100%;border-bottom: 2px solid black;border-top: 2px solid black;border-left: 2px solid black;border-right: 2px solid black;">
+                                    <tr>
+                                        <td style="padding-top:20px; padding-left:20px;">
+                                            <strong>Payments</strong>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <table width="100%"
+                                                   style="padding-top:10px; padding-left:30px; font-size:18px;">
+                                                <tr>
+                                                    <td width="20%">
+                                                        <strong>Receipt No.</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Receipt Date</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Amount</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Payment Mode</strong>
+                                                    </td>
+                                                    <td width="20%">
+                                                        <strong>Description</strong>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <t t-foreach="doc.payment_ids" t-as="pay">
+                                                        <td width="20%">
+                                                            <span t-esc="pay.name"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="pay.date"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="pay.amount"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="pay.journal_id.name"/>
+                                                        </td>
+                                                        <td width="20%">
+                                                            <span t-esc="pay.ref"/>
+                                                        </td>
+                                                    </t>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </t>
+                            <table style="margin-top:70px;">
+                                <tr>
+                                    <td width="10%">
+                                        <strong>Signature:</strong>
+                                    </td>
+                                    <td width="37%" style="border-bottom: 2px solid black;"/>
+                                    <td width="3%"/>
+                                    <td width="10%">
+                                        <strong>Signature:</strong>
+                                    </td>
+                                    <td width="40%" style="border-bottom: 2px solid black;"/>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" style="padding-top:10px;">
+                                        <strong>Prepared By:
+                                            <span t-esc="request.env.user.name" style="text-transform:uppercase;"/>
+                                        </strong>
+                                    </td>
+                                    <td colspan="2" style="padding-top:10px;">
+                                        <strong>Approved By:</strong>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+
+        </template>
+    </data>
+</odoo>

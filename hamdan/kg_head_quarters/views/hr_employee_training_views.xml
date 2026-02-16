@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="employee_training_tree" model="ir.ui.view">
+        <field name="name">hr.training.tree</field>
+        <field name="model">hr.employee.training</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Training">
+                <field name="employee_id"/>
+                <field name="employee_designation_id"/>
+                <field name="employee_dept_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('confirm', 'done')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="employee_training_form" model="ir.ui.view">
+        <field name="name">hr.employee.training.form</field>
+        <field name="model">hr.employee.training</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Training">
+                <header>
+
+                    <button string="Start Training" type="object" name="request_training" states='draft,hold'
+                            class="oe_highlight"/>
+                    <button string="Hold Training" type="object" groups="hr.group_hr_user" name="hold_training"
+                            states='ongoing'/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Request for Approval"/>
+                     <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <button string="Cancel" type="object" name="cancel_training" states='draft,hold'/>
+                    <button string="Done" type="object" groups="hr.group_hr_user" name="approve_training"
+                            states='ongoing' class="oe_highlight"/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='done'/>
+
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ongoing,done,hold"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"
+                                   attrs="{'readonly':[('state','in',('ongoing','cancel','done'))]}"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"
+                            />
+                            <field name="training_type"/>
+                            <field name="training_course_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Training " String="Training Details"
+                        >
+                            <field name="training_line_ids">
+                                <tree string="Training" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="subject_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="course_id"/>
+                                </tree>
+                            </field>
+
+                        </page>
+                        <page name="Notes" String="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!--    Window Action for Training -->
+    <record model="ir.actions.act_window" id="action_hr_training_request">
+        <field name="name">Employee Training</field>
+        <field name="res_model">hr.employee.training</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Training
+            </p>
+        </field>
+    </record>
+
+    <record model='ir.ui.view' id='course_tree_view'>
+        <field name="name">course.tree</field>
+        <field name="model">course.course</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_hr_courses" model="ir.actions.act_window">
+        <field name="name">Courses</field>
+        <field name="res_model">course.course</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record model='ir.ui.view' id='sub_tree_view'>
+        <field name="name">course.tree</field>
+        <field name="model">training.subject</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="course_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_hr_subject" model="ir.actions.act_window">
+        <field name="name">Subject</field>
+        <field name="res_model">training.subject</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+
+    <menuitem name="Employee Training"
+              id="menu_base_hr_training_request"
+              parent="hr.menu_hr_root"
+              sequence="24"/>
+
+    <menuitem name="Training"
+              parent="menu_base_hr_training_request"
+              id="menu_hr_training_request"
+              action="action_hr_training_request"/>
+    <menuitem name="Courses"
+              parent="menu_base_hr_training_request"
+              id="menu_hr_courses"
+              action="action_hr_courses"/>
+
+    <menuitem name="Subject"
+              parent="menu_base_hr_training_request"
+              id="menu_hr_subject"
+              action="action_hr_subject"/>
+</odoo>
+
+

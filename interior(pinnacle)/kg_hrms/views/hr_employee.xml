@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="hr_employee_form_inherit" model="ir.ui.view">
+            <field name="name">hr_employee.form.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="priority" eval="100"/>
+            <field name="arch" type="xml">
+                <!--                <xpath expr="//header" position="inside">-->
+                <!--                    <button name="allow_request" string="Allow" type="object" class="oe_highlight"-->
+                <!--                            groups="hr.group_hr_manager"-->
+                <!--                            attrs="{'invisible': [('is_allow', '=', True)]}"-->
+                <!--                            help="Allow employee to apply leave during probation."/>-->
+                <!--                    <button name="return_allow" string="Return Allow" type="object" class="oe_highlight"-->
+                <!--                            groups="hr.group_hr_manager"-->
+                <!--                            attrs="{'invisible': [('is_allow', '=', False)]}"/>-->
+                <!--                </xpath>-->
+<!--                <xpath expr="//notebook/page[@name='hr_settings']/group/group[@name='active_group']/field[@name='employee_type']"-->
+
+<!--                <xpath expr="//notebook/page[3]/group/group[1]/field[@name='employee_type']" position="after">-->
+                <xpath expr="//notebook/page[@name='hr_settings']/group/group[@name='active_group']/field[@name='employee_type']"
+                       position="after">
+                    <field name="employee_type_new"/>
+                    <field name="employment_status"/>
+                    <field name="is_allow" readonly="1" force_save="1" invisible="1"/>
+                    <field name="is_approve" readonly="1" force_save="1" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='identification_id']" position="replace">
+                    <field name="identification_id" string="Emirates ID" required="1" groups="hr.group_hr_user"/>
+                </xpath>
+                <xpath expr="//field[@name='mobile_phone']" position="before">
+                    <field name="employee_code"/>
+                </xpath>
+                <xpath expr="//field[@name='passport_id']" position="after">
+                    <field name="passport_expiry" groups="hr.group_hr_user"/>
+                </xpath>
+                <xpath expr="//field[@name='coach_id']" position="after">
+                    <field name="normal_ot" string="Normal OT"/>
+                    <field name="holiday_ot" string="Holiday OT"/>
+                </xpath>
+                <xpath expr="//field[@name='department_id']" position="after">
+                    <field name="designation"/>
+                </xpath>
+
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_open_asset" class="oe_stat_button" icon="fa-file-text" type="object">
+                        <field name="asset_count" widget="statinfo" string="Asset"/>
+                    </button>
+                </xpath>
+                <!--                <xpath expr="//notebook/page[3]/group/group[2]" position="after">-->
+                <!--                    <group string="Asset">-->
+                <!--                        <field name="asset_id" options="{'no_open':True, 'no_create':True}"/>-->
+                <!--                        <field name="asset_code"/>-->
+                <!--                    </group>-->
+                <!--                </xpath>-->
+                <xpath expr="//notebook/page[@name='hr_settings']/group/group[@name='active_group']/field[@name='user_id']"
+                       position="after">
+                    <label for="confirmation_date"/>
+                    <div class="o_row">
+                        <field name="confirmation_date"/>
+                        <!--                    <button name="allow_request" string="Allow" widget="button"/>-->
+                        <button name="allow_request" string="Allow" class="btn btn-link" type="object"
+                                groups="hr.group_hr_manager"
+                                attrs="{'invisible': [('is_allow', '=', True)]}"
+                                help="Allow employee to apply leave during probation."/>
+                        <button name="return_allow" string="Revoke" class="btn btn-link" type="object"
+                                groups="hr.group_hr_manager"
+                                attrs="{'invisible': [('is_allow', '=', False)]}"
+                                help="Revoke employee to apply leave during probation."/>
+                    </div>
+                    <label for="allow_join_year_leave"/>
+                    <div class="o_row">
+                        <field name="allow_join_year_leave" string="Allow leave on join year" readonly="1"
+                               force_save="1"/>
+                        <button name="allow_approve" string="Approve" class="btn btn-link" type="object"
+                                groups="hr.group_hr_manager"
+                                attrs="{'invisible': [('is_approve', '=', True)]}"
+                                help="Allow employee to apply leave during current year."/>
+                        <button name="return_approve" string="Revoke" class="btn btn-link" type="object"
+                                groups="hr.group_hr_manager"
+                                attrs="{'invisible': [('is_approve', '=', False)]}"
+                                help="Revoke employee to apply leave during current year."/>
+                    </div>
+                    <field name="last_vacation" readonly="1" force_save="1"/>
+                    <field name="leave_due"/>
+                </xpath>
+                <xpath expr="//notebook/page[@name='hr_settings']" position='after'>
+                    <page name="document_attach" string="Attach Documents">
+                        <field name="attachment_ids" nolabel="1">
+                            <tree string="Attachments">
+                                <field name="document_name" string="Name" required="1"/>
+                                <field name="doc_attachment_id" string="Attachments"/>
+                                <field name="expiry" string="Expiry" required="1"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page name="dependents" string="Dependents">
+                        <field name="dependent_ids" nolabel="1">
+                            <tree string="Dependents" editable="bottom">
+                                <field name="name" string="Name" required="1"/>
+                                <field name="visa_expiry"/>
+                                <field name="insured"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+                <button name="action_open_employee_cars" position="before">
+                    <button name="action_open_employee_current_cars" type="object"
+                            class="oe_stat_button" icon="fa-car"
+                            attrs="{'invisible': [('employee_current_car_count', '=', 0)]}">
+                        <field name="employee_current_car_count" widget="statinfo" force_save="1"/>
+                    </button>
+                </button>
+
+            </field>
+        </record>
+
+        <record id="hr_employee_tree_inherit_kg" model="ir.ui.view">
+            <field name="name">hr_employee.tree.inherit.kg</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
+            <field name="arch" type="xml">
+                <field name="country_id" position="before">
+                    <field name="identification_id" optional="hide"/>
+                    <field name="passport_id" optional="hide"/>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="view_employee_att_form_inherit" model="ir.ui.view">
+            <field name="name">employee.attachments.inherit</field>
+            <field name="model">employee.attachments</field>
+            <field name="arch" type="xml">
+                <form string="Attachment">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="document_name" string="Document Name" required="1"/>
+                                <field name="doc_attachment_id" widget="many2many_binary" string="Attachments"/>
+                            </group>
+                            <group>
+                                <field name="expiry" required="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

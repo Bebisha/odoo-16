@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_assessment_result">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <br/>
+                    <div class="container">
+                        <h3 class="text-center">
+                            <strong>
+                                <span style="color:#1c2385;">ASSESSMENT RESULT</span>
+                            </strong>
+                        </h3>
+                        <br/>
+                                <br/>
+                        <div class="mb-4 mt-3">
+
+                            <div class="row">
+                                <div class="col-2">
+                                </div>
+                                <div class="col-2">
+                                    <strong>Audit:</strong>
+                                </div>
+                                <div class="col-3">
+                                    <span t-field="o.name"/>
+                                </div>
+                                <div class="col-2">
+                                    <strong>Pass Mark:</strong>
+                                </div>
+                                <div class="col-3">
+                                    <span t-field="o.pass_mark"/>
+                                </div>
+
+                            </div>
+                            <br/>
+                            <div class="row">
+                                <div class="col-2">
+                                </div>
+                                <div class="col-2">
+                                    <strong>Score Achieved:</strong>
+                                </div>
+                                <div class="col-3">
+                                    <span t-field="o.total_achieved"/>/<span t-field="o.total_score"/>
+                                </div>
+                                <div class="col-2">
+                                    <strong>Final Assessment:</strong>
+                                </div>
+                                <div class="col-3">
+                                    <t t-if="o.final_assessment == 'fail'">
+                                        <span style="color:red;" t-field="o.final_assessment"/>
+                                    </t>
+                                    <t t-if="o.final_assessment == 'pass'">
+                                        <span style="color:green;" t-field="o.final_assessment"/>
+                                    </t>
+
+                                </div>
+                            </div>
+                            <br/>
+                            <br/>
+                            <table class="table table-bordered" style="border:1px solid black;">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center"><span>Rating</span></th>
+                                        <th class="text-center"><span>Number</span></th>
+                                        <th class="text-center"><span>Points</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center" t-foreach="o.assessment_result_line_ids" t-as="line">
+                                        <td><span t-field="line.rating"/></td>
+                                        <td><span t-field="line.number"/></td>
+                                        <td><span t-field="line.score"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

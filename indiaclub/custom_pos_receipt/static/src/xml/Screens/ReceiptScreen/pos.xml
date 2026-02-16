@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[@class='responsive-price']" position="replace">
+                    <br/>
+            <br/>
+
+            <table class="table table-sm" style="border: 1px solid black;">
+                        <thead>
+                            <tr>
+                                <th class="text-center" style="border: 1px solid black;">Item</th>
+                                <th class="text-center" style="border: 1px solid black;">HSN</th>
+                                <th class="text-center" style="border: 1px solid black;">Qty</th>
+                                <th class="text-center" style="border: 1px solid black;">Tax Rate</th>
+                                <th class="text-center" style="border: 1px solid black;">Basic Rate</th>
+                                <th class="text-center" style="border: 1px solid black;">Total</th>
+                                <br/>
+                                <br/>
+                            </tr>
+                            </thead>
+                <!--            <div class="orderlines">-->
+                <t t-foreach="receipt.orderlines" t-as="line" t-key="line.id">
+                            <tbody>
+                            <tr>
+                                <td class="text-center" style="border: 1px solid black;"><span t-esc="line.product_name_wrapped[0]"/></td>
+                                <td class="text-center" style="border: 1px solid black;"><span t-esc="line.l10n_in_hsn_code"/></td>
+                                <td class="text-center" style="border: 1px solid black;"><span t-esc="line.quantity" /></td>
+                                <td class="text-center" style="border: 1px solid black;"><span t-esc="line.vat"/></td>
+                                <td class="text-center" style="border: 1px solid black;"><span t-esc="line.price"/></td>
+                                <td class="text-center" style="border: 1px solid black;"><span t-esc="env.pos.format_currency_no_symbol(line.price_with_tax_before_discount)"/></td>
+                            </tr>
+                            </tbody>
+                    </t>
+                <!--            </div>-->
+
+
+                    </table>
+            <br/>
+            <br/>
+            <!--                <div class="pos-receipt-center-padding">-->
+            <!--                    <span> hbujhi</span>-->
+            <!--                    <t t-esc="line.vat"/>-->
+            <!--                </div>-->
+
+
+            <!--            </t>-->
+                </xpath>
+<!--                <xpath expr="//div[hasclass('orderlines')]" position="replace">-->
+<!--                    <div class="orderlines">-->
+<!--                        <table class='receipt-orderlines'>-->
+<!--                            <colgroup>-->
+<!--                                <col width='30%'/>-->
+<!--                                <col width='15%'/>-->
+<!--                                <col width='20%'/>-->
+<!--                                <col width='30%'/>-->
+<!--                            </colgroup>-->
+<!--                            <tr style="border-bottom: 1px dashed black;">-->
+<!--                                <th style='text-align:left'>Name</th>-->
+<!--                                <th style='text-align:left'>Qty</th>-->
+<!--                                <th style='text-align:right'>Unit.Price</th>-->
+<!--                                <th style='text-align:right'>Price(Inc VAT)</th>-->
+<!--                            </tr>-->
+<!--                            <tr t-foreach="orderlines" t-as="orderline" t-key="orderline.id">-->
+<!--                                <td>-->
+<!--                                    <t t-esc="orderline.get_product().display_name"/>-->
+<!--                                    <t t-if="orderline.get_discount() > 0">-->
+<!--                                        <div class="pos-disc-font">-->
+<!--                                            With a <t t-esc="orderline.get_discount()"/>% discount-->
+<!--                                        </div>-->
+<!--                                    </t>-->
+<!--                                </td>-->
+<!--                                <td>-->
+<!--                                    <t t-esc="orderline.get_quantity_str_with_unit()"/>-->
+<!--                                </td>-->
+<!--                                <td>-->
+<!--                                    &lt;!&ndash; <t t-set="a" t-value="orderline.quantityStr"></t> &ndash;&gt;-->
+<!--                                    <t t-esc="env.pos.format_currency(orderline.get_unit_display_price())"></t>-->
+<!--                                    &lt;!&ndash; <t t-set="c" t-value="b/a"></t>-->
+<!--                                    <t t-esc="c"/> &ndash;&gt;-->
+<!--                                </td>-->
+<!--                                <td style='text-align:right'>-->
+<!--                                    <t t-esc="env.pos.format_currency(orderline.get_price_with_tax())"/>-->
+<!--                                </td>-->
+<!--                            </tr>-->
+<!--                        </table>-->
+<!--                    </div>-->
+<!--                </xpath>-->
+
+
+        <xpath expr="//div[@class='pos-receipt-order-data']" position="after">
+<!--    		<t t-if='receipt.client'>-->
+            <h2 class="pos-receipt-center-align">
+<!--                <div>Client: <t t-esc='receipt.client.name'/></div>-->
+                <span>Thank You For Shopping</span>
+
+                <div>--------------------------------</div>
+            </h2>
+    	</xpath>
+        <xpath expr="//div[@class='pos-receipt-amount']" position="inside">
+            <div>
+                CGST<span t-esc="env.pos.format_currency(receipt.total_tax)" class="pos-receipt-right-align"/>
+            </div>
+            <div>
+                SGST
+                <span t-esc="env.pos.format_currency(receipt.total_tax)" class="pos-receipt-right-align"/>
+            </div>
+        </xpath>
+        <xpath expr="//WrappedProductNameLines" position="replace">
+        </xpath>
+    </t>
+</templates>

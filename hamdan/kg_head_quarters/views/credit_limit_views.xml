@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_vendor_form" model="ir.ui.view">
+        <field name="name">Credit Limit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='accounting']" position="inside">
+                <group string="Vendor Credit Limit">
+                    <field name="active_limit"/>
+                    <field name="warning_stage" attrs="{'invisible':[('active_limit','=',False)]}"/>
+                    <field name="blocking_stage" attrs="{'invisible':[('active_limit','=',False)]}"/>
+                    <field name="due_amount"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_form_inherit" model="ir.ui.view">
+        <field name="name">Vendor Credit Limit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="has_due" invisible="1"/>
+                <field name="is_warning" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert"
+                     style="display: inline-block; margin-bottom:0px;width: -webkit-fill-available"
+                     attrs="{'invisible':[('has_due','=',False)]}">
+                    This Vendor has a due amount of :
+                    <field name="due_amount"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//sheet/div[@name='button_box']" position="after">
+                <div class="alert alert-danger" style="display: inline-block; margin-bottom:0px;"
+                     attrs="{'invisible':[('is_warning','=',False)]}">
+                    This Vendor's <strong>warning limit</strong> has been crossed.
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='invoices_incoming_shiptments']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

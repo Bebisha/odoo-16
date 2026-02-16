@@ -1,0 +1,51 @@
+<odoo>
+    <data>
+        <record id="kg_purchase_order_form_inherit" model="ir.ui.view">
+            <field name="name">kg.purchase.order.form.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <field name="date_order" position="before">
+                    <field name="kg_bill_reference"/>
+                    <field name="dep_id"/>
+                    <field name="kg_purchase_manager_approve" invisible="1"/>
+                    <field name="kg_finance_manager_approve" invisible="1"/>
+                    <field name="kg_ceo_approve" invisible="1"/>
+                    <field name="kg_fnb_approve" invisible="1"/>
+                </field>
+                <xpath expr="//button[@name='button_confirm']" position="after">
+                    <button name="button_fnb_approve" string="FNB Approve" type="object"
+                            class="oe_highlight" invisible="1"/>
+                    <button name="button_purchase_manager_approve" string="Department Approve" type="object"
+                            class="oe_highlight" attrs="{'invisible': ['|',('kg_fnb_approve', '=', False),('kg_purchase_manager_approve', '=', True)]}"/>
+                    <button name="button_finance_manager_approve" string="Finance Manager Approve" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': ['|',('kg_purchase_manager_approve', '=', False),('kg_finance_manager_approve', '=', True)]}"/>
+                    <button name="button_ceo_approve" string="CEO Approve" type="object"
+                            class="oe_highlight"
+                            attrs="{'invisible': ['|','|',('kg_purchase_manager_approve', '=', False),('kg_finance_manager_approve', '=', False),('kg_ceo_approve', '=', True)]}"/>
+                </xpath>
+<!--                <xpath expr="//div[hasclass('clearfix')]" position="before">-->
+<!--                    <group>-->
+<!--                        <group name="purchase_signature" string="Digital Signature"-->
+<!--                           attrs="{'invisible': [('show_signature','=',False)]}">-->
+<!--                            <field name="show_signature" invisible="1"/>-->
+<!--                            <field name="enable_others" invisible="1"/>-->
+<!--                                <field name="digital_sign"/>-->
+<!--                                <field name="sign_by"-->
+<!--                                       attrs="{'invisible': [-->
+<!--                                       ('enable_others','=',False)]}"-->
+<!--                                />-->
+<!--                                <field name="designation"-->
+<!--                                       attrs="{'invisible': [-->
+<!--                                       ('enable_others','=',False)]}"/>-->
+<!--                                <field name="sign_on"-->
+<!--                                       attrs="{'invisible': [-->
+<!--                                       ('enable_others','=',False)]}"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+<!--                </xpath>-->
+            </field>
+        </record>
+    </data>
+</odoo>

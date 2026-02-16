@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="action_create_entry_server_action" model="ir.actions.server">
+            <field name="name">Run Inter-Company Create Entry</field>
+            <field name="model_id" ref="model_ecom_gifts" />
+            <field name="binding_model_id" ref="model_ecom_gifts" />
+            <field name="binding_type">action</field>
+            <field name="state">code</field>
+            <field name="code">
+                if env.context.get('active_model') == 'ecom.gifts':
+                    records = env['ecom.gifts'].browse(env.context.get('active_ids', []))
+                    for record in records:
+                        record.action_create_entry()
+            </field>
+        </record>
+
+
+        <record id="ecom_split_swap_tree" model="ir.ui.view">
+            <field name="name">ecom.gift.tree</field>
+            <field name="model">ecom.gifts</field>
+            <field name="arch" type="xml">
+                <tree string="Ecom Gifts" 
+                    decoration-info="invoice_status == 'draft'"
+                    decoration-warning="invoice_status == 'partial'"
+                    decoration-success="invoice_status in ['accounted', 'paid']">
+                    <field name="create_date" string="Fetching Time" optional="hide" />
+                    <field name="created_on" optional="hide" />
+                    <field name="spend_on" />
+                    <field name="product_id" />
+                    <field name="ygg_record_id" />
+                    <field name="order_id" optional="hide" />
+                    <field name="legacy_gift_id" />
+                    <field name="legacy_parent_gift_id" />
+                    <field name="core_product_id" />
+                    <field name="redeemed_date" />
+                    <field name="sold_on" />
+                    <field name="currency_id" />
+                    <field name="amount" />
+                    <field name="amount_in_aed" />
+                    <field name="commission_amount" />
+                    <field name="corporate_owner_entity" />
+                    <field name="before_split_swap_entity_id" />
+                    <field name="after_split_swap_entity_id" />
+                    <field name="line_reference" optional="hide" />
+                    <field name="code" optional="hide" />
+                    <field name="expiry_date" optional="hide" />
+                    <field name="status" />
+                    <field name="invoice_status" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="ecom_split_swap_form" model="ir.ui.view">
+            <field name="name">ecom.gift.form</field>
+            <field name="model">ecom.gifts</field>
+            <field name="arch" type="xml">
+                <form string="Ecom Gifts">
+                    <header>
+                        <field name="status" widget="statusbar" />
+                        <button string="Create Inter-company Entry" name="action_create_entry"
+                            type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|',('is_intercompany','=',False),('move_ids','!=',[])] }" />
+                        <button name="reset_entries" type="object" string="Reset Entries"
+                            attrs="{'invisible': ['|',('is_intercompany','=',False),('move_ids','=',[])] }" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_moves"
+                                type="object"
+                                string="View Moves"
+                                class="btn-primary"
+                                icon="fa-list"
+                                attrs="{'invisible': [('move_ids', '=', [])]}" />
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="product_id" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="ygg_record_id" readonly="1" />
+                                <field name="amount" />
+                                <field name="amount_in_aed" />
+                                <field name="commission_amount" />
+                                <field name="applied_offer_amount" />
+                                <field name="applied_offer_amount_in_aed" />
+                                <field name="corporate_owner_entity" />
+                            </group>
+                            <group>
+                                <field name="created_on" />
+                                <field name="redeemed_date" />
+                                <field name="sold_on" />
+                                <field name="code" />
+                                <field name="expiry_date" />
+                                <field name="before_split_swap_entity_id" />
+                                <field name="after_split_swap_entity_id" />
+                                <field name="is_intercompany" />
+                                <field name="is_offer_applied" invisible="1" />
+                                <field name="legacy_gift_id" invisible="1" />
+                                <field name="currency_id" invisible="1" />
+                                <field name="move_ids" invisible="1" />
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" />
+                        <field name="activity_ids" widget="mail_activity" />
+                        <field name="message_ids" widget="mail_thread" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ecom_split_swap" model="ir.actions.act_window">
+            <field name="name">Split Swap</field>
+            <field name="res_model">ecom.gifts</field>
+            <field name="view_id" ref="ecom_split_swap_tree" />
+            <field name="domain">[
+                ('spend_on', '!=', False),
+                ('status', 'not in', ['utilised']),
+                ('is_generic', '=', False)
+                ]</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

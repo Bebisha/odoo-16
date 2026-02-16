@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_pg_import_filter" model="ir.ui.view">
+            <field name="name">pg.import.filter</field>
+            <field name="model">pg.import</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Payment Gateway Import">
+                    <field name="order_id"/>
+                    <field name="payment_reference"/>
+                    <field name="settlement_id"/>
+                    <field name="gateway_charge"/>
+                    <field name="vat_amount"/>
+                    <field name="receivable_amount"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Record Created Date" name="create_date" domain="[]"
+                                context="{'group_by': 'create_date'}"/>
+                        <filter string="Payment Reference" name="payment_reference" domain="[]" context="{'group_by': 'payment_reference'}"/>
+                        <filter string="Settlement ID" name="settlement_id" domain="[]" context="{'group_by': 'settlement_id'}"/>
+                        <filter string="Order ID" name="order_id" domain="[]" context="{'group_by': 'order_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="pg_import_tree" model="ir.ui.view">
+            <field name="name">pg.import.tree</field>
+            <field name="model">pg.import</field>
+            <field name="arch" type="xml">
+                <tree string="Payment Gateway Import Data">
+                    <field name="create_date" optional="hide"/>
+                    <field name="order_id"/>
+                    <field name="payment_reference"/>
+                    <field name="settlement_id"/>
+                    <field name="gateway_charge"/>
+                    <field name="vat_amount"/>
+                    <field name="receivable_amount"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="pg_import_form" model="ir.ui.view">
+            <field name="name">pg.import.form</field>
+            <field name="model">pg.import</field>
+            <field name="arch" type="xml">
+                <form string="Core Products">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="order_id"/>
+                                <field name="payment_reference"/>
+                                <field name="settlement_id"/>
+                            </group>
+                            <group>
+                                <field name="gateway_charge"/>
+                                <field name="vat_amount"/>
+                                <field name="receivable_amount"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_pg_import" model="ir.actions.act_window">
+            <field name="name">PG Import</field>
+            <field name="res_model">pg.import</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

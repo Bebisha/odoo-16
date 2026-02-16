@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="travel_location_view_form" model="ir.ui.view">
+        <field name="name">travel.location.view.form</field>
+        <field name="model">travel.location</field>
+        <field name="arch" type="xml">
+            <form string="Flight Tickets">
+                <header>
+                </header>
+                <sheet>
+                    <h1 class="d-flex">
+                        <field name="name" placeholder='Name'
+                               class="flex-grow-1"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="country_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="travel_location_view_tree" model="ir.ui.view">
+        <field name="name">travel.location.view.tree</field>
+        <field name="model">travel.location</field>
+        <field name="arch" type="xml">
+            <tree string="Flight Tickets" sample="1">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="code"/>
+                <field name="country_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="travel_location_action" model="ir.actions.act_window">
+        <field name="name">Bus Tickets</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">travel.location</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="menu_travel_location"
+              name="Travel Location"
+              parent="menu_travel_tickets"
+              action="travel_location_action"
+              sequence="5"/>
+</odoo>

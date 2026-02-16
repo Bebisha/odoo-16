@@ -1,0 +1,100 @@
+<odoo>
+    <data>
+
+        <record id="view_leave_tree_inh" model="ir.ui.view">
+            <field name="name">hr.leave.inherit</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_validate']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_leave_kanban_inh" model="ir.ui.view">
+            <field name="name">hr.leave.inherit</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_approve']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_leave_inh" model="ir.ui.view">
+            <field name="name">hr.leave.type.inherit</field>
+            <field name="model">hr.leave.type</field>
+            <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+            <field name="arch" type="xml">
+                <field name="allocation_validation_type" position='after'>
+                    <field name="is_special" string="Special" invisible="1"/>
+                    <field name="is_compensation"/>
+                    <field name="grade_ids" widget="many2many_tags"
+                           attrs="{'invisible': [('is_compensation', '=', False)]}"/>
+                    <field name="encash"/>
+                    <field name="is_apply_during_probation" string="Can apply during probation"/>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="view_time_off_inh" model="ir.ui.view">
+            <field name="name">hr.leave.inherit</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+            <field name="arch" type="xml">
+                <field name="holiday_status_id" position='replace'>
+                    <field name="holiday_status_id"
+                           domain="['|',('requires_allocation','=','no'),('has_valid_allocation','=',True)]"
+                           options="{'no_open': True}"
+                           context="{'from_manager_leave_form': True ,'employee_id': employee_id}" string="Leave Type"/>
+                </field>
+                <!--            <field name="employee_id" position='before'>-->
+                <!--                <field name="is_special" string="Special" invisible="1"/>-->
+                <!--                <field name="leave_sub_type" options="{'no_create': True, 'no_create_edit':True}"  attrs="{'invisible':[('is_special','=',False)],'required':[('is_special','=',True)]}" domain="[('is_special','=',True)]" />-->
+                <!--            </field>-->
+            </field>
+        </record>
+
+        <record id="view_time_off_inh" model="ir.ui.view">
+            <field name="name">hr.leave.inherit</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+            <field name="arch" type="xml">
+                <field name="holiday_status_id" position='replace'>
+                    <field name="holiday_status_id" force_save="1"
+                           domain="['|', ('requires_allocation', '=', 'no'), '&amp;', ('has_valid_allocation', '=', True), '&amp;', ('virtual_remaining_leaves', '&gt;', 0), ('max_leaves', '&gt;', '0')]"
+                           context="{'employee_id':employee_id, 'default_date_from':date_from}"
+                           options="{'no_create': True, 'no_open': True}" class="w-100" string="Leave Type"/>
+                </field>
+                <field name="number_of_days_display" position='after'>
+                    <field name="number_of_days" force_save="1" invisible="1"/>
+                </field>
+                <field name="name" position="before">
+                    <field name="is_second_approver" invisible="1"/>
+                    <field name="second_approver" widget="many2many_tags" invisible="1"/>
+                </field>
+                <xpath expr="//button[@name='action_validate']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//button[@name='action_validate']" position="before">
+                    <button string="Validate" name="action_validate" type="object"
+                            groups="hr_holidays.group_hr_holidays_user" class="oe_highlight"
+                            attrs="{'invisible':['|',('is_second_approver','=',False),('state', 'not in', ['validate1'])]}"/>
+                </xpath>
+
+                <button name="action_validate" position="after">
+                    <button string="Reject" name="action_reject" type="object"
+                            attrs="{'invisible': [ '|',('is_second_approver','=',False),('state', 'not in', ('confirm','validate1'))]}"
+                            class="oe_highlight"/>
+                </button>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

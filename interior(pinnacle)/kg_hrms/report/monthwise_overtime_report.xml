@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+        <!-- wizard view -->
+        <record id="overtime_wizard_view" model="ir.ui.view">
+            <field name="name">Overtime</field>
+            <field name="model">monthwise.overtime.wizard</field>
+            <field name="arch" type="xml">
+                    <form name="Overtime">
+                    <group>
+                    <group name="main_info">
+                        <field name="month" required="1"/>
+                    </group>
+                    <group name="dates">
+                        <field name="year" required="1"/>
+                    </group>
+                    </group>
+
+                    <footer>
+                        <button name="print_xlsx" string="Excel" type="object"
+                            class="oe_highlight" />
+                        <button string="Cancel" class="oe_link" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+	 <record id="action_menu_overtime_report" model="ir.actions.act_window">
+		<field name="name">Overtime Report</field>
+		<field name="res_model">monthwise.overtime.wizard</field>
+		<field name="view_mode">form</field>
+		<field name="target">new</field>
+	</record>
+
+        <menuitem
+        id="hr_attendance.menu_hr_attendance_report"
+        name="Report"
+        sequence="30"
+        parent="hr_attendance.menu_hr_attendance_root"
+        groups="hr_attendance.group_hr_attendance_user"/>
+
+        <menuitem
+        id="menu_hr_graph_attendance_report"
+        name="Reporting"
+        sequence="30"
+        parent="hr_attendance.menu_hr_attendance_report"
+        action="hr_attendance.hr_attendance_report_action"
+        groups="hr_attendance.group_hr_attendance_user"/>
+
+        <menuitem id="menu_overtime_report"
+		name="Overtime"
+		action="action_menu_overtime_report"
+		parent="hr_attendance.menu_hr_attendance_report"
+		sequence="31"/>
+    </data>
+</odoo>

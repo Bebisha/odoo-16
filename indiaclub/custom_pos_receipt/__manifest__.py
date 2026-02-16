@@ -1,0 +1,15 @@
+{
+    'name': 'POS Custom Receipt',
+    'version': '1.0',
+    'category': 'Sales/Point of Sale',
+    'summary': 'This module is used to customized receipt of point of sale when a user adds a product in the cart and validates payment and print receipt, then the user can see the client name on POS Receipt. | Custom Receipt | POS Reciept | Payment | POS Custom Receipt',
+    'website': 'www.klystronglobal.com',
+    'author': 'KLYSTRON GLOBAL LLC.',
+    'images': ['static/description/banner.jpg'],
+    'description': "Customized our point of sale receipt",
+    'depends': ['base', 'point_of_sale'],
+    "data": [],
+    'demo': [],
+    'point_of_sale.assets': ['custom_pos_receipt/static/src/xml/Screens/ReceiptScreen/pos_receipt_view.xml', ],
+    'installable': True,
+}

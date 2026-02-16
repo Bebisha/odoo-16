@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="bank_account_change_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="width: 100%;height: 100%;">
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%">
+                            <tr>
+                                <td>
+                                    <img t-att-src="image_data_uri(o.company_id.logo)"
+                                         style="width:50px;height:50px"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <div>
+                            <div style="text-decoration: underline;">
+                                <strong>
+                                    Payroll -
+                                    <i>Change of Bank Details Form</i>
+                                </strong>
+                            </div>
+                            <strong>
+                                Please complete this form whenever an <span style="text-decoration: underline;">
+                                existing
+                            </span> employee wishes to change their bank
+                                account details from the one currently held on file:
+                            </strong>
+                        </div>
+                        <br/>
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr>
+                                <td style="background-color: #A4A4A4;" colspan="4">
+                                    <strong>
+                                        Employee Contact Information
+                                    </strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <strong>
+                                        Division / Organisation Name
+                                    </strong>
+                                </td>
+                                <td colspan="2">
+                                    <span t-esc="o.employee_dept_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="17%">
+                                    <strong>Employee No :</strong>
+                                </td>
+                                <td width="20%">
+                                    <span t-esc="o.employee_id.barcode"/>
+                                </td>
+                                <td width="20%">
+                                    <strong>Employee Name :</strong>
+                                </td>
+                                <td>
+                                    <span t-esc="o.employee_id.name"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr style="background-color: #A4A4A4;">
+                                <td colspan="4">
+                                    <strong>New Bank Details</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="15%">
+                                    <strong>Bank Name :</strong>
+                                </td>
+                                <td width="50%">
+                                    <span t-esc="o.new_bank.name"/>
+                                </td>
+                                <td width="11%">
+                                    <strong>Branch</strong>
+                                </td>
+                                <td>
+                                    <span t-esc="o.new_bank.bic"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Account No.:</strong>
+                                </td>
+                                <td colspan="3">
+                                    <span t-esc="o.new_bank_id.acc_number"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4">
+                                    <strong>Reason to change:</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4">
+                                    <strong>Is the Account in your name?</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4">
+                                    <strong>To take effect from:</strong>
+                                    <t t-if="o.confirm_date">
+                                        <span t-esc="o.confirm_date.strftime('%d/%m/%Y')"/>
+                                    </t>
+
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table table-bordered" style="border: 1px solid black;;width:100%">
+                            <tr style="background-color: #A4A4A4;">
+                                <td colspan="4">
+                                    <strong>Old Bank Details</strong>
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td width="15%">
+                                    <strong>Bank Name:</strong>
+                                </td>
+                                <td width="50%">
+                                    <span t-esc="o.current_bank.name"/>
+                                </td>
+                                <td width="12%">
+                                    <strong>Branch:</strong>
+                                </td>
+                                <td>
+                                    <span t-esc="o.current_bank.bic"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Account No.:</strong>
+                                </td>
+                                <td colspan="3">
+                                    <span t-esc="o.current_bank_id.acc_number"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <div>
+                            <strong>I hereby confirm the above information is true and accurate.
+                                I also hereby attach bank passbook / ATM card copy as proof of the new account details.
+                                Attached is mandatory NOC from previous bank.
+                            </strong>
+                        </div>
+                        <br/>
+                        <table class="table table-sm o_main_table table-borderless" style="width:100%">
+                            <tr>
+                                <td width="32%">
+                                    <strong>Employee signature:</strong>
+                                </td>
+                                <td width="30%">
+                                </td>
+                                <td width="9%">
+                                    <strong>Date:</strong>
+                                </td>
+                                <td>
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <table class="table table-bordered"
+                               style="border: 1px solid black;;background-color: #A4A4A4;width:100%">
+                            <tr>
+                                <td rowspan="3" width="45%" style="vertical-align : middle;">
+                                    <strong>For Office Use only</strong>
+                                </td>
+                                <td width="23%">
+                                    <strong>Actioned by:</strong>
+                                </td>
+                                <td width="23%"><![CDATA[&nbsp;]]></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Payroll Officer Signature</strong>
+                                </td>
+                                <td><![CDATA[&nbsp;]]></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Date:</strong>
+                                </td>
+                                <td><![CDATA[&nbsp;]]></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3">
+                                    <strong>Remarks:</strong>
+                                </td>
+                            </tr>
+                        </table>
+                        <!--                        <table class="table table-bordered"-->
+                        <!--                               style="border: 1px solid black;;background-color: #A4A4A4;width:100%">-->
+                        <!--                           -->
+                        <!--                        </table>-->
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_bank_account_change_report" model="report.paperformat">
+        <field name="name">Bank Account Update</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="bank_acc_change_report" model="ir.actions.report">
+        <field name="name">Bank Account Change</field>
+        <field name="model">hr.bank.acc.change</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_reports.bank_account_change_template</field>
+        <field name="report_file">kg_reports.bank_account_change_template</field>
+        <field name="binding_model_id" ref="kg_head_quarters.model_hr_bank_acc_change"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_reports.paperformat_bank_account_change_report"/>
+
+    </record>
+</odoo>

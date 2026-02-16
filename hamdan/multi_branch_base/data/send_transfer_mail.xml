@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="email_template_branch_transfer" model="mail.template">
+            <field name="name">Invoice: Payment Link</field>
+            <field name="model_id" ref="multi_branch_base.model_branch_transfer"/>
+            <field name="email_from">{{object.user_id.email}}</field>
+            <field name="email_to">{{object.responsible_person.email}}</field>
+            <!--            <field name="report_template" ref="action_example_pdf"/> -->
+            <field name="subject">Branch Transfer (Ref {{object.name}})</field>
+            <field name="body_html">
+                <![CDATA[
+                Dear <t t-out = "object.responsible_person.name or ''"/>
+                <br/>
+                <br/>
+                I am pleased to inform you that the branch transfer (Ref: <t t-out ="object.name"/>) of the products has been successfully completed.
+                <br/>
+                The products that you have requested are now fully transitioned from <t t-out ="object.branch_from_id.name"/> to the <t t-out ="object.branch_to_id.name"/>
+                <br/>
+
+                <br/>
+                Regards,<br/> <t t-out="object.user_id.signature or ''"><br/>
+
+                ]]>-->
+
+            </field>
+        </record>
+    </data>
+</odoo>

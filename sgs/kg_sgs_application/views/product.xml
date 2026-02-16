@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="sgs_product_form" model="ir.ui.view">
+        <field name="name">sgs.product.form</field>
+        <field name="model">sgs.product</field>
+        <field name="arch" type="xml">
+            <form string="Products">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Product Name"/>
+                        <h1>
+                            <div class="d-flex">
+                                <!--                                <field name="priority" widget="priority" class="me-3"/>-->
+                                <field class="text-break" name="name" placeholder="e.g. Cheese Burger"/>
+                            </div>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!--                        <field name="name"/>-->
+                            <field name="brand_name"/>
+                            <field name="unique_id" invisible="1"/>
+                            <field name="company_id" invisible="0"/>
+
+                            <field name="model_no"/>
+                            <field name="dimension_size"/>
+                            <field name="barcode"/>
+                            <field name="standard_id" invisible="1"/>
+                            <field name="standard_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="test_report_date"/>
+                            <field name="test_report"/>
+                            <field name="factory"/>
+                            <field name="application_std"/>
+                            <field name="country_id"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="sgs_product_view_tree" model="ir.ui.view">
+        <field name="name">sgs.product.tree</field>
+        <field name="model">sgs.product</field>
+        <field name="arch" type="xml">
+            <tree string="Products">
+                <!--                <field name="sequence" widget="handle"/>-->
+                <field name="name" string="Name"/>
+                <field name="brand_name"/>
+                <field name="model_no"/>
+                <field name="dimension_size"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="sgs_product_view_search" model="ir.ui.view">
+        <field name="name">Product Search View</field>
+        <field name="model">sgs.product</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="brand_name"/>
+                <field name="model_no"/>
+                <filter string="Country" name="country_id" context="{'group_by': 'country_id'}"/>
+                <!--                <filter string="Service Type" name="service_type" context="{'group_by': 'service_type'}"/>-->
+                <!--                <filter string="Section" name="section_id" context="{'group_by': 'section_id'}"/>-->
+                <!--                <filter string="Product Category" name="product_category_id" context="{'group_by': 'product_category_id'}"/>-->
+                <!--                <filter string="Sub Category" name="sub_category_id" context="{'group_by': 'sub_category_id'}"/>-->
+                <!--                <filter string="Product" name="product_id" context="{'group_by': 'product_id'}"/>-->
+
+
+            </search>
+        </field>
+    </record>
+
+    <!--    <record id="action_sgs_product" model="ir.actions.act_window">-->
+    <!--        <field name="name">Product</field>-->
+    <!--        <field name="res_model">sgs.product</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--        &lt;!&ndash;        <field name="search_view_id" ref="hr_contract_type_view_search"/>&ndash;&gt;-->
+    <!--    </record>-->
+
+
+    <!--    <menuitem id="menu_sgs_product"-->
+    <!--              name="Product"-->
+    <!--              action="action_sgs_product"-->
+    <!--              parent="kg_sgs_application.product_sub_menu"-->
+    <!--              sequence="10"/>-->
+
+
+</odoo>

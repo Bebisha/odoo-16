@@ -1,0 +1,1005 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="member_registration_report" model="ir.actions.report">
+        <field name="name">Membership Registration Form</field>
+        <field name="model">member.registration</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_membership.print_member_form</field>
+        <field name="report_file">kg_membership.print_member_form</field>
+        <field name="print_report_name">'Member Registration - %s' % (object.name).replace('/', '')</field>
+        <field name="binding_model_id" ref="model_member_registration"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_membership.paperformat_registration_form"/>
+
+    </record>
+    <template id="print_member_form">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <style>
+                    table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    }
+                    <!--                    th{text-align: left;-->
+                    <!--                    }-->
+                    td {
+                    border: 1px solid black;
+                    padding: 8px;
+                    text-align: left;
+                    }
+                    .box {
+                    border: 1px solid white;
+                    padding: 10px;
+                    background-color: #f0f0f0;
+                    height:30px;
+                    width:50%;
+                    }
+                </style>
+                <t t-foreach="docs" t-as="doc">
+                    <div>
+                        <table style="width:100%;text-align:center;border:1px solid white;border-collapse:collapse;page-break-inside: avoid;">
+                            <tr>
+                                <td align="center"
+                                    style="width: 70%; height:120px;border-collapse: collapse; border: 1px solid white;">
+                                    <h2 style="background-color: #f2f2f2; padding-left: 10px;">
+                                        <b>Membership Registration Form</b>
+                                    </h2>
+                                </td>
+                                <td align="right"
+                                    style="width: 30%; border-collapse: collapse; border: 1px solid white;">
+                                    <img t-attf-src="data:image/*;base64,{{doc.company_id.logo_web}}" height="100px"
+                                         width="180px"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <!--                        <div style="display: flex; justify-content: center; align-items: center; height: 100vh;padding-top:-2px;">-->
+
+                        <table class="table table-borderless table-condensed table-hover" width="100%"
+                               align="center" style="font-size:18px;margin-left:50pt;">
+                            <div class="row col-12">
+                                <!--                                    <div class="col-2"/>-->
+                                <div class="col-12 text-center">
+                                    <img t-att-src="image_data_uri(doc.photo)" style="max-height:100pt;width:100pt;"
+                                    />
+                                </div>
+                                <!--                                    <div class="col-2"/>-->
+                            </div>
+                            <table>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Name</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Surname</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.member_name"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.surname"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Residence Address</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Area</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.street"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.city"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>PO Box No</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Emirates</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.zip"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.state_id.name"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Country</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Place of Birth</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.country_id.name"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.residence"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Mobile</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Whatsapp No</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.tel_no"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.telephone"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Email</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Date of Birth</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.email"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.dob"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Gender</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Religion</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.gender"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.religion_id.name"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Passport No</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Emirates ID</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.passport_no"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.emirates_id"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Passport Validity</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Visa Validity</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.passport_validity"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.visa_validity"/>
+
+                                    </td>
+                                </tr>
+
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Occupation</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Profession</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.occupation_id.name"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.professions.name"/>
+
+                                    </td>
+                                </tr>
+                            </table>
+                            <div style="page-break-before: always;"></div>
+                            <table>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Corporate</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Industry</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.corporate_id.name"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.kg_industry_id.name"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Designation</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Marital Status</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.designation"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.marital_status"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Date of Joining</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Card Expiry</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.date_joining"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.card_expiry"/>
+
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Membership Type</b>
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+                                    <td colspan="5" style="border:1px solid white;">
+                                        <b>Proposed By</b>
+                                    </td>
+                                </tr>
+                                <tr colspan="12">
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.membership_type.name"/>
+
+                                    </td>
+                                    <td colspan="1" style="border:1px solid white;"/>
+
+                                    <td colspan="5" class="box">
+
+                                        <t t-esc="doc.proposed_id.name"/>
+
+                                    </td>
+                                </tr>
+
+                            </table>
+                            <!--                                <div class="content">-->
+                            <!--                                    <table>-->
+                            <!--                                        <tr>-->
+                            <!--                                            <th>Name</th>-->
+                            <!--                                            <td>-->
+                            <!--                                                                                <t t-esc="doc.member_name"/>-->
+                            <!--                                            </td>-->
+                            <!--                                        </tr>-->
+                            <!--                                        <tr>-->
+                            <!--                                            <th>Surname</th>-->
+                            <!--                                            <td>-->
+                            <!--                                                <t t-esc="doc.surname"/>-->
+                            <!--                                            </td>-->
+                            <!--                                        </tr>-->
+                            <!--                                        <tr>-->
+                            <!--                                            <th>Date of Birth</th>-->
+                            <!--                                            <td>-->
+                            <!--                                                <t t-esc="doc.dob"/>-->
+                            <!--                                            </td>-->
+                            <!--                                        </tr>-->
+                            <!--                                        <tr>-->
+                            <!--                                            <th>Residence Address</th>-->
+                            <!--                                            <td>-->
+                            <!--                                                <t t-esc="doc.street"/>-->
+                            <!--                                            </td>-->
+                            <!--                                        </tr>-->
+                            <!--                                        <tr>-->
+                            <!--                                            <th>Area</th>-->
+                            <!--                                            <td>-->
+                            <!--                                                <t t-esc="doc.city"/>-->
+                            <!--                                            </td>-->
+                            <!--                                        </tr>-->
+                            <!--                                        <tr>-->
+                            <!--                                            <th>PO Box No</th>-->
+                            <!--                                            <td>-->
+                            <!--                                                <t t-esc="doc.zip"/>-->
+                            <!--                                            </td>-->
+                            <!--                                        </tr>-->
+                            <!--                                    </table>-->
+                            <!--                                </div>-->
+
+                            <!--                                <tr style="margin-left:50pt;">-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Name</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Surname</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.member_name"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.surname"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Residence Address</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Area</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.street"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.city"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>PO Box No</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Emirates</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.zip"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.state_id"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Country</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Place of Birth</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.country_id"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.residence"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Whatsapp No</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Mobile</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.telephone"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.tel_no"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Email</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Date of Birth</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.email"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.dob"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Gender</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Passport No</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.gender"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.passport_no"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Emirates ID</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Passport Validity</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.emirates_id"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.passport_validity"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Visa Validity</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Occupation</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.visa_validity"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.occupation_id"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Profession</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Industry</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.professions"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.kg_industry_id"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Employer</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Designation</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.employed_with"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.designation"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Religion</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Marital Status</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.religion_id"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.marital_status"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Membership Type</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Card Expiry</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.membership_type"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.card_expiry"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Date of Joining</b>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <b>Proposed By</b>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                            <!--                                <tr>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.date_joining"/>-->
+                            <!--                                    </td>-->
+                            <!--                                    <td>-->
+                            <!--                                        <span t-field="doc.proposed_id"/>-->
+                            <!--                                    </td>-->
+                            <!--                                </tr>-->
+                        </table>
+                        <!--                        </div>-->
+                    </div>
+
+                </t>
+            </div>
+            <div style="page-break-before: always;"></div>
+            <table class="page">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-if="doc.line_ids">
+                        <table class="table table-borderless table-condensed table-hover" width="100%">
+                            <tr align="center">
+                                <td>
+                                    <h2>DEPENDENTS</h2>
+                                </td>
+                            </tr>
+                        </table>
+                        <!--                        <table style="border:1px solid black;width:100%;margin-left:60pt;">-->
+                        <!--                            <t t-foreach="doc.line_ids" t-as="line">-->
+
+                        <!--                                <tr colspan="12" style="border:1px solid white;margin-left:60pt;">-->
+                        <!--                                    <td colspan="2">-->
+                        <!--                                        <br></br>-->
+                        <!--                                        <img t-att-src="image_data_uri(line.image)"-->
+                        <!--                                             style="max-height:85pt;max-width:100%"-->
+                        <!--                                        />-->
+                        <!--                                    </td>-->
+                        <!--                                    <td colspan="3">-->
+                        <!--                                        <b>Name</b>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <b>DOB</b>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <b>Gender</b>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <b>Passport No</b>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <b>Emirates ID</b>-->
+                        <!--                                        <br/>-->
+                        <!--                                        <br/>-->
+                        <!--                                    </td>-->
+
+                        <!--                                    <td colspan="3" style="font-size:20px;">-->
+                        <!--                                        <span t-field="line.firstname"/>-->
+                        <!--                                        <br/>-->
+
+                        <!--                                        <span t-field="line.dob"/>-->
+                        <!--                                        <br/>-->
+
+                        <!--                                        <span t-field="line.gender"/>-->
+                        <!--                                        <br/>-->
+
+
+                        <!--                                        <span t-field="line.passport_no"/>-->
+                        <!--                                        <br/>-->
+
+
+                        <!--                                        <span t-field="line.emirates_id"/>-->
+                        <!--                                        <br/>-->
+
+
+                        <!--                                    </td>-->
+                        <!--                                    <td colspan="4">-->
+
+                        <!--                                    </td>-->
+
+                        <!--                                </tr>-->
+                        <!--                                <tr style="border-bottom: 1px solid black;;;width:60%">-->
+                        <!--                                    <td style="border-bottom: 1px solid black;" colspan="6"/>-->
+                        <!--                                </tr>-->
+
+                        <!--                            </t>-->
+                        <!--                        </table>-->
+                        <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+                            <table class="table table-borderless table-condensed table-hover" width="100%"
+                                   align="center" style="margin-left:10pt; font-size:18px;">
+                                <t t-foreach="doc.line_ids" t-as="line">
+
+                                    <tr>
+                                        <t t-if="line.image">
+                                            <td colspan="2">
+                                                <!--                                    <div class="col-2"/>-->
+
+                                                <center>
+                                                    <img t-att-src="image_data_uri(line.image)"
+                                                         style="max-height:100pt;width:100pt;"
+                                                    />
+                                                </center>
+
+                                                <!--                                    <div class="col-2"/>-->
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <table>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Name</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Surname</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.firstname"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.sur_name"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Whatsapp No</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Mobile</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.telephone"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.tel_no"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Date of Birth</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Age</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.dob"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.age"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Email</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Dependent Typ</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.email"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.dependent_type"/>
+
+                                            </td>
+                                        </tr>
+
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Gender</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Passport No</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.gender"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.passport_no"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Emirates ID</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Passport Validity</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.emirates_id"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.passport_validity"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Visa Validity</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Occupation</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.visa_validity"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.occupation_id.name"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Profession</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Industry</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.profession_id.name"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.kg_industry_id.name"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Membership Type</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Designation</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.membership_type_id.name"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.designation"/>
+
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Card Expiry</b>
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+                                            <td colspan="5" style="border:1px solid white;">
+                                                <b>Marital Status</b>
+                                            </td>
+                                        </tr>
+                                        <tr colspan="12">
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.card_expiry"/>
+
+                                            </td>
+                                            <td colspan="1" style="border:1px solid white;"/>
+
+                                            <td colspan="5" class="box">
+
+                                                <t t-esc="line.marital_status"/>
+
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div class="page-break-after: always;"></div>
+
+
+                                </t>
+
+
+                            </table>
+                        </div>
+
+                    </t>
+                </t>
+            </table>
+        </t>
+    </template>
+</odoo>

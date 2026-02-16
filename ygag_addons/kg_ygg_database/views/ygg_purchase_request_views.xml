@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ygg_purchase_request_tree" model="ir.ui.view">
+            <field name="name">ygg.purchase.request.tree</field>
+            <field name="model">ygg.purchase.request</field>
+            <field name="arch" type="xml">
+                <tree string="Code Engine Blocked Code">
+                    <field name="name"/>
+                    <field name="request_date"/>
+                    <field name="partner_id"/>
+                    <field name="amount_total"/>
+                    <field name="purchase_currency_id" invisible="1"/>
+                    <field name="state"/>
+                    <field name="company_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ygg_purchase_request_form" model="ir.ui.view">
+            <field name="name">ygg.purchase.request.form</field>
+            <field name="model">ygg.purchase.request</field>
+            <field name="arch" type="xml">
+                <form string="Code Engine Blocked Code">
+                    <header>
+                        <button name="action_bill" type="object" class="oe_highlight" string="Create Bill"
+                                states="approved"/>
+                        <button name="action_received" type="object" class="oe_highlight" string="Received"
+                                states="bill" confirm="It will receive the item on the given date. Do you still want to continue?"/>
+                        <field name="is_approver" invisible="1"/>
+                        <field name="approval_state" invisible="1"/>
+                        <button name="request" type="object" string="Request for Approval"
+                                attrs="{'invisible': [('approval_state', '!=', False)]}"
+                                class="oe_highlight"/>
+                        <button name="approve" string="Approve" type="object" class="oe_highlight"
+                                attrs="{'invisible': ['|',('approval_state', '!=', 'request'),('is_approver', '=', False)]}"/>
+                        <button name="reject" string="Reject" type="object" class="oe_highlight"
+                                attrs="{'invisible': ['|',('approval_state', '!=', 'request'),('is_approver', '=', False)]}"/>
+                        <button name="action_cancel" type="object" string="Cancel" states="bill,received,rejected"/>
+                        <button name="action_reset" type="object" string="Reset" states="cancel"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="view_bills"
+                                    icon="fa-list" string="Journal Entry"
+                                    attrs="{'invisible': [('move_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('picking_id', '=', False)]}" string="Receipt">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_ret_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('return_picking_id', '=', False)]}"
+                                    string="Return">
+                            </button>
+                        </div>
+                        <field name="approval_state" invisible="1"/>
+                        <div class="text-end" attrs="{'invisible': [('approval_state', '=', False)]}">
+                            <span class="badge bg-warning text-dark"
+                                  attrs="{'invisible': [('approval_state', '!=', 'request')]}">Approval Pending
+                            </span>
+                            <span class="badge bg-success text-white"
+                                  attrs="{'invisible': [('approval_state', '!=', 'approve')]}">Approved
+                            </span>
+                            <span class="badge bg-danger text-white"
+                                  attrs="{'invisible': [('approval_state', '!=', 'reject')]}">Rejected
+                            </span>
+                        </div>
+                        <field name="approvals" readonly="1" widget="approval"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="request_date"/>
+                                <field name="received_date"/>
+                            </group>
+                            <group>
+                                <field name="purchase_currency_id" force_save="1"/>
+                                <field name="company_id"/>
+                                <field name="picking_id" invisible="1"/>
+                                <field name="return_picking_id" invisible="1"/>
+                                <field name="move_ids" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Lines">
+                                <field name="ygg_po_line_ids">
+                                    <tree editable="bottom">
+                                        <field name="state" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="request_date" invisible="1"/>
+                                        <field name="ygg_po_id" invisible="1"/>
+                                        <field name="partner_id" invisible="1"/>
+                                        <field name="product_id"/>
+                                        <field name="qty"/>
+                                        <field name="price_unit"/>
+                                        <field name="tax_id"/>
+                                        <field name="commission_per"/>
+                                        <field name="commission_amount" invisible="1"/>
+                                        <field name="sub_total"/>
+                                        <field name="qty_received" readonly="1" optional="hide"/>
+                                        <field name="currency_id" optional="hide"/>
+                                    </tree>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right">
+                                    <field name="amount_total" string="Total" colspan="2"/>
+                                    <field name="amount_tax" string="Total Tax" colspan="2"/>
+                                    <field name="commission_amount" string="Total Commission" colspan="2"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_purchase_request" model="ir.actions.act_window">
+            <field name="name">Purchase Request</field>
+            <field name="res_model">ygg.purchase.request</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

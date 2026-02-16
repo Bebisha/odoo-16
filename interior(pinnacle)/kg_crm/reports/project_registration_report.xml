@@ -1,0 +1,538 @@
+<odoo>
+
+    <template id="project_registration_report_tmp">
+        <t t-call="web.html_container">
+            <div class="page">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <table style="border-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;">
+                            <tr style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td style="width: 50%;border-collapse: collapse;">
+                                    <span style="font-size: 15pt; font-weight: bold;"
+                                          t-field="doc.company_id.name"/>
+                                </td>
+                                <td>
+                                    <img t-attf-src="data:image/*;base64,{{doc.company_id.logo}}" height="140px"
+                                         width="140px" style="float: right;"/>
+                                </td>
+                                <td style="width: 30%;border-collapse: collapse; border: 1px solid black;">
+                                    <t t-if="doc.company_id.zip">PO Box #
+                                        <span t-field="doc.company_id.zip"/>
+                                        ,
+                                    </t>
+                                    <t t-if="doc.company_id.street">
+                                        <span t-field="doc.company_id.street"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.street2">
+                                        <span t-field="doc.company_id.street2"/>
+                                        ,
+                                    </t>
+                                    <t t-if="doc.company_id.city">
+                                        <span t-field="doc.company_id.city"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.state_id">
+                                        <span t-field="doc.company_id.state_id.name"/>
+                                        ,
+                                    </t>
+                                    <t t-if="doc.company_id.country_id">
+                                        <span t-field="doc.company_id.country_id.name"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.email">
+                                        <span style="color:#900C3F;">
+                                            <i class="fa fa-envelope"/>
+                                        </span>
+
+                                        <span t-field="doc.company_id.email"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.phone">
+                                        <span style="color:#900C3F;">
+                                            <i class="fa fa-phone"/>
+                                        </span>
+
+                                        <span t-field="doc.company_id.phone"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.vat">
+                                    </t>
+                                </td>
+                            </tr>
+
+
+                        </table>
+                        <table style="border-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;height:100mm;">
+                            <tr width="100%"
+                                style="min-height:50px;font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="center" height="100%" width="100%" colspan="6"
+                                    style="height:5mm;font-size:18px;border-right: 1pt solid black;border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:10px;">
+                                    <strong>PROJECT REGISTRATION FORM</strong>
+                                </td>
+                                <!--                                <td align="right"-->
+                                <!--                                    style="border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:10px;">-->
+                                <!--                                    &lt;!&ndash;                                    <t t-if="doc.company_id.logo">&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                        <img t-attf-src="data:image/*;base64,{{doc.company_id.logo}}"&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                             height="140px" width="150px;"/>&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                    </t>&ndash;&gt;-->
+                                <!--                                </td>-->
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="left" width="100%" colspan="6"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <t t-if="doc.crm_id">
+                                        <t t-esc="doc.crm_id.name"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="center" width="18%"
+                                    style="height:5mm;border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                </td>
+                                <td align="center" width="16%"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>Dirhams</span>
+                                </td>
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>Commitment Date</strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="32%" colspan="2"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+
+                                    <t t-if="doc.sale_id">
+                                        <t t-esc="doc.sale_id.date_order.strftime('%d-%b-%Y')"/>
+                                    </t>
+
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="left" width="18%"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:10px;">
+                                    <strong>Civil work</strong>
+                                </td>
+                                <td align="left" width="16%" colspan="5"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:10px;">
+                                    <t t-if="doc.description">
+                                        <span t-field="doc.description"/>
+                                    </t>
+                                </td>
+                                <!--                                <td align="center" width="34%" colspan="2"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+                                <!--                                    <span></span>-->
+                                <!--                                </td>-->
+                                <!--                                <td align="center" width="32%" colspan="2"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+
+                                <!--                                </td>-->
+                            </tr>
+                            <tr width="100%">
+                                <td align="left" width="18%" rowspan="2"
+                                    style="font-size:14px;vertical-align: middle;border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>
+                                            Total Project Value
+                                        </strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="16%" rowspan="2"
+                                    style="font-size:14px;vertical-align: middle;border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <!--                                    <t t-foreach="doc.category_line_ids" t-as="line">-->
+                                    <t t-if="doc.total_amount_var">
+                                        <t t-esc="'{0:,.2f}'.format(doc.total_amount_var)"/>
+                                    </t>
+
+                                    <!--                                    </t>-->
+
+                                </td>
+                                <td align="center" width="66%" colspan="4"
+                                    style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>INVOICING &amp; PAYMENT SCHEDULE</strong>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="center" width="18%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>Payment Type</strong>
+                                    </span>
+                                </td>
+                                <!--                                <td align="center" width="16%"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+                                <!--                                    <span>-->
+                                <!--                                        <strong>Invoice Date</strong>-->
+                                <!--                                    </span>-->
+                                <!--                                </td>-->
+                                <td align="center" width="16%" colspan="2"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>Amount-Dhs</strong>
+                                    </span>
+                                </td>
+                                <!--                                <td align="center" width="16%"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+                                <!--                                </td>-->
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:13px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="left" width="18%"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:8px;">
+                                    <span>
+                                        <strong>Project Engineer</strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="16%"
+                                    style="font-size:14px;border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <t t-if="doc.project_manager">
+                                        <t t-esc="doc.project_manager"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="18%" colspan="2"
+                                    style="border-left: 1pt solid black;
+           padding-left:5px;
+           padding-right:5px;
+           padding-top:1px;
+           padding-bottom:5px;
+           white-space: pre-line !important;
+           word-wrap: break-word;text-align: center;">
+                                    <t t-if="doc.payment_term">
+                                        <t t-esc="doc.payment_term"/>
+                                    </t>
+                                </td>
+                                <!--                                <td align="center" width="18%" colspan="2"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+                                <!--                                    &lt;!&ndash;                                    <t t-if="doc.sale_id and doc.sale_id.invoice_ids">&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                        <t t-foreach="doc.sale_id.invoice_ids" t-as="invoice">&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                            <t t-esc="invoice.name"/>&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                            <t t-if="not invoice_last">&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                                <br/>&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                            </t>&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                        </t>&ndash;&gt;-->
+                                <!--                                    &lt;!&ndash;                                    </t>&ndash;&gt;-->
+                                <!--                                    <t t-if="doc.payment_term">-->
+                                <!--                                        -->
+                                <!--                                        <t t-raw="doc.payment_term"/>-->
+                                <!--&lt;!&ndash;                                        <t t-esc="doc.payment_term"/>&ndash;&gt;-->
+                                <!--                                    </t>-->
+                                <!--                                </td>-->
+
+                                <td align="center" width="16%" colspan="2"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <!--                                    <t t-set="total_paid" t-value="0.0"/>-->
+                                    <!--                                    <t t-if="doc.sale_id and doc.sale_id.invoice_ids">-->
+                                    <!--                                        <t t-foreach="doc.sale_id.invoice_ids" t-as="invoice">-->
+                                    <!--                                            &lt;!&ndash; Compute paid for each invoice &ndash;&gt;-->
+                                    <!--                                            <t t-set="paid_amount"-->
+                                    <!--                                               t-value="invoice.amount_untaxed"/>-->
+                                    <!--                                            &lt;!&ndash; Add to total_paid &ndash;&gt;-->
+                                    <!--                                            <t t-set="total_paid" t-value="total_paid + paid_amount"/>-->
+                                    <!--                                        </t>-->
+                                    <!--                                    </t>-->
+                                    <!--                                    &lt;!&ndash; Display the sum &ndash;&gt;-->
+                                    <!--                                    <t t-esc="total_paid"/>-->
+                                    <t t-if=" doc.sale_id">
+                                        <t t-foreach="doc.sale_id" t-as="invoice">
+                                            <t t-esc="'{0:,.2f}'.format(invoice.amount_untaxed)"/>
+
+                                        </t>
+                                    </t>
+                                </td>
+                                <!--                                <td align="center" width="16%"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+
+                                <!--                                </td>-->
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="left" width="18%"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>Estimated By</strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="16%"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <t t-if="doc.estimated_by">
+                                        <t t-esc="doc.estimated_by"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="18%" colspan="2"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <t t-if="doc.sale_id.order_line">
+                                        <t t-set="last_vat" t-value="None"/>
+                                        <t t-foreach="doc.sale_id.order_line" t-as="line">
+                                            <t t-if="line.tax_id != last_vat">
+                                                <t t-esc="line.tax_id.name"/>
+                                                <br/>
+                                                <t t-set="last_vat" t-value="line.tax_id"/>
+                                            </t>
+                                        </t>
+                                    </t>
+
+                                </td>
+                                <!--                                <td align="center" width="16%"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+                                <!--                                </td>-->
+                                <td align="center" width="16%" colspan="2"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <t t-esc="'{0:,.2f}'.format(doc.sale_id.amount_tax)"/>
+                                </td>
+                                <!--                                <td align="center" width="16%"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+                                <!--                                </td>-->
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="left" width="18%"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>Designed By</strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="16%"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <t t-if="doc.designed_by">
+                                        <t t-esc="doc.designed_by"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <span>
+                                        <strong>TOTAL</strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="16%" colspan="2"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">
+                                    <t t-esc="'{0:,.2f}'.format(doc.sale_id.amount_total)"/>
+                                </td>
+                                <!--                                <td align="center" width="16%"-->
+                                <!--                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;padding-bottom:5px;">-->
+                                <!--                                </td>-->
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid white;">
+                                <td align="left" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <span>
+                                        <strong>
+                                            <u>Quotation Ref</u>
+
+                                        </strong>
+                                    </span>
+                                </td>
+                                <td align="left" width="66%" colspan="4"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <span>
+                                        <strong>
+                                            <u>Remarks</u>
+
+                                        </strong>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.project_id">
+                                        <t t-esc="doc.name"/>
+                                    </t>
+                                </td>
+                                <td align="left" width="66%" colspan="4"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.remarks">
+                                        <t t-esc="doc.remarks"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid white;">
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <span>
+                                        <strong>
+                                            <u>Estimation Manager</u>
+
+                                        </strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <span>
+                                        <strong>
+                                            <u>Design Manager</u>
+
+                                        </strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <span>
+                                        <strong>
+                                            <u>Operation Director</u>
+
+                                        </strong>
+                                    </span>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <span>
+                                        <strong>
+                                            <u>Finance</u>
+
+                                        </strong>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid white;">
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level1.sign_signature">
+                                        <img t-att-src="image_data_uri(doc.approved_by_level1.sudo().sign_signature)"
+                                             style="height:10mm;padding-top: 35px;"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level2.sign_signature">
+                                        <img t-att-src="image_data_uri(doc.approved_by_level2.sudo().sign_signature)"
+                                             style="height:10mm;padding-top: 35px;"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level3.sign_signature">
+                                        <img t-att-src="image_data_uri(doc.approved_by_level3.sudo().sign_signature)"
+                                             style="height:10mm;padding-top: 35px;"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level4.sign_signature">
+                                        <img t-att-src="image_data_uri(doc.approved_by_level4.sudo().sign_signature)"
+                                             style="height:10mm;padding-top: 35px;"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level1">
+                                        <t t-esc="doc.approved_by_level1.name"/>
+
+                                    </t>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level2">
+                                        <t t-esc="doc.approved_by_level2.name"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level3">
+                                        <t t-esc="doc.approved_by_level3.name"/>
+                                    </t>
+                                </td>
+                                <td align="center" width="22%"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <t t-if="doc.approved_by_level4">
+                                        <t t-esc="doc.approved_by_level4.name"/>
+                                    </t>
+                                </td>
+                            </tr>
+
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid white;">
+                                <td align="left" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <strong>
+                                        <span>
+                                            Project No :
+                                            <t t-if="doc.project_id">
+                                                <t t-esc="(doc.project_id.name.split('-')[0]).strip()"/>
+                                            </t>
+                                            <br/>
+                                            Date :
+                                            <t t-if="doc.sale_id">
+                                                <t t-esc="doc.sale_id.date_order" t-options="{'widget': 'date'}"/>
+                                            </t>
+                                        </span>
+                                    </strong>
+                                </td>
+                                <td align="left" width="66%" colspan="4"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-top:5px;">
+                                    <span>
+                                        <strong>
+                                            <u>APPROVED BY,</u>
+                                        </strong>
+                                    </span>
+                                    <!-- Top -->
+                                    <div>
+                                        <span>
+                                            <u>Managing Director</u>
+                                        </span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid white;">
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:10px;">
+                                    <!-- empty column -->
+                                </td>
+                                <td align="center" width="66%" colspan="4"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:5px;">
+
+                                    <!-- Always present container -->
+                                    <div style="min-height:50px;">
+                                        <t t-if="doc.approved_by_level5.sign_signature">
+                                            <img t-att-src="image_data_uri(doc.approved_by_level5.sudo().sign_signature)"
+                                                 style="max-height:45px;"/>
+                                        </t>
+                                    </div>
+
+                                </td>
+                            </tr>
+
+                            <tr width="100%"
+                                style="font-size:14px;border-left: 1pt solid black;border-right: 1pt solid black;border-top: 1pt solid black;border-bottom: 1pt solid black;">
+                                <td align="center" width="34%" colspan="2"
+                                    style="border-left: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:5px;">
+                                    <!--                                    <t t-if="doc.project_id">-->
+                                    <!--                                        <t t-esc="doc.name"/>-->
+                                    <!--                                    </t>-->
+                                </td>
+                                <td align="center" width="66%" colspan="4"
+                                    style="border-left: 1pt solid black;border-right: 1pt solid black;padding-left:5px;padding-right:5px;padding-bottom:5px;">
+                                    <t t-if="doc.approved_by_level5.name">
+                                        <t t-esc="doc.approved_by_level5.name"/>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </div>
+
+            <!--            <table style="width:100%; height:297mm; border-collapse: collapse; border: 1px solid black;">-->
+            <!--            <t t-call="web.external_layout">-->
+
+
+        </t>
+
+    </template>
+
+
+</odoo>

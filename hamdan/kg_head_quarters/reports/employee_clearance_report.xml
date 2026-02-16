@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="employee_clearance_sheet_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <style>
+                            table, td ,th, tr{
+                            border-collapse: collapse;
+                            border:1px solid black;
+                            padding:1px;
+                            }
+
+                        </style>
+                        <table class="table" style="width: 100%; margin-bottom: 20px;border:none;">
+                            <tr style="border:none;">
+                                <td colspan="6" style="text-align: center;border:none;">
+                                    <h2>Clearance Certificate</h2>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Employee Information -->
+                        <table class="table table-bordered"
+                               style="width: 100%; margin-bottom: 20px;font-size:14px;border:1px solid black;">
+                            <tr style="border:1px solid black;">
+                                <td style="border:none;">
+                                    <strong>Employee Name:</strong>
+                                </td>
+                                <td colspan="3" style="border:none;text-align:left">
+                                    <t t-esc="doc.employee_id.name"/>
+                                </td>
+
+                            </tr>
+                            <tr style="border:none;">
+                                <td style="border:none;">
+                                    <strong>Emp. Code:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.emp_code"/>
+                                </td>
+                                <td style="border:none;">
+                                    <strong>Designation:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.job_id.name"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;">
+                                <td style="border:none;">
+                                    <strong>Company:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.company_id.name"/>
+                                </td>
+                                <td style="border:none;">
+                                    <strong>Department:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.department_id.name"/>
+                                </td>
+
+                            </tr>
+                            <tr style="border:none;">
+                                <td style="border:none;">
+                                    <strong>Branch:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.branch_id.name"/>
+                                </td>
+                                <td style="border:none;">
+                                    <strong>Date of Joining:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.date_of_joining"/>
+                                </td>
+                            </tr>
+                            <tr style="border:none;">
+                                <td style="border:none;">
+                                    <strong>Date of Resignation:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.date_of_resignation"/>
+                                </td>
+                                <td style="border:none;">
+                                    <strong>Last Working Date:</strong>
+                                </td>
+                                <td style="border:none;">
+                                    <t t-esc="doc.last_working_date"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table" style="width: 100%; margin-top: 20px; border:none;">
+                            <tr style="border:none;">
+                                <td colspan="4" style="text-align: left; border:none; font-style: italic;">
+                                    It is consequently certified by the company that all recoveries of money or material
+                                    due from him/her have been made and no further recoveries are required except as
+                                    stated below.
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <!-- Clearance Details Table -->
+                        <table class="table table-bordered" style="width: 100%; margin-bottom: 20px;font-size:13px;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">SN</th>
+                                    <th style="width: 40%;">Details of Recoveries Completed / Pending</th>
+                                    <th style="width: 15%;">Recovery Status (Yes/No/Due)</th>
+                                    <th style="width: 20%;">Monetary Recovery (INR)</th>
+                                    <th style="width: 20%;">Signature</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <strong>A</strong>
+                                    </td>
+                                    <td colspan="4">
+                                        <strong>
+                                            <t t-esc="doc.department_id.name"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <t t-set="serial_no" t-value="0"/>
+                                <t t-foreach="doc.clearance_check_list_ids" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <t t-set="serial_no" t-value="serial_no + 1"/>
+                                            <t t-esc="serial_no"/>
+
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.name"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.recovery_status"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.recovery_if_any"/>
+                                        </td>
+                                        <td>
+                                            <t t-if="line.emp_clearance_id.approval_line_ids.filtered(lambda x: x.name == line.name and x.approved_user_id)">
+                                                <t t-foreach="line.emp_clearance_id.approval_line_ids.filtered(lambda x: x.name == line.name and x.approved_user_id)"
+                                                   t-as="approved_usr">
+                                                    <t t-if="approved_usr.approved_user_id.sudo().sign_signature"
+                                                       width="100%">
+                                                        <img t-att-src="image_data_uri(approved_usr.approved_user_id.sudo().sign_signature)"
+                                                             style="height: 10mm; width: 30mm; padding: 0; margin: 0;"/>
+                                                    </t>
+                                                </t>
+                                            </t>
+
+                                        </td>
+
+
+                                    </tr>
+                                </t>
+
+                            </tbody>
+                        </table>
+
+                        <table style="width: 100%; border: 1px solid black;font-size:13px;">
+                            <tr>
+                                <td colspan="3" style="border: 1px solid black;">
+                                    <strong>REMARKS / COMMENTS, IF ANY:</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" style="height: 100px; border: 1px solid black;"></td>
+                            </tr>
+                            <tr style="border:none;">
+                                <td style="width: 33%;height: 30px;border:none; border-right: 1px solid black;">
+                                    Signature of Payroll I/C
+                                </td>
+                                <td style="width: 33%;border:none;  border-right: 1px solid black;">
+                                    Signature of Employee
+                                </td>
+                                <td style="width: 33%;border:none;">
+                                    Signature of HRD
+                                </td>
+                            </tr>
+                            <tr style="border:none;">
+                                <td style="width: 33%; height: 30px;border:none;border-right: 1px solid black;">
+                                    Date:
+                                </td>
+                                <td style="width: 33%; border:none;border-right: 1px solid black;">
+                                    Date:
+                                </td>
+                                <td style="width: 33%;border:none;">
+                                    Date:
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+<!--    <template id="employee_clearance_report">-->
+<!--        <t t-call="web.html_container">-->
+<!--            <t t-foreach="docs" t-as="doc">-->
+<!--                <div class="page">-->
+<!--                    <div class="text-center">-->
+<!--                        <h2>HR DEPARTMENT</h2>-->
+<!--                        <h3>Employee's Clearance Certificate</h3>-->
+<!--                        <img src="/your_module/static/img/company_logo.png" style="max-height: 50px;"/>-->
+<!--                    </div>-->
+<!--                    <table width="100%" style="border-collapse: collapse; margin-bottom: 10px;">-->
+<!--                        <tr>-->
+<!--                            <td><strong>Employee’s Name:</strong> <t t-esc="doc.name"/></td>-->
+<!--                            <td><strong>Emp. No.:</strong> <t t-esc="doc.employee_id"/></td>-->
+<!--                            <td><strong>Trade:</strong> <t t-esc="doc.trade"/></td>-->
+<!--                            <td><strong>Division:</strong> <t t-esc="doc.division"/></td>-->
+<!--                        </tr>-->
+<!--                    </table>-->
+
+<!--                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">-->
+<!--                        <div style="width: 48%; border: 1px solid black; padding: 10px;">-->
+<!--                            <h4>DUTY / VEHICLE TAKEOVER CERTIFICATE</h4>-->
+<!--                            <p>This is to certify takeover duties / vehicle having Registration No.:-->
+<!--                                <t t-esc="doc.vehicle_no"/>-->
+<!--                            </p>-->
+<!--                            <p>and hereby state that I am fully satisfied and have no complaint to register.</p>-->
+<!--                            <p><strong>Signature:</strong> ___________________</p>-->
+<!--                            <p><strong>Name:</strong> ___________________</p>-->
+<!--                            <p><strong>Profession:</strong> ___________________</p>-->
+<!--                            <p><strong>Date:</strong> ___________________</p>-->
+<!--                        </div>-->
+
+<!--                        <div style="width: 48%; border: 1px solid black; padding: 10px;">-->
+<!--                            <h4>STORE'S CLEARANCE CERTIFICATE</h4>-->
+<!--                            <p>This is to certify that all stores &amp; equipment previously signed out to the above employee-->
+<!--                                have been handed back in a serviceable condition.-->
+<!--                            </p>-->
+<!--                            <p><strong>Signature:</strong> ___________________</p>-->
+<!--                            <p><strong>Name:</strong> ___________________</p>-->
+<!--                            <p><strong>Profession:</strong> ___________________</p>-->
+<!--                            <p><strong>Date:</strong> ___________________</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 10px;">-->
+<!--                        <div style="width: 48%; border: 1px solid black; padding: 10px;">-->
+<!--                            <h4>DIRECT MANAGER'S CLEARANCE CERTIFICATE</h4>-->
+<!--                            <p>This is to certify we do not have any objection, whatever in nature,-->
+<!--                                on the above employee for release of his/her dues prior to him/her leaving this company.-->
+<!--                            </p>-->
+<!--                            <p><strong>Signature:</strong> ___________________</p>-->
+<!--                            <p><strong>Name:</strong> ___________________</p>-->
+<!--                            <p><strong>Profession:</strong> ___________________</p>-->
+<!--                            <p><strong>Date:</strong> ___________________</p>-->
+<!--                        </div>-->
+
+<!--                        <div style="width: 48%; border: 1px solid black; padding: 10px;">-->
+<!--                            <h4>ACCOMMODATION CLEARANCE CERTIFICATE</h4>-->
+<!--                            <p>This is to certify that the above employee has settled/cleared his/her monthly rentals and utility bills.</p>-->
+<!--                            <p><strong>Signature:</strong> ___________________</p>-->
+<!--                            <p><strong>Name:</strong> ___________________</p>-->
+<!--                            <p><strong>Profession:</strong> ___________________</p>-->
+<!--                            <p><strong>Date:</strong> ___________________</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+
+<!--                    <div style="width: 100%; border: 1px solid black; padding: 10px; margin-top: 10px;">-->
+<!--                        <h4>ACCOUNTS CLEARANCE CERTIFICATE</h4>-->
+<!--                        <p>This is to certify that the above employee has no outstanding debts in this company and his dues are ready for payment.</p>-->
+<!--                        <p><strong>Signature:</strong> ___________________</p>-->
+<!--                        <p><strong>Name:</strong> ___________________</p>-->
+<!--                        <p><strong>Profession:</strong> ___________________</p>-->
+<!--                        <p><strong>Date:</strong> ___________________</p>-->
+<!--                    </div>-->
+
+<!--                </div>-->
+<!--            </t>-->
+<!--        </t>-->
+<!--    </template>-->
+
+
+<!--    <record id="employee_clearance_report_dept_letters" model="ir.actions.report">-->
+<!--        <field name="name">Employee Clearance</field>-->
+<!--        <field name="model">employee.clearance</field>-->
+<!--        <field name="report_type">qweb-pdf</field>-->
+<!--        <field name="report_name">kg_head_quarters.employee_clearance_report</field>-->
+<!--        <field name="report_file">kg_head_quarters.employee_clearance_report</field>-->
+<!--        <field name="binding_model_id" ref="kg_head_quarters.model_employee_clearance"/>-->
+<!--        <field name="binding_type">report</field>-->
+<!--    </record>-->
+
+
+    <record id="employee_clearance_report" model="ir.actions.report">
+        <field name="name">Employee Clearance</field>
+        <field name="model">employee.clearance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_head_quarters.employee_clearance_sheet_template</field>
+        <field name="report_file">kg_head_quarters.employee_clearance_sheet_template</field>
+        <field name="binding_model_id" ref="kg_head_quarters.model_employee_clearance"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

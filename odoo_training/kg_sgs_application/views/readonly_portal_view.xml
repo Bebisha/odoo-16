@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_form_readonly">
+        <t t-call="website.layout">
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"/>
+            <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"/>
+            <div id="wrap" class="oe_structure oe_empty">
+                <section class="s_website_form" data-vcss="001" data-snippet="s_website_form">
+                    <form id="submitReadonlyForm" enctype="multipart/form-data"
+                          action="/application/readonly/submit/form" method="post">
+                        <br/>
+                        <br/>
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                        <input type="hidden" id='application' name="application"
+                               t-att-value="application.id"/>
+
+                        <div class="container">
+                            <div class="row s_col_no_bgcolor">
+                                <!-- Left Column -->
+                                <div class="col-md-6">
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Reference</span>
+                                                <!--                                                <span class="s_website_form_mark"-->
+                                                <!--                                                      style="color: #d9534f; font-weight: bold;">*-->
+                                                <!--                                                </span>-->
+                                            </label>
+                                            <div class="col-sm">
+                                                <t t-if="public_user">
+                                                    <input
+                                                            readonly="readonly"
+                                                            type="text"
+                                                            t-att-value="application.name"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.name"
+
+
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Company</span>
+                                                <!--                                                <span class="s_website_form_mark"-->
+                                                <!--                                                      style="color: #d9534f; font-weight: bold;">*-->
+                                                <!--                                                </span>-->
+                                            </label>
+                                            <div class="col-sm">
+                                                <t t-if="public_user">
+
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.partner_id.name"
+                                                            readonly="readonly"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.partner_id.name"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Customers</span>
+                                                <!--                                                <span class="s_website_form_mark"-->
+                                                <!--                                                      style="color: #d9534f; font-weight: bold;">*-->
+                                                <!--                                                </span>-->
+                                            </label>
+                                            <div class="col-sm">
+                                                <div
+                                                        style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                >
+                                                    <t t-foreach="application.attention_ids" t-as="attention">
+                                                        <t t-esc="attention.name"/>
+                                                        <br/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Service Type</span>
+                                                <!--                                                <span class="s_website_form_mark"-->
+                                                <!--                                                      style="color: #d9534f; font-weight: bold;">*-->
+                                                <!--                                                </span>-->
+                                            </label>
+                                            <div class="col-sm">
+                                                <!--                                                <input-->
+                                                <!--                                                        type="text"-->
+                                                <!--                                                        t-att-value="application.service_type"-->
+                                                <!--                                                        readonly="readonly"-->
+                                                <!--                                                        style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"-->
+                                                <!--                                                />-->
+
+                                                <t t-if="public_user">
+
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.service_type"
+                                                            readonly="readonly"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.service_type"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="col-md-6">
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Section</span>
+                                                <!--                                                <span class="s_website_form_mark"-->
+                                                <!--                                                      style="color: #d9534f; font-weight: bold;">*-->
+                                                <!--                                                </span>-->
+                                            </label>
+                                            <div class="col-sm">
+                                                <!--                                                <input-->
+                                                <!--                                                        type="text"-->
+                                                <!--                                                        t-att-value="application.section_id.name"-->
+                                                <!--                                                        readonly="readonly"-->
+                                                <!--                                                        style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"-->
+                                                <!--                                                />-->
+                                                <t t-if="public_user">
+
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.section_id.name"
+                                                            readonly="readonly"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.section_id.name"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Product Category</span>
+                                                <!--                                                <span class="s_website_form_mark"-->
+                                                <!--                                                      style="color: #d9534f; font-weight: bold;">*-->
+                                                <!--                                                </span>-->
+                                            </label>
+                                            <div class="col-sm">
+                                                <!--                                                <input-->
+                                                <!--                                                        type="text"-->
+                                                <!--                                                        t-att-value="application.product_category_id.name"-->
+                                                <!--                                                        readonly="readonly"-->
+                                                <!--                                                        style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"-->
+                                                <!--                                                />-->
+                                                <t t-if="public_user">
+
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.product_category_id.name"
+                                                            readonly="readonly"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.product_category_id.name"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                         style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                        <div class="row s_col_no_resize s_col_no_bgcolor"
+                                             style="display: flex; align-items: center;">
+                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                   style="width: 200px; font-weight: bold; color: #555;">
+                                                <span class="s_website_form_label_content">Sub Category</span>
+                                                <!--                                                <span class="s_website_form_mark"-->
+                                                <!--                                                      style="color: #d9534f; font-weight: bold;">*-->
+                                                <!--                                                </span>-->
+                                            </label>
+                                            <div class="col-sm">
+                                                <!--                                                <input-->
+                                                <!--                                                        type="text"-->
+                                                <!--                                                        t-att-value="application.sub_category_id.name"-->
+                                                <!--                                                        readonly="readonly"-->
+                                                <!--                                                        style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"-->
+                                                <!--                                                />-->
+                                                <t t-if="public_user">
+
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.sub_category_id.name"
+                                                            readonly="readonly"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <input
+                                                            type="text"
+                                                            t-att-value="application.sub_category_id.name"
+                                                            style="width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; background-color: #f9f9f9; color: #333;"
+                                                    />
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--                                <div>-->
+                                <!--                                    <a href="/readonly/application/form">Goto Bookings</a>-->
+                                <!--                                </div>-->
+                            </div>
+                        </div>
+                        <div id="tabs_conformity" class="col-12 row mt-1"
+                             style="margin-left: 120px;"> <!-- Adjust the margin-left as needed -->
+                            <div onclick="openProductForm()" class="tab col-2"
+                                 style="border-radius: 4px; height: 40px; font-weight: bold; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                 id="products_1">
+                                Products
+                            </div>
+
+                            <div onclick="openDocumentForm()" class="tab col-2"
+                                 style="border-radius: 4px; height: 40px; font-weight: bold; color: #555; background-color: #f8f9fa; cursor: pointer; padding: 5px; border: 1px solid #ddd;"
+                                 id="correct_action_1">
+                                Corrective Action
+                            </div>
+
+
+                        </div>
+
+                        <div class="upload-container mt-2" id="corrective_action_form"
+                             style="display: none; align-items: center; padding: 20px; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); margin-bottom: 1.5rem; font-size: 16px; margin-left: 150px;">
+                            <label for="file-upload"
+                                   style="margin-right: 80px; font-weight: bold; color: #555; font-family: 'Verdana', sans-serif;">
+                                Upload Document
+                            </label>
+                            <input type="file" id="file-upload" name="file-upload"
+                                   style="width: 500px; border: 1px solid #ccc; border-radius: 4px; padding: 8px; font-size: 16px; font-family: 'Verdana', sans-serif;"/>
+                        </div>
+
+
+                        <div id="product_form" class="mt-2">
+
+
+                            <div class="form-group s_website_form_field s_website_form_required mb-4"
+                                 data-type="char" data-name="Field"
+                                 style="font-family: Arial, sans-serif; color: #333; font-size: 16px; margin-bottom: 1.5rem;">
+                                <div id="ProductDatas" class="row s_col_no_resize s_col_no_bgcolor">
+                                    <!--                                    <label class="col-form-label col-sm-auto s_website_form_label"-->
+                                    <!--                                           style="width: 200px; font-weight: bold; color: #555;"-->
+                                    <!--                                           for="studio1">-->
+                                    <!--                                        <span class="s_website_form_label_content">Product</span>-->
+                                    <!--                                        <span class="s_website_form_mark"-->
+                                    <!--                                              style="color: #d9534f; font-weight: bold;">*-->
+                                    <!--                                        </span>-->
+                                    <!--                                    </label>-->
+                                    <div class="col-sm">
+                                        <div class="body"
+                                             style="padding: 20px; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
+                                            <div style="max-width: 1300px; margin: auto;"> <!-- Increase max-width here -->
+                                                <table id="tableproduct"
+                                                       class="table table-bordered table-hover"
+                                                       style="background-color: #ffffff; border-radius: 8px; overflow: hidden; width: 100%; table-layout: fixed;">
+                                                    <thead style="background-color: #007bff; color: #fff;">
+                                                        <tr>
+                                                            <th>Description</th>
+                                                            <th>Brand</th>
+                                                            <th>Model</th>
+                                                            <th>Report Date</th>
+                                                            <th>Test Report</th>
+                                                            <th>Factory</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="data-body">
+                                                        <t t-foreach="application.product_ids" t-as="product">
+                                                            <tr>
+                                                                <td t-esc="product.name"/>
+                                                                <td t-esc="product.model_no"/>
+                                                                <td t-esc="product.brand_name"/>
+                                                                <td t-esc="product.test_report_date"/>
+                                                                <td t-esc="product.test_report"/>
+                                                                <td t-esc="product.factory"/>
+                                                            </tr>
+                                                        </t>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row justify-content-center mt-4">
+                            <div class="col-md-6 text-center">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+
+                            </div>
+                        </div>
+                        <script>
+                            function openDocumentForm() {
+                            document.getElementById("corrective_action_form").style.display = "block";
+                            document.getElementById("product_form").style.display = "none";
+                            }
+                            function openProductForm() {
+                            document.getElementById("product_form").style.display = "block";
+                            document.getElementById("corrective_action_form").style.display = "none";
+                            }
+                        </script>
+
+                    </form>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--Loan Tree view-->
+    <record id="hr_loan_tree_view" model="ir.ui.view">
+        <field name="name">hr.loan.tree</field>
+        <field name="model">hr.loan</field>
+        <field name="arch" type="xml">
+            <tree string="Loan Requests">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="loan_amount"/>
+                <field name="request_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!--Loan Form view-->
+    <record id="hr_loan_form_view" model="ir.ui.view">
+        <field name="name">hr.loan.form</field>
+        <field name="model">hr.loan</field>
+        <field name="arch" type="xml">
+            <form string="Loan Request">
+                <header>
+
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+
+                    <button name="compute_installments" string="Compute Installments" type="object"
+                            states="draft"
+                            help="Reject the Approval"/>
+                    <button name="pause_loan" string="Reschedule" type="object"
+                            class="btn-primary" states="validate,approve"/>
+                    <button string="Cancel" type="object" name="cancel_loan" states='request,validate,approve,reject'/>
+
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='cancel'/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="employee_dept_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_manager_id"/>
+                            <field name="joining_date"/>
+                            <!--                            <field name="contract_id"/>-->
+                        </group>
+                        <group>
+
+                            <field name="request_date"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                            <separator string="Disbursement"/>
+                            <field name="employee_account_id" force_save="1" required="1"/>
+                            <field name="debit_account_id" force_save="1" required="1"/>
+                            <field name="journal_id" force_save="1" required="1"/>
+                            <field name="move_id" readonly="1" attrs="{'invisible': [('move_id','=', False)]}"/>
+
+                        </group>
+                        <group name="loan_details" string="Loan Details">
+                            <field name="loan_type_id"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="purpose_loan"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="loan_amount" widget="monetary"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="duration"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="approved_amount"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <!--                            <field name="salary_rule_id"-->
+                            <!--                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>-->
+
+                            <field name="recommended_by_id"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="payment_start_date" string="Deduction Start Date"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="remarks"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+
+                        </group>
+                        <group string="Revised info" attrs="{'invisible': [('revised_amount', '&lt;=', 0)]}">
+                            <field name="revised_amount"/>
+                            <field name="revised_reason"/>
+
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Installments" attrs="{'invisible':[('loan_lines','=',[])]}">
+                            <field name="loan_lines"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}">
+                                <tree string="Installments" editable="bottom" attrs="{'readonly': True}">
+                                    <field name="date"/>
+                                    <field name="amount" widget="monetary"/>
+                                    <field name="paid" readonly="1" invisible="1"/>
+                                    <field name="reason" optional="hide"/>
+                                    <field name="payroll_transaction_id" invisible="1"/>
+                                    <field name="state"/>
+                                    <field name="is_canceled" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="company_id" invisible="1"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right" colspan="2">
+                                <field name="total_amount" widget="monetary"
+                                />
+                                <field name="total_paid_amount" widget="monetary"
+                                />
+                                <field name="balance_amount" class="oe_subtotal_footer_separator" widget="monetary"
+                                />
+                            </group>
+                            <div class="oe_clear"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_hr_loan_request" model="ir.actions.act_window">
+        <field name="name">Request for Loan</field>
+        <field name="res_model">hr.loan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create a new Loan request.
+            </p>
+            <p>
+                Use this menu to create loan requests.
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Loan Request"
+              parent="menu_hr_services_request"
+              id="menu_hr_loan_request"
+              action="action_hr_loan_request"/>
+
+
+</odoo>

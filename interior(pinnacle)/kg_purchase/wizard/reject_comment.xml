@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Adding a field in reject comment wizard -->
+    <record id="approval_comment_inherit__view_form_id" model="ir.ui.view">
+        <field name="name">Approval Comment</field>
+        <field name="model">approval.comment</field>
+        <field name="priority" eval="80"/>
+        <field name="inherit_id" ref="web_approval.view_approval_comment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='comment']" position="after">
+                <group>
+                    <field name="purchase_id" invisible="1"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='purchase_id']" position="attributes">
+                <attribute name="context">{'default_purchase_id': active_id}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

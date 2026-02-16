@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="mobile_form_form">
+            <field name="name">mobile.form.form</field>
+            <field name="model">mobile.form</field>
+            <field name="arch" type="xml">
+                <form string="Mobile Form">
+                    <header>
+                        <button name="approve" string="Approve" type="object"
+                                class="btn-primary"
+                                attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Request for Approval"/>
+                         <button string="Confirm" type="object" name="request_mobile" states='draft'
+                            class="oe_highlight"/>
+                        <button name="reject" string="Reject" type="object"
+                                attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Reject the Approval"/>
+                        <field name="is_done" invisible="1"/>
+                        <field name="approval_state" invisible="1"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box">
+                            <field name="approvals_json" readonly="1" widget="approval"/>
+                        </div>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                                attrs="{'invisible': [('active', '=', True)]}"/>
+                        <div class="oe_title">
+                            <field name="active" invisible="1"/>
+                            <h1>
+                                <field name="name" default_focus="1" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_id" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="f_name" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="l_name" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="department_id"/>
+                                <field name="work_location_id"/>
+                                <field name="type" invisible="1"/>
+                                <field name="approval_id" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="date" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="user_id" attrs="{'readonly': [('state','=','done')]}"/>
+                                <field name="emp_barcode"/>
+                                <field name="job_id"/>
+                                <field name="job_tittle" invisible="1"/>
+                                <field name="mobile"/>
+                                <field name="email"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Office">
+                                <group>
+                                    <group>
+                                        <field name="office_po_box" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="office_pc" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="office_phone" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="mobile" attrs="{'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Mobile Details">
+                                <group>
+                                    <group>
+                                        <field name="mobile_type_normal" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="max_cost_normal" attrs="{'invisible': [('mobile_type_normal','!=',True)],'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="mobile_type_smart_phone" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="max_cost_smart_phone" attrs="{'invisible': [('mobile_type_smart_phone','!=',True)],'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="mobile_notes" placeholder="Notes" attrs="{'readonly': [('state','=','done')]}"/>
+                                </group>
+                            </page>
+                            <page string="Sim Details">
+                                <group>
+                                    <group>
+                                        <field name="gsn_no"/>
+                                        <field name="sim_limit" attrs="{'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                    <group/>
+                                    <group>
+                                        <field name="increase_limit" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="in_sim_limit_old" attrs="{'invisible': [('increase_limit','!=',True)],'readonly': [('state','=','done')]}"/>
+                                        <field name="in_sim_limit_new" attrs="{'invisible': [('increase_limit','!=',True)],'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="decrease_limit" attrs="{'readonly': [('state','=','done')]}"/>
+                                        <field name="de_sim_limit_old" attrs="{'invisible': [('decrease_limit','!=',True)],'readonly': [('state','=','done')]}"/>
+                                        <field name="de_sim_limit_new" attrs="{'invisible': [('decrease_limit','!=',True)],'readonly': [('state','=','done')]}"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="sim_notes" placeholder="Notes" attrs="{'readonly': [('state','=','done')]}"/>
+                                </group>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" placeholder="Internal Notes"/>
+                            </page>
+
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="mobile_form_tree">
+            <field name="name">mobile.form.tree</field>
+            <field name="model">mobile.form</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="f_name"/>
+                    <field name="l_name"/>
+                    <field name="date"/>
+                    <field name="employee_id" optional="hide"/>
+                    <field name="department_id" optional="hide"/>
+                    <field name="user_id"/>
+                    <field name="mobile"/>
+                    <field name="job_tittle" optional="hide"/>
+                    <field name="email" optional="hide"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--property contract search-->
+        <record id="mobile_form_search" model="ir.ui.view">
+            <field name="name">mobile.form.search</field>
+            <field name="model">mobile.form</field>
+            <field name="arch" type="xml">
+                <search string="Mobile Form">
+                    <field name="name" string="name" filter_domain="[('name','ilike',self)]"/>
+                    <field string="Employee" name="employee_id"/>
+                    <field string="Responsible" name="user_id"/>
+                    <field string="State" name="state"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Property Contract menu action-->
+
+        <record id="mobile_form_action" model="ir.actions.act_window">
+            <field name="name">Mobile Form</field>
+            <field name="res_model">mobile.form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('active','=',True)]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new mobile form.
+                </p>
+            </field>
+        </record>
+        <menuitem id="mobile_form_menu" name="Mobile Form" parent="menu_hr_services_request" sequence="1"
+                  action="mobile_form_action"/>
+
+    </data>
+</odoo>

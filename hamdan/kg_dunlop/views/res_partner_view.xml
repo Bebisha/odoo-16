@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_partner_form" model="ir.ui.view">
+        <field name="name">View Contacts form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_pdc" icon="fa-list">
+                    <field string="PDC" name="pdc_amount" widget="statinfo"/>
+                </button>
+            </div>
+            <field name="vat" position="after">
+                <field name="is_credit_customer"/>
+                <field name="partner_status"/>
+                <field name="partner_capital"/>
+                <field name="check" invisible="1"/>
+                <field name="customer_code" invisible="1"/>
+                <field name="vendor_code" invisible="1"/>
+                <field name="cr_no"/>
+                <field name="group_id"/>
+            </field>
+            <field name="industry_id" position="after">
+                <field name="sponsor_attachment"/>
+                <field name="sponsor_expiry"/>
+            </field>
+            <xpath expr="//group[@name='credit_limits']" position="attributes">
+                <attribute name="attrs">{'invisible':[('is_credit_customer', '=', False)]}</attribute>
+            </xpath>
+            <xpath expr="//page[@name='internal_notes']" position="before">
+                <page id="documents" string="Credit Info" invisible="1">
+                    <field name="document_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="mob_no"/>
+                            <field name="moci_attachment_id"/>
+                            <field name="cr_attachment_id"/>
+                            <field name="vat_attachment_id"/>
+                            <field name="credit_app_attachment_id"/>
+                            <field name="expiry_date"/>
+                            <field name="partner_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+                <page id="sponsor_document" string="Sponsor Documents"
+                      attrs="{'invisible':[('is_credit_customer','=',False)]}">
+                    <field name="sponsor_doc_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="doc_name"/>
+                            <field name="doc_number" attrs="{'required': [('is_excluded', '=', False)]}"/>
+                            <field name="doc_attachment_id" attrs="{'required': [('is_excluded', '=', False)]}"/>
+                            <field name="doc_expiry_date" attrs="{'required': [('is_excluded', '=', False)]}"/>
+                            <field name="is_excluded" widget="boolean_toggle"/>
+
+                            <field name="override_reason" attrs="{'required': [('is_excluded', '=', True)]}"/>
+                            <field name="partner_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+                <page id="vehicle_info" string="Vehicle Odometer Reading">
+                    <field name="partner_vehicle_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="vehicle_num"/>
+                            <field name="odo_meter_val"/>
+                            <field name="date"/>
+                            <field name="partner_id" invisible="1"/>
+                            <field name="vehicle_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

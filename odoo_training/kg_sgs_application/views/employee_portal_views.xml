@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="emp_dashboard_template">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2 align="center" style="margin-top:25px;">Employee Status</h2>
+                <br/>
+                <div class="date-filter-container text-right">
+                    <div class="input-group mr-2" style="padding-right: 5px;">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                <label>From</label>
+                            </span>
+                        </div>
+                        <input type="date" id="start_date" name="start_date" class="form-control"
+                               placeholder="Start Date"
+                               style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                    </div>
+
+                    <div class="input-group mr-2" style="padding-right: 5px;">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                <label>To</label>
+                            </span>
+                        </div>
+                        <input type="date" id="end_date" name="end_date" class="form-control"
+                               placeholder="End Date"
+                               style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                    </div>
+
+                    <button id="filter_button" class="btn btn-primary ml-2 filter-button"
+                            style="font-size: 12px; padding: 4px 10px; height: 28px; width: 80px;">
+                        <i class="fa fa-filter"></i>
+                        Filter
+                    </button>
+                </div>
+                <div class="row">
+                    <t t-foreach="user_application_data" t-as="data">
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <t t-esc="data['user'].name"/>
+                                    </h5>
+                                    <hr/>
+                                    <p class="card-text">
+                                        <strong>📞</strong>
+                                        <t t-esc="data['user'].phone"/>
+                                        <br/>
+                                        <br/>
+                                        <strong>📨</strong>
+                                        <t t-esc="data['user'].email"/>
+                                        <br/>
+                                        <br/>
+                                    </p>
+                                    <div align="center">
+                                        <canvas t-att-id="'chart_example_' + str(data['user'].id)" class="chart-canvas"
+                                                width="10" height="5"
+                                                t-att-data-user-id="str(data['user'].id)"></canvas>
+
+                                        <strong>
+                                            <t t-esc="data['comp_count']"/>
+                                            /
+                                            <t t-esc="data['app_count']"/>
+                                        </strong>
+
+                                        <script type="application/json" t-att-id="'chart_data_' + str(data['user'].id)">
+                                            <t t-esc="json.dumps(data['chart_data'])"/>
+                                        </script>
+
+                                        <br/>
+                                        <a class="btn btn-primary"
+                                           t-att-href="'/my/user_applications/' + str(data['user'].id)">
+                                            View Application
+                                        </a>
+
+                                    </div>
+                                    <br/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+
+            </div>
+
+        </t>
+    </template>
+
+
+    <!--    application-->
+
+    <template id="emp_appli_status_template">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2 align="center" style="margin-top:25px;">Application Status</h2>
+                <br/>
+
+                <form action="/portal/appli/status" method="post">
+                    <div class="date-filter-container text-right">
+                        <div class="input-group mr-2" style="padding-right: 5px;">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                    <label>From</label>
+                                </span>
+                            </div>
+                            <input type="date" id="start_date" name="start_date" class="form-control"
+                                   placeholder="Start Date"
+                                   style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                        </div>
+
+                        <div class="input-group mr-2" style="padding-right: 5px;">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                    <label>To</label>
+                                </span>
+                            </div>
+                            <input type="date" id="end_date" name="end_date" class="form-control"
+                                   placeholder="End Date"
+                                   style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                        </div>
+
+                        <button id="filter_button" class="btn btn-primary ml-2 filter-button"
+                                style="font-size: 12px; padding: 4px 10px; height: 28px; width: 80px;">
+                            <i class="fa fa-filter"></i>
+                            Filter
+                        </button>
+                    </div>
+                </form>
+
+                <div style="padding-bottom:100px;">
+                    <canvas id="applicationStatusChart"></canvas>
+
+                </div>
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script type="text/javascript">
+                    document.addEventListener('DOMContentLoaded', function() {
+                    var ctx = document.getElementById('applicationStatusChart').getContext('2d');
+
+                    // Demo state counts for testing
+                    var stateCounts =<t t-esc="json.dumps(state_counts)"/>;
+
+                    var labels = [
+                    'Draft',
+                    'Assigned to CE',
+                    'Client for Update',
+                    'Action done',
+                    'Waiting',
+                    'Sent for SCE',
+                    'Payment done',
+                    'Pending',
+                    'Completed',
+                    'Rejected'
+                    ];
+                    var data = Object.values(stateCounts);
+
+                    // Define different colors for each bar
+                    var backgroundColors = [
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(255, 159, 64, 0.8)',
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 206, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(255, 159, 64, 0.8)',
+                    'rgba(255, 99, 132, 0.8)'
+                    ];
+
+                    var borderColors = [
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(255, 99, 132, 1)'
+                    ];
+
+                    new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                    labels: labels,
+                    datasets: [{
+                    label: 'Number of Applications',
+                    data: data,
+                    backgroundColor: backgroundColors, // Apply the colors
+                    borderColor: borderColors, // Apply the border colors
+                    borderWidth: 2, // Thicker borders for a bolder look
+                    borderRadius: 10, // Rounded corners for bars
+                    hoverBackgroundColor: borderColors // Highlight on hover
+                    }]
+                    },
+                    options: {
+                    responsive: true,
+                    plugins: {
+                    legend: {
+                    display: true,
+                    labels: {
+                    font: {
+                    size: 16, // Bigger font for legend
+                    weight: 'bold' // Make the font bold
+                    },
+                    color: '#333' // Darker color for legend
+                    }
+                    },
+                    tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleColor: '#fff',
+                    bodyColor: '#fff',
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                    borderWidth: 1,
+                    callbacks: {
+                    title: function(tooltipItems) {
+                    return 'State: ' + tooltipItems[0].label;
+                    },
+                    label: function(tooltipItem) {
+                    return tooltipItem.dataset.label + ': ' + tooltipItem.raw;
+                    }
+                    }
+                    }
+                    },
+                    scales: {
+                    x: {
+                    grid: {
+                    color: 'rgba(200, 200, 200, 0.2)', // Light grid lines
+                    },
+                    ticks: {
+                    color: '#555', // Ticks color
+                    font: {
+                    size: 14 // Font size for labels
+                    }
+                    }
+                    },
+                    y: {
+                    beginAtZero: true,
+                    grid: {
+                    color: 'rgba(200, 200, 200, 0.2)', // Light grid lines
+                    },
+                    ticks: {
+                    color: '#555',
+                    font: {
+                    size: 14
+                    }
+                    }
+                    }
+                    },
+                    animation: {
+                    duration: 2000, // Smooth animation
+                    easing: 'easeInOutSine' // Easing for bounce effect
+                    },
+                    elements: {
+                    bar: {
+                    borderSkipped: false, // Show border on all sides
+                    shadowBlur: 15, // Shadow for a 3D effect
+                    shadowColor: 'rgba(0, 0, 0, 0.3)', // Shadow color
+                    hoverBorderWidth: 3 // Thicker border on hover
+                    }
+                    }
+                    }
+                    });
+                    });
+                </script>
+
+            </div>
+
+        </t>
+    </template>
+
+    <!--    section-->
+
+    <template id="emp_section_template">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2 align="center" style="margin-top:25px;">Section Status</h2>
+                <br/>
+                <div class="date-filter-container text-right">
+                    <div class="input-group mr-2" style="padding-right: 5px;">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                <label>From</label>
+                            </span>
+                        </div>
+                        <input type="date" id="start_date" name="start_date" class="form-control"
+                               placeholder="Start Date"
+                               style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                    </div>
+
+                    <div class="input-group mr-2" style="padding-right: 5px;">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                <label>To</label>
+                            </span>
+                        </div>
+                        <input type="date" id="end_date" name="end_date" class="form-control"
+                               placeholder="End Date"
+                               style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                    </div>
+
+                    <button id="filter_button" class="btn btn-primary ml-2 filter-button"
+                            style="font-size: 12px; padding: 4px 10px; height: 28px; width: 80px;">
+                        <i class="fa fa-filter"></i>
+                        Filter
+                    </button>
+                </div>
+                <div class="row">
+                    <t t-foreach="sections" t-as="sec">
+                        <div class="col-md-4">
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <t t-esc="sec['rec'].name"/>
+                                    </h5>
+
+                                    <div align="center">
+                                        <canvas t-att-id="'chart_fun_' + str(sec['rec'].id)"
+                                                class="card_set small_chart"></canvas>
+                                        <script type="section/json" t-att-id="'chart_doughnut_' + str(sec['rec'].id)">
+                                            <t t-esc="json.dumps(sec['chart_doughnut'])"/>
+                                        </script>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!--    kpi-->
+
+    <template id="emp_kpi_template">
+        <t t-call="website.layout">
+            <div class="container">
+                <h2 align="center" style="margin-top:25px;">KPI Status</h2>
+                <br/>
+                <div class="date-filter-container text-right">
+                    <div class="input-group mr-2" style="padding-right: 5px;">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                <label>From</label>
+                            </span>
+                        </div>
+                        <input type="date" id="start_date" name="start_date" class="form-control"
+                               placeholder="Start Date"
+                               style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                    </div>
+
+                    <div class="input-group mr-2" style="padding-right: 5px;">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" style="font-size: 12px; padding: 3px 5px;">
+                                <label>To</label>
+                            </span>
+                        </div>
+                        <input type="date" id="end_date" name="end_date" class="form-control"
+                               placeholder="End Date"
+                               style="font-size: 12px; height: 28px; padding: 4px 8px; width: 80px;"/>
+                    </div>
+
+                    <button id="filter_button" class="btn btn-primary ml-2 filter-button"
+                            style="font-size: 12px; padding: 4px 10px; height: 28px; width: 80px;">
+                        <i class="fa fa-filter"></i>
+                        Filter
+                    </button>
+                </div>
+
+                <div style="padding-bottom:100px;">
+                    <canvas id="userBarChart"></canvas>
+                </div>
+
+
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                    var user_data_json =<t t-raw="user_data_json"/>; // Use t-raw for raw output
+
+
+                    // Prepare the labels and data for the chart
+                    var labels = user_data_json.map(function(user) { return user.name; });
+                    var completedApplications = user_data_json.map(function(user) { return user.completed; });
+
+                    // Setup your chart
+                    var ctx = document.getElementById('userBarChart').getContext('2d');
+
+                    // Create gradients and solid border colors
+                    var gradients = labels.map(function(label, index) {
+                    var gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                    gradient.addColorStop(0, 'rgba(' + (75 + index * 20) + ', 192, 192, 0.8)');
+                    gradient.addColorStop(1, 'rgba(' + (75 + index * 20) + ', 192, 192, 0.2)');
+                    return gradient;
+                    });
+
+                    // Define a solid border color for each dataset
+                    var borderColors = labels.map(function(label, index) {
+                    return 'rgba(' + (75 + index * 20) + ', 192, 192, 1)'; // Solid color for border
+                    });
+
+                    // Create the chart
+                    var userBarChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                    labels: labels,
+                    datasets: [{
+                    label: 'Kpi Status',
+                    data: completedApplications,
+                    backgroundColor: gradients,
+                    borderColor: borderColors, // Use solid colors for borders
+                    borderWidth: 2,
+                    borderSkipped: false,
+                    hoverBackgroundColor: borderColors
+                    }]
+                    },
+                    options: {
+                    scales: {
+                    y: {
+                    beginAtZero: true,
+                    ticks: {
+                    stepSize: 10,
+                    font: {
+                    size: 14
+                    }
+                    }
+                    },
+                    x: {
+                    ticks: {
+                    font: {
+                    size: 14
+                    }
+                    }
+                    }
+                    },
+                    plugins: {
+                    legend: {
+                    display: true,
+                    labels: {
+                    font: {
+                    size: 16
+                    }
+                    }
+                    },
+                    tooltip: {
+                    enabled: true,
+                    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                    titleFont: {
+                    size: 16,
+                    weight: 'bold'
+                    },
+                    bodyFont: {
+                    size: 14
+                    }
+                    }
+                    },
+                    animation: {
+                    duration: 1500,
+                    easing: 'easeOutBounce'
+                    },
+                    elements: {
+                    bar: {
+                    borderRadius: 8,
+                    hoverBorderWidth: 3
+                    }
+                    }
+                    }
+                    });
+                    });
+                </script>
+
+
+            </div>
+
+        </t>
+    </template>
+
+
+</odoo>
+

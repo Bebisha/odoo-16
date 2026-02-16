@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="ygg_payment_register_wizard" model="ir.ui.view">
+        <field name="name">Register Payment</field>
+        <field name="model">ygg.payment.register</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="payment_date"/>
+                            <field name="entry_id" invisible="1"/>
+                            <field name="journal_id" required="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="available_journal_ids" invisible="1"/>
+                            <field name="source_amount" invisible="1"/>
+                            <field name="com_amount" invisible="1"/>
+                            <field name="source_currency_id" invisible="1"/>
+                            <field name="entry_line_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <label for="amount"/>
+                            <div name="amount_div" class="o_row">
+                                <field name="amount" readonly="1" force_save="1"/>
+                                <field name="currency_id"
+                                       force_save="1"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       groups="base.group_multi_currency"/>
+                            </div>
+                            <field name="apply_manual_currency_rate" invisible="1"/>
+                            <field name="forex_rate"/>
+                            <field name="manual_currency_rate" digits="[12,6]"
+                                   attrs="{'invisible': [('is_company_currency', '!=', False)], 'required':[('apply_manual_currency_rate', '=', True)]}"/>
+                            <field name="bank_rate" attrs="{'invisible': [('is_company_currency', '=', False)], 'required':[('is_company_currency', '=', True)]}"/>
+                            <field name="is_company_currency" invisible="1"/>
+                            <field name="partner_id"/>
+                            <field name="base_currency_id"/>
+                        </group>
+                        <group>
+                            <label for="balance_amount" string="Exchange Difference"/>
+                            <div>
+                                <field name="balance_amount" string="Exchange Difference"/>
+                                <field name="payment_difference_handling" widget="radio" nolabel="1" invisible="1"/>
+                                <div invisible="1">
+                                    <label for="writeoff_account_id" string="Post Difference In" class="oe_edit_only"/>
+                                    <field name="writeoff_account_id"
+                                           string="Post Difference In"
+                                           options="{'no_create': True}"
+                                           attrs="{'required': [('payment_difference_handling','=','reconcile')]}"/>
+                                    <label for="writeoff_label" class="oe_edit_only" string="Label"/>
+                                    <field name="writeoff_label"
+                                           attrs="{'required': [('payment_difference_handling','=','reconcile')]}"/>
+                                </div>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_create_payment" string="Register" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

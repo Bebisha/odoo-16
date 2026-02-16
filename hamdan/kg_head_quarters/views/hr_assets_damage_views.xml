@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="hr_assets_damage_tree" model="ir.ui.view">
+        <field name="name">hr.assets.damage.tree</field>
+        <field name="model">hr.assets.damage</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <tree string="Employee Assets Damage">
+                <field name="employee_id"/>
+                <field name="date_request"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('settled')"
+                       decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <!--    Employee Assets Damage Form View-->
+    <record id="employee_assets_damage_form" model="ir.ui.view">
+        <field name="name">hr.assets.damage.form</field>
+        <field name="model">hr.assets.damage</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Employee Assets Damage">
+                <header>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Request for Approval"/>
+                    <button string="Confirm" type="object" name="request_assets_damage" states='draft'
+                            class="oe_highlight"/>
+                    <button string="Settlement" type="object" name="request_settlement" states='approve'
+                            class="oe_highlight"/>
+
+                    <button string="Cancel" type="object" name="cancel_assets_damage" states='draft'/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approve,settled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly': [('state','not in',['draft', 'cancel'])]}"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="date_request" attrs="{'readonly': [('state','not in',['draft', 'cancel'])]}"/>
+                            <field name="employee_dept_id"/>
+                            <field name="hamdan_it_scrap_location_id"
+                                   attrs="{'invisible':[('state','in',('draft', 'cancel'))], 'required':[('state','in',('approve'))], 'readonly': [('state','not in',['draft', 'cancel'])]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Asset Damage Products" String="Asset Damage Products">
+                            <field name="damaged_product_ids" attrs="{'readonly': [('state','not in',['draft', 'cancel'])]}">
+                                <tree editable="bottom">
+                                    <field name="product_id" domain="[('id', 'in', product_ids)]"/>
+                                    <field name="product_ids" invisible="1"/>
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="employee_damage_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="Damage Settlement" String="Damage Settlement">
+                            <group>
+                                <group attrs="{'invisible':[('state','in',('draft', 'cancel'))]}">
+                                    <field name="settlement_type"/>
+                                    <field name="cost_for_damage"/>
+                                </group>
+                                <group>
+                                    <field name="explanation_by_employee"
+                                           attrs="{'invisible':[('state','in',('draft', 'cancel'))], 'required':[('state','in',('approve'))],'readonly': [('state','not in',['draft', 'cancel'])]}"/>
+
+                                </group>
+
+                            </group>
+                        </page>
+                        <page name="Notes" String="Notes">
+                            <field name="notes" attrs="{'readonly': [('state','not in',['draft', 'cancel'])]}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Window Action for Employee Assets Damage-->
+    <record model="ir.actions.act_window" id="action_hr_damage_request">
+        <field name="name">Employee Assets Damage Settlement</field>
+        <field name="res_model">hr.assets.damage</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Employee Assets Damage
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Employee Assets Damage Settlement"
+              parent="menu_hr_services_request"
+              id="menu_hr_damage_request"
+              action="action_hr_damage_request"/>
+</odoo>

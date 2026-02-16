@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_order_return_form" model="ir.ui.view">
+        <field name="name">view.sale.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_return"
+                        icon="fa-truck"
+                        attrs="{'invisible': ['|',('is_sale_return','=', False), ('return_count', '&lt;=', 0)]}">
+                    <field string="Delivery" name="return_count" widget="statinfo"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_credit_note"
+                        icon="fa-pencil-square"
+                        attrs="{'invisible': ['|',('is_sale_return','=', False),('inv_count', '&lt;=', 0)]}">
+                    <field string="Invoices" name="inv_count" widget="statinfo"/>
+                </button>
+            </div>
+            <xpath expr="//button[@name='action_quotation_send']" position="after">
+                <field name="return_status" invisible="1"/>
+                <button name="action_return" string="Return" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': ['|','|',('return_status', '=', True),('is_sale_return','=', False),
+                        ('is_done','=',False)]}"
+                        help="Return the products"/>
+            </xpath>
+            <xpath expr="//button[@name='action_quotation_send' and @states='draft']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//button[@name='action_confirm'][2]" position="attributes">-->
+<!--                <attribute name="attrs">{'invisible': [('is_sale_return', '=', True)]}-->
+<!--                </attribute>-->
+<!--            </xpath>-->
+            <xpath expr="/form/sheet/notebook/page/field[@name='order_line']/tree/field[@name='product_uom_qty']"
+                   position="after">
+                <field name="return_qty" attrs="{'column_invisible':[('parent.is_sale_return','=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_stock_order_return_form" model="ir.ui.view">
+        <field name="name">view.sale.stock.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_delivery']" position="attributes">
+                <attribute name="attrs">{'invisible':['|', ('is_sale_return', '=', True),('delivery_count', '&lt;',
+                    1)]}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_management_stock_return_form" model="ir.ui.view">
+        <field name="name">view.sale.stock.management.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_management.sale_order_form_quote"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sale_order_template_id']" position="before">
+                <field name="sale_id" attrs="{'invisible':[('is_sale_return','=',False)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='sale_order_template_id']" position="attributes">
+                <attribute name="attrs">{'invisible':[('is_sale_return', '=', True)]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="sale_return_form_action" model="ir.actions.act_window">
+        <field name="name">Sales Return</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_quotation_tree')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')})]"/>
+        <field name="context">{'default_is_sale_return': True,}</field>
+        <field name="domain">[('is_sale_return', '=', True)]</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="sale_return_menu" name="Returns" parent="sale.sale_order_menu"
+              action="kg_dunlop.sale_return_form_action" sequence="21"/>
+</odoo>

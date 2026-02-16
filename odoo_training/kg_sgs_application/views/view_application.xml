@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="template_user_applications">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <h3 align="center" style="margin-top:25px;">Applications for
+                <t t-esc="request.env['res.users'].browse(user).name"/>
+            </h3>
+            <br/>
+
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr align="center">
+                        <th>Reference</th>
+                        <th>Company</th>
+                        <th>Product Type</th>
+                        <th>Time Consumed</th>
+                        <th>Status</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="applications" t-as="app">
+                        <tr align="center">
+                            <td>
+                                <t t-esc="app.name"/>
+                            </td>
+                            <td>
+                                <t t-esc="app.partner_id.name"/>
+                            </td>
+                            <td>
+                                <t t-esc="app.product_category_id.name"/>
+                            </td>
+                            <td></td>
+                            <td>
+                                <t t-esc="dict(app.fields_get(allfields=['state'])['state']['selection'])[
+                        app.state]"/>
+                            </td>
+
+
+                        </tr>
+                    </t>
+                </tbody>
+
+            </t>
+
+            <div class="row" style="margin-top: 20px;">
+                <div class="col text-center">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <!-- Previous Page -->
+                            <li class="page-item" t-att-class="'disabled' if page == 1 else ''">
+                                <a class="page-link" aria-label="Previous"
+                                   t-att-href="'/view/application/' + str(user) + '?page=' + str(page - 1)">
+                                    <span aria-hidden="true">&#171;</span>
+                                </a>
+                            </li>
+
+                            <!-- Page Numbers -->
+                            <t t-foreach="range(1, total_pages + 1)" t-as="p">
+                                <li class="page-item" t-att-class="'active' if p == page else ''">
+                                    <a class="page-link" t-att-href="'/view/application/' + str(user) + '?page=' + str(p)">
+                                        <t t-esc="p"/>
+                                    </a>
+                                </li>
+                            </t>
+
+                            <!-- Next Page -->
+                            <li class="page-item" t-att-class="'disabled' if page == total_pages else ''">
+                                <a class="page-link" aria-label="Next"
+                                   t-att-href="'/view/application/' + str(user) + '?page=' + str(page + 1)">
+                                    <span aria-hidden="true">&#187;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+        </t>
+
+    </template>
+
+
+</odoo>

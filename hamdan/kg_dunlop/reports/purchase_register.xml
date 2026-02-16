@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_register_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">purchase.register.form</field>
+        <field name="model">purchase.register</field>
+        <field name="arch" type="xml">
+            <form string="PDF report">
+                <group>
+                    <group>
+                        <!--                    <field name="organisation_id"/>-->
+                        <field name="from_date" required="True"/>
+                        <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="to_date"/>
+                        <field name="organisation_id"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="purchase_register_pdf_report" string="Print PDF" type="object" class="btn-primary"/>
+                    <button name="xlsx_print" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_register_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Purchase Register Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.register</field>
+        <field name="view_mode">form,tree</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem
+            id="menu_purchase_register_report"
+            name="Purchase Register Report"
+            parent="purchase.purchase_report_main" action="purchase_register_report_wizard_action"/>
+</odoo>

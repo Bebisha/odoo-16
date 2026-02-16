@@ -1,0 +1,240 @@
+<odoo>
+    <data>
+        <template id="ygg_tax_invoice_template_id">
+            <t t-call="web.html_container">
+                <div class="page">
+
+                    <div t-foreach="docs" t-as="doc">
+                        <table class='table table-borderless table-condensed table-hover'>
+                            <tr width="100%">
+                                <td width="70%" align="left">
+                                    <img t-if='doc.company_id.logo'
+                                         t-att-src='image_data_uri(doc.company_id.logo)'
+                                         style="padding: 0px; margin: 0px; height: 48px;"
+                                         alt='Logo'/>
+                                </td>
+                                <td width="220px" align="right">
+                                    <h2>
+                                        <strong>TAX INVOICE</strong>
+                                    </h2>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="100%" colspan="2"/>
+                            </tr>
+                            <tr width="100%">
+                                <td width="50%" colspan="2">
+                                    <t t-if="doc.company_id.street">
+                                        <span t-field="doc.company_id.street" style="font-size:13"/>,
+                                    </t>
+                                    <t t-if="doc.company_id.city">
+                                        <span t-field="doc.company_id.city" style="font-size:13"/>,
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.state_id">
+                                        <span t-field="doc.company_id.state_id.name" style="font-size:13"/>,
+                                    </t>
+                                    <t t-if="doc.company_id.country_id">
+                                        <span t-field="doc.company_id.country_id.name" style="font-size:13"/>
+                                    </t>
+                                    <t t-if="doc.company_id.phone">
+                                        <span style="font-size:13">
+                                            <br/>
+                                            Tel :
+                                            <span t-field="doc.company_id.phone"/>.
+                                        </span>
+                                    </t>
+                                    <t t-if="doc.company_id.mobile">
+                                        <span style="font-size:13">
+                                            Fax :
+                                            <span t-field="doc.company_id.mobile"/>
+                                        </span>
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.website">
+                                        <span style="font-size:13">
+                                            Web :
+                                            <span t-field="doc.company_id.website"/>.
+                                        </span>
+                                    </t>
+                                    <t t-if="doc.company_id.email">
+                                        <span style="font-size:13">Email :
+                                            <span t-field="doc.company_id.email"/>
+                                        </span>
+                                    </t>
+                                    <br/>
+                                    <t t-if="doc.company_id.vat">
+                                        <span style="font-size:13">VAT NO :
+                                            <span t-field="doc.company_id.vat"/>
+                                        </span>
+                                    </t>
+                                    <br/>
+                                </td>
+                            </tr>
+                        </table>
+                        <table class='table table-borderless table-condensed table-hover row justify-content-end'>
+                            <tr width="100%">
+                                <td width="70%" align="left">
+                                </td>
+                                <td width="15%" align="center"
+                                    style="border-bottom: 1px solid black;border-top: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    Date
+                                </td>
+                                <td width="15%" align="center"
+                                    style="border-bottom: 1px solid black;border-top: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    Invoice #
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="70%" align="left">
+                                </td>
+                                <td width="15%" align="center"
+                                    style="border-bottom: 1px solid black;border-top: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <t t-esc="doc.start_date"/>
+                                </td>
+                                <td width="15%" align="center"
+                                    style="border-bottom: 1px solid black;border-top: 1px solid black;border-left: 1px solid black;border-right: 1px solid black;">
+                                    <t t-esc="doc.name"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <table class='table table-bordered mt32 table-condensed table-hover'
+                               style="border: 1px solid black;">
+                            <tr width="100%">
+                                <td width="200px" border="1px solid black"
+                                    style="border-bottom: 1px solid black;text-align:center;">
+                                    Bill To
+                                </td>
+                            </tr>
+                            <tr width="300px">
+                                <td width="100px" height="100px">
+                                    <t t-esc="doc.vendor_id.name"/>
+                                    <br/>
+                                    <br/>
+                                    TRN :
+                                    <t t-esc="doc.vendor_id.vat"/>
+                                </td>
+                            </tr>
+                        </table>
+                        <br/>
+                        <br/>
+                        <style>
+                            table, td ,th{
+                            border-collapse: collapse;
+
+                            }
+                        </style>
+                        <table class='table table-bordered mt32 table-condensed table-hover'
+                               style="border: 1px solid black;" width="100%">
+                            <tr width="100%">
+                                <td width="80%" border="1px solid black" style="border: 1px solid black;">
+                                    <strong>Description</strong>
+                                </td>
+                                <td width="20%" border="1px solid black" style="border: 1px solid black;">
+                                    <strong>Amount (
+                                        <t t-esc="doc.currency_id.name"/>)
+                                    </strong>
+                                </td>
+                            </tr>
+                                <tr>
+
+                                    <td width="80%" border="1px solid black">
+                                        <br/><br/>
+                                        <span>Total value of gift cards redeemed from<![CDATA[&nbsp;]]></span>
+                                        <span t-field="doc.start_date"/><span><![CDATA[&nbsp;]]>to<![CDATA[&nbsp;]]></span><span t-field="doc.end_date"/>
+                                        <br/><br/>
+                                    </td>
+                                    <td width="20%" border="1px solid black"
+                                        style="border-left: 1px solid black;border-bottom: none;text-align:center;">
+                                        <br/><br/>
+                                        <t t-esc="sum(doc.redemption_line_ids.mapped('unit_price'))"/><br/><br/>
+                                    </td>
+                                </tr>
+
+
+                            <tr>
+                                    <td width="80%" border="1px solid black">
+                                        <span>Commission amount on gift cards redeemed</span><br/><br/>
+                                    </td>
+                                    <td width="20%" border="1px solid black"
+                                        style="border-top: 1px solid black;border-left: 1px solid black;border-bottom: none;text-align:center;">
+                                        <t t-esc="sum(doc.commission_line_ids.mapped('commission_amount'))"/><br/><br/>
+                                    </td>
+                                </tr>
+                        </table>
+                        <table class='table table-bordered mt32 table-condensed table-hover'
+                               width="100%">
+                            <tr width="100%"/>
+                            <td width="60%"/>
+                            <td width="20%" style="border: 1px solid black;text-align:center;">
+                                <strong>
+                                    VAT
+                                </strong>
+                            </td>
+                            <td width="20%" style="border: 1px solid black;text-align:center;">
+                                <strong>
+                                </strong>
+                            </td>
+                        </table>
+                        <table class='table table-bordered mt32 table-condensed table-hover'
+                               width="100%">
+                            <tr width="100%"/>
+                            <td width="60%"/>
+                            <td width="20%" style="border: 1px solid black;text-align:center;">
+                                <strong>
+                                    Total
+                                </strong>
+                            </td>
+                            <td width="20%" style="border: 1px solid black;text-align:center;">
+                                <strong>
+                                </strong>
+                            </td>
+                        </table>
+                        <br/>
+                        <br/>
+
+                        <table class='table table-bordered mt32 table-condensed table-hover'
+                               style="border: 1px solid black;">
+                            <tr width="100%">
+                                <td width="200px" border="1px solid black"
+                                    style="border-bottom: 1px solid black;text-align:left;">
+                                    Account Name:
+                                    <br/>
+                                    Account No :
+                                    <br/>
+                                    IBAN :
+                                    <br/>
+                                    SWIFT Code:
+                                    <br/>
+                                    Bank:
+                                    <br/>
+                                    Branch Code:
+                                    <br/>
+                                    Currency:
+                                    <t t-esc="doc.currency_id.name"/>
+                                </td>
+                            </tr>
+                            <tr style="border: 1px solid black;">
+                                <td>
+                                    <span>
+                                        *** This is an electronically generated invoice and does not
+                                        require signature. ***
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="footer">
+                        <table class="table table-borderless table-condensed table-hover">
+                            <tr width="100%" style="font-size:13px;">
+                                <td width="100%" align="center" style="font-size:13">
+                                    This is a Computer Generated Invoice
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

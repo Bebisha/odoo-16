@@ -1,0 +1,93 @@
+<odoo>
+    <template id="report_bill_quantity_template">
+        <t t-call="web.external_layout">
+        <div class="page">
+            <strong>Name Of Project:</strong>
+            <span t-esc="o.project_id.name"/>
+            <br/>
+            <p align="right">Ref: <span t-esc="o.estimation_id.name"/></p>
+            <p align="right">Date: <span t-esc="o.date_order"  t-options='{"widget": "date","format": "dd-MM-yyyy"}'/></p>
+            <p>Dear sir,</p>
+            <p>We are submitting here with our proposal for the above mentioned job as per the BOQ given below
+            </p>
+            <br/>
+            <center>BILL OF QUANTITIES</center>
+        <table class="table" style="width:100%;border: 1px solid black;border-collapse: collapse ">
+            <thead>
+                <tr style="background-color: #222622;height:30px">
+                    <th style="color:white;border-right: 1px solid black;">SL No.</th>
+                    <th style="color:white;border-right: 1px solid black;">Description</th>
+                    <th style="color:white;border-right: 1px solid black;">Item</th>
+                    <th style="color:white;border-right: 1px solid black;">Quantity</th>
+                    <th style="color:white;border-right: 1px solid black;">Unit Rate</th>
+                    <th style="color:white;border-right: 1px solid black;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="no" t-value="0"/>
+                <t t-foreach="o.order_line" t-as="line">
+                    <t t-if="not line.display_type">
+                        <tr>
+                    <td style="border: 1px solid black;" align="left">
+                        <span t-set="no" t-value="no+1"/>
+                        <span t-esc="no"/>
+                    </td>
+                    <td style="border: 1px solid black;" align="left">
+                        <span t-esc="line.name"/>
+                    </td>
+                    <td style="border: 1px solid black;" align="left">
+                       <span t-esc="line.product_uom.name"/>
+                    </td>
+                    <td style="border: 1px solid black; " align="left">
+                       <span t-esc="line.product_uom_qty"/>
+                    </td>
+                    <td style="border: 1px solid black;" align="right">
+                       <span t-esc="'%.2f'% line.price_unit"/>
+                    </td>
+                    <td style="border: 1px solid black;" align="right">
+                         <span t-esc="'%.2f'% line.price_subtotal"/>
+                    </td>
+                        </tr>
+                </t>
+                </t>
+                <tr>
+                <td colspan="5" style="color:white;background-color: #222622;height:30px"  align="center">
+                    Total(<t t-esc="o.currency_id.amount_to_text(o.amount_untaxed)"/>)
+                </td>
+                <td style="color:white;background-color: #222622;height:30px"  align="right">
+                    <span t-esc="o.currency_id.name"/><span t-esc="'%.2f'% o.amount_untaxed" />
+                </td>
+                </tr>
+            </tbody>
+
+        </table>
+            <strong>5% UAE VAT will be applicable on the invoice value</strong>
+            <br/>
+             <br/>
+            <p><u>Notes:</u></p>
+            <p style="padding-left:10px;margin-top:-1%;margin-left:10px"><span  t-raw="o.note"/></p>
+            <p><u>Payment Terms:</u></p>
+            <p style="margin-top:-1%"><span t-esc="o.payment_term_id.name"/> </p>
+
+            <p><u>Validity:</u></p>
+            <p style="margin-top:-1%"><span t-esc="o.validity_date" t-options='{"widget": "date","format": "dd-MM-yyyy"}'/></p>
+            <br/>
+
+            <p>We hope this is in line with your requirements and looking forward to your earliest favorable
+                response
+            </p>
+
+            <p>Regards</p>
+            <span t-esc="o.gm_usr()"/>
+
+        </div>
+        </t>
+    </template>
+        <template id="report_bill_quantity">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="kg_crm.report_bill_quantity_template" t-lang="o.partner_id.lang"/>
+                </t>
+            </t>
+       </template>
+</odoo>

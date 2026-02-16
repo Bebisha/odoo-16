@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record model="ir.ui.view" id="penalty_product_tree">
+        <field name="name">penalty.product.tree</field>
+        <field name="model">penalty.product</field>
+        <field name="arch" type="xml">
+            <tree string="Penalty Product" default_order="id desc">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="amount"/>
+                <field name="years"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_penalty_product_form" model="ir.ui.view">
+        <field name="name">penalty.product.form</field>
+        <field name="model">penalty.product</field>
+        <field name="arch" type="xml">
+            <form string="Penalty Product">
+                <!--                <header>-->
+                <!--                    <button name="action_approve" type="object" states="draft" string="Confirm" class="oe_highlight"-->
+                <!--                            groups="kg_membership.group_affiliation_manager"/>-->
+                <!--                    <button name="action_reject" type="object" states="draft" string="Reject"/>-->
+                <!--                    <button name="action_approve_ceo" type="object" states="confirm" string="CEO Approve"-->
+                <!--                            groups="kg_membership.group_ceo"/>-->
+                <!--                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,approve"/>-->
+                <!--                </header>-->
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+<!--                            <field name="name"/>-->
+                            <field name="product_id"/>
+                            <field name="amount"/>
+                            <field name="years"/>
+
+
+                        </group>
+                        <group>
+                            <!--                            <field name="country_id"/>-->
+                            <!--                            <field name="state_id"/>-->
+                            <!--                            <field name="club_id"/>-->
+                            <!--                            <field name="city_id"/>-->
+                        </group>
+
+                    </group>
+
+                </sheet>
+                <!--                <div class="oe_chatter">-->
+                <!--                    <field name="message_follower_ids" widget="mail_followers"/>-->
+                <!--                    <field name="activity_ids" widget="mail_activity"/>-->
+                <!--                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>-->
+                <!--                </div>-->
+            </form>
+        </field>
+    </record>
+
+        <record model="ir.actions.act_window" id="action_penalty_product">
+        <field name="name">Penalty Products</field>
+        <field name="res_model">penalty.product</field>
+        <!--        <field name="search_view_id" ref="view_guest_filter_kg"/>-->
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem name="Penalty Product" id="menu_penalty_product_form" sequence="19"
+              parent="membership.menu_marketing_config_association" action="action_penalty_product"/>
+
+
+</odoo>

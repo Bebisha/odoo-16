@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="events_monthly_report_template">
+            <t t-call="web.html_container">
+                <div class="header">
+                    <table width="100%" class="table-borderless">
+                        <tr>
+                            <td width="15%" align="left">
+                                <t t-set="company" t-value="env.company"/>
+                                <t t-if="company.logo">
+                                    <img t-att-src="image_data_uri(company.logo_web)"
+                                         style="height:90px;width:150px; margin-bottom: 20px"
+                                         alt="Company Logo"/>
+                                </t>
+                            </td>
+                            <td colspan="2" align="center" style="font-size: 20px;">
+                                <div style="background-color:#d4b48f; height:50px; font-weight: bold; padding-top:20px; padding-bottom:30px;"
+                                     align="center">
+                                    INDIA CLUB
+                                </div>
+                                <br/>
+                                <strong style="padding-bottom: 10px;">Outlet Wise F&amp;B Revenue Analysis</strong>
+                                <br/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" align="left">
+                                <span style="color: blue">
+                                    All Time are in HH:MM format
+                                </span>
+                            </td>
+                            <td width="60%" align="right">
+                                <span style="color: blue">
+                                    Financial values are in [AED]
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                <span style="color: blue">
+                                    ** Column Value includes optional items which are added after function's start
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="page">
+                    <t t-set="grand_rate" t-value="0"/>
+                    <t t-set="grand_total" t-value="0"/>
+                    <table class='table table-sm table-bordered' width="100%"
+                           style="font-size:18px;border-collapse: collapse;border:1px solid #d3d3d3;">
+                        <thead>
+                            <tr style="height:30px;">
+                                <th colspan="8" align="left" style="margin-left:10px;background-color:#d3d3d3;">
+                                    <strong>List of outletwise revenue between
+                                        <t t-esc="start_date"/>
+                                        and
+                                        <t t-esc="end_date"/>
+                                    </strong>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background-color:#356adc; height:50px;">
+                                <th style=" border:1px solid white;color:white;">FP Number</th>
+                                <th style=" border:1px solid white;color:white;">Client Name</th>
+                                <th style=" border:1px solid white;color:white;">Membership No</th>
+                                <th style=" border:1px solid white;color:white;">Date</th>
+                                <th style=" border:1px solid white;color:white;">Invoice Number</th>
+                                <th style=" border:1px solid white;color:white;">Pax Count</th>
+                                <th style=" border:1px solid white;color:white;">Realized Rate (w/o Tax)</th>
+                                <th style=" border:1px solid white;color:white;">Total (w/o Tax)</th>
+                            </tr>
+                            <t t-foreach="details" t-as="hall">
+                                <tr style="height:30px;">
+                                    <td colspan="8" style="background-color:#d3d3d3;margin-left:10px;">
+                                        <strong t-esc="hall['hall_name']"/>
+                                        [<strong t-esc="hall['hall_code']"/>]
+                                    </td>
+                                </tr>
+                                <t t-foreach="hall['events']" t-as="ev">
+                                    <tr style="height:30px;">
+                                        <td style=" border:1px solid #d3d3d3;">
+                                            <t t-esc="ev['fp_number']"/>
+                                        </td>
+                                        <td style=" border:1px solid #d3d3d3;">
+                                            <t t-esc="ev['client_name']"/>
+                                        </td>
+                                        <td style=" border:1px solid #d3d3d3;">
+                                            <t t-esc="ev['membership_no']"/>
+                                        </td>
+                                        <td style=" border:1px solid #d3d3d3;" width="10%">
+                                            <t t-esc="ev['event_date']"/>
+                                        </td>
+                                        <td style=" border:1px solid #d3d3d3;">
+                                            <t t-esc="ev['invoice_no']"/>
+                                        </td>
+                                        <td style=" border:1px solid #d3d3d3;" align="right">
+                                            <t t-esc="ev['pax']"/>
+                                        </td>
+                                        <td style=" border:1px solid #d3d3d3;" align="right">
+                                            <t t-if="ev['invoice_no']">
+                                                <t t-esc="'{:,.2f}'.format(ev['rate'])"/>
+                                            </t>
+                                        </td>
+                                        <td style=" border:1px solid #d3d3d3;" align="right">
+                                            <t t-if="ev['invoice_no']">
+                                                <t t-esc="'{:,.2f}'.format(ev['total'])"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr style="height:30px;">
+                                    <td colspan="6" align="right" style=" border:1px solid #d3d3d3;margin-right:20px;">
+                                        <strong>Sub Total</strong>
+                                    </td>
+                                    <td style=" border:1px solid #d3d3d3;" align="right">
+                                        <strong t-esc="'{:,.2f}'.format(hall['subtotal_rate'])"/>
+                                    </td>
+                                    <td style=" border:1px solid #d3d3d3;" align="right">
+                                        <strong t-esc="'{:,.2f}'.format(hall['subtotal_total'])"/>
+                                    </td>
+                                </tr>
+                                <t t-set="grand_rate" t-value="grand_rate + hall['subtotal_rate']"/>
+                                <t t-set="grand_total" t-value="grand_total + hall['subtotal_total']"/>
+                            </t>
+                            <tr style="height:30px;">
+                                <td colspan="6" align="right" style=" border:1px solid #d3d3d3;margin-right:20px;">
+                                    <strong>Grand Total</strong>
+                                </td>
+                                <td style=" border:1px solid #d3d3d3;" align="right">
+                                    <strong t-esc="'{:,.2f}'.format(grand_rate)"/>
+                                </td>
+                                <td style=" border:1px solid #d3d3d3;" align="right">
+                                    <strong t-esc="'{:,.2f}'.format(grand_total)"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="footer">
+                    <table class="table table-borderless table-condensed table-hover" style="background-color:#d3d3d3;"
+                           width="100%">
+                        <tr>
+                            <td width="40%">
+                                Report Taken By:
+                                <t t-esc="env.user.name"/>
+                            </td>
+                            <td width="20%">
+                                Date:
+                                <t t-esc="datetime.datetime.now().date().strftime('%d/%m/%Y')"/>
+                            </td>
+                            <td width="20%">
+                                Time:
+                                <t t-esc="datetime.datetime.now().time().strftime('%H:%M')"/>
+                            </td>
+                            <td width="20%">
+                                Page:
+                                <span class="page"/>
+                                /
+                                <span class="topage"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

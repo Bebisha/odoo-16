@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_form_invoice" model="ir.ui.view">
+        <field name="name">stock.picking.inherited.form.invoice</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button type="object" class="oe_stat_button" id="open_slots"
+                        icon="fa-tasks" name="action_view_invoices" attrs="{'invisible': [('invoice_count', '=', 0)]}">
+                    <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                </button>
+            </xpath>
+            <xpath expr="//button[@name='action_confirm']" position="before">
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Reject the Approval"/>
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='picking_type_id']" position="after">
+                <field name="approval_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="create_invoice_from_delivery" model="ir.actions.server">
+        <field name="name">Create Invoice</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.create_single_invoice()
+        </field>
+    </record>
+</odoo>

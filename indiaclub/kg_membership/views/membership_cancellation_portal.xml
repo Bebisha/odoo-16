@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+<!--        <record id="menu_membership_portal" model="website.menu">-->
+<!--            <field name="name">Membership</field>-->
+<!--            &lt;!&ndash;            <field name="url">/</field>&ndash;&gt;-->
+<!--            <field name="sequence" type="int">22</field>-->
+<!--            <field name="website_id" ref="website.default_website"/>-->
+
+<!--        </record>-->
+        <record id="menu_member_cancel_form" model="website.menu">
+            <field name="name">Membership Cancel</field>
+            <field name="url">/member_cancel/form</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">20</field>
+        </record>
+        <template id="tmp_cancellation_form" name="Membership Cancellation Form">
+            <t t-call="website.layout">
+                <section id='membership_cancel_form'>
+                    <form id="cancellation_form" method="post">
+                        <div id="wrap">
+                            <div class="oe_structure">
+                                <div class="container">
+                                    <section class="s_title parallax s_parallax_is_fixed bg-black-50 pt24 pb24"
+                                             data-vcss="001"
+                                             data-snippet="s_title" data-scroll-background-ratio="1"
+                                             id="membership_cancel_form1">
+                                        <span class="s_parallax_bg oe_img_bg"
+                                              style="background-image: url('/web/image/website.s_banner_default_image'); background-position: 50% 0;"/>
+                                        <div class="o_we_bg_filter bg-black-50"/>
+                                        <div class="container">
+                                            <h1>
+                                                <center>Membership Cancellation Form</center>
+                                            </h1>
+                                        </div>
+                                    </section>
+                                    <form action="/member_cancel/form/submit" method="POST">
+                                        <section id="member_cancellation_form" class="member_cancellation">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            <br/>
+                                            <div class="col-md-12">
+                                                <div class="s_website_form_rows row s_col_no_bgcolor">
+                                                    <div class="form-group col-12 s_website_form_field s_website_form_required"
+                                                         data-type="char" data-name="Field" style="padding-top:40px">
+                                                        <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                                   style="width: 200px" for="studio1">
+                                                                <span class="s_website_form_label_content">Name</span>
+                                                                <span class="s_website_form_mark">*</span>
+                                                            </label>
+                                                            <div class="col-sm">
+                                                                <select name="partner_id_cancel" id="partner_id_cancel"
+                                                                        t-attf-class="form-control s_website_form_input"
+                                                                        required="1">
+                                                                    <option value="">--Select--</option>
+                                                                    <t t-foreach="partners or []" t-as="partner">
+                                                                        <option t-att-value="partner.id">
+                                                                            <t t-esc="partner.name"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <br/>
+                                                <br/>
+                                                <div class="contact-form row">
+                                                    <div class="col-md-6">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                                               style="width: 200px" for="studio1">
+                                                            <span class="s_website_form_label_content">Category</span>
+                                                            <span class="s_website_form_mark">*</span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <select name="category_id_cancel" id="category_id_cancel"
+                                                                    t-attf-class="form-control s_website_form_input"
+                                                                    required="1">
+                                                                <option value=""></option>
+                                                                <t t-foreach="category or []" t-as="categ">
+                                                                    <option t-att-value="categ.id">
+                                                                        <t t-esc="categ.name"/>
+                                                                    </option>
+                                                                </t>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div>
+                                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                                   style="width: 200px" for="contact2">
+                                                                <span class="s_website_form_label_content">Expiry Date
+                                                                </span>
+                                                            </label>
+                                                            <div class="col-sm">
+                                                                <input id="date_expiry" type="date"
+                                                                       class="form-control s_website_form_input"
+                                                                       name="date_expiry"
+                                                                       data-fill-with="date_expiry"/>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="contact-form row">
+                                                    <div class="col-md-6">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                                               style="width: 200px" for="contact2">
+                                                            <span class="s_website_form_label_content">Membership No
+                                                            </span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <input id="membership_no" type="char"
+                                                                   class="form-control s_website_form_input"
+                                                                   name="membership_no"
+                                                                   data-fill-with="membership_no"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div>
+                                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                                   style="width: 200px" for="contact2">
+                                                                <span class="s_website_form_label_content">Closing Date
+                                                                </span>
+                                                            </label>
+                                                            <div class="col-sm">
+                                                                <input id="closing_date" type="date"
+                                                                       class="form-control s_website_form_input"
+                                                                       name="closing_date"
+                                                                       data-fill-with="closing_date"/>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="contact-form row">
+                                                    <div class="col-md-6">
+                                                        <label class="col-form-label col-sm-auto s_website_form_label"
+                                                               style="width: 200px" for="contact2">
+                                                            <span class="s_website_form_label_content">Date of Joining
+                                                            </span>
+                                                        </label>
+                                                        <div class="col-sm">
+                                                            <input id="date_joined" type="date"
+                                                                   class="form-control s_website_form_input"
+                                                                   name="date_joined"
+                                                                   data-fill-with="date_joined"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div>
+                                                            <label class="col-form-label col-sm-auto s_website_form_label"
+                                                                   style="width: 200px" for="contact2">
+                                                                <span class="s_website_form_label_content">Closing
+                                                                    Reason
+                                                                </span>
+                                                            </label>
+                                                            <div class="col-sm">
+                                                                <select name="closing_reason"
+                                                                        id="partner_id_cancel_reason"
+                                                                        t-attf-class="form-control s_website_form_input"
+                                                                        required="1">
+                                                                    <t t-foreach="closing_reasons or []" t-as="reason">
+                                                                        <option t-att-value="reason.id">
+                                                                            <t t-esc="reason.name"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-12">
+                                                <div class="col-md-12">
+                                                    <section class="s_faq_collapse pt48 pb32">
+                                                        <div class="container">
+                                                            <div class="row s_col_no_bgcolor">
+                                                                <div class="col-lg-12 pt16 pb16">
+                                                                    <div id="myCollapse" class="accordion"
+                                                                         role="tablist">
+                                                                        <div class="card bg-white">
+                                                                            <a href="#" role="tab"
+                                                                               data-toggle="collapse"
+                                                                               aria-expanded="true"
+                                                                               class="card-header o_default_snippet_text"
+                                                                               data-parent="#myCollapse"
+                                                                               data-target="#myCollapseTab1549624727365">
+                                                                                Dependant
+                                                                                Membership
+                                                                            </a>
+                                                                            <div class="collapse show" role="tabpanel"
+                                                                                 id="myCollapseTab1549624727365">
+                                                                                <div class="card-body">
+                                                                                    <div class="row mt32 mb32">
+                                                                                        <div class="col-lg-12">
+                                                                                            <div class='row ml-1'
+                                                                                                 style="width:99%;">
+                                                                                                <div class="form-group col-12 show_total_project">
+                                                                                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                                                        <table class="table table-bordered mt-3 member_cancellation_table">
+                                                                                                            <thead>
+                                                                                                                <tr>
+                                                                                                                    <td>
+                                                                                                                        <strong>
+                                                                                                                            Member
+                                                                                                                            Name*
+                                                                                                                        </strong>
+                                                                                                                    </td>
+                                                                                                                    <td>
+                                                                                                                        <strong>
+                                                                                                                            Surname*
+                                                                                                                        </strong>
+                                                                                                                    </td>
+                                                                                                                    <!--                                                                                                                    <td>-->
+                                                                                                                    <!--                                                                                                                        <strong>-->
+                                                                                                                    <!--                                                                                                                            Membership-->
+                                                                                                                    <!--                                                                                                                            No*-->
+                                                                                                                    <!--                                                                                                                        </strong>-->
+                                                                                                                    <!--                                                                                                                    </td>-->
+                                                                                                                    <td>
+                                                                                                                        <strong>
+                                                                                                                            Dob*
+                                                                                                                        </strong>
+                                                                                                                    </td>
+                                                                                                                    <!--                                                                                                                    <td>-->
+                                                                                                                    <!--                                                                                                                        <strong>-->
+                                                                                                                    <!--                                                                                                                            Age*-->
+                                                                                                                    <!--                                                                                                                        </strong>-->
+                                                                                                                    <!--                                                                                                                    </td>-->
+                                                                                                                    <td>
+                                                                                                                        <strong>
+                                                                                                                            Dependent
+                                                                                                                            Type*
+                                                                                                                        </strong>
+                                                                                                                    </td>
+                                                                                                                    <td width="5%"></td>
+                                                                                                                </tr>
+                                                                                                            </thead>
+                                                                                                            <div class="collapse">
+                                                                                                                <tbody>
+                                                                                                                    <tr class="member_cancel_line">
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <input type="text"
+                                                                                                                                       name="member_name"
+                                                                                                                                       class="form-control"
+                                                                                                                                       id="member_name"/>
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <input type="text"
+                                                                                                                                       name="sur_name"
+                                                                                                                                       class="form-control"
+                                                                                                                                       id="sur_name"/>
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <!--                                                                                                                        <td>-->
+                                                                                                                        <!--                                                                                                                            <div class="d-flex">-->
+                                                                                                                        <!--                                                                                                                                <input type="text"-->
+                                                                                                                        <!--                                                                                                                                       name="membership_no"-->
+                                                                                                                        <!--                                                                                                                                       class="form-control"-->
+                                                                                                                        <!--                                                                                                                                       id="membership_no"/>-->
+                                                                                                                        <!--                                                                                                                            </div>-->
+                                                                                                                        <!--                                                                                                                        </td>-->
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <input type="Date"
+                                                                                                                                       class="form-control"
+                                                                                                                                       name="dob"
+                                                                                                                                       id="dob"
+                                                                                                                                       t-att-value="dob"
+                                                                                                                                       required="1"/>
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <!--                                                                                                                        <td>-->
+                                                                                                                        <!--                                                                                                                            <div class="d-flex">-->
+                                                                                                                        <!--                                                                                                                                <input type="Number"-->
+                                                                                                                        <!--                                                                                                                                       class="form-control"-->
+                                                                                                                        <!--                                                                                                                                       name="age"-->
+                                                                                                                        <!--                                                                                                                                       id="age"-->
+                                                                                                                        <!--                                                                                                                                       t-att-value="age"-->
+                                                                                                                        <!--                                                                                                                                       required="1"/>-->
+                                                                                                                        <!--                                                                                                                            </div>-->
+                                                                                                                        <!--                                                                                                                        </td>-->
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <select class="form-control"
+                                                                                                                                        name="dependent_type"
+                                                                                                                                        id="dependent_type"
+                                                                                                                                        vale="main">
+                                                                                                                                    <option t-attf-value="main">
+                                                                                                                                        Main
+                                                                                                                                        Member
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="father">
+                                                                                                                                        Father
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="mother">
+                                                                                                                                        Mother
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="wife">
+                                                                                                                                        Wife
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="husband">
+                                                                                                                                        Husband
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="son">
+                                                                                                                                        Son
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="daughter">
+                                                                                                                                        Daughter
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="mil">
+                                                                                                                                        Mother
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="fil">
+                                                                                                                                        Father
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="dil">
+                                                                                                                                        Daughter
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="sil">
+                                                                                                                                        Son
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="driver">
+                                                                                                                                        Driver
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="maid">
+                                                                                                                                        Maid
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="sibling">
+                                                                                                                                        Sibling
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="none">
+                                                                                                                                        None
+                                                                                                                                    </option>
+                                                                                                                                </select>
+
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <td>
+                                                                                                                            <button class="btn fa fa-trash-o remove_line_cel"
+                                                                                                                                    style="color: red; margin-left: -6px;"
+                                                                                                                                    name="delete"
+                                                                                                                                    aria-label="Delete row 1"></button>
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                    <tr class="add_extra_member_cancel d-none">
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <input type="text"
+                                                                                                                                       name="member_name"
+                                                                                                                                       class="form-control"
+                                                                                                                                       id="member_name"/>
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <input type="text"
+                                                                                                                                       name="sur_name"
+                                                                                                                                       class="form-control"
+                                                                                                                                       id="sur_name"/>
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <!--                                                                                                                        <td>-->
+                                                                                                                        <!--                                                                                                                            <div class="d-flex">-->
+                                                                                                                        <!--                                                                                                                                <input type="text"-->
+                                                                                                                        <!--                                                                                                                                       name="membership_no"-->
+                                                                                                                        <!--                                                                                                                                       class="form-control"-->
+                                                                                                                        <!--                                                                                                                                       id="membership_no"/>-->
+                                                                                                                        <!--                                                                                                                            </div>-->
+                                                                                                                        <!--                                                                                                                        </td>-->
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <input type="Date"
+                                                                                                                                       class="form-control"
+                                                                                                                                       name="dob"
+                                                                                                                                       id="dob"
+                                                                                                                                       t-att-value="dob"
+                                                                                                                                       required="1"/>
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <!--                                                                                                                        <td>-->
+                                                                                                                        <!--                                                                                                                            <div class="d-flex">-->
+                                                                                                                        <!--                                                                                                                                <input type="Number"-->
+                                                                                                                        <!--                                                                                                                                       class="form-control"-->
+                                                                                                                        <!--                                                                                                                                       name="age"-->
+                                                                                                                        <!--                                                                                                                                       id="age"-->
+                                                                                                                        <!--                                                                                                                                       t-att-value="age"-->
+                                                                                                                        <!--                                                                                                                                       required="1"/>-->
+                                                                                                                        <!--                                                                                                                            </div>-->
+                                                                                                                        <!--                                                                                                                        </td>-->
+                                                                                                                        <td>
+                                                                                                                            <div class="d-flex">
+                                                                                                                                <select class="form-control"
+                                                                                                                                        name="dependent_type"
+                                                                                                                                        id="dependent_type">
+                                                                                                                                    <option t-attf-value="main">
+                                                                                                                                        Main
+                                                                                                                                        Member
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="father">
+                                                                                                                                        Father
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="mother">
+                                                                                                                                        Mother
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="wife">
+                                                                                                                                        Wife
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="husband">
+                                                                                                                                        Husband
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="son">
+                                                                                                                                        Son
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="daughter">
+                                                                                                                                        Daughter
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="mil">
+                                                                                                                                        Mother
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="fil">
+                                                                                                                                        Father
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="dil">
+                                                                                                                                        Daughter
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="sil">
+                                                                                                                                        Son
+                                                                                                                                        in
+                                                                                                                                        Law
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="driver">
+                                                                                                                                        Driver
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="maid">
+                                                                                                                                        Maid
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="sibling">
+                                                                                                                                        Sibling
+                                                                                                                                    </option>
+                                                                                                                                    <option t-attf-value="none">
+                                                                                                                                        None
+                                                                                                                                    </option>
+                                                                                                                                </select>
+
+                                                                                                                            </div>
+                                                                                                                        </td>
+                                                                                                                        <td>
+                                                                                                                            <button class="btn fa fa-trash-o remove_line_cel"
+                                                                                                                                    style="color: red; margin-left: -6px;"
+                                                                                                                                    name="delete"
+                                                                                                                                    aria-label="Delete row 1"></button>
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                </tbody>
+                                                                                                            </div>
+                                                                                                        </table>
+                                                                                                    </div>
+                                                                                                    <button type="button"
+                                                                                                            class="btn btn-info add_line_member button-color"
+                                                                                                            style="float: right; margin-right: -15px;">
+                                                                                                        <i class="fa fa-plus"/>
+                                                                                                    </button>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </section>
+                                                </div>
+                                                <div class='row mt-4 mb-4'>
+                                                    <div style="margin: auto;">
+                                                        <button type="button"
+                                                                class="btn btn-fill-primary member_cancel_submit">Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+            </t>
+        </template>
+        <template id="tmp_cancel_form_submit" name="Membership Cancellation Form Successfully Submitted">
+            <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                Membership Cancellation form submitted successfully.
+                            </div>
+                            <p>Thank you for being our member</p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

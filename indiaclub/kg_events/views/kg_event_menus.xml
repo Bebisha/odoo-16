@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <menuitem name="Event Packages"
+                  id="event_package_menu"
+                  sequence="8"
+                  parent="event.menu_event_configuration"
+                  action="action_menu_package"/>
+        <menuitem name="Venue"
+                  id="event_venue_menu"
+                  sequence="15"
+                  parent="event.menu_event_configuration"
+                  action="action_menu_venue"/>
+
+        <menuitem name="Event Halls"
+                  id="event_hall_menu"
+                  sequence="14"
+                  parent="event.menu_event_configuration"
+                  action="action_menu_halls"/>
+
+        <menuitem name="Cancelling Reasons"
+                  id="event_reason_menu"
+                  sequence="13"
+                  parent="event.menu_event_configuration"
+                  action="action_menu_reasons"/>
+
+        <record model="ir.actions.act_window" id="action_events_booking_main_menu">
+            <field name="name">Bookings</field>
+            <field name="res_model">kg.events.bookings</field>
+            <field name="view_mode">kanban,tree,form</field>
+        </record>
+
+
+        <menuitem name="Bookings" id="booking_events_menu" sequence="3"
+                  action="action_events_booking_main_menu" parent="event.event_main_menu"/>
+
+
+        <record id="action_event_view_club" model="ir.actions.act_window">
+            <field name="name">Party</field>
+            <field name="res_model">event.event</field>
+            <field name="view_mode">kanban,calendar,tree,form,pivot,graph</field>
+            <field name="context">{'default_guest_event_type': 'party'}</field>
+            <field name="domain">[('guest_event_type', '=', 'party')]</field>
+        </record>
+
+        <record id="action_event_view_club_event" model="ir.actions.act_window">
+            <field name="name">Club Event</field>
+            <field name="res_model">event.event</field>
+            <field name="view_mode">kanban,calendar,tree,form,pivot,graph</field>
+            <field name="context">{'default_guest_event_type': 'club_event'}</field>
+            <field name="domain">[('guest_event_type', '=', 'club_event')]</field>
+        </record>
+
+        <record id="event.action_event_view" model="ir.actions.act_window">
+            <field name="res_model">event.event</field>
+        </record>
+
+        <menuitem name="Party" id="menu_event_party" action="action_event_view_club" sequence="2"
+                  parent="event.event_main_menu"/>
+
+        <menuitem name="Club Event" id="menu_event_club_event" action="action_event_view_club_event" sequence="2"
+                  parent="event.event_main_menu"/>
+
+        <record id="event_monthly_report_action" model="ir.actions.act_window">
+            <field name="name">Event Monthly Report</field>
+            <field name="res_model">event.monthly.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem name="Event Monthly Report" id="menu_event_monthly_report" action="event_monthly_report_action"
+                  sequence="3" parent="event.menu_reporting_events"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_property_maintenance_form_branch_inherit" model="ir.ui.view">
+            <field name="name">property.maintenance.form.inherit</field>
+            <field name="model">property.maintenance</field>
+            <field name="inherit_id" ref="property_management.property_maintenance_form"/>
+            <field name="arch" type="xml">
+                <field name="company_id" position="after">
+                    <field name="branch_id" options="{'no_create': True}"  domain="[('company_id', '=', company_id), ('id', 'in', allowed_branch_ids)]" invisible="1"/>
+                    <field name="allowed_branch_ids" widget="many2many_tags" invisible="1"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record model="ir.ui.view" id="project_form_view_inherit_task">
+        <field name="name">project.task.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="task_weightage" widget="percentage"/>
+                <field name="task_completion" widget="percentage"/>
+                <field name="is_child" invisible="1"/>
+
+                <field name="sub_task_comp" widget="percentage" invisible="1"/>
+                <!--                <field name="sub_task_weightage" widget="percentage" invisible="1"/>-->
+            </xpath>
+
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="project_search_view_inherit_task">
+        <field name="name">project.task.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <filter name="unassigned" position="after">
+                <filter string="Parent" name="parent_task" domain="[('parent_id', '=', False)]"/>
+                <filter string="Main Project Task" name="main_task" domain="[('task_type', '=', 'main')]"/>
+                <filter string="Variation Task" name="variation_task" domain="[('task_type', '=', 'variation')]"/>
+            </filter>
+            <filter name="milestone" position="after">
+                <filter string="Quotation" name="quotation" context="{'group_by': 'sale_id'}"/>
+            </filter>
+
+        </field>
+    </record>
+
+    <record id="project.act_project_project_2_project_task_all" model="ir.actions.act_window">
+        <field name="context">{'pivot_row_groupby': ['user_ids'],'default_project_id': active_id,'show_project_update':
+            True,'tst':'12','search_default_parent_task':1}
+        </field>
+    </record>
+
+    <!--    <record id="action_project_kanban" model="ir.actions.act_window">-->
+    <!--        <field name="name">Projects</field>-->
+    <!--        <field name="res_model">project.project</field>-->
+    <!--        <field name="view_mode">kanban,form</field>-->
+    <!--        <field name="view_id" ref="view_project_kanban"/>-->
+    <!--    </record>-->
+
+
+    <record model="ir.ui.view" id="project_tree_view_inherit_task">
+        <field name="name">project.task.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="default_order">id asc</attribute>
+            </xpath>
+
+            <tree position="attributes">
+                <attribute name="editable">top</attribute>
+            </tree>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="task_type"/>
+                <field name="subtask_count" invisible="1"/>
+                <field name="task_weightage" readonly="1" widget="percentage" sum="Total"/>
+                <field name="task_completion" attrs="{'readonly':[('subtask_count','!=',0)]}" widget="percentage"/>
+                <field name="sale_id"/>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="description"/>
+
+            </xpath>
+        </field>
+    </record>
+
+    <!--    adding a button to see sub task -->
+    <record model="ir.ui.view" id="project_task_tree_view_inherit_task">
+        <field name="name">project.task.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="subtask_count" invisible="1"/>
+                <button name="action_sub_task" type="object" string="View Sub Task" class="btn btn-link float-end"
+                        attrs="{'invisible':[('subtask_count','=',0)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <button name="action_parent_task" type="object" string="View Task" class="btn btn-link float-end"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    adding a smart button in project Form -->
+    <record model="ir.ui.view" id="project_form_view_inherit_estimation">
+        <field name="name">project.project.inherit.estimation</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" string="Tasks" type="object" name="get_task"
+                        icon="fa-tasks">
+                    <field string="Tasks" name="project_task_count" widget="statinfo"/>
+                </button>
+            </xpath>
+
+
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <button name="action_receive_product" type="object" string="Receive Product"
+                        class="oe_highlight"/>
+                <button name="create_invoice_from_project" string="Create Invoice" type="object"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="estimation_id" readonly="1" force_save="1"/>
+                <field name="project_completion" widget="progressbar"/>
+            </xpath>
+
+            <xpath expr="//header" position="before">
+                <header>
+                    <button name="print_xlsx" type="object" string="Report" class="btn-primary"/>
+                    <button name="print_project_reg_xlsx" type="object" string="Pro Reg Xlsx" class="btn-primary"/>
+                </header>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" name="action_view_purchase_milestone" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Purchase</span>
+                        <span class="o_stat_text">Milestone</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" name="project_update_all_action" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Project</span>
+                        <span class="o_stat_text">Updates</span>
+                    </div>
+                </button>
+
+                <button class="oe_stat_button" attrs="{'invisible':[('count_received','=',0)]}"
+                        name="action_view_receive_product" type="object"
+                        icon="fa-arrows-v">
+                    <field name="count_received" invisible="1"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Product</span>
+                        <span class="o_stat_text">Received</span>
+                    </div>
+                </button>
+
+                <button class="oe_stat_button" name="action_view_pos" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Purchase</span>
+                        <span class="o_stat_text">Order</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" name="action_view_so" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Sale</span>
+                        <span class="o_stat_text">Order</span>
+                    </div>
+                </button>
+
+                <button class="oe_stat_button" name="action_view_vendor_bill" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Vendor</span>
+                        <span class="o_stat_text">Bill</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" name="action_view_invoice" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Invoices</span>
+
+                    </div>
+                </button>
+
+                <button class="oe_stat_button" name="action_view_inventory_adj" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Inventory</span>
+                        <span class="o_stat_text">Adjustment</span>
+
+                    </div>
+                </button>
+
+                <button class="oe_stat_button" name="action_view_variation_invoice" type="object"
+                        icon="fa-credit-card">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Variation</span>
+                        <span class="o_stat_text">Invoices</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='label_tasks']" position="before">
+                <field name="sequence_import"/>
+            </xpath>
+
+            <xpath expr="//page[@name='description']" position="after">
+                <page string="Estimation Category" name="estimation_category">
+                    <field name="category_line_ids">
+                        <tree editable="bottom" decoration-danger="percentage > 90" create="False">
+                            <field name="seq" widget="handle"/>
+                            <field name="category_id"/>
+                            <field name="estimation_id"/>
+                            <field name="sequence" placeholder="Input a single character"/>
+                            <field name="margin" string="margin"/>
+                            <field name="discount" string="Discount" optional="hide"/>
+                            <field name="total_amount" string="Total Amount" sum="Total"/>
+                            <field name="sub_total" string="Sub Total" sum="Total"/>
+                            <field name="budget" string="Budget Estimated" sum="Total"/>
+                            <field name="budget_tot" invisible="1"/>
+                            <field name="budget_utilized" optional="hide" force_save="1" sum="Total"/>
+                            <field name="budget_balance" optional="hide" sum="Total"/>
+                            <field name="percentage" optional="hide"/>
+                            <field name="po_id" optional="hide" string="PO Reference" readonly="1" force_save="1"
+                                   widget="many2many_tags"/>
+                            <button name="view_category_lines" type="object" string="View" class="oe_highlight"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Estimation Variations" name="estimation_variation">
+                    <field name="variation_category_line_ids">
+                        <tree editable="bottom" decoration-danger="percentage > 90" create="False"
+                              default_order='var_num'>
+                            <field name="var_num" invisible="1"/>
+                            <field name="seq" widget="handle"/>
+                            <field name="estimation_id"/>
+                            <field name="category_id"/>
+                            <field name="sequence" placeholder="Input a single character"/>
+                            <field name="margin" string="margin"/>
+                            <field name="total_amount" string="Total Amount" sum="Total"/>
+                            <field name="discount" string="Discount" optional="hide"/>
+                            <field name="discount_perc" optional="hide" readonly="1" force_save="1"/>
+                            <field name="sub_total" sum="Sub  Total" readonly="1" force_save="1"/>
+                            <field name="budget"
+                                   groups="project.group_project_manager,kg_pinnacle_project.group_project_timesheet_admin,purchase.group_purchase_manager,account.group_account_invoice"
+                                   string="Budget Estimated" sum="Total"/>
+                            <field name="budget_tot" invisible="1"/>
+                            <field name="budget_utilized"
+                                   groups="project.group_project_manager,kg_pinnacle_project.group_project_timesheet_admin,purchase.group_purchase_manager,account.group_account_invoice"
+                                   optional="hide" force_save="1" sum="Total"/>
+                            <field name="budget_balance"
+                                   groups="project.group_project_manager,kg_pinnacle_project.group_project_timesheet_admin,purchase.group_purchase_manager,account.group_account_invoice"
+                                   optional="hide" sum="Total"/>
+                            <field name="percentage" optional="hide"/>
+                            <field name="po_id" optional="hide" string="PO Reference" readonly="1" force_save="1"
+                                   widget="many2many_tags"/>
+
+                            <button name="view_category_lines" type="object" string="View" class="oe_highlight"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Purchase Details" name="purchase_details">
+                    <field name="purchase_details_ids">
+                        <tree editable="bottom">
+                            <field name="purchase_order_id" readonly="1" string="Order Reference"/>
+                            <field name="partner_id"/>
+                            <field name="amount_total" sum="Total Amount"/>
+                            <field name="due_amount" sum="Total Due Amount"/>
+                            <field name="paid_amount" sum="Total Paid Amount"/>
+                            <field name="balance_amount" sum="Total Balance Amount"/>
+                            <field name="billing_status"/>
+                            <field name="payment_state"/>
+                            <field name="bill_approval_state"/>
+                            <field name="state"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="project_rel_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="project_form_view_inherit_updates">
+        <field name="name">project.project.inherit.estimation</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[hasclass('o_project_kanban_boxes')]" position="inside">
+                <!--                <a class="o_project_kanban_box" name="project_update_all_action" type="object">-->
+                <!--                    <div>-->
+                <!--                        <span>Project Update</span>-->
+                <!--                    </div>-->
+                <!--                </a>-->
+                <a class="o_project_kanban_box" name="project_update_view_action" type="object">
+                    <div>
+                        <span>Edit</span>
+                    </div>
+                </a>
+
+            </xpath>
+            <kanban position="attributes">
+                <attribute name="action">project_update_view_action</attribute>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record model="ir.ui.view" id="project_form_view_inherit_purchase_order">
+        <field name="name">project.project.inherit.purchase.detail</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sequence_import']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='label_tasks']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='estimation_id']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_completion']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_start']" position="attributes">
+                <attribute name="attrs">{'readonly':[('state','=','close')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='privacy_visibility']" position="after">
+                <field name="project_team_user_ids" widget="many2many_tags"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="state" widget="statusbar"/>
+            </xpath>
+            <xpath expr="//button[@name='create_invoice_from_project']" position="after">
+                <button name="button_close" type="object" string="Close" class="oe_highlight"
+                        attrs="{'invisible': [('state', '!=', 'active')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="is_purchase" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='settings']" position="before">
+                <!--                <page string="Purchase Details" name="purchase_details" invisible="1">-->
+                <!--                    <field name="purchase_details_ids">-->
+                <!--                        <tree editable="bottom">-->
+                <!--                            <field name="name"/>-->
+                <!--                            <field name="partner_id"/>-->
+                <!--                            <field name="amount_total" sum="Total Amount"/>-->
+                <!--                            <field name="due_amount" sum="Total Due Amount"/>-->
+                <!--                            <field name="paid_amount" sum="Total Paid Amount"/>-->
+                <!--                            <field name="balance_amount" sum="Total Balance Amount"/>-->
+                <!--                            <field name="billing_status"/>-->
+                <!--                            <field name="payment_state"/>-->
+                <!--                            <field name="bill_approval_state"/>-->
+                <!--                            <field name="state"/>-->
+                <!--                            <field name="company_id" invisible="1"/>-->
+                <!--                            <field name="project_rel_id" invisible="1"/>-->
+                <!--                        </tree>-->
+                <!--                    </field>-->
+                -->
+                <!--                    <notebook>-->
+                <!--                        <page string="Mobilization Expense">-->
+                <!--                            <field name="mobilization_ids">-->
+                <!--                                <tree editable="bottom">-->
+                <!--                                    <field name="name" required="1"/>-->
+                <!--                                    <field name="amount" sum="Amount Total"/>-->
+                <!--                                    <field name="parent_id" invisible="1"/>-->
+                <!--                                </tree>-->
+                <!--                            </field>-->
+                <!--                            <group>-->
+                <!--                                <group>-->
+                <!--                                    <field name="total_project_value"/>-->
+                <!--                                    <field name="total_amount_received"/>-->
+                <!--                                    <field name="outstanding_amount"/>-->
+                <!--                                    <field name="total_expense_open_liability"/>-->
+                <!--                                </group>-->
+                <!--                            </group>-->
+
+                <!--                        </page>-->
+                <!--                    </notebook>-->
+                <!--                </page>-->
+                <page string="Account Section" groups="account.group_account_invoice" name="accounting_sec">
+                    <field name="mobilization_ids">
+                        <tree editable="bottom">
+                            <field name="name" required="1"/>
+                            <field name="amount" sum="Amount Total"/>
+                            <field name="parent_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <group>
+                        <group string="Purchase &amp; Expense">
+                            <field name="total_expense" readonly="True" force_save="1"/>
+                            <!--                            <field name="open_liability" readonly="True" force_save="1"/>-->
+                            <!--                            <field name="total_expense_open_liability" readonly="True" force_save="1"/>-->
+                            <!--                            <field name="amount_paid" readonly="True" force_save="1"/>-->
+                            <!--                            <field name="total_paid" readonly="True" force_save="1"/>-->
+                            <field name="labour_cost"/>
+                            <field name="vendor_payments"/>
+                            <field name="total_expenses"/>
+                        </group>
+                        <group string="Financial Summary(Category)">
+                            <field name="total_project_values" readonly="1"/>
+                            <field name="invoice_amount" readonly="1"/>
+                            <field name="remaining_amount_to_invoice" readonly="1"/>
+                            <field name="total_payment_received" readonly="1"/>
+                        </group>
+
+                        <group string="Financial Summary(variation)">
+                            <field name="total_variation_values" readonly="1"/>
+                            <field name="variation_invoice_amount" readonly="1"/>
+                            <field name="variation_balance_amount" readonly="1"/>
+                            <field name="variation_payment_amount" readonly="1"/>
+                        </group>
+                        <group string="Total Financial Summary">
+                            <field name="total_grand" readonly="1" string="Total Project Value"/>
+                            <field name="gross_profit" readonly="1"/>
+                            <field name="net_profit" readonly="1"/>
+                        </group>
+                        <!--                        <group string="Sales">-->
+
+                        <!--                                <field name="project_value" readonly="True" force_save="1" invisible="1"/>-->
+                        <!--                                <field name="total_project_value_import" readonly="True" force_save="1"/>-->
+                        <!--                                <field name="total_project_value" readonly="True" force_save="1"/>-->
+                        <!--                                <field name="outstanding_amount" readonly="True" force_save="1"/>-->
+
+
+                        <!--                                <field name="total_variation_value" readonly="True" force_save="1"/>-->
+                        <!--                                <field name="variation_outstanding_amount" readonly="True" force_save="1"/>-->
+                        <!--                                <field name="total_outstanding" readonly="True" force_save="1"/>-->
+                        <!--                                <field name="total_amount_received" readonly="True" force_save="1"/>-->
+
+                        <!--                        </group>-->
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="project_tree_view_inherit_updates_kg">
+        <field name="name">project.project.inherit.tree.kg</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_name']" position="attributes">
+                <attribute name="string">Project</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="string">Client</attribute>
+            </xpath>
+            <xpath expr="//tree" position="attributes">
+                <attribute name="default_order">project_year desc, project_code asc</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="project_completion" string="Progress"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="project_year" invisible="1"/>
+                <field name="project_code" invisible="1"/>
+                <field name="invoice_amount" string="Cash flow"/>
+                <field name="total_sub" sum="Total Planned"/>
+
+                <field name="compute_total" invisible="1"/>
+                <field name="var_total_sub" force_save="1" sum="Total"/>
+                <field name="compute_var_total_sub" invisible="1"/>
+                <field name="total_grand" optional="hide" force_save="1" sum="Total"/>
+            </xpath>
+            <xpath expr="//field[@name='last_update_status']" position="after">
+                <field name="state"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_project_view_tree_inherit_sale_project_inherit" model="ir.ui.view">
+        <field name="name">project.project.tree.inherit.sale</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="hr_timesheet.project_project_view_tree_inherit_sale_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='allocated_hours']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_completion']" position="before">
+                <field name="allocated_hours" widget="timesheet_uom_no_toggle" optional="show"
+                       attrs="{'invisible' : [('allocated_hours', '=', 0)]}"/>
+            </xpath>
+
+
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="project_kanban_view_inherit_updates">
+        <field name="name">project.project.inherit.kanban</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="default_order">project_year desc, project_code asc</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <record id="estimation_category_tree" model="ir.ui.view">
+        <field name="name">Estimation Category Line</field>
+        <field name="model">estimation.category.line</field>
+        <field name="arch" type="xml">
+            <tree string="Budget Utilized" create="false" delete="false" decoration-danger="percentage > 90">
+                <field name="project_id"/>
+                <field name="category_id"/>
+                <field name="budget" invisible="1"/>
+                <field name="budget_store"
+                       groups="project.group_project_manager,kg_pinnacle_project.group_project_timesheet_admin,purchase.group_purchase_manager,account.group_account_invoice"
+                       string="Budget" sum="Total Budget"/>
+                <field name="budget_utilized"
+                       groups="project.group_project_manager,kg_pinnacle_project.group_project_timesheet_admin,purchase.group_purchase_manager,account.group_account_invoice"
+                       sum="Total Utilized"/>
+                <field name="budget_balance" invisible="1" sum="Total Balance"/>
+                <field name="budget_balance_store"
+                       groups="project.group_project_manager,kg_pinnacle_project.group_project_timesheet_admin,purchase.group_purchase_manager,account.group_account_invoice"
+                       string="Budget Balance" sum="Total Balance"/>
+                <field name="percentage" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="estimation_category_filters_view_search" model="ir.ui.view">
+        <field name="model">estimation.category.line</field>
+        <field name="arch" type="xml">
+            <search string="Filters">
+                <group expand="0" string="Group By">
+                    <filter string="Project" name="project_id" domain="[]" context="{'group_by':'project_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_project_estimation_category_line_report_utilized" model="ir.actions.act_window">
+        <field name="name">Budget Utilization</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">estimation.category.line</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_project_id': 1}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                There is no examples click here to add new Leave Settlement.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_project_estimation_category_lines_report_id"
+              action="action_project_estimation_category_line_report_utilized" parent="project.menu_project_report"
+              name="Budget Utilized"/>
+
+</odoo>

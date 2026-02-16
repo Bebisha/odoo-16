@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="tree_view_employee_gsm_details" model="ir.ui.view">
+        <field name="name">gsm.tree</field>
+        <field name="model">gsm.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="form_view_employee_gsm_details" model="ir.ui.view">
+        <field name="name">gsm.form</field>
+        <field name="model">gsm.details</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft_le" states='cancel'/>
+                    <button string="Cancel" type="object"
+                            name="cancel_le" states="validate,draft,approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="from_date" widget="daterange" options="{'related_end_date': 'to_date'}"
+                                   attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="remarks" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                        </group>
+                        <group>
+                            <field name="to_date" widget="daterange" options="{'related_start_date': 'from_date'}"
+                                   attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                            <field name="effective_date" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+
+
+                        </group>
+                    </group>
+
+                    <button name="import_gsm_wizard" type="object"
+                            string="Import" states="draft"
+                            class="btn-primary"/>
+                    <notebook>
+                        <page string="GSM Details">
+                            <field name="line_ids" attrs="{'readonly': [('state', 'not in', ['draft'])]}">
+                                <tree editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="gsm_number"/>
+                                    <field name="allowance"/>
+                                    <field name="exceeding_amount"/>
+                                    <field name="is_exceeds_or_not" force_save="1"/>
+                                    <field name="amount"/>
+
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Deduction from Salary">
+                            <field name="deduct_ids" attrs="{'readonly': [('state', 'not in', ['draft'])]}">
+                                <tree editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="amount"/>
+                                    <field name="related_payslip_id"/>
+                                    <field name="payroll_transaction_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="menu_action_gsm_details" model="ir.actions.act_window">
+        <field name="name">GSM</field>
+        <field name="res_model">gsm.details</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+    <menuitem id="menu_employee_gsm_details"
+              name="GSM"
+              parent="hr.menu_config_employee"
+              action="menu_action_gsm_details"
+              sequence="3"/>
+
+
+</odoo>

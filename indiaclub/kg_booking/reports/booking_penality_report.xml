@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_penality_report_form" model="ir.ui.view">
+            <field name="name">booking.report.form</field>
+            <field name="model">booking.penality.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Members with Penality">
+                    <group>
+                        <group>
+                            <field name="search_type" widget="radio"/>
+                        </group>
+                        <group>
+                            <field name="membership_no" attrs="{'invisible':['|',('search_type','=',False),('search_type','=','name')]}"/>
+                            <field name="member_id" attrs="{'invisible':['|',('search_type','=',False),('search_type','=','no')]}" options="{'no_create': True}"/>
+
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Search" name="action_create_report_penality" type="object" class="oe_highlight" data-hotkey="q"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    <record id="create_report_penality_wizard" model="ir.actions.act_window">
+        <field name="name">Members with Penality</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">booking.penality.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_penality_report_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

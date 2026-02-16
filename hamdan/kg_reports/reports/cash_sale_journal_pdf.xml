@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="template_cash_sale_pdf_report" model="ir.actions.report">
+            <field name="name">Cash Sale Journal Report</field>
+            <field name="model">cash.sale.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">kg_reports.report_cash_sale_journal</field>
+            <field name="report_file">kg_reports.report_cash_sale_journal</field>
+            <!--            <field name="paperformat_id" ref="kg_reports.paperformat_cash_sale_journal_report"/>-->
+            <field name="binding_type">report</field>
+        </record>
+        <template id="report_cash_sale_journal">
+            <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <div class="row">
+                            <div class="col-5 text-left">
+                                <span style="font-size:18px;">
+                                    <b>From :</b>
+                                    <span t-esc="form.get('start_date')"/>
+                                </span>
+                            </div>
+                            <div class="col-7 text-left">
+                                <span style="font-size:18px;">
+                                    <b>To :</b>
+                                    <span t-esc="form.get('end_date')"/>
+                                </span>
+                            </div>
+                        </div>
+                        <br/>
+                        <t t-foreach="values" t-as="val">
+                            <div class="row">
+                                <div class="col-5 text-left">
+                                    <span style="font-size:15px;">
+                                        <b>Journal :</b>
+                                        <t t-esc="val['journal']"/>
+                                    </span>
+                                </div>
+                                <div class="col-5 text-left">
+                                    <span style="font-size:15px;">
+                                        <b>Account :</b>
+                                        <t t-esc="val['account']"/>
+                                    </span>
+                                </div>
+                                <div class="col-2 text-right">
+                                    <span style="font-size:15px;">
+                                        <b>Currency :
+                                            <t t-esc="env.company.currency_id.name"/>
+                                        </b>
+                                    </span>
+                                </div>
+                            </div>
+                            <br/>
+                            <t t-set="debit" t-value="0"/>
+                            <t t-set="credit" t-value="0"/>
+                            <table class="table table-sm" name="asset" style="border:1px solid black;font-size:10px;padding:1%;">
+                                <tr>
+                                    <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;width:10%;font-size:12px;">
+                                        <span>
+                                            <b>Invoice Date</b>
+                                        </span>
+                                    </td>
+                                    <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;width:15%;font-size:12px;">
+                                        <span>
+                                            <b>Invoice No.</b>
+                                        </span>
+                                    </td>
+                                    <td style="border-left:1px solid black;border-top:1px solid black;text-align:center;font-size:12px;width:55%;">
+                                        <span>
+                                            <b>Narration
+                                            </b>
+                                        </span>
+                                    </td>
+
+                                    <td style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;text-align:center;font-size:12px;">
+                                        <span>
+                                            <b>Debit</b>
+                                        </span>
+                                    </td>
+                                    <td style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;text-align:center;font-size:12px;">
+                                        <span>
+                                            <b>Credit</b>
+                                        </span>
+                                    </td>
+                                    <td style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;text-align:center;font-size:12px;">
+                                        <span>
+                                            <b>Balance</b>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td/>
+                                    <td/>
+                                    <td align="center">
+                                        <span>
+                                            <b>Opening Balance</b>
+                                        </span>
+                                    </td>
+                                    <td align="right">
+                                        <b>
+                                            <!--<span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % val['opening_bal']"/>-->
+                                            <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % val['opening_dr']"/>
+
+                                                                                        <!--<span t-esc="'{0:,.2f}'.format(val['opening_dr'])"/>-->
+                                        </b>
+                                    </td>
+                                    <td align="right">
+                                        <b>
+                                                                                        <!--<span t-esc="'{0:,.2f}'.format(val['opening_cr'])"/>-->
+                                            <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % val['opening_cr']"/>
+
+                                        </b>
+                                    </td>
+
+                                    <td align="right">
+                                        <b>
+                                            <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % val['opening_bal']"/>
+
+                                            <!--                                            <span t-esc="'{0:,.2f}'.format(val['opening_bal'])"/>-->
+                                        </b>
+
+                                    </td>
+
+                                </tr>
+                                <t t-set="debit" t-value="debit+val['opening_dr']"/>
+                                <t t-set="credit" t-value="credit+val['opening_cr']"/>
+                                <t t-foreach="val['lines']" t-as="dt">
+                                    <tbody>
+                                        <tr>
+                                            <td style="text-align:center;">
+                                                <span t-esc="dt['date']"/>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <span t-esc="dt['inv_no']"/>
+
+                                            </td>
+                                            <td style="text-align:left;">
+
+                                                <span t-esc="dt['account']"/>
+                                                <br/>
+                                                <span t-esc="dt['description']"/>
+                                            </td>
+                                            <td style="text-align:right;">
+                                                <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % dt['debit']"/>
+
+                                                <!--                                                <span t-esc="'{0:,.2f}'.format(dt['debit'])"/>-->
+                                                <t t-set="debit" t-value="debit+dt['debit']"/>
+                                            </td>
+                                            <td style="text-align:right;">
+                                                <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % dt['credit']"/>
+
+                                                <!--                                                <span t-esc="'{0:,.2f}'.format(dt['credit'])"/>-->
+                                                <t t-set="credit" t-value="credit+dt['credit']"/>
+                                            </td>
+                                            <td style="text-align:right;">
+                                                <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % dt['balance']"/>
+
+                                                <!--                                                <span t-esc="'{0:,.2f}'.format(dt['balance'])"/>-->
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </t>
+                                <tr>
+                                    <td colspan="2" style="border-left:1px solid black;border-bottom:1px solid black;"/>
+                                    <td colspan="1" style="font-size: 15px;border-bottom:1px solid black;">
+                                        <div class="text-center">
+                                            <span>
+                                                <b>Total</b>
+                                            </span>
+                                        </div>
+
+                                    </td>
+                                    <td align="right">
+                                        <b>
+                                            <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % debit"/>
+
+                                            <!--                                            <span t-esc="'{0:,.2f}'.format(debit)"/>-->
+                                        </b>
+                                    </td>
+                                    <td align="right">
+                                        <b>
+                                            <span/>
+                                            <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % credit"/>
+
+                                            <!--                                            <span t-esc="'{0:,.2f}'.format(credit)"/>-->
+                                        </b>
+                                    </td>
+                                    <td/>
+                                </tr>
+                                <tr>
+                                    <td style="border-top: 1px solid"/>
+                                    <td style="border-top: 1px solid"/>
+                                    <td style="border-top: 1px solid;" align="center">
+                                        <span>
+                                            <b>Closing Balance</b>
+                                        </span>
+                                    </td>
+                                    <td colspan="3" style="border: none; border-top: 1px solid;" align="left">
+                                        <b>
+                                            <span t-esc="'%.{0}f'.format(docs.env.company.currency_id.decimal_places) % val['closing_bal']"/>
+
+<!--                                            <span t-esc="'{0:,.2f}'.format(val['closing_bal'])"/>-->
+                                        </b>
+                                    </td>
+                                    <!--<td style="border-top: 1px solid"/>-->
+                                    <!--<td style="border-top: 1px solid"/>-->
+
+
+                                </tr>
+                            </table>
+                            <br/>
+                            <!--                            <br/>-->
+                            <!--                            <br/>-->
+                            <!--                            <table>-->
+                            <!--                                <tbody>-->
+                            <!--                                    <tr>-->
+                            <!--                                        <div class="container">-->
+                            <!--                                            <t t-foreach="previous_unposted_lst" t-as="dt">-->
+                            <!--                                                <div class="row">-->
+                            <!--                                                    <div class="col-1"/>-->
+                            <!--                                                    <div class="col-10">-->
+                            <!--                                                        <span style="font-size:18px;">-->
+                            <!--                                                            <b>Previous Undeposited :</b>-->
+                            <!--                                                        </span>-->
+                            <!--                                                        <span t-esc="dt['unposted']"/>-->
+                            <!--                                                        <br/>-->
+                            <!--                                                    </div>-->
+                            <!--                                                    <div class="col-1"/>-->
+                            <!--                                                </div>-->
+                            <!--                                                <br/>-->
+                            <!--                                                <div class="row">-->
+                            <!--                                                    <div class="col-1"/>-->
+                            <!--                                                    <div class="col-10">-->
+                            <!--                                                        <span style="font-size:18px;">-->
+                            <!--                                                            <b>Current Sales Collections :</b>-->
+                            <!--                                                            <span t-esc="dt['current_sale']"/>-->
+
+                            <!--                                                        </span>-->
+                            <!--                                                        <div class="col-1"/>-->
+                            <!--                                                    </div>-->
+                            <!--                                                </div>-->
+
+
+                            <!--                                                <br/>-->
+
+                            <!--                                                <div class="row">-->
+                            <!--                                                    <div class="col-1"/>-->
+                            <!--                                                    <div class="col-10">-->
+                            <!--                                                        <span style="font-size:18px;">-->
+                            <!--                                                            <b>Other Charges :</b>-->
+                            <!--                                                        </span>-->
+                            <!--                                                        <div class="col-1"/>-->
+                            <!--                                                    </div>-->
+                            <!--                                                </div>-->
+                            <!--                                                <br/>-->
+
+                            <!--                                                <div class="row">-->
+                            <!--                                                    <div class="col-1"/>-->
+                            <!--                                                    <div class="col-10">-->
+                            <!--                                                        <span style="font-size:18px;">-->
+                            <!--                                                            <b>Collections Deposited-->
+                            <!--                                                                <br/>-->
+                            <!--                                                                (Current Period) :-->
+                            <!--                                                            </b>-->
+                            <!--                                                            <span t-esc="dt['collection_deposited']"/>-->
+
+                            <!--                                                        </span>-->
+                            <!--                                                        <div class="col-1"/>-->
+                            <!--                                                    </div>-->
+                            <!--                                                </div>-->
+                            <!--                                                <br/>-->
+
+
+                            <!--                                                <div class="row">-->
+                            <!--                                                    <div class="col-1"/>-->
+                            <!--                                                    <div class="col-10">-->
+                            <!--                                                        <span style="font-size:18px;">-->
+                            <!--                                                            <b>Collections Undeposited-->
+                            <!--                                                                <br/>-->
+                            <!--                                                                (Current Period) :-->
+                            <!--                                                            </b>-->
+                            <!--                                                            <span t-esc="dt['collection_un_deposited']"/>-->
+
+                            <!--                                                        </span>-->
+                            <!--                                                        <div class="col-1"/>-->
+                            <!--                                                    </div>-->
+                            <!--                                                </div>-->
+                            <!--                                            </t>-->
+                            <!--                                        </div>-->
+                            <!--                                    </tr>-->
+                            <!--                                </tbody>-->
+                            <!--                            </table>-->
+                        </t>
+
+                    </div>
+                </t>
+            </t>
+        </template>
+        <!--        <record id="paperformat_cash_sale_journal_report" model="report.paperformat">-->
+        <!--            <field name="name">Cased Tenant</field>-->
+        <!--            <field name="default" eval="True"/>-->
+        <!--            <field name="format">custom</field>-->
+        <!--            <field name="page_height">297</field>-->
+        <!--            <field name="page_width">210</field>-->
+        <!--            <field name="orientation">Landscape</field>-->
+        <!--            <field name="margin_top">24</field>-->
+        <!--            <field name="margin_bottom">23</field>-->
+        <!--            <field name="margin_left">5</field>-->
+        <!--            <field name="margin_right">5</field>-->
+        <!--            <field name="header_line" eval="False"/>-->
+        <!--            <field name="header_spacing">20</field>-->
+        <!--            <field name="dpi">90</field>-->
+        <!--        </record>-->
+    </data>
+</odoo>

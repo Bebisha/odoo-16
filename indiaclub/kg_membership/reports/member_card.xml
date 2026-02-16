@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="member_card" model="ir.actions.report">
+        <field name="name">Member Card</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_membership.print_member_card</field>
+        <field name="report_file">kg_membership.print_member_card</field>
+        <field name="print_report_name">'Member Card - %s' % (object.name).replace('/', '')</field>
+        <field name="binding_model_id" ref="model_res_partner"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_membership.paperformat_member_card"/>
+
+    </record>
+
+    <template id="print_member_card">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page">
+
+                    <div class="col-md-6">
+                        <table style="width:100%; height:240px; border: 1pt solid black; border-collapse:separate; border-radius:8pt; margin:2pt;font-family:Arial;">
+                            <tr>
+                                <td style="width:48%;" valign="center">
+                                    <table class="table table-borderless">
+                                        <tr style="height:25px;">
+                                            <td align="center" valign="center">
+                                            </td>
+                                        </tr>
+
+
+                                        <tr style="height:36px;">
+                                            <td align="center" valign="center">
+                                                <img t-att-src="image_data_uri(doc.avatar_1920)" style="height:96px;width:95px;margin-left:10px;padding-top:4px;position:absolute;overflow:visible;" alt="Member Image"/>
+                                            </td>
+                                        </tr>
+                                        <!--<tr style="height:10%"/>-->
+                                    </table>
+                                </td>
+
+                                <td style="width:63%">
+                                    <table class="table table-borderless table-condensed table-hover" style="width:230px; height:85px;">
+                                        <tr style="height:25px;">
+                                            <td align="center" style="margin-top:18px;">
+                                              <div style="justify-content: space-around;margin-left:120px;">
+
+                                                <div style="height:50px;margin-top:18px;">
+                                                    <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo_web)" style="height:80px;width:145px;margin-top:-25px;" alt="Company Logo"/>
+                                                </div>
+                                                <div style="min-height:15pt;margin-top:-12px;">
+                                                    <span style="color:#CC5500;font-size:9px;font-family: serif;font-weight: bold;">
+
+                                                        <div style="padding-top:3px;">
+                                                          <span t-esc="doc.membership_type_id.name"/><br/>
+
+                                                          <t t-if="doc.corporate_id">
+                                                              <span style="word-wrap: break-word;" t-esc="doc.corporate_id.name"/>
+                                                          </t>
+                                                        </div>
+                                                    </span>
+                                                </div>
+                                               </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr style="height:50px;">
+                                            <th style="height:25px; vertical-align: top;padding-left:-1px;font-weight:bold;padding-top:-2px;">
+                                                <div style="font-size:14px;padding-top:-15px;text-align:left;">
+
+                                                    <b><t t-esc="doc.membership_no"/></b>
+                                                    <!--                                                    <t t-esc="doc.display_name"/>-->
+                                                    <br/>
+
+                                                      <div style="margin-top: 2px;"> <!-- Adjust the margin as needed -->
+
+                                                    <t t-if="int(len(doc.name)) &gt; 24">
+
+                                                          <!--<b> <span t-esc="doc.name[0:22]"/><br/>-->
+                                                          <!--  <span t-esc="doc.name[22:]"/>   </b> -->
+                                                            <span t-esc="doc.name" style="word-wrap: break-word;font-size:13px;"/>
+                                                        </t>
+
+                                                        <t t-if="not int(len(doc.name)) &gt; 24">
+
+                                                          <b style="white-space: nowrap;">
+                                                             <t t-esc="doc.name"/>  </b>
+
+                                                        </t>
+                                                        </div>
+                                                    <div t-if="doc.dependent_type in ['son', 'daughter'] or doc.membership_type_id.is_hon_guest" style="font-size: 11px;padding-top:15px;">
+                                                        Valid Upto
+                                                        <b><t t-esc="doc.membership_validity and doc.membership_validity.strftime('%d/%m/%Y')"/></b>
+                                                    </div>
+                                                    <div t-if="doc.membership_type_id.is_hon_guest" style="font-size:11px;padding-top:2px;">
+                                                        C/O
+                                                        <t t-esc="doc.care_of"/>
+                                                    </div>
+
+                                                    <div t-if="not doc.membership_type_id.is_hon_guest and not doc.dependent_type in ['son', 'daughter']">
+                                                      <br/>
+
+
+                                                    </div>
+                                                </div>
+                                            </th>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+<tr/>
+                            <tr style="width:100%;">
+                                <td width="100%" colspan="3">
+                                    <table border="0" width="100%" style="border:1px solid white;">
+                                        <tr style="width:100%;">
+                                            <td style="border-bottom: 2px solid green;" width="100%"/>
+
+                                        </tr>
+                                        <tr style="padding-left:2px;text-align:center;padding-right:1px;">
+                                            <td style="font-size:12px;padding-left:2px;text-align:center;border:0 ;">
+                                                <t t-if="doc.company_id.zip">PO Box #
+                                                    <span t-field="doc.company_id.zip"/>
+                                                    ,
+                                                </t>
+                                                <!--                                            <t t-if="doc.company_id.street">-->
+                                                <!--                                                <span t-field="doc.company_id.street"/>-->
+                                                <!--                                            </t>-->
+                                                <!--                                <br/>-->
+                                                <!--                                            <t t-if="doc.company_id.street2">-->
+                                                <!--                                                <span t-field="doc.company_id.street2"/>-->
+                                                <!--                                                ,-->
+                                                <!--                                            </t>-->
+                                                <!--                                            <t t-if="doc.company_id.city">-->
+                                                <!--                                                <span t-field="doc.company_id.city"/>,-->
+                                                <!--                                            </t>-->
+                                                <!--                                <br/>-->
+                                                <t t-if="doc.company_id.state_id">
+                                                    <span t-field="doc.company_id.state_id.name"/>,
+                                                </t>
+                                                <t t-if="doc.company_id.country_id">
+                                                    <span t-field="doc.company_id.country_id.name"/>
+                                                    |
+                                                </t>
+                                                <t t-if="doc.company_id.phone">
+                                                    <span style="color:#900C3F;">
+                                                        <i class="fa fa-phone"/>
+                                                    </span>
+                                                    :
+                                                    <span t-field="doc.company_id.phone"/>
+                                                </t>
+                                                <br/>
+                                                <t t-if="doc.company_id.website">
+                                                    <span t-field="doc.company_id.website"/>
+                                                    |
+                                                </t>
+                                                <t t-if="doc.company_id.email">
+                                                    <span style="color:#900C3F;">
+                                                        <i class="fa fa-envelope"/>
+                                                    </span>
+                                                     admin@indiaclubdubai.com
+                                                    
+                                                </t>
+
+
+                                                <br/>
+
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+                <p style="page-break-after:always"/>
+
+            </t>
+
+        </t>
+    </template>
+</odoo>
+

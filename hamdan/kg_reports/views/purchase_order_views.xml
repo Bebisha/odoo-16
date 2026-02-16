@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="purchase_order_form_inherit_rfq_comparison" model="ir.ui.view">
+            <field name="name">purchase.order.form.rfq.comparison.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase_requisition.purchase_order_form_inherit"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_compare_alternative_lines']" position="after">
+                    <button name="rfq_comparison_report" type="object" class="btn-link d-block"
+                            string="Print Comparison" icon="fa-file-text-o"
+                            attrs="{'invisible': [('alternative_po_ids', '=', [])]}"/>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="purchase_order_line_pr_qty" model="ir.ui.view">
+            <field name="name">Purchase Order PR qty</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree//field[@name='product_qty']"
+                       position="after">
+                    <field name="pr_qty" invisible="1"/>
+                </xpath>
+                <!--                <xpath expr="//field[@name='picking_type_id']" position="after">-->
+                <!--                    <field name="rfq_comparison_tax_amount"/>-->
+                <!--                </xpath>-->
+            </field>
+        </record>
+
+        <record id="kg_purchase_order_forms_inherited_is_choose" model="ir.ui.view">
+            <field name="name">kg.purchase.orders.inherited.form.is_choosed</field>
+            <field name="model">purchase.order.line</field>
+            <field name="inherit_id" ref="purchase_requisition.purchase_order_line_compare_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='price_unit']" position="before">
+                    <field name="is_choosed" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="kg_hr_payslip_view_form">
+        <field name="name">kg.hr.payslip.inherit.form</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='compute_sheet']" position="after">
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                        help="Reject the Approval"/>
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+            <field name="paid" position="after">
+                <field name="approval_id" invisible="1"/>
+            </field>
+            <group col="4" position="inside">
+                <field name="overtime_hours" widget="float_time" groups="base.group_no_one"/>
+                <field name="unpaid_leaves" widget="float_time" groups="base.group_no_one"/>
+                <field name="duration" readonly="1"/>
+                <field name="current_month_days" invisible="1"/>
+                <field name="employee_type" invisible="1"/>
+                <field name="sick_leave_before" groups="base.group_no_one"/>
+                <field name="sick_leave_days" groups="base.group_no_one"/>
+            </group>
+            <xpath expr="//button[@name='action_payslip_done']" position="attributes">
+                <attribute name="groups">hr_payroll.group_hr_payroll_employee_manager</attribute>
+            </xpath>
+<!--            <xpath expr="//notebook" position="inside">-->
+<!--                <page string="Public Holidays">-->
+<!--                    <field name="public_holidays">-->
+<!--                        <tree>-->
+<!--                            <field name="name"/>-->
+<!--                            <field name="date_from"/>-->
+<!--                            <field name="date_to"/>-->
+<!--                        </tree>-->
+<!--                    </field>-->
+<!--                </page>-->
+<!--            </xpath>-->
+            <!--            <field name="contract_id" position="attributes">-->
+            <!--                 <attribute name="domain">-->
+            <!--                    [('state', '=', 'done')]-->
+            <!--                </attribute>-->
+            <!--            </field>-->
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_hr_payroll_batch_cancel_payroll">
+        <field name="name">Cancel</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip_run"/>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip_run"/>
+        <field name="state">code</field>
+        <field name="code">
+            if records:
+            records.action_draft()
+        </field>
+    </record>
+
+</odoo>

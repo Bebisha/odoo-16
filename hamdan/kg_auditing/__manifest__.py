@@ -1,0 +1,25 @@
+{
+    'name': 'KG Auditing',
+    'category': 'Stock',
+    'summary': 'This module will create pre audit finding and post audit action tracker.',
+    'version': '16.0.1.0.0',
+    'website': '',
+    'author': '',
+    'description': 'Create pre audit finding and post audit action tracker',
+    'license': "AGPL-3",
+    'depends': ['base', 'account', 'sale'],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/odoo_readonly_user_groups.xml',
+        'data/preaudit_seqence.xml',
+        'data/post_audit_seq.xml',
+        'demo/doc_type_demo.xml',
+        'views/preaudit_views.xml',
+        'views/post_audit_views.xml',
+        'views/doc_type_views.xml',
+        'views/finding_categ_views.xml',
+
+    ],
+    "images": ['static/description/icon.png'],
+    'installable': True,
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_exception_report_wizard" model="ir.actions.act_window">
+        <field name="name">Exception Report Wizard</field>
+        <field name="res_model">exception.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_exception_report_wizard_form" model="ir.ui.view">
+        <field name="name">exception.report.wizard.form</field>
+        <field name="model">exception.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Exception report wizard">
+                <group>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"
+                               invisible="1"/>
+                    </group>
+                    <group class="oe_title">
+                        <field name="end_date"/>
+                    </group>
+                </group>
+                <group>
+                    <footer>
+                        <button name="action_print_exception_report" string="Submit" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </group>
+            </form>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_exception_report_wizard"
+              name="Exception Report"
+              parent="account.account_reports_legal_statements_menu"
+              action="action_exception_report_wizard"
+              sequence="9"/>
+</odoo>

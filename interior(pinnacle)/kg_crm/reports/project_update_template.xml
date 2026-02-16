@@ -1,0 +1,139 @@
+<odoo>
+
+    <template id="report_project_update_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="header">
+                    <!--                    <style>-->
+                    <!--                        table,td,tr{-->
+                    <!--                        border:1px solid}-->
+                    <!--                    </style>-->
+                    <table style="border-collapse: collapse; width: 100%; border: 1px solid black;">
+                        <tr>
+                            <td style="border: none; width: 20%; height: 140px;"/>
+                            <td style="border: none; text-align: center; height: 145px; vertical-align: middle;">
+                                <h2>
+                                    <t t-esc="o.project_id.company_id.name"/>
+                                </h2>
+                            </td>
+                            <td style="border: none; width: 20%; height: 145px; vertical-align: middle; text-align: center;">
+                                <img t-attf-src="data:image/*;base64,{{o.project_id.company_id.logo}}" height="140px"
+                                     width="140px" style="display: block; margin: auto;"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!--                            <td colspan="2" style="border:1px solid"/>-->
+                    <!--                            <td align="center">-->
+                    <!--                                <h2>-->
+                    <!--                                    <t t-esc="o.project_id.company_id.name"/>-->
+                    <!--                                </h2>-->
+                    <!--                            </td>-->
+                    <!--                            <td colspan="2">-->
+                    <!--                                <img t-attf-src="data:image/*;base64,{{o.project_id.company_id.logo}}" height="140px"-->
+                    <!--                                     width="140px" style="float: right;"/>-->
+                    <!--                            </td>-->
+                    <!--                </tr>-->
+
+                    <!--                        <tr style="padding:2px;">-->
+                    <!--                            <td align="center">-->
+                    <!--                                <t t-esc="o.project_id.name"/>-->
+                    <!--                            </td>-->
+                    <!--                        </tr>-->
+                    <!--                        <tr>-->
+                    <!--                            <td align="center">-->
+                    <!--                                <t t-esc="o.name"/>-->
+                    <!--                            </td>-->
+                    <!--                        </tr>-->
+                    <!--            </table>-->
+                </div>
+                <div class="page">
+
+                    <center>
+                        <h5>
+                            <t t-esc="o.project_id.name"/>
+                        </h5>
+                        <h6>
+                            <t t-esc="o.name"/>
+                        </h6>
+
+                        <!--                        <h3>Project Updates</h3>-->
+                        <!--                        <h3>-->
+                        <!--                            <span t-esc="o.name"/>-->
+                        <!--                        </h3>-->
+                    </center>
+                    <br/>
+                    <br/>
+
+
+                    <!--                    <strong>Name :</strong>-->
+                    <!--                    <span t-esc="o.name"/>-->
+                </div>
+                <br/>
+                <br/>
+                <table width="100%" style="border-collapse: collapse;">
+                    <tr>
+                        <td style="border: none; padding: 5px;">
+                            <strong>Project Manager:</strong>
+                        </td>
+                        <td style="border: none; padding: 5px;">
+                            <span t-esc="o.project_id.user_id.name"/>
+                        </td>
+                        <td style="border: none; text-align: right; padding: 5px;">
+                            <strong>Status:</strong>
+                        </td>
+                        <td style="border: none; text-align: right; padding: 5px;">
+
+                            <span t-esc="dict(o.fields_get(allfields=['status'])['status']['selection'])[
+            o.status]"/>
+                            <!--                                <span t-esc="o.status"/>-->
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border: none; padding: 5px;">
+                            <strong>Date:</strong>
+                        </td>
+                        <td style="border: none; padding: 5px;">
+                            <span t-esc="o.date" t-options="{'widget': 'date'}"/>
+                        </td>
+                        <td style="border: none; text-align: right; padding: 5px;">
+                            <strong>Progress:</strong>
+                        </td>
+                        <td style="border: none; text-align: right; padding: 5px;">
+                            <span t-esc="o.progress"/>
+                            <span>%</span>
+                        </td>
+                    </tr>
+                </table>
+
+                <br/>
+                <div>
+                    <strong>Description:</strong>
+                    <br/>
+
+                    <span t-raw="o.description"/>
+                </div>
+
+
+            </t>
+        </t>
+    </template>
+    <template id="report_project_update">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="kg_crm.report_project_update_template" t-lang="o.project_id.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_project_update" model="ir.actions.report">
+        <field name="name">Project Update</field>
+        <field name="model">project.update</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="print_report_name">'project update'</field>
+        <field name="report_name">kg_crm.report_project_update</field>
+        <field name="report_file">kg_crm.report_project_update</field>
+        <field name="binding_model_id" ref="project.model_project_update"/>
+        <field name="binding_type">report</field>
+        <!--            <field name="paperformat_id" ref="kg_purchase.paperformat_lpo"/>-->
+    </record>
+</odoo>

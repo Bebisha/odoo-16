@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_my_application" name="My Application">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">All Application</t>
+                <form method="GET" action="/my/application" id="filterForm">
+                    <div class="row align-items-center justify-content-between"
+                         style="padding: 15px; background-color: #f8f9fa; border-radius: 10px;">
+
+                        <div class="col-md-4 d-flex">
+                            <!-- State Filter -->
+                            <i class="fa fa-filter" style="margin-right: 10px; font-size: 19px;margin-top:10px;"></i>
+
+                            <select name="state" class="form-control" style="width:60%; margin-right: 10px;"
+                                    id="stateSelect">
+                                <option value="">All States</option>
+                                <option value="draft" t-att-selected="search_values.get('state') == 'draft'">New
+                                    application
+                                </option>
+                                <option value="assigned" t-att-selected="search_values.get('state') == 'assigned'">
+                                    Assigned To CE
+                                </option>
+                                <option value="send_back" t-att-selected="search_values.get('state') == 'send_back'">
+                                    Sent back to client
+                                </option>
+                                <option value="action_done"
+                                        t-att-selected="search_values.get('state') == 'action_done'">CA Done
+                                </option>
+                                <option value="wait" t-att-selected="search_values.get('state') == 'wait'">Checklist
+                                    submitted
+                                </option>
+                                <option value="sent_sce" t-att-selected="search_values.get('state') == 'sent_sce'">
+                                    Checklist Approved
+                                </option>
+                                <option value="payment_done"
+                                        t-att-selected="search_values.get('state') == 'payment_done'">Payment Done
+                                </option>
+                                <option value="pending" t-att-selected="search_values.get('state') == 'pending'">
+                                    Pending CoC details
+                                </option>
+                                <option value="completed" t-att-selected="search_values.get('state') == 'completed'">
+                                    Completed
+                                </option>
+                                <option value="rejected" t-att-selected="search_values.get('state') == 'rejected'">
+                                    Rejected
+                                </option>
+                            </select>
+
+                            <a t-attf-href="/my/download/excel?search_field={{search_values.get('search_field', '')}}&amp;search_value={{search_values.get('search_value', '')}}&amp;state={{search_values.get('state', '')}}">
+                                <button type="button" class="btn btn-info" style="margin-left: 10px;">
+                                    <i class="fa fa-download"></i>
+                                    Export
+                                </button>
+                            </a>
+                        </div>
+
+                        <div class="col-md-8 d-flex justify-content-end">
+                            <!-- Search Field Dropdown -->
+                            <select name="search_field" class="form-control" style="width:25%; margin-right: 10px;"
+                                    onchange="toggleDateFields(this.value)">
+                                <option value="">Select Field</option>
+                                <option value="reference"
+                                        t-att-selected="search_values.get('search_field') == 'reference'">Reference
+                                </option>
+                                <option value="company" t-att-selected="search_values.get('search_field') == 'company'">
+                                    Company
+                                </option>
+                                <!--                                <option value="client_name"-->
+                                <!--                                        t-att-selected="search_values.get('search_field') == 'client_name'">Client Name-->
+                                <!--                                </option>-->
+                                <option value="issue_date"
+                                        t-att-selected="search_values.get('search_field') == 'issue_date'">Issue Date
+                                </option>
+                                <option value="expiry_date"
+                                        t-att-selected="search_values.get('search_field') == 'expiry_date'">Expiry Date
+                                </option>
+                                <option value="created_date"
+                                        t-att-selected="search_values.get('search_field') == 'created_date'">Created
+                                    Date
+                                </option>
+                                <option value="sub_category"
+                                        t-att-selected="search_values.get('search_field') == 'sub_category'">Sub
+                                    Category
+
+                                </option>
+                                <option value="regulation"
+                                        t-att-selected="search_values.get('search_field') == 'regulation'">
+                                    Regulation
+                                </option>
+                                <option value="section" t-att-selected="search_values.get('search_field') == 'section'">
+                                    Section
+                                </option>
+                            </select>
+
+                            <!-- Date Range Inputs (Start and End Date) -->
+                            <input type="date" name="start_date" class="form-control" placeholder="Start Date"
+                                   style="width:20%; margin-right: 10px; display: none;" id="start_date"
+                                   t-att-value="search_values.get('start_date', '')" onchange="validateDateRange()"
+                            />
+                            <input type="date" name="end_date" class="form-control" placeholder="End Date"
+                                   style="width:20%; margin-right: 10px; display: none;" id="end_date"
+                                   t-att-value="search_values.get('end_date', '')" onchange="validateDateRange()"
+                            />
+
+                            <!-- Search Value Input -->
+                            <input type="text" name="search_value" class="form-control" placeholder="Search..."
+                                   t-att-value="search_values.get('search_value', '')"
+                                   style="width:50%; margin-right: 10px;" id="search_value"/>
+
+                            <!-- Search Button -->
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+
+                        <script type="text/javascript">
+                            function toggleDateFields(selectedField) {
+                            const dateFields = ['issue_date', 'expiry_date', 'created_date'];
+                            const isDateField = dateFields.includes(selectedField);
+
+                            // Toggle visibility and required attribute for date range inputs
+                            const startDateField = document.getElementById('start_date');
+                            const endDateField = document.getElementById('end_date');
+
+                            startDateField.style.display = isDateField ? 'inline-block' : 'none';
+                            endDateField.style.display = isDateField ? 'inline-block' : 'none';
+
+                            if (isDateField) {
+                            startDateField.setAttribute('required', true);
+                            endDateField.setAttribute('required', true);
+                            document.getElementById('search_value').style.display = 'none';
+                            } else {
+                            startDateField.removeAttribute('required');
+                            endDateField.removeAttribute('required');
+                            document.getElementById('search_value').style.display = 'inline-block';
+                            }
+                            }
+
+                            // Function to validate the date range
+                            function validateDateRange() {
+                            const startDate = document.getElementById('start_date').value;
+                            const endDate = document.getElementById('end_date').value;
+
+                            if (startDate &amp;&amp; endDate &amp;&amp; new Date(endDate)&lt; new Date(startDate)) {
+                            alert("End Date cannot be earlier than Start Date.");
+                            document.getElementById('end_date').value = ""; // Clear the end date if invalid
+                            }
+                            }
+
+                            // Trigger toggleDateFields on page load if needed
+                            document.addEventListener('DOMContentLoaded', function () {
+                            const selectedField = document.querySelector('select[name="search_field"]').value;
+                            toggleDateFields(selectedField);
+                            });
+                        </script>
+
+                    </div>
+                </form>
+            </t>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                var stateSelect = document.querySelector('select[name="state"]');
+                stateSelect.addEventListener('change', function() {
+                this.form.submit();
+                });
+                });
+            </script>
+
+
+            <t t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <td align="center">
+                            <strong>Name</strong>
+                        </td>
+                        <td align="center">
+                            <strong>Company</strong>
+                        </td>
+                        <td align="center">
+                            <strong>Product Type</strong>
+                        </td>
+                        <td align="center">
+                            <strong>Time Consumed</strong>
+                        </td>
+                        <td align="center"
+                            t-if="request.env.user.has_group('kg_sgs_application.application_senior_engineer_access')">
+                            <strong>Assigned Engineer</strong>
+                        </td>
+                        <td align="center"
+                        >
+                            <strong>Payment</strong>
+                        </td>
+                        <td align="center">
+                            <strong>Status</strong>
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="my_appli" t-as="appli">
+                        <tr>
+                            <td align="center">
+                                <a t-attf-href="/booking/form?application_id=#{appli.id}">
+                                    <t t-out="appli.name"/>
+                                </a>
+                            </td>
+                            <td align="center">
+                                <t t-out="appli.partner_id.name"/>
+                            </td>
+                            <td align="center">
+                                <t t-out="appli.product_category_id.name"/>
+                            </td>
+                            <td align="center">
+                                <t t-out="appli.elapsed_time"/>
+                            </td>
+
+                            <td align="center"
+                                t-if="request.env.user.has_group('kg_sgs_application.application_senior_engineer_access')">
+                                <t>
+                                    <span t-esc="appli.engineer_id.name or ''"/>
+                                </t>
+
+                            </td>
+
+
+                            <td>
+                                <t t-if="appli.state  in ['rejected','payment_done','completed','pending','sent_sce']">
+                                    <t t-if="appli.state in ['rejected', 'payment_done'] or appli.payment">
+                                        <span t-esc="dict(cr_client='Credit Client', no_cr_client='Non Credit-payment Received').get(appli.payment, '')"/>
+                                    </t>
+                                    <t t-else="">
+                                        <select id="payment_state"
+                                                class="form-select form-select-sm payment-state-select"
+                                                t-att-data-id="appli.id"
+                                                t-att-value="appli.payment">
+                                            <option value="" t-if="not appli.payment">Select an option</option>
+                                            <option value="cr_client" t-att-selected="appli.payment == 'cr_client'">
+                                                Credit
+                                                Client
+                                            </option>
+                                            <option value="no_cr_client"
+                                                    t-att-selected="appli.payment == 'no_cr_client'">
+                                                Non Credit-payment Received
+                                            </option>
+                                        </select>
+                                    </t>
+                                </t>
+
+                            </td>
+                            <td align="center">
+                                <span t-if="appli.state == 'draft'" class="badge rounded-pill">
+                                    <t t-esc="dict(request.env['sgs.application'].fields_get(allfields=['state'])['state']['selection'])[appli.state]"/>
+                                </span>
+                                <span t-if="appli.state == 'sent_sce'" class="badge rounded-pill text-bg-success">
+                                    <t t-esc="dict(request.env['sgs.application'].fields_get(allfields=['state'])['state']['selection'])[appli.state]"/>
+                                </span>
+                                <span t-elif="appli.state == 'pending'" class="badge rounded-pill text-bg-warning">
+                                    <t t-esc="dict(request.env['sgs.application'].fields_get(allfields=['state'])['state']['selection'])[appli.state]"/>
+                                </span>
+                                <span t-elif="appli.state == 'rejected'" class="badge rounded-pill text-bg-danger">
+                                    <t t-esc="dict(request.env['sgs.application'].fields_get(allfields=['state'])['state']['selection'])[appli.state]"/>
+                                </span>
+                                <span t-elif="appli.state == 'completed'" class="badge rounded-pill text-bg-info">
+                                    <t t-esc="dict(request.env['sgs.application'].fields_get(allfields=['state'])['state']['selection'])[appli.state]"/>
+                                </span>
+                                <span t-else="" class="badge rounded-pill text-bg-secondary">
+                                    <t t-esc="dict(request.env['sgs.application'].fields_get(allfields=['state'])['state']['selection'])[appli.state]"/>
+                                </span>
+                            </td>
+
+                            <t t-if="appli.senior_engineer_id">
+
+                                <td t-if="request.env.user.has_group('kg_sgs_application.application_senior_engineer_access')">
+                                    <div class="d-flex">
+                                        <div style="width: 40px;">
+                                            <t t-if="appli.state not in ['rejected', 'sent_sce','completed','pending','payment_done']">
+                                                <button type="button" class="btn btn-sm approve-btn mx-1"
+                                                        t-att-data-id="appli.id"
+                                                        style="background: none; border: none;">
+                                                    <i class="fa fa-check" style="color: green;"></i>
+                                                </button>
+                                            </t>
+                                        </div>
+                                        <div style="width: 40px;">
+                                            <t t-if="appli.state not in ['rejected','payment_done','completed','pending','sent_sce']">
+                                                <button type="button" class="btn btn-sm reject-btn mx-1"
+                                                        t-att-data-id="appli.id"
+                                                        t-on-click="rejectApplication(appli.id)"
+                                                        style="background: none; border: none;">
+                                                    <i class="fa fa-times" style="color: red;"></i>
+                                                </button>
+                                            </t>
+                                        </div>
+                                        <div style="width: 40px;">
+                                            <t t-if="appli.document_ids">
+                                                <button type="button" class="btn btn-sm mx-1 download-docs-btn"
+                                                        style="background: none; border: none;"
+                                                        t-att-data-docs="appli.document_ids">
+                                                    <i class="fa fa-eye" style="color: orange;"></i>
+                                                </button>
+                                            </t>
+                                            <t t-else="">
+                                                <button type="button" class="btn btn-sm mx-1 download-docs-btn"
+                                                        style="background: none; border: none;" disabled="1">
+                                                    <i class="fa fa-eye" style="color: gray;"></i>
+                                                </button>
+                                            </t>
+                                        </div>
+                                    </div>
+
+
+                                </td>
+                            </t>
+
+
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+            <div class="row" style="margin-top: 20px;">
+                <div class="col text-center">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <t t-if="page > 1">
+
+                                <li class="page-item" t-att-class="'disabled' if page == 1 else ''">
+                                    <a class="page-link" aria-label="Previous"
+                                       t-att-href="'/my/application?page=' + str(page - 1)">
+                                        <span aria-hidden="true">&#171;</span>
+                                    </a>
+                                </li>
+                            </t>
+
+                            <t t-foreach="range(1, total_pages + 1)" t-as="p">
+                                <li class="page-item" t-att-class="'active' if p == page else ''">
+                                    <a class="page-link"
+                                       t-attf-class="page-link #{'bg-primary text-white' if p == page else ''}"
+                                       t-att-href="'/my/application?page=' + str(p)">
+                                        <t t-esc="p"/>
+                                    </a>
+                                </li>
+                            </t>
+
+                            <li class="page-item" t-att-class="'disabled' if page == total_pages else ''">
+                                <a class="page-link" aria-label="Next"
+                                   t-att-href="'/my/application?page=' + str(page + 1)">
+                                    <span aria-hidden="true">&#187;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+
+        </t>
+
+    </template>
+</odoo>

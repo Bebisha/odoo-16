@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_recruitment_form" model="ir.ui.view">
+        <field name="name">hr.recruitment.inherit.form</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='create_employee_from_applicant']" position="before">
+                <!--                <button name="approve" string="Approve" type="object"-->
+                <!--                        class="btn-primary"-->
+                <!--                        attrs="{'invisible':['|','|',('is_done','=',True), ('approval_state', '=', 'reject'),('is_req_for_approval', '=', True)]}"-->
+                <!--                        help="Request for Approval"/>-->
+                <button string="Call For Interview" name="create_interview_letter" type="object"
+                        groups="hr_recruitment.group_hr_recruitment_user"
+                        attrs="{'invisible': ['|',('emp_id', '!=', False),('active', '=', False)]}"/>
+                <button string="Create Offer Letter" name="create_offer_letter" type="object"
+                        groups="hr_recruitment.group_hr_recruitment_user"
+                        attrs="{'invisible': ['|','|',('emp_id', '!=', False),('active', '=', False),('mail_sent','=',True)]}"/>
+                <!--                <button name="reject" string="Reject" type="object"-->
+                <!--                        attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"-->
+                <!--                help="Reject the Approval"/>-->
+                <button name="request_for_approval" string="Request For Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|',('is_vc_approval_stage', '=', False),('is_req_for_approval', '=', False)]}"
+                        help="Request for Approval"/>
+                <button name="approve" string="Approve" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible':['|',('is_done','=',True),('is_req_for_approval', '=', True)]}"
+                        help="Request for Approval"/>
+                <button name="reject" string="Reject" type="object"
+                        attrs="{'invisible':['|', ('is_done','=',True), ('is_req_for_approval', '=', True)]}"
+                        help="Reject Applicant"/>
+                <button name="reject_applicant" string="Reject" type="object"
+                        attrs="{'invisible':['|',('is_req_for_approval', '=', False), ('is_reject_stage', '=', True)]}"
+                        help="Reject Applicant"/>
+
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+            </xpath>
+            <div class="oe_button_box" position="after">
+                <field name="approvals_json" readonly="1" widget="approval"/>
+            </div>
+            <xpath expr="//field[@name='linkedin_profile']" position="after">
+                <field name="mail_sent" invisible="1"/>
+                <field name="approval_id" invisible="1"/>
+                <field name="is_vc_approval_stage" invisible="1"/>
+                <field name="is_done" invisible="1"/>
+                <field name="approval_state" invisible="1"/>
+                <field name="is_req_for_approval" invisible="1"/>
+                <field name="is_reject_stage" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_applicant_stage_record_form" model="ir.ui.view">
+        <field name="name">hr.applicant.view.form.inherit.hr.recruitment.skills</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Stages">
+                    <field name="stage_report_ids">
+                        <tree editable="bottom" create="false">
+                            <field name="stage_id"/>
+                            <field name="stage_opened_date" optional="hide"/>
+                            <field name="stage_closed_date" optional="hide"/>
+                            <field name="number_of_days"/>
+                        </tree>
+                    </field>
+
+                </page>
+            </notebook>
+            <xpath expr="//group[@name='recruitment_contract']" position="before">
+                <group>
+                    <field name="screening_source"/>
+                    <field name="qualification"/>
+                    <field name="year_of_experience"/>
+                    <field name="date_of_application"/>
+                    <field name="languages"/>
+                    <field name="country_id"/>
+                    <field name="status"/>
+                    <field name="date_of_birth"/>
+                    <field name="location"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

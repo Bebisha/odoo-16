@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_corporate_transfer_wizard_form" model="ir.ui.view">
+            <field name="name">corporate.transfer.wizard.form</field>
+            <field name="model">corporate.transfer.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Corporate Transfer">
+                    <group>
+                        <field name="transfer_id" invisible="1"/>
+                        <field name="type"/>
+                        <field name="existing_members_ids" attrs="{'invisible': [('type', 'in', ['add'])]}">
+                            <tree editable="bottom" create="false" edit="false" delete="false">
+                                <field name="partner_id"/>
+                                <field name="membership_no"/>
+                                <field name="status"/>
+                                <field name="is_select" widget="boolean_toggle"/>
+                            </tree>
+                        </field>
+                        <field name="add_member_id"
+                               domain="[('active','=',True),('corporate_id','=',False),('status','=','active')]"
+                               attrs="{'invisible': [('type', 'in', ['replace'])]}"/>
+                        <field name="membership_no" attrs="{'invisible': [('type', 'in', ['replace'])]}"/>
+                        <field name="status" attrs="{'invisible': [('type', 'in', ['replace'])]}"/>
+                        <field name="replace_member_id" attrs="{'invisible': [('type', 'in', ['add'])]}"
+                               domain="[('active','=',True),('corporate_id','=',False),('status','=','active')]"/>
+                        <field name="membership_num" attrs="{'invisible': [('type', 'in', ['add'])]}"/>
+                        <field name="status_1" attrs="{'invisible': [('type', 'in', ['add'])]}"/>
+
+
+                        <!--                        <group>-->
+
+                        <!--                        </group>-->
+                    </group>
+                    <footer>
+                        <button string="Confirm" name="action_create_transfer" type="object" class="oe_highlight"
+                                data-hotkey="q"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="z"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
+

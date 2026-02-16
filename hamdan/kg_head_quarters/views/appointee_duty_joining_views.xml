@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="appointee_duty_joining_tree" model="ir.ui.view">
+        <field name="name">appointee.duty.joining.tree</field>
+        <field name="model">appointee.duty.joining</field>
+        <field name="arch" type="xml">
+            <tree string="Appointee Duty Joining ">
+                <field name="employee_id"/>
+                <field name="employee_designation_id"/>
+                <field name="employee_dept_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-success="state in ('request')" decoration-danger="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="appointee_duty_joining_form" model="ir.ui.view">
+        <field name="name">appointee.duty.joining.form</field>
+        <field name="model">appointee.duty.joining</field>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <form string="Appointee Duty Joining">
+                <header>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', 'in', ('draft','cancel','reject'))]}"
+                            help="Request for Approval"/>
+                    <button string="Confirm" type="object" name="request_appointee_duty_joining" states='draft'
+                            class="oe_highlight"/>
+
+                    <button string="Cancel" type="object" name="cancel_appointee_duty_joining" states='draft'/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '=', 'reject')]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" required="1"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="approval_id" invisible="1"/>
+                            <field name="address_id"
+                                   context="{'show_address': 1}"
+                                   options='{"always_reload": True, "highlight_first_line": True}'/>
+                            <field name="country_id"/>
+                            <field name="employee_manager_id"/>
+                            <field name="employee_designation_id"/>
+                            <field name="employee_dept_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="date"
+                                   attrs="{'readonly': [('state','not in',['draft', 'cancel', 'reject'])]}"/>
+                            <field name="passport_no"/>
+                            <field name="passport_expiry_date"/>
+                            <field name="visa_expiry_date"/>
+                            <field name="division_user"/>
+                            <field name="hr_user"/>
+                            <field name="person_user"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_hr_appointee_duty">
+        <field name="name">Appointee Duty Joining</field>
+        <field name="res_model">appointee.duty.joining</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Appointee Duty Joining
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem name="Appointee Duty Joining"
+              parent="menu_hr_services_request"
+              id="menu_hr_appointee_duty"
+              action="action_hr_appointee_duty"/>
+</odoo>

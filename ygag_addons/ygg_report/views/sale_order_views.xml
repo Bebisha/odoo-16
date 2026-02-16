@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sale_order_ygg_form" model="ir.ui.view">
+        <field name="name">view.sale.order</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="base_currency_id"/>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="is_multi_currency" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="po_number"/>
+            </xpath>
+            <xpath expr="//group[@name='note_group']" position="inside">
+                <group class="oe_subtotal_footer oe_left" colspan="2" name="base_currency_total" string="IN BASE CURRENCY">
+                    <field name="amount_untaxed_in_base_currency" colspan="2" widget="monetary" readonly="1" string="Untaxed Amount" options="{'currency_field': 'base_currency_id'}"/>
+                    <field name="amount_tax_in_base_currency" colspan="2" widget="monetary" readonly="1" string="Taxes" options="{'currency_field': 'base_currency_id'}"/>
+                    <field name="amount_total_in_base_currency" colspan="2" widget="monetary" readonly="1" string="Total" options="{'currency_field': 'base_currency_id'}"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="context">{'default_converted_currency_id': currency_id}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="attributes">
+                <attribute name="string">Unit Price(Order Currency)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_subtotal']" position="attributes">
+                <attribute name="string">Subtotal(Order Currency)</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_uom_qty']" position="after">
+                <field name="converted_currency_id" string="Brand Currency"/>
+                <field name="converted_amount" widget="monetary" options="{'currency_field': 'converted_currency_id'}" attrs="{'column_invisible': [('parent.is_multi_currency','!=', True)]}"/>
+                <field name="exchange_rate" digits="[12,6]"/>
+                <field name="is_multi_currency" invisible="1"/>
+                <field name="amount_in_base_currency" invisible="1"/>
+                <field name="customer_id" invisible="1"/>
+                <field name="partner_base_currency_id" invisible="1"/>
+                <field name="subtotal_in_partner_base_currency" invisible="1" widget="monetary" options="{'currency_field': 'partner_base_currency_id'}"/>
+                <field name="unit_price_in_partner_base_currency" invisible="1" widget="monetary" options="{'currency_field': 'partner_base_currency_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

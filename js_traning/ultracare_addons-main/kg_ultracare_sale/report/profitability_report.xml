@@ -1,0 +1,1688 @@
+<odoo>
+    <data>
+        <template id="profitability_analysis_report_template">
+            <t t-call="web.html_container">
+                <style>
+                    .table-borderless td,
+                    .table-borderless th {
+                    border: 0;
+                    }
+                </style>
+                <div class="header">
+                    <table class='table table-borderless table-condensed table-hover'>
+                        <tr width="100%">
+                            <td width="75%" align="left">
+                                <b>
+                                    <span t-esc="company_name"/>
+                                </b>
+                            </td>
+                            <td width="25%" colspan="3"/>
+                        </tr>
+                        <tr width="100%" style="font-size:13px;">
+                            <td width="75%" align="left">
+                                <span>
+                                    <b>
+                                        P.O. BOX :
+                                    </b>
+                                </span>
+                                <b>
+                                    <span t-esc="company_zip"/>
+                                </b>
+                                <t t-if="company_state">
+                                    <b>
+                                        <span t-esc="company_state"/>,
+                                    </b>
+                                </t>
+                                <t t-if="company_country">
+                                    <b>
+                                        <span t-esc="company_country"/>
+                                    </b>
+                                </t>
+                            </td>
+                            <td width="5%" align="center"/>
+                            <td width="15%" align="right">
+                                <span>
+                                    Page
+                                    <span class="page"/>
+                                    of
+                                    <span class="topage"/>
+                                </span>
+                            </td>
+                            <td width="5%"/>
+                        </tr>
+                    </table>
+                    <table class='table table-borderless table-condensed table-hover'>
+                        <tr width="100%">
+                            <td>
+                                <span style="font-size:20px;">
+                                    <b>
+                                        Profitability Report
+                                    </b>
+                                </span>
+                                <span><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]></span>
+                                <span style="font-size:13px;color:#800000;">Group by ...</span>
+                                <b>
+                                    <span style="font-size:14px;color:#993399;">Party,Group,Category ,*InvoiceDate
+                                        Between*:
+                                    </span>
+
+                                    <span style="font-size:14px;color:#993399;">
+                                        <span t-esc="date_from"
+                                              t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                        and
+                                        <span t-esc="date_to"
+                                              t-options='{"widget": "date","format": "dd/MM/yyyy"}'/>
+                                    </span>
+                                </b>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <table style='border-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;'>
+                    <thead>
+                        <tr width="100%">
+                            <td style="font-size:10" align="center" width="15%"/>
+                            <td style="font-size:10" align="center" width="2%"/>
+                            <td style="font-size:10" align="center" width="25%"/>
+                            <td style="font-size:10" align="right" width="10%">
+                                <b>Inv. Qty</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="2%"/>
+                            <td style="font-size:10" align="right" width="10%">
+                                <b>Inv Amount</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="2%"/>
+                            <td style="font-size:10" align="right" width="10%">
+                                <b>Cost of sale</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="2%"/>
+                            <td style="font-size:10" align="right" width="10%">
+                                <b>Profit</b>
+                            </td>
+                            <td style="font-size:10" align="center" width="2%"/>
+                            <td style="font-size:10" align="right" width="10%">
+                                <b>Profit %</b>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid black;width:100%">
+                            <td style="border-bottom: 1px solid black;" colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12" width="100%"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12" width="100%"/>
+                        </tr>
+                    </thead>
+                    <t t-if="not customer_wise and not group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="15%">
+                                    <t t-if="data['product_code']">
+                                        <span t-esc="data['product_code']"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:13;" align="left" width="25%">
+                                    <t t-if="data['product_name']">
+                                        <span t-esc="data['product_name']"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:13;" align="right" width="10%">
+                                    <t t-if="data['invoice_qty']">
+                                        <span t-esc="'%.2f'%(data['invoice_qty'])"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;" align="right" width="10%">
+                                    <t t-if="data['invoice_amount']">
+                                        <span t-esc="'%.2f'%(data['invoice_amount'])"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;" align="right" width="10%">
+                                    <t t-if="data['sale_of_cost']">
+                                        <span t-esc="'%.2f'%(data['sale_of_cost'])"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="center" width="2%"/>
+                                <td style="font-size:13;" align="right" width="10%">
+                                    <t t-if="data['profit']">
+                                        <span t-esc="'%.2f'%(data['profit'])"/>
+                                    </t>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;" align="right" width="10%">
+                                    <t t-if="data['profit_percent']">
+                                        <span t-esc="'%.2f'%(data['profit_percent'])"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                        </t>
+                    </t>
+                    <t t-if="customer_wise and not group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="15%">
+                                    <t t-if="data['customer_code']">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:13;" align="left" width="83%"
+                                    colspan="10">
+                                    <t t-if="data['customer_name']">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <t t-set="total_invoice_qty" t-value="0"/>
+                            <t t-set="total_invoice_amount" t-value="0"/>
+                            <t t-set="total_sale_amount" t-value="0"/>
+                            <t t-set="total_profit" t-value="0"/>
+                            <t t-set="total_profit_percent" t-value="0"/>
+                            <t t-foreach="data['list_vals']" t-as="vals">
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="15%">
+                                        <t t-if="vals['product_code']">
+                                            <span t-esc="vals['product_code']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="left" width="2%"/>
+                                    <td style="font-size:13;" align="left" width="25%">
+                                        <t t-if="vals['product_name']">
+                                            <span t-esc="vals['product_name']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['invoice_qty']">
+                                            <span t-esc="'%.2f'%(vals['invoice_qty'])"/>
+                                            <t t-set="total_invoice_qty"
+                                               t-value="total_invoice_qty+vals['invoice_qty']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['invoice_amount']">
+                                            <span t-esc="'%.2f'%(vals['invoice_amount'])"/>
+                                            <t t-set="total_invoice_amount"
+                                               t-value="total_invoice_amount+vals['invoice_amount']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['sale_of_cost']">
+                                            <span t-esc="'%.2f'%(vals['sale_of_cost'])"/>
+                                            <t t-set="total_sale_amount"
+                                               t-value="total_sale_amount+vals['sale_of_cost']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['profit']">
+                                            <span t-esc="'%.2f'%(vals['profit'])"/>
+                                            <t t-set="total_profit"
+                                               t-value="total_profit+vals['profit']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['profit_percent']">
+                                            <span t-esc="'%.2f'%(vals['profit_percent'])"/>
+                                            <t t-set="total_profit_percent"
+                                               t-value="total_profit_percent+vals['profit_percent']"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="42%" colspan="3"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_invoice_qty)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_invoice_amount)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_sale_amount)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_profit)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_profit_percent)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                        </t>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                    </t>
+
+                    <t t-if=" not customer_wise and group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="15%">
+                                    <t t-if="data['group_code']">
+                                        <b>
+                                            <span t-esc="data['group_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:13;" align="left" width="83%"
+                                    colspan="10">
+                                    <t t-if="data['group_name']">
+                                        <b>
+                                            <span t-esc="data['group_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <t t-set="total_invoice_qty" t-value="0"/>
+                            <t t-set="total_invoice_amount" t-value="0"/>
+                            <t t-set="total_sale_amount" t-value="0"/>
+                            <t t-set="total_profit" t-value="0"/>
+                            <t t-set="total_profit_percent" t-value="0"/>
+                            <t t-foreach="data['list_vals']" t-as="vals">
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="15%">
+                                        <t t-if="vals['product_code']">
+                                            <span t-esc="vals['product_code']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="left" width="2%"/>
+                                    <td style="font-size:13;" align="left" width="25%">
+                                        <t t-if="vals['product_name']">
+                                            <span t-esc="vals['product_name']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['invoice_qty']">
+                                            <span t-esc="'%.2f'%(vals['invoice_qty'])"/>
+                                            <t t-set="total_invoice_qty"
+                                               t-value="total_invoice_qty+vals['invoice_qty']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['invoice_amount']">
+                                            <span t-esc="'%.2f'%(vals['invoice_amount'])"/>
+                                            <t t-set="total_invoice_amount"
+                                               t-value="total_invoice_amount+vals['invoice_amount']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['sale_of_cost']">
+                                            <span t-esc="'%.2f'%(vals['sale_of_cost'])"/>
+                                            <t t-set="total_sale_amount"
+                                               t-value="total_sale_amount+vals['sale_of_cost']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['profit']">
+                                            <span t-esc="'%.2f'%(vals['profit'])"/>
+                                            <t t-set="total_profit"
+                                               t-value="total_profit+vals['profit']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['profit_percent']">
+                                            <span t-esc="'%.2f'%(vals['profit_percent'])"/>
+                                            <t t-set="total_profit_percent"
+                                               t-value="total_profit_percent+vals['profit_percent']"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="42%" colspan="3"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_invoice_qty)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_invoice_amount)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_sale_amount)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_profit)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_profit_percent)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                        </t>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                    </t>
+
+                    <t t-if=" not customer_wise and not group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="15%">
+                                    <t t-if="data['category_name']">
+                                        <b>
+                                            <span t-esc="data['category_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:13;" align="left" width="83%"
+                                    colspan="10">
+                                    <t t-if="data['category_parent_name']">
+                                        <b>
+                                            <span t-esc="data['category_parent_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <t t-set="total_invoice_qty" t-value="0"/>
+                            <t t-set="total_invoice_amount" t-value="0"/>
+                            <t t-set="total_sale_amount" t-value="0"/>
+                            <t t-set="total_profit" t-value="0"/>
+                            <t t-set="total_profit_percent" t-value="0"/>
+                            <t t-foreach="data['list_vals']" t-as="vals">
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="15%">
+                                        <t t-if="vals['product_code']">
+                                            <span t-esc="vals['product_code']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="left" width="2%"/>
+                                    <td style="font-size:13;" align="left" width="25%">
+                                        <t t-if="vals['product_name']">
+                                            <span t-esc="vals['product_name']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['invoice_qty']">
+                                            <span t-esc="'%.2f'%(vals['invoice_qty'])"/>
+                                            <t t-set="total_invoice_qty"
+                                               t-value="total_invoice_qty+vals['invoice_qty']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['invoice_amount']">
+                                            <span t-esc="'%.2f'%(vals['invoice_amount'])"/>
+                                            <t t-set="total_invoice_amount"
+                                               t-value="total_invoice_amount+vals['invoice_amount']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['sale_of_cost']">
+                                            <span t-esc="'%.2f'%(vals['sale_of_cost'])"/>
+                                            <t t-set="total_sale_amount"
+                                               t-value="total_sale_amount+vals['sale_of_cost']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['profit']">
+                                            <span t-esc="'%.2f'%(vals['profit'])"/>
+                                            <t t-set="total_profit"
+                                               t-value="total_profit+vals['profit']"/>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;" align="right" width="10%">
+                                        <t t-if="vals['profit_percent']">
+                                            <span t-esc="'%.2f'%(vals['profit_percent'])"/>
+                                            <t t-set="total_profit_percent"
+                                               t-value="total_profit_percent+vals['profit_percent']"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="42%" colspan="3"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_invoice_qty)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_invoice_amount)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_sale_amount)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_profit)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                                <td style="font-size:10;" align="center" width="2%"/>
+                                <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                    <b>
+                                        <span t-esc="'%.2f'%(total_profit_percent)" style="color:#ffffff"/>
+                                    </b>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                        </t>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                        <tr width="100%">
+                            <td colspan="12"/>
+                        </tr>
+                    </t>
+
+                    <t t-if="customer_wise and group_wise and not category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="15%">
+                                    <t t-if="data['customer_code']">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:13;" align="left" width="83%"
+                                    colspan="10">
+                                    <t t-if="data['customer_name']">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <t t-foreach="data['group_vals']" t-as="gp">
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="15%">
+                                        <t t-if="gp['group_code']">
+                                            <b>
+                                                <span t-esc="gp['group_code']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="left" width="2%"/>
+                                    <td style="font-size:13;" align="left" width="83%"
+                                        colspan="10">
+                                        <t t-if="gp['group_name']">
+                                            <b>
+                                                <span t-esc="gp['group_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <t t-set="total_invoice_qty" t-value="0"/>
+                                <t t-set="total_invoice_amount" t-value="0"/>
+                                <t t-set="total_sale_amount" t-value="0"/>
+                                <t t-set="total_profit" t-value="0"/>
+                                <t t-set="total_profit_percent" t-value="0"/>
+                                <t t-foreach="gp['list_vals']" t-as="vals">
+                                    <tr width="100%">
+                                        <td style="font-size:13;" align="left" width="15%">
+                                            <t t-if="vals['product_code']">
+                                                <span t-esc="vals['product_code']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10" align="left" width="2%"/>
+                                        <td style="font-size:13;" align="left" width="25%">
+                                            <t t-if="vals['product_name']">
+                                                <span t-esc="vals['product_name']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['invoice_qty']">
+                                                <span t-esc="'%.2f'%(vals['invoice_qty'])"/>
+                                                <t t-set="total_invoice_qty"
+                                                   t-value="total_invoice_qty+vals['invoice_qty']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['invoice_amount']">
+                                                <span t-esc="'%.2f'%(vals['invoice_amount'])"/>
+                                                <t t-set="total_invoice_amount"
+                                                   t-value="total_invoice_amount+vals['invoice_amount']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['sale_of_cost']">
+                                                <span t-esc="'%.2f'%(vals['sale_of_cost'])"/>
+                                                <t t-set="total_sale_amount"
+                                                   t-value="total_sale_amount+vals['sale_of_cost']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['profit']">
+                                                <span t-esc="'%.2f'%(vals['profit'])"/>
+                                                <t t-set="total_profit"
+                                                   t-value="total_profit+vals['profit']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['profit_percent']">
+                                                <span t-esc="'%.2f'%(vals['profit_percent'])"/>
+                                                <t t-set="total_profit_percent"
+                                                   t-value="total_profit_percent+vals['profit_percent']"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                </t>
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="42%" colspan="3"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_invoice_qty)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_invoice_amount)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_sale_amount)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_profit)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_profit_percent)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                        </t>
+                    </t>
+
+                    <t t-if="customer_wise and not group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="15%">
+                                    <t t-if="data['customer_code']">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:13;" align="left" width="83%"
+                                    colspan="10">
+                                    <t t-if="data['customer_name']">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <t t-foreach="data['categ_vals']" t-as="categ">
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="15%">
+                                        <t t-if="categ['category_name']">
+                                            <b>
+                                                <span t-esc="categ['category_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="left" width="2%"/>
+                                    <td style="font-size:13;" align="left" width="83%"
+                                        colspan="10">
+                                        <t t-if="categ['category_parent_name']">
+                                            <b>
+                                                <span t-esc="categ['category_parent_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <t t-set="total_invoice_qty" t-value="0"/>
+                                <t t-set="total_invoice_amount" t-value="0"/>
+                                <t t-set="total_sale_amount" t-value="0"/>
+                                <t t-set="total_profit" t-value="0"/>
+                                <t t-set="total_profit_percent" t-value="0"/>
+                                <t t-foreach="categ['list_vals']" t-as="vals">
+                                    <tr width="100%">
+                                        <td style="font-size:13;" align="left" width="15%">
+                                            <t t-if="vals['product_code']">
+                                                <span t-esc="vals['product_code']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10" align="left" width="2%"/>
+                                        <td style="font-size:13;" align="left" width="25%">
+                                            <t t-if="vals['product_name']">
+                                                <span t-esc="vals['product_name']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['invoice_qty']">
+                                                <span t-esc="'%.2f'%(vals['invoice_qty'])"/>
+                                                <t t-set="total_invoice_qty"
+                                                   t-value="total_invoice_qty+vals['invoice_qty']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['invoice_amount']">
+                                                <span t-esc="'%.2f'%(vals['invoice_amount'])"/>
+                                                <t t-set="total_invoice_amount"
+                                                   t-value="total_invoice_amount+vals['invoice_amount']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['sale_of_cost']">
+                                                <span t-esc="'%.2f'%(vals['sale_of_cost'])"/>
+                                                <t t-set="total_sale_amount"
+                                                   t-value="total_sale_amount+vals['sale_of_cost']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['profit']">
+                                                <span t-esc="'%.2f'%(vals['profit'])"/>
+                                                <t t-set="total_profit"
+                                                   t-value="total_profit+vals['profit']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['profit_percent']">
+                                                <span t-esc="'%.2f'%(vals['profit_percent'])"/>
+                                                <t t-set="total_profit_percent"
+                                                   t-value="total_profit_percent+vals['profit_percent']"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                </t>
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="42%" colspan="3"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_invoice_qty)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_invoice_amount)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_sale_amount)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_profit)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_profit_percent)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                        </t>
+                    </t>
+
+                    <t t-if="not customer_wise and group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:13;" align="left" width="15%">
+                                    <t t-if="data['group_code']">
+                                        <b>
+                                            <span t-esc="data['group_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:13;" align="left" width="83%"
+                                    colspan="10">
+                                    <t t-if="data['group_name']">
+                                        <b>
+                                            <span t-esc="data['group_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <t t-foreach="data['categ_vals']" t-as="categ">
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="15%">
+                                        <t t-if="categ['category_name']">
+                                            <b>
+                                                <span t-esc="categ['category_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="left" width="2%"/>
+                                    <td style="font-size:13;" align="left" width="83%"
+                                        colspan="10">
+                                        <t t-if="categ['category_parent_name']">
+                                            <b>
+                                                <span t-esc="categ['category_parent_name']" style="color:#ff3300;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <t t-set="total_invoice_qty" t-value="0"/>
+                                <t t-set="total_invoice_amount" t-value="0"/>
+                                <t t-set="total_sale_amount" t-value="0"/>
+                                <t t-set="total_profit" t-value="0"/>
+                                <t t-set="total_profit_percent" t-value="0"/>
+                                <t t-foreach="categ['list_vals']" t-as="vals">
+                                    <tr width="100%">
+                                        <td style="font-size:13;" align="left" width="15%">
+                                            <t t-if="vals['product_code']">
+                                                <span t-esc="vals['product_code']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10" align="left" width="2%"/>
+                                        <td style="font-size:13;" align="left" width="25%">
+                                            <t t-if="vals['product_name']">
+                                                <span t-esc="vals['product_name']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['invoice_qty']">
+                                                <span t-esc="'%.2f'%(vals['invoice_qty'])"/>
+                                                <t t-set="total_invoice_qty"
+                                                   t-value="total_invoice_qty+vals['invoice_qty']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['invoice_amount']">
+                                                <span t-esc="'%.2f'%(vals['invoice_amount'])"/>
+                                                <t t-set="total_invoice_amount"
+                                                   t-value="total_invoice_amount+vals['invoice_amount']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['sale_of_cost']">
+                                                <span t-esc="'%.2f'%(vals['sale_of_cost'])"/>
+                                                <t t-set="total_sale_amount"
+                                                   t-value="total_sale_amount+vals['sale_of_cost']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['profit']">
+                                                <span t-esc="'%.2f'%(vals['profit'])"/>
+                                                <t t-set="total_profit"
+                                                   t-value="total_profit+vals['profit']"/>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;" align="right" width="10%">
+                                            <t t-if="vals['profit_percent']">
+                                                <span t-esc="'%.2f'%(vals['profit_percent'])"/>
+                                                <t t-set="total_profit_percent"
+                                                   t-value="total_profit_percent+vals['profit_percent']"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                </t>
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="42%" colspan="3"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_invoice_qty)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_invoice_amount)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_sale_amount)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_profit)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                    <td style="font-size:10;" align="center" width="2%"/>
+                                    <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                        <b>
+                                            <span t-esc="'%.2f'%(total_profit_percent)" style="color:#ffffff"/>
+                                        </b>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                            </t>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                        </t>
+                    </t>
+
+                    <t t-if="customer_wise and group_wise and category_wise">
+                        <t t-foreach="values" t-as="data">
+                            <tr width="100%">
+                                <td style="font-size:15;" align="left" width="15%">
+                                    <t t-if="data['customer_code']">
+                                        <b>
+                                            <span t-esc="data['customer_code']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                                <td style="font-size:10" align="left" width="2%"/>
+                                <td style="font-size:15;" align="left" width="83%"
+                                    colspan="10">
+                                    <t t-if="data['customer_name']">
+                                        <b>
+                                            <span t-esc="data['customer_name']" style="color:#800000;"/>
+                                        </b>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <tr width="100%">
+                                <td colspan="12"/>
+                            </tr>
+                            <t t-foreach="data['group_vals']" t-as="gp">
+                                <tr width="100%">
+                                    <td style="font-size:13;" align="left" width="15%">
+                                        <t t-if="gp['group_code']">
+                                            <b>
+                                                <span t-esc="gp['group_code']" style="color:#001a66;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td style="font-size:10" align="left" width="2%"/>
+                                    <td style="font-size:13;" align="left" width="35%"
+                                        colspan="2">
+                                        <t t-if="gp['group_name']">
+                                            <b>
+                                                <span t-esc="gp['group_name']" style="color:#001a66;"/>
+                                            </b>
+                                        </t>
+                                    </td>
+                                    <td colspan="8" width="48%"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <t t-foreach="gp['categ_vals']" t-as="categ">
+                                    <tr width="100%">
+                                        <td style="font-size:13;" align="left" width="15%">
+                                            <t t-if="categ['category_name']">
+                                                <b>
+                                                    <span t-esc="categ['category_name']" style="color:#ff3300;"/>
+                                                </b>
+                                            </t>
+                                        </td>
+                                        <td style="font-size:10" align="left" width="2%"/>
+                                        <td style="font-size:13;" align="left" width="83%"
+                                            colspan="10">
+                                            <t t-if="categ['category_parent_name']">
+                                                <b>
+                                                    <span t-esc="categ['category_parent_name']" style="color:#ff3300;"/>
+                                                </b>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <t t-set="total_invoice_qty" t-value="0"/>
+                                    <t t-set="total_invoice_amount" t-value="0"/>
+                                    <t t-set="total_sale_amount" t-value="0"/>
+                                    <t t-set="total_profit" t-value="0"/>
+                                    <t t-set="total_profit_percent" t-value="0"/>
+                                    <t t-foreach="categ['list_vals']" t-as="vals">
+                                        <tr width="100%">
+                                            <td style="font-size:13;" align="left" width="15%">
+                                                <t t-if="vals['product_code']">
+                                                    <span t-esc="vals['product_code']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:10" align="left" width="2%"/>
+                                            <td style="font-size:13;" align="left" width="25%">
+                                                <t t-if="vals['product_name']">
+                                                    <span t-esc="vals['product_name']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:13;" align="right" width="10%">
+                                                <t t-if="vals['invoice_qty']">
+                                                    <span t-esc="'%.2f'%(vals['invoice_qty'])"/>
+                                                    <t t-set="total_invoice_qty"
+                                                       t-value="total_invoice_qty+vals['invoice_qty']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:10;" align="center" width="2%"/>
+                                            <td style="font-size:13;" align="right" width="10%">
+                                                <t t-if="vals['invoice_amount']">
+                                                    <span t-esc="'%.2f'%(vals['invoice_amount'])"/>
+                                                    <t t-set="total_invoice_amount"
+                                                       t-value="total_invoice_amount+vals['invoice_amount']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:10;" align="center" width="2%"/>
+                                            <td style="font-size:13;" align="right" width="10%">
+                                                <t t-if="vals['sale_of_cost']">
+                                                    <span t-esc="'%.2f'%(vals['sale_of_cost'])"/>
+                                                    <t t-set="total_sale_amount"
+                                                       t-value="total_sale_amount+vals['sale_of_cost']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:10" align="center" width="2%"/>
+                                            <td style="font-size:13;" align="right" width="10%">
+                                                <t t-if="vals['profit']">
+                                                    <span t-esc="'%.2f'%(vals['profit'])"/>
+                                                    <t t-set="total_profit"
+                                                       t-value="total_profit+vals['profit']"/>
+                                                </t>
+                                            </td>
+                                            <td style="font-size:10;" align="center" width="2%"/>
+                                            <td style="font-size:13;" align="right" width="10%">
+                                                <t t-if="vals['profit_percent']">
+                                                    <span t-esc="'%.2f'%(vals['profit_percent'])"/>
+                                                    <t t-set="total_profit_percent"
+                                                       t-value="total_profit_percent+vals['profit_percent']"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="12"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="12"/>
+                                        </tr>
+
+                                        <tr width="100%">
+                                            <td colspan="12"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="12"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="12"/>
+                                        </tr>
+                                        <tr width="100%">
+                                            <td colspan="12"/>
+                                        </tr>
+                                    </t>
+                                    <tr width="100%">
+                                        <td style="font-size:13;" align="left" width="42%" colspan="3"/>
+                                        <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                            <b>
+                                                <span t-esc="'%.2f'%(total_invoice_qty)" style="color:#ffffff"/>
+                                            </b>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                            <b>
+                                                <span t-esc="'%.2f'%(total_invoice_amount)" style="color:#ffffff"/>
+                                            </b>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                            <b>
+                                                <span t-esc="'%.2f'%(total_sale_amount)" style="color:#ffffff"/>
+                                            </b>
+                                        </td>
+                                        <td style="font-size:10" align="center" width="2%"/>
+                                        <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                            <b>
+                                                <span t-esc="'%.2f'%(total_profit)" style="color:#ffffff"/>
+                                            </b>
+                                        </td>
+                                        <td style="font-size:10;" align="center" width="2%"/>
+                                        <td style="font-size:13;background-color:#001a66;" align="right" width="10%">
+                                            <b>
+                                                <span t-esc="'%.2f'%(total_profit_percent)" style="color:#ffffff"/>
+                                            </b>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td colspan="12"/>
+                                    </tr>
+                                </t>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td colspan="12"/>
+                                </tr>
+                            </t>
+                        </t>
+                    </t>
+                </table>
+            </t>
+        </template>
+    </data>
+</odoo>

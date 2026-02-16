@@ -1,0 +1,336 @@
+<odoo>
+    <template id="salary_certificate_templates">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-if="doc.bank_id">
+                    <t t-call="kg_head_quarters.salary_certificate_template_bank"/>
+                </t>
+                <t t-else="">
+                    <t t-call="kg_head_quarters.salary_certificate_template_no_bank"/>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="salary_certificate_template_bank">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page" style="font-size:15px;">
+                        <div class="row" style="font-size: 12px; width: 100%;">
+
+                            <div style="width: 80%;" align="left">
+                                <t t-esc="doc.name"/>
+                            </div>
+                            <div style="width: 15%; text-align: right;">
+                                <t t-esc="doc.date"/>
+                            </div>
+                            <div style="width: 5%;"></div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <t t-set="company_name">
+                            <t t-if="doc.company_id.dunlop or doc.company_id.transport">
+                                Hamdan Trading Group LLC
+                            </t>
+                            <t t-else="">
+                                <t t-esc="doc.company_id.name"/>
+                            </t>
+                        </t>
+                        <p>
+                            To:
+                            <br/>
+                            The Manager
+                            <br/>
+                            <t t-esc="doc.bank_id.name"/>
+                            <br/>
+                            Sultanate of Oman
+                            <br/>
+                            <br/>
+
+                            Dear Sir,
+                        </p>
+                        <strong>
+                            <u>Sub: Salary Certificate</u>
+                        </strong>
+                        <br/>
+                        <br/>
+                        <p>
+                            This is to certify that
+                            <b>Mr/Ms.
+                                <t t-esc="doc.employee_id.name"/>
+                            </b>
+                            ,
+                            <t t-esc="doc.employee_id.country_id.name"/>
+                            Nationality,
+                            holding Passport No.
+                            <t t-esc="doc.employee_id.passport_id"/>
+                            and Oman Resident Card No.<t t-esc="doc.employee_id.identification_id"/>,
+                            working with the company as
+                            <t t-esc="doc.employee_designation_id.name"/>
+                            from
+                            <t t-esc="doc.joining_date"/>
+                            to till date
+                            <!--                            to-->
+                            <!--                            <t t-esc="doc.end_date"/>-->
+                            and is drawing
+                            the following monthly remunerations.
+                        </p>
+                        <div class="row">
+                            <div class="col-2"></div>
+                            <div class="col-8" style="border-bottom: 1px solid black;">
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <t t-foreach="doc.employee_id.contract_id.salary_rule_ids" t-as="o">
+                                        <li style="margin-top: 8px;">➤
+                                            <t t-esc="o.rule_type_id.name"/>
+                                            <span style="float: right;">
+                                                <t t-esc="o.currency_id.name"/>
+                                                <t t-esc="o.amount"/>
+                                                <i>per month</i>
+                                            </span>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-2"></div>
+                            <div class="col-8">
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>➤
+                                        <span>Gross salary</span>
+                                        <span style="float: right;">
+                                            <t t-esc="doc.employee_id.contract_id.currency_id.name"/>
+                                            <t t-esc="doc.employee_id.contract_id.wage"/>
+                                            <i>per month</i>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <br/>
+                        <br/>
+                        <p>
+                            This letter is issued solely upon the request of
+                            <b>Mr/Ms.
+                                <t t-esc="doc.employee_id.name"/>
+                            </b>
+                            for any legal purpose it may serve
+                            him/her and without any responsibility and/or liability to the
+                            representatives of the management and/or
+                            <b>
+                                <t t-esc="company_name"/>
+                            </b>
+                            . in general.
+
+                        </p>
+                        <p>Yours faithfully,
+                            <br/>
+                            For
+                            <t t-esc="company_name"/>
+                            .
+                        </p>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="row">
+                            <div class="col-4" style="border-top: 1px solid black; text-align:center; font-size:12px">
+                                <t t-set="manager" t-value="doc.get_manager()"/>
+                                <br/>
+                                <strong>
+                                    <t t-esc="manager.name"/>
+                                </strong>
+                                <br/>
+                                <b style="font-size:14px;">Personnel Manager</b>
+                            </div>
+                            <div class="col-8"/>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-10"/>
+                            <div class="col-2" style="font-size:12px">
+                                <b>
+                                    <t t-esc="doc.employee_id.employee_code"/>
+                                </b>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="salary_certificate_template_no_bank">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page" style="font-size:15px;">
+                        <div class="row" style="font-size: 12px; width: 100%;">
+                            <div style="width: 2%;"></div>
+                            <div style="width: 78%;" align="left">
+                                <t t-esc="doc.name"/>
+                            </div>
+                            <div style="width: 15%; text-align: right;">
+                                <t t-esc="doc.date"/>
+                            </div>
+                            <div style="width: 5%;"></div>
+                        </div>
+
+                        <t t-set="company_name">
+                            <t t-if="doc.company_id.dunlop or doc.company_id.transport">
+                                Hamdan Trading Group LLC
+                            </t>
+                            <t t-else="">
+                                <t t-esc="doc.company_id.name"/>
+                            </t>
+                        </t>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <h3 style="text-align:center;font-size:20px; font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; color: rgb(34, 34, 34);">
+                            <strong>
+                                <i>
+                                    <u>TO WHOM IT MAY CONCERN</u>
+                                </i>
+                            </strong>
+                        </h3>
+                        <br/>
+                        <p>
+                            This is to certify that,
+                            <b>Mr/Ms
+                                <t t-esc="doc.employee_id.name"/>
+                            </b>
+                            , holder of Oman Civil ID No.
+                            <b>
+                                <t t-esc="doc.employee_id.identification_id"/>
+                            </b>
+                            , has been employed with us in the capacity of
+                            <b>
+                                <t t-esc="doc.employee_designation_id.name"/>
+                            </b>
+                            since
+                            <b>
+                                <t t-esc="doc.joining_date"/>
+                            </b>
+                            onwards and is drawing the following monthly remunerations:
+                        </p>
+                        <div class="row">
+                            <div class="col-2"></div>
+                            <div class="col-8" style="border-bottom: 1px solid black;">
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <t t-foreach="doc.employee_id.contract_id.salary_rule_ids" t-as="o">
+                                        <li style="margin-top: 8px;">➤
+                                            <t t-esc="o.rule_type_id.name"/>
+                                            <span style="float: right;">
+                                                <t t-esc="o.currency_id.name"/>
+                                                <t t-esc="o.amount"/>
+                                                <i>per month</i>
+                                            </span>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-2"></div>
+                            <div class="col-8">
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>➤
+                                        <span>Gross salary</span>
+                                        <span style="float: right;">
+                                            <t t-esc="doc.employee_id.contract_id.currency_id.name"/>
+                                            <t t-esc="doc.employee_id.contract_id.wage"/>
+                                            <i>per month</i>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                        <br/>
+                        <p>
+                            This letter is issued solely upon the request of
+                            <b>Mr/Ms.
+                                <t t-esc="doc.employee_id.name"/>
+                            </b>
+                            for any legal purpose it may serve
+                            him/her and without any responsibility and/or liability to the
+                            representatives of the management and/or
+                            <b>
+                                <t t-esc="company_name"/>
+                            </b>
+                            . in general.
+
+                        </p>
+                        <p>Yours faithfully,
+                            <br/>
+                            For
+                            <t t-esc="company_name"/>.
+                        </p>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="row">
+                            <div class="col-4" style="border-top: 1px solid black; text-align:center; font-size:12px">
+                                <t t-set="manager" t-value="doc.get_manager()"/>
+                                <br/>
+                                <strong>
+                                    <t t-esc="manager.name"/>
+                                </strong>
+                                <br/>
+                                <b style="font-size:14px;">Personnel Manager</b>
+                            </div>
+                            <div class="col-8"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-10"/>
+                            <div class="col-2" style="font-size:12px">
+                                <b>
+                                    <t t-esc="doc.employee_id.employee_code"/>
+                                </b>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="salary_certificate_reports" model="ir.actions.report">
+        <field name="name">Salary Certificate</field>
+        <field name="model">salary.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_head_quarters.salary_certificate_templates</field>
+        <field name="report_file">kg_head_quarters.salary_certificate_templates</field>
+        <field name="binding_type">report</field>
+        <field name="binding_model_id" ref="kg_head_quarters.model_salary_certificate"/>
+
+        <!--        <field name="paperformat_id" ref="kg_head_quarters.paperformat_partner_salary_certificate"/>-->
+
+    </record>
+    <record id="paperformat_partner_salary_certificate" model="report.paperformat">
+        <field name="name">Salary Certificate Paperformat</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">50.00</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">15</field>
+        <field name="margin_right">15</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+        <field name="dpi">80</field>
+    </record>
+</odoo>

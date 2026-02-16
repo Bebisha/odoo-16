@@ -1,0 +1,48 @@
+<odoo>
+    <data>
+
+<!--        <record model="ir.ui.view" id="project_inherit_form_view_id">-->
+<!--            <field name="name">project.project.form.inherit.estimation</field>-->
+<!--            <field name="model">project.project</field>-->
+<!--            <field name="inherit_id" ref="project.edit_project"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//button[@name='print_project_reg_xlsx']" position="after">-->
+<!--                    <button name="action_purchase_details" type="object" class="oe_highlight"-->
+<!--                            string="Purchase Details"/>-->
+<!--                    <button name="action_estimation_category" type="object" class="oe_highlight"-->
+<!--                            string="Estimation Category"/>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record model="ir.ui.view" id="project_project_form_view_inherit">
+            <field name="name">project.project.form.inherit.estimation</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_receive_product']" position="before">
+                    <button name="create_variation" type="object" class="oe_highlight" string="Create Variation"/>
+                </xpath>
+
+                <xpath expr="//field[@name='estimation_id']" position="before">
+                    <field name="variation_id" readonly="1" force_save="1"/>
+                    <field name="variation_ids" widget="many2many_tags"
+                           attrs="{'readonly': [('state', '=', 'close')]}"/>
+                </xpath>
+                <div name="button_box" position="inside">
+                    <button name="action_view_itemlines" type="object" class="oe_stat_button" icon="fa-sign-in">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Item Lines</span>
+                        </div>
+                    </button>
+                    <button name="action_open_estimation_variation" type="object" class="oe_stat_button"
+                            icon="fa-sign-in">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Est.Variation</span>
+                        </div>
+                    </button>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

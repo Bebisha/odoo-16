@@ -1,0 +1,276 @@
+<odoo>
+    <template id="report_saledetails_inherited" inherit_id="point_of_sale.report_saledetails">
+        <xpath expr="//t[@t-call='web.internal_layout']" position="replace">
+            <t t-call="web.html_container">
+                <div t-attf-class="{{ 'terminal-print' if print_type == 'terminal' else 'a4-print' }}">
+                    <t t-if="print_type == 'a4'">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-3">
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                                </div>
+                                <div class="col-2 offset-2 text-center">
+                                    <span t-esc="company.name"/>
+                                </div>
+                                <div class="col-2 offset-3 text-end">
+                                    <ul class="list-inline">
+                                        <li class="list-inline-item">
+                                            <span class="page"/>
+                                        </li>
+                                        <li class="list-inline-item">/</li>
+                                        <li class="list-inline-item">
+                                            <span class="topage"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                    <div class="page">
+                        <t t-if="print_type == 'terminal'">
+                            <div style="display: flex; justify-content: space-between; font-size: 10pt;">
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                                <span style="margin-left: 30px;" t-esc="company.name"/>
+                            </div>
+                        </t>
+                        <div>
+                            <h2>Day End Report</h2>
+                            <strong>
+                                <span t-esc="env.company.name" style="text-transform: uppercase;"/>
+                            </strong>
+                            <hr style="border: 1px solid black;"/>
+                        </div>
+                        <div>
+                            <table class="table table-borderless table-condensed table-hover" style="width:100%;">
+                                <tr width="100%">
+                                    <td width="25%">Outlet</td>
+                                    <td width="25%">
+                                        <t t-foreach="config_names" t-as="out">
+                                            <span t-esc="out" style="text-transform: uppercase;"/>,
+                                        </t>
+                                    </td>
+                                    <td width="25%">Printed By</td>
+                                    <td width="25%">
+                                        <t t-esc="user.name"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Date</td>
+                                    <td width="25%">
+                                        <!--                            <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>-->
+                                        <t t-esc="date_start.strftime('%Y-%m-%d')"/>
+                                    </td>
+                                    <td width="25%">Printed On</td>
+                                    <td width="25%">
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                                    </td>
+                                    <!--                   t-options="{'widget': 'date'}"     .strftime('%Y-%m-%d %H:%M')-->
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Cashier</td>
+                                    <td width="25%">
+                                        <t t-foreach="cashier_list" t-as="cashier">
+                                            <span t-esc="cashier"/>,
+                                        </t>
+                                    </td>
+                                    <td width="25%">Department</td>
+                                    <td width="25%">
+                                        <t t-esc="user.department_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Shift</td>
+                                    <td width="25%">
+                                        <!--                            <t t-esc="date_start" t-options="{'widget': 'date'}"/>-->
+                                    </td>
+                                    <td width="25%">Total Tips</td>
+                                    <td width="25%">
+                                        <t t-esc="total_tips"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Total Checks</td>
+                                    <td width="25%">
+                                        <t t-esc="total_checks"/>
+                                    </td>
+                                    <td width="25%">Total Discount</td>
+                                    <td width="25%">
+                                        <t t-esc="total_discount"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Open Checks</td>
+                                    <td width="25%">
+                                        <!--                            <t t-esc="date_start" t-options="{'widget': 'date'}"/>-->
+                                    </td>
+                                    <td width="25%">Total Sales</td>
+                                    <td width="25%">
+                                        <t t-esc="total"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Void Checks</td>
+                                    <td width="25%">
+                                        <!--                            <t t-esc="date_start" t-options="{'widget': 'date'}"/>-->
+                                    </td>
+                                    <td width="25%">Net Sales</td>
+                                    <td width="25%">
+                                        <t t-esc="'{:,.2f}'.format(net_sales)"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Exempt Checks</td>
+                                    <td width="25%">
+                                        <!--                            <t t-esc="date_start" t-options="{'widget': 'date'}"/>-->
+                                    </td>
+                                    <td width="25%">Average/Cover</td>
+                                    <td width="25%">
+                                        <t t-esc="'{:,.2f}'.format(avg)"/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="25%">Total Covers</td>
+                                    <td width="25%">
+                                        <t t-esc="total_covers"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <h3>Products</h3>
+                        <table class="table table-sm" width="90%">
+                            <!--<thead>-->
+                            <tr>
+                                <td align="left" width="35%" style=" font-weight: bold">Product</td>
+                                <td align="left" width="12%" style=" font-weight: bold">Quantity</td>
+                                <td align="right" width="12%" style=" font-weight: bold">Price Unit(AED)</td>
+                                <td align="right" width="12%" style=" font-weight: bold">Vat 5%(AED)</td>
+                                <td align="right" width="17%" style=" font-weight: bold">Municipality Fee 7%(AED)</td>
+                                <td align="right" width="12%" style=" font-weight: bold">Gross Sales(AED)</td>
+                            </tr>
+                            <!--</thead>-->
+                            <tbody>
+                                <tr>
+                                    <!--                        <t t-foreach="cashier_list" t-as="cashier">-->
+                                    <!--                            <tr>-->
+                                    <!--                                <td align="left" colspan="5" style="background:#ECECEC;">-->
+                                    <!--                                    <b>-->
+                                    <!--                                        <span t-esc="cashier" style="text-transform: uppercase;"/>-->
+                                    <!--                                    </b>-->
+                                    <!--                                </td>-->
+                                    <!--                            </tr>-->
+                                    <t t-foreach="product_list" t-as="line">
+                                        <!--                                <t t-if="cashier == line['cashier']">-->
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line['product_category']"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line['quantity']"/>
+                                            </td>
+                                            <td align="right">
+                                                <t t-esc="'{:,.2f}'.format(line['price_wo_tax'])"/>
+                                                <t t-if="line[&quot;discount&quot;] != 0">
+                                                    Disc:<t t-esc="line[&quot;discount&quot;]"/>%
+                                                </t>
+                                            </td>
+                                            <td align="right">
+                                                <t t-esc="'{:,.2f}'.format(line['vat_5'])"/>
+                                            </td>
+                                            <td align="right">
+                                                <t t-esc="'{:,.2f}'.format(line['vat_7'])"/>
+                                            </td>
+                                            <td align="right">
+                                                <t t-esc="'{:,.2f}'.format(line['price_with_tax'])"/>
+                                            </td>
+
+                                        </tr>
+                                        <!--                                </t>-->
+                                    </t>
+                                    <!--                        </t>-->
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>Payments</h3>
+                        <table class="table table-sm" width="50%">
+                            <!--<thead>-->
+                            <tr>
+                                <td align="left" width="75%" style=" font-weight: bold">Payment Mode</td>
+                                <td align="right" width="25%" style=" font-weight: bold">Total(AED)</td>
+                            </tr>
+                            <!--</thead>-->
+                            <tbody>
+                                <tr t-foreach="payments_new" t-as="payment">
+                                    <td>
+                                        <t t-esc="payment['name']"/>
+                                    </td>
+                                    <td align="right">
+                                        <t t-esc="payment['total']"
+                                           t-options="{'widget': 'float', 'precision': currency_precision}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="page-break-inside:avoid">
+                            <h3>Taxes</h3>
+                            <table class="table table-sm" width="68%">
+                                <!--<thead>-->
+                                <tr>
+                                    <td align="left" width="60%" style=" font-weight: bold">Type</td>
+                                    <td align="right" width="20%" style=" font-weight: bold">Tax Amount(AED)</td>
+                                    <td align="right" width="20%" style=" font-weight: bold">Base Amount(AED)</td>
+                                </tr>
+                                <!--</thead>-->
+                                <tbody>
+                                    <tr t-foreach="taxes_new" t-as="tax">
+                                        <td>
+                                            <t t-esc="tax['name']"/>
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="tax['tax_amount']"
+                                               t-options="{'widget': 'float', 'precision': currency_precision}"/>
+                                        </td>
+                                        <td align="right">
+                                            <t t-esc="tax['base_amount']"
+                                               t-options="{'widget': 'float', 'precision': currency_precision}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </t>
+            <!-- Styles -->
+            <style>
+                .a4-print {
+                width: 100%;
+                font-size: 12pt;
+                padding: 10mm;
+                }
+                .terminal-print {
+                width: 80mm;
+                font-size: 10pt;
+                padding: 0;
+                margin: 0;
+                }
+                .terminal-print table {
+                width: 100% !important;
+                border-collapse: collapse;
+                }
+                .terminal-print h2, .terminal-print h3 {
+                font-size: 12pt;
+                margin: 5px 0;
+                }
+                .terminal-print td {
+                padding: 2px 0;
+                }
+                @media print {
+                .terminal-print {
+                width: 80mm;
+                }
+                }
+            </style>
+        </xpath>
+    </template>
+</odoo>

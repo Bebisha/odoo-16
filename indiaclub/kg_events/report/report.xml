@@ -1,0 +1,58 @@
+<odoo>
+    <data>
+
+        <record id="paperformat_fp" model="report.paperformat">
+            <field name="name">Custom Paper Format For FP</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">297</field>
+            <field name="page_width">210</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">60</field>
+            <field name="margin_bottom">30.00</field>
+            <field name="margin_left">7.0</field>
+            <field name="margin_right">7.0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">45</field>
+            <field name="dpi">125</field>
+        </record>
+
+        <record id="paperformat_event_monthly_report_id" model="report.paperformat">
+            <field name="name">Events Monthly A4</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">297</field>
+            <field name="page_width">210</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">50</field>
+            <field name="margin_bottom">10.00</field>
+            <field name="margin_left">12.0</field>
+            <field name="margin_right">12.0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">40</field>
+            <field name="dpi">125</field>
+        </record>
+
+        <record id="fp_report_action" model="ir.actions.report">
+            <field name="name">Function Prospectus</field>
+            <field name="model">event.event</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">kg_events.fp_report_template</field>
+            <field name="report_file">kg_events.fp_report_template</field>
+            <field name="binding_model_id" ref="event.model_event_event"/>
+            <field name="paperformat_id" ref="kg_events.paperformat_fp" />
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="event_monthly_reports_action" model="ir.actions.report">
+            <field name="name">Events Monthly Report</field>
+            <field name="model">event.monthly.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">kg_events.events_monthly_report_template</field>
+            <field name="report_file">kg_events.events_monthly_report_template</field>
+            <field name="paperformat_id" ref="kg_events.paperformat_event_monthly_report_id"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

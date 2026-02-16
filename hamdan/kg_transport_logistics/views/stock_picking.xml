@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kg_stock_picking_inherit" model="ir.ui.view">
+        <field name="name">kg.stock.purchase.requisition</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="is_material_issue" invisible="1"/>
+                <field name="vehicle_id" attrs="{'invisible':[('is_transport','=',False)]}"/>
+                <field name="is_transport" invisible="1"/>
+            </xpath>
+            <xpath expr="//label[@for='partner_id'][2]" position="replace">
+                <label for="partner_id" string="Vendor" style="font-weight:bold;"
+                       attrs="{'invisible': [('picking_type_code', '!=', 'incoming')]}"/>
+            </xpath>
+            <xpath expr="//page[@name='detailed_operations']" position="attributes">
+                <attribute name="string">Issue Details</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="property_land_kanban">
+            <field name="name">property.land.kanban</field>
+            <field name="model">property.land</field>
+            <field name="arch" type="xml">
+                <kanban class="o_res_partner_kanban" sample="1">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                                <field name="image" class="o_kanban_image_fill_left d-block" preview_image="image_128"
+                                       widget="background_image" options="{'zoom': true, 'zoom_delay': 1000}"/>
+                                <div class="oe_kanban_details d-flex flex-column">
+                                    <strong class="o_kanban_record_title oe_partner_heading">
+                                        <field name="name"/>
+                                    </strong>
+
+                                    <ul>
+                                        <li>
+                                            <strong>Code :</strong>
+                                            <field name="code"/>
+                                        </li>
+                                        <li>
+                                            <strong>Area (m²) :</strong>
+                                            <field name="area"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_land_form">
+            <field name="name">property.land.form</field>
+            <field name="model">property.land</field>
+            <field name="arch" type="xml">
+                <form string="Property Land">
+                    <sheet>
+                        <field name="image" widget="image" class="oe_avatar" nolabel="1"/>
+                        <div class="oe_title">
+                            <span class="o_form_label">
+                                Land Name
+                            </span>
+                            <h1>
+                                <field name="name" default_focus="1" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="MULKIA INFO.">
+                                <field name="partner_id"/>
+                                <field name="plot_no"/>
+                                <field name="sq_no" string="Square"/>
+                                <field name="land_type"/>
+                                <field name="area"/>
+                                <field name="state_id"/>
+                                <field name="city"/>
+                                <!--                                <field name="code"/>-->
+
+                            </group>
+                            <group string="VALUE">
+                                <field name="market_value"/>
+                                <field name="annual_rent"/>
+                                <field name="no_of_projects"/>
+                                <field name="no_of_properties"/>
+                                <field name="no_of_units"/>
+
+
+                            </group>
+                            <group string="KOROKI INFO.">
+                                <field name="code"/>
+                                <field name="map_no"/>
+                                <field name="schematic_map_no"/>
+                                <field name="municipality_no"/>
+                                <label for="street" string="Address"/>
+                                <div class="o_address_format">
+                                    <field name="street" placeholder="Street..." class="o_address_street"/>
+                                    <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                    <field name="city" placeholder="City" class="o_address_city"/>
+                                    <field name="state_id" class="o_address_state" placeholder="State"
+                                           options="{&quot;no_open&quot;: True}"/>
+                                    <field name="pb_zip" placeholder="ZIP" class="o_address_zip"/>
+                                    <field name="country_id" placeholder="Country" class="o_address_country"
+                                           options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                                </div>
+                                <field name="latitude"/>
+                                <field name="longitude"/>
+                                <field name="company_id"/>
+                                <field name="address_url" widget="url" text_field="name"/>
+                                <button name="geo_localize" type="object" class="oe_highlight" string="Geocode"/>
+                                <button name="action_map_view" type="object" class="oe_highlight" string="Map View"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Projects">
+                                <field name="project_ids"/>
+
+                            </page>
+                            <!--                            <page string="Property">-->
+                            <!--                                <field name="property_ids"/>-->
+
+                            <!--                            </page>-->
+                            <page string="Attachments">
+                                <field name="attachment_line">
+                                    <tree editable='top'>
+                                        <field name="attachment_type_id"/>
+                                        <field name="attachment"/>
+                                        <field name="name"/>
+                                        <field name="remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_land_tree">
+            <field name="name">property.land.tree</field>
+            <field name="model">property.land</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <!--                    <field name="code"/>-->
+                    <field name="area"/>
+                    <field name="municipality_no"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_property_land_graph" model="ir.ui.view">
+            <field name="name">property.land.graph</field>
+            <field name="model">property.land</field>
+            <field name="arch" type="xml">
+                <graph string="Lands" sample="1">
+                    <field name="name" type="row"/>
+                    <!--                    <field name="code" type="row"/>-->
+                    <field name="municipality_no" type="row"/>
+                    <field name="area" type="measure"/>
+                    <field name="company_id"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_property_land_pivot" model="ir.ui.view">
+            <field name="name">property.land.pivot</field>
+            <field name="model">property.land</field>
+            <field name="arch" type="xml">
+                <pivot string="Lands" sample="1">
+                    <field name="name" type="row"/>
+                    <!--                    <field name="code" type="row"/>-->
+                    <field name="municipality_no" type="row"/>
+                    <field name="area" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+
+        <!--Facility Land menu action-->
+        <record id="property_land_action" model="ir.actions.act_window">
+            <field name="name">Lands</field>
+            <field name="res_model">property.land</field>
+            <field name="view_mode">kanban,tree,form,pivot,graph</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Land.
+                </p>
+            </field>
+        </record>
+        <menuitem id="property_land_menu" name="Land" parent="property_top_menu" sequence="0"
+                  action="property_land_action"/>
+    </data>
+</odoo>

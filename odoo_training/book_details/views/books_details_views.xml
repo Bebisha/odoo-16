@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_books_details_menu" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Books Details</field>
+        <field name="view_mode">tree,form</field>
+        <field name="res_model">books.details</field>
+
+    </record>
+    <record id="action_books_details_menu_form" model="ir.ui.view">
+        <field name="name">books.details.form</field>
+        <field name="model">books.details</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="serial_number"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+
+                            <field name="book_category"/>
+                            <field name="published_date"/>
+                            <field name="book_available"/>
+                            <field name="booking_price"/>
+                            <field name="related_partner_id"/>
+                        </group>
+                        <group>
+                            <field name="image"/>
+                            <field name="responsible_id"/>
+                            <field name="author_name_ids" widget="many2many_tags"/>
+                            <field name="book_Number"/>
+                            <field name="invoice_reference" />
+
+                        </group>
+                        <notebook>
+                            <page string="Extra Info" name="internal_notes">
+                                <field name="description" placeholder="Add a description..." options="{'collaborative': true}"/>
+                            </page>
+                        </notebook>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_books_details_menu_tree" model="ir.ui.view">
+        <field name="name">books.details.tree</field>
+        <field name="model">books.details</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="serial_number"/>
+                <field name="name"/>
+
+                <field name="book_category"/>
+                <field name="published_date"/>
+                <field name="book_Number"/>
+            </tree>
+
+        </field>
+    </record>
+    <record id="book_details_views_search" model="ir.ui.view">
+        <field name="name">books.details.search</field>
+        <field name="model">books.details</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="serial_number"/>
+                <field name="book_Number"/>
+                <filter name="filter_book_available" string="Available" domain="[('book_available','=','True')]"/>
+                <group expand="0" string="Group by">
+                    <filter name="group_by_publisher_name" string="Publisher" context="{'group_by':'publisher_name'}"/>
+                    <filter name="group_by_book_category" string="Category" context="{'group_by':'book_category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <menuitem id="book_detail_menu"
+              name="Book details"
+              parent="book_details_menu_inventory"
+              action="action_books_details_menu"
+              sequence="1"
+    />
+</odoo>

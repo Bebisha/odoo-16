@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="membership_request_tree">
+        <field name="name">member.request.tree</field>
+        <field name="model">member.request</field>
+        <field name="arch" type="xml">
+            <tree string="Membership Request">
+                <field name="partner_id"/>
+                <!--                <field name="date"/>-->
+                <field name="currency_id" invisible="1"/>
+                <field name="absentee_fee" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_membership_request_form" model="ir.ui.view">
+        <field name="name">member.request.form</field>
+        <field name="model">member.request</field>
+        <field name="arch" type="xml">
+            <form string="Membership Requests">
+                <header>
+
+                    <button string="Approve" name="action_approve" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <button string="Reject" name="action_reject" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="partner_id" placeholder="Member" domain="[('free_member','=',True)]"
+                                   attrs="{'readonly':[('state','=','approve')]}" options="{'no_create': True, 'no_create_edit':True}"/>
+
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="member_type" options="{'no_create': True, 'no_create_edit':True}"
+                               attrs="{'readonly':[('state','=','approve')]}"/>
+                        <field name="hide" invisible="1"/>
+
+                        <field name="attach" attrs="{'invisible':[('hide', '=', True)]}"/>
+                        <field name="currency_id" invisible="1" attrs="{'readonly':[('state','=','approve')]}"/>
+                        <field name="start_date" attrs="{'readonly':[('state','=','approve')]}"/>
+                        <field name="end_date" attrs="{'readonly':[('state','=','approve')]}"/>
+                        <field name="payment_period_id" attrs="{'readonly':[('state','=','approve')]}"/>
+                        <field name="duration" attrs="{'readonly':[('state','=','approve')]}"/>
+                        <field name="absentee_fee" widget="monetary" options="{'currency_field': 'currency_id'}"
+                               attrs="{'readonly':[('state','=','approve')]}"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_equipment_User" model="res.groups">
+        <field name="name">Equipment User</field>
+        <field name="category_id" ref="base.module_category_manufacturing_maintenance"/>
+    </record>
+
+    <record id="maintenance.group_equipment_manager" model="res.groups">
+        <field name="name">Equipment Manager</field>
+         <field name="category_id" ref="base.module_category_manufacturing_maintenance"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')),(4, ref('kg_maintenance.group_equipment_User'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="hr.group_hr_user" model="res.groups">
+        <field name="implied_ids" eval="[(3, ref('maintenance.group_equipment_manager'))]"/>
+    </record>
+
+     <function model="ir.model.data" name="write">
+        <function model="ir.model.data" name="search">
+            <value eval="[('module','=','maintenance'), ('name','=','equipment_request_rule_user')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value
+                    eval="[('module', '=', 'maintenance'), ('name', '=', 'equipment_rule_user')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+    <record id="maintenance.equipment_request_rule_user" model="ir.rule">
+        <field name="groups" eval="[(4, ref('kg_maintenance.group_equipment_User'))]"/>
+        <!-- change fields here -->
+    </record>
+    <record id="maintenance.equipment_rule_user" model="ir.rule">
+        <field name="groups" eval="[(4, ref('kg_maintenance.group_equipment_User'))]"/>
+        <field name="domain_force">[('owner_user_id', '=', user.id)]</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value
+                    eval="[('module', '=', 'maintenance'), ('name', '=', 'equipment_rule_user')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+    <function model="ir.model.data" name="write">
+        <function model="ir.model.data" name="search">
+            <value eval="[('module','=','maintenance'), ('name','=','equipment_request_rule_user')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+
+</odoo>

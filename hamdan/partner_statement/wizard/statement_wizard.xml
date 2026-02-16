@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2018 ForgeFlow, S.L. (https://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- wizard action on res.partner -->
+    <record id="activity_statement_wizard_action" model="ir.actions.act_window">
+        <field name="name">Partner Activity Statement</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="res_model">activity.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <field
+                name="groups_id"
+                eval="[(4, ref('partner_statement.group_activity_statement'))]"
+        />
+        <field name="target">new</field>
+    </record>
+    <record id="outstanding_statement_wizard_action" model="ir.actions.act_window">
+        <field name="name">Statement Of Account</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="res_model">outstanding.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'default_is_sale': False,'default_is_purchase': False}</field>
+        <field
+                name="groups_id"
+                eval="[(4, ref('partner_statement.group_outstanding_statement'))]"
+        />
+        <field name="target">new</field>
+    </record>
+    <record id="outstanding_statement_wizard_action_receivable" model="ir.actions.act_window">
+        <field name="name">Statement Of Account</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="res_model">outstanding.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'default_is_sale': True}</field>
+        <field
+                name="groups_id"
+                eval="[(4, ref('partner_statement.group_outstanding_statement'))]"
+        />
+        <field name="target">new</field>
+    </record>
+    <record id="outstanding_statement_wizard_action_payable" model="ir.actions.act_window">
+        <field name="name">Statement Of Account</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="res_model">outstanding.statement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'default_account_type': 'liability_payable', 'default_is_purchase': True}</field>
+        <field
+                name="groups_id"
+                eval="[(4, ref('partner_statement.group_outstanding_statement'))]"
+        />
+        <field name="target">new</field>
+    </record>
+    <!-- wizard view -->
+    <record id="statement_common_view" model="ir.ui.view">
+        <field name="name">Statement Common Wizard View</field>
+        <field name="model">statement.common.wizard</field>
+        <field name="arch" type="xml">
+            <form name="Report Options">
+                <div style="text-align:justify" name="info">
+                    <span class="o_form_label">
+                    </span>
+                </div>
+                <hr/>
+                <group>
+                    <group name="main_info">
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+                        <field name="partners_ids" widget="many2many_tags"/>
+                        <field name="is_sale" invisible="1"/>
+                        <field name="is_purchase" invisible="1"/>
+
+                        <label for="account_type"/>
+                        <field name="account_type" nolabel="1" widget="radio"
+                               attrs="{'readonly': ['|',('is_purchase', '=', True),('is_sale', '=', True)]}"/>
+                    </group>
+                    <group name="aging_report">
+
+                        <field name="show_aging_buckets"/>
+                        <field name="aging_type"/>
+
+                    </group>
+                </group>
+                <group>
+                    <group name="dates">
+                        <field name="date_previous" invisible="1"/>
+                        <field name="is_as_on_date"/>
+                        <field name="date_start"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="date_end"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="date_end" string="As on Date"
+                               attrs="{'invisible':[('is_as_on_date','=',False)], 'required':[('is_as_on_date','=',True)]}"/>
+                        <field name="salesperson_wise"/>
+                        <field name="salesperson_id"
+                               attrs="{'invisible':[('salesperson_wise','=',False)], 'required':[('salesperson_wise','=',True)]}"/>
+                    </group>
+                    <group name="multiple_partners">
+                        <field name="number_partner_ids" readonly="1" invisible="1"/>
+                        <field
+                                name="filter_partners_non_due"
+                                attrs="{'invisible': [('number_partner_ids', '=', 1)]}"
+                        />
+                        <field
+                                name="filter_negative_balances"
+                                attrs="{'invisible': [('number_partner_ids', '=', 1)]}"
+                        />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                            name="button_export_html"
+                            string="View"
+                            type="object"
+                            default_focus="1"
+                            class="oe_highlight"
+                    />
+                    <button
+                            name="button_export_pdf"
+                            string="Export PDF"
+                            type="object"
+                    />
+                    <button
+                            name="button_export_xlsx"
+                            string="Export XLSX"
+                            type="object"
+                    />
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="outstanding_statement_wizard_view" model="ir.ui.view">
+        <field name="name">Outstanding Statement Wizard</field>
+        <field name="model">outstanding.statement.wizard</field>
+        <field name="inherit_id" ref="partner_statement.statement_common_view"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='info']/span" position="before">
+                <span class="o_form_label">
+                </span>
+                <br/>
+                <br/>
+            </xpath>
+        </field>
+    </record>
+    <record id="activity_statement_wizard_view" model="ir.ui.view">
+        <field name="name">Activity Statement Wizard</field>
+        <field name="model">activity.statement.wizard</field>
+        <field name="inherit_id" ref="partner_statement.statement_common_view"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='info']/span" position="before">
+                <span
+                        class="o_form_label"
+                >The activity statement provides details of all activity on
+                    a partner's receivables and payables between two selected dates. This includes all invoices,
+                    refunds and payments. Any outstanding balance dated prior to the chosen statement
+                    period will appear as a forward balance at the top of the statement. The list is
+                    displayed in chronological order and is split by currencies.
+                </span>
+                <br/>
+                <br/>
+            </xpath>
+            <xpath expr="//field[@name='date_end']" position="before">
+                <field name="date_start"/>
+            </xpath>
+        </field>
+    </record>
+    <menuitem id="outstanding_statement_wizard_action_1"
+              name="Statement of Account"
+              action="outstanding_statement_wizard_action"
+              parent="account_reports.account_reports_partners_reports_menu"
+              sequence="2"/>
+    <menuitem id="outstanding_statement_wizard_action_sale"
+              name="Statement of Account"
+              action="outstanding_statement_wizard_action_receivable"
+              parent="sale.menu_sale_report"
+              sequence="2"/>
+<!--    <menuitem id="sale_report_analysis"-->
+<!--              name="Sale Analysis"-->
+<!--              action="sale.action_order_report_all"-->
+<!--              parent="sale.menu_sale_report"-->
+<!--              sequence="1"/>-->
+    <menuitem id="outstanding_statement_wizard_action_purchase"
+              name="Statement of Account"
+              action="outstanding_statement_wizard_action_payable"
+              parent="purchase.purchase_report_main"
+              sequence="2"/>
+</odoo>

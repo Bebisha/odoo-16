@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_res_currency_form" model="ir.ui.view">
+            <field name="name">res.currency.form</field>
+            <field name="model">res.currency</field>
+            <field name="inherit_id" ref="base.view_currency_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='rates']" position="replace">
+                    <page string="Default Rates" name="rates">
+                        <field name="rate_ids" widget="one2many">
+                            <tree string="Default Rates" editable="top" limit="25">
+                                <field name="name"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="company_rate" digits="[12,6]"/>
+                                <field name="inverse_company_rate" digits="[12,6]"/>
+                                <field name="rate" digits="[12,6]" optional="hide"/>
+                                <field name="write_date" optional="hide"/>
+                            </tree>
+                        </field>
+                    </page>
+                    <page string="Sell Rates/ Buy Rates" name="sell_buy_rates">
+                        <field name="sell_rate_ids" widget="one2many">
+                            <tree string="Sell Rates/ Buy Rates" editable="top" edit="false" create="false">
+                                <field name="name" readonly="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="sell_rate" digits="[12,6]" readonly="1"/>
+                                <field name="unit_per_sell_rate" digits="[12,6]" optional="show" readonly="1"/>
+                                <field name="per_unit_sell_rate" digits="[12,6]" optional="hide" readonly="1"/>
+                                <field name="buy_rate" digits="[12,6]" optional="show" readonly="1"/>
+                                <field name="unit_per_buy_rate" digits="[12,6]" optional="hide" readonly="1"/>
+                                <field name="per_unit_buy_rate" digits="[12,6]" optional="hide" readonly="1"/>
+                                <field name="write_date" optional="hide"/>
+                            </tree>
+                            <form>
+                                <group>
+                                    <group>
+                                        <field name="name" readonly="1"/>
+                                        <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                                        <field name="sell_rate" digits="[12,6]" readonly="1"/>
+                                        <field name="unit_per_sell_rate" digits="[12,6]" optional="show" readonly="1"/>
+                                        <field name="per_unit_sell_rate" digits="[12,6]" optional="hide" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="buy_rate" digits="[12,6]" optional="show" readonly="1"/>
+                                        <field name="unit_per_buy_rate" digits="[12,6]" optional="hide" readonly="1"/>
+                                        <field name="per_unit_buy_rate" digits="[12,6]" optional="hide" readonly="1"/>
+                                        <field name="write_date" optional="hide"/>
+                                    </group>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="custom_res_currency_form" model="ir.ui.view">
+            <field name="name">res.currency.inherit.form</field>
+            <field name="model">res.currency</field>
+            <field name="arch" type="xml">
+                <form string="Base Currency">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name" readonly="1"/>
+                                <field name="full_name" string="Name" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="currency_unit_label" readonly="1"/>
+                                <field name="currency_subunit_label" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Accounting">
+                                <group>
+                                    <group>
+                                        <field name="payable_clearing_acc_id"/>
+                                        <field name="advance_account_id"/>
+                                        <field name="supp_advance_account_id"/>
+                                        <field name="unrealised_comm_acc_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="deferred_receivable_acc_id"/>
+                                        <field name="account_receivable_id"/>
+                                        <field name="account_payable_id"/>
+                                        <field name="vat_input_acc_id"/>
+                                        <field name="vat_output_acc_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="discount_account_id"/>
+                                        <field name="taxable_account_id"/>
+                                        <field name="nontaxable_account_id"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="custom_res_currency_tree_view" model="ir.ui.view">
+            <field name="name">res.currency.tree</field>
+            <field name="model">res.currency</field>
+            <field name="arch" type="xml">
+                <tree string="Base Currency">
+                    <field name="name"/>
+                    <field name="symbol"/>
+                    <field name="full_name"/>
+                    <field name="rate"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_custom_res_currency" model="ir.actions.act_window">
+            <field name="name">Base Currency</field>
+            <field name="res_model">res.currency</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('custom_res_currency_tree_view')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('custom_res_currency_form')})]"/>
+            <field name="domain">[('active', '=', True)]</field>
+            <field name="context">{'create': False}</field>
+        </record>
+
+    </data>
+</odoo>

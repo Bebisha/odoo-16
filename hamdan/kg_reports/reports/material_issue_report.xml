@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="materia_issue_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.internal_layout">
+                <div class="page" style="width: 100%;height: 100%;">
+                    <table class="table" width="100%" style="border-collapse: collapse;">
+                        <tr style="border: 1px solid transparent;">
+                            <td style="text-align:center;">
+                                <strong>MATERIAL ISSUE REPORT BUILDING AND FLAT</strong>
+                            </td>
+                        </tr>
+                        <tr style="border: 1px solid transparent;">
+                            <td style="text-align:left;">
+                                <strong>Organisation :</strong>
+                                <t t-esc="env.company.name"/>
+                            </td>
+                        </tr>
+                        <tr style="border: 1px solid transparent;">
+                            <td style="text-align:left;">
+                                <strong>Period :</strong>
+                                <t t-esc="form.get('start_date')"
+                                   t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                                To
+                                <t t-esc="form.get('end_date')" t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                            </td>
+                        </tr>
+                    </table>
+                    <table width="100%" class="table table-borderless table-condensed table-hover"
+                           style="border-collapse: collapse;">
+                        <thead>
+                            <tr style="font-size:15px;">
+                                <th style="border: 1px solid black">Issue no</th>
+                                <th style="border: 1px solid black">Issue Date</th>
+                                <th style="border: 1px solid black">Product</th>
+                                <th style="border: 1px solid black">Building</th>
+                                <th style="border: 1px solid black">Flat</th>
+                                <th style="border: 1px solid black">Material Requisition</th>
+                                <th style="border: 1px solid black">Rate</th>
+                                <th style="border: 1px solid black">QTY Internal use</th>
+                                <th style="border: 1px solid black">Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="report_vals" t-as="val" style="font-size:13px; text-align:center;">
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['issue_no']"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['issue_date']"
+                                          t-options='{"widget": "date","format": "dd-MMM-yyyy"}'/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['product']"/>
+                                </td>
+                                <td style="border: 1px solid black;">
+                                    <span t-esc="val['building']"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['flat']"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['mr']"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['rate']"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['qty']"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-esc="val['value']"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+    <record id="action_material_issue_report" model="ir.actions.report">
+        <field name="name">MATERIAL ISSUE REPORT BUILDING AND FLAT</field>
+        <field name="model">material_issue.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_reports.materia_issue_report_template</field>
+        <field name="report_file">kg_reports.materia_issue_report_template</field>
+        <!--        <field name="binding_model_id" ref="kg_reports.model_material_issue_report_wizard"/>-->
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>
+
+

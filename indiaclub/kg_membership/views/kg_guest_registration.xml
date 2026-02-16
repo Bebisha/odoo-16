@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="guest_registration_tree">
+        <field name="name">guest.registration.tree</field>
+        <field name="model">guest.registration</field>
+        <field name="arch" type="xml">
+            <tree string="Guest Registration" default_order="id desc">
+                <field name="name"/>
+                <field name="member_id" />
+                <field name="membership_no"/>
+                <field name="guest_count"/>
+                <field name="registration_date" invisible="1"/>
+                <field name="entry_reason"/>
+                <field name="sports_ids" widget="many2many_tags"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_guest_registration_form" model="ir.ui.view">
+        <field name="name">guest.registration.form</field>
+        <field name="model">guest.registration</field>
+        <field name="arch" type="xml">
+            <form string="Guest Registration">
+                <header>
+                    <button name="action_approve" type="object" states="draft" string="Approve" class="oe_highlight"/>
+                    <button name="action_reject" type="object" states="draft" string="Reject"/>
+                    <button name="action_cancel" type="object" states="draft,approve,reject" string="Cancel"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Reference" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!--                            <field name="submit_date"/>-->
+                            <field name="registration_date" attrs="{'readonly':[('state','=','approve')]}"
+                                   invisible="1"/>
+                            <field name="company_id" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="member_id" attrs="{'readonly':[('state','=','approve')]}" options="{'no_create': True, 'no_create_edit':True}" />
+                            <field name="membership_no" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="guest_id_proof" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <!--                            <field name="registration_time"/>-->
+                        </group>
+                        <group>
+                            <!--                            <field name="guest_name" attrs="{'readonly':[('state','=','approve')]}"/>-->
+                            <!--                            <field name="entry_reason_hide" invisible="1"/>-->
+                            <field name="entry_reason"/>
+                            <field name="entry_reason_id" attrs="{'invisible': [('entry_reason', '!=', 'event')]}"/>
+                            <field name="entry_party_id" attrs="{'invisible': [('entry_reason', '!=', 'party')]}"/>
+                            <!--                            <field name="sports_id" attrs="{'invisible': [('entry_reason', '!=', 'sports')]}"/>-->
+                            <field name="sports_ids" widget="many2many_tags"
+                                   attrs="{'invisible': [('entry_reason', '!=', 'sports')]}"/>
+                            <field name="meeting_person" attrs="{'invisible':[('entry_reason','!=','visitor')]}"/>
+                            <field name="visitor_company" attrs="{'invisible':[('entry_reason','!=','visitor')]}"/>
+                            <field name="meeting_name" attrs="{'invisible':[('entry_reason','!=','mnc')]}"/>
+                            <field name="guest_type" invisible="1"/>
+                            <field name="is_guest" invisible="1"/>
+                            <field name="guest_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Guests">
+                            <field name="guest_line_ids">
+                                <tree editable="bottom">
+                                    <field name="guest_name" required="1"/>
+                                    <field name="sports_ids" widget="many2many_tags"/>
+                                    <!--                                    <field name="guest_id_proof" required="1"/>-->
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="view_guest_filter_kg" model="ir.ui.view">
+        <field name="name">guest.registration.select</field>
+        <field name="model">guest.registration</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search string="Guest Registration">
+                <field name="name"
+                       filter_domain="[('name', 'ilike', self),]"/>
+                <field name="member_id"
+                       filter_domain="[('member_id.name', 'ilike', self),]"/>
+                <filter string="Events" name="entry_reason" domain="[('entry_reason','=','event')]"/>
+                <filter string="Party" name="entry_reason" domain="[('entry_reason','=','party')]"/>
+                <filter string="Sports" name="entry_reason" domain="[('entry_reason','=','sports')]"/>
+                <separator/>
+                <filter string="Today" name="Today" separator="1"
+
+                        domain="[('create_date','&gt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d'))), ('create_date','&lt;=', ((context_today()+datetime.timedelta(days=0)).strftime('%Y-%m-%d')))]"
+
+                        help="Today"/>
+                <filter string="Yesterday" name="Yesterday" separator="1"
+
+                        domain="[('create_date','&gt;=', ((context_today()+datetime.timedelta(days=-1)).strftime('%Y-%m-%d'))), ('create_date','&lt;=', ((context_today()+datetime.timedelta(days=-1)).strftime('%Y-%m-%d')))]"
+
+                        help="Yesterday"/>
+                <filter string="Tomorrow" name="Tomorrow" separator="1"
+
+                        domain="[('create_date','&gt;=', ((context_today()+datetime.timedelta(days=1)).strftime('%Y-%m-%d'))), ('create_date','&lt;=', ((context_today()+datetime.timedelta(days=1)).strftime('%Y-%m-%d')))]"
+
+                        help="Tomorrow"/>
+                <separator/>
+                <filter string="This Week" name="This Week" separator="1"
+
+                        domain="[('create_date','&gt;=', ((context_today()).strftime('%Y-%m-%d'))), ('create_date','&lt;=', ((context_today()+datetime.timedelta(days=7)).strftime('%Y-%m-%d')))]"
+
+                        help="This Week"/>
+                <filter string="Last Week" name="Last Week" separator="1"
+
+                        domain="[('create_date','&gt;=', ((context_today()+datetime.timedelta(days=-7)).strftime('%Y-%m-%d'))), ('create_date','&lt;=', ((context_today()).strftime('%Y-%m-%d')))]"
+
+                        help="This Week"/>
+
+                <separator/>
+                <filter string="Current Month" name="current_month"
+                        domain="[('create_date','&lt;',(context_today()+relativedelta(months=1)).strftime('%Y-%m-01')), ('create_date','&gt;=',time.strftime('%Y-%m-01'))]"/>
+                <filter name="last_month" string="Last Month"
+
+                        domain="[('create_date','&lt;=', (context_today()-relativedelta(day=31, months=1)).strftime('%Y-%m-%d')),
+
+                      ('create_date','&gt;=',(context_today()-relativedelta(day=1,months=1)).strftime('%Y-%m-%d'))]"
+
+                        help="last month"/>
+                <separator/>
+                <filter name="last_year" string="Last Year"
+
+                        domain="[('create_date', '&gt;=' ,(context_today()-relativedelta(years=1)).strftime('%Y-01-01')),('create_date','&lt;=',time.strftime('%Y-01-01'))]"
+                        help="last year"/>
+                <filter name="current_year" string=" This Year"
+
+                        domain="[('create_date','&lt;=', time.strftime('%Y-%m-%d')),('create_date','&gt;=',time.strftime('%Y-01-01'))]"
+
+                        help="Current Year"/>
+                <group expand="0" string="Group By">
+                    <filter string="Entry Reason" name="entry_reason" domain="[]"
+                            context="{'group_by': 'entry_reason'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_guest_registration">
+        <field name="name">Guest Registration</field>
+        <field name="res_model">guest.registration</field>
+        <field name="search_view_id" ref="view_guest_filter_kg"/>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem name="Guest Registration" id="menu_guest_registration" sequence="5"
+              parent="menu_main_form" action="action_guest_registration"/>
+</odoo>

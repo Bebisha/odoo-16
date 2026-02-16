@@ -1,0 +1,147 @@
+<odoo>
+    <data>
+        <template id="report_charge_summary">
+            <t t-call="web.html_container">
+                <div class="page">
+                    <div class="header">
+                        <table class='table table-borderless table-condensed table-hover'>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <span style="font-size:35px;">
+                                        <b>
+                                            MIS Charge Summary
+                                        </b>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%" style="font-size:25px;">
+                                <td width="100%" colspan="7" align="left">INDIACLUB</td>
+                            </tr>
+                           <td width="100%" style="border-bottom: 2px solid black;"/>
+                        </table>
+                    </div>
+                    <div style="padding-top:-1px;">
+                        <table class='table table-borderless table-condensed table-hover' style="font-size:20px;">
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Date</td>
+                                <td style="padding-top:10px;">:</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="date"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Outlets</td>
+                                <td style="padding-top:10px;">:</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="outlet_ids"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Department</td>
+                                <td style="padding-top:10px;">:</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="department_id"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div>
+                        <table style='border-collapse:collapse;width:100%;margin:5pt;border: 1px solid black; font-size:20px;'>
+                            <thead style="border: 1px solid black;">
+                                <tr style="border: 1px solid black;height:50px;">
+                                    <th rowspan="2" style="border: 1px solid black;text-align:left;padding-left:25px;">Account</th>
+                                    <th colspan="3" style="border: 1px solid black;">Charge Amount(AED)</th>
+                                    <th colspan="3" style="border: 1px solid black;">Discount&amp;Markups(AED)</th>
+                                    <th colspan="3" style="border: 1px solid black;">Net Amount(AED)</th>
+                                </tr>
+                                <tr style="border: 1px solid black;height:50px;">
+                                    <th style="border: 1px solid black;">Today</th>
+                                    <th style="border: 1px solid black;">MTD</th>
+                                    <th style="border: 1px solid black;">YTD</th>
+                                    <th style="border: 1px solid black;">Today</th>
+                                    <th style="border: 1px solid black;">MTD</th>
+                                    <th style="border: 1px solid black;">YTD</th>
+                                    <th style="border: 1px solid black;">Today</th>
+                                    <th style="border: 1px solid black;">MTD</th>
+                                    <th style="border: 1px solid black;">YTD</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="values" t-as="value">
+                                    <tr style="border: 1px solid black;height:40px;">
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <span t-esc="value['outlet_name']"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['charge_amount_today'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['charge_amount_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['charge_amount_ytd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['discount_today'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['discount_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['discount_ytd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['nett_today'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['nett_mtd'])"/>
+                                        </td>
+                                        <td style="border: 1px solid black;text-align:right;padding-right:5px;">
+                                            <span t-esc="'{:,.2f}'.format(value['nett_ytd'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-foreach="total" t-as="tot">
+                                    <tr style="border: 1px solid black;height:80px;">
+                                        <td style="text-align:left;padding-left:25px;border: 1px solid black;">
+                                            <strong>TOTAL</strong>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['charge_amount_today_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['charge_amount_mtd_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['charge_amount_ytd_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['discount_today_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['discount_mtd_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['discount_ytd_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['nett_today_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['nett_mtd_tot'])"/>
+                                        </td>
+                                        <td style="text-align:right;padding-right:5px;border: 1px solid black;">
+                                            <t t-esc="'{:,.2f}'.format(tot['nett_mtd_tot'])"/>
+
+                                            <t t-esc="'{:,.2f}'.format(tot['nett_ytd_tot'])"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

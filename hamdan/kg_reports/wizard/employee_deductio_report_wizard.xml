@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="action_employee_deduction" model="ir.actions.act_window">
+            <field name="name">Deduction Details</field>
+            <field name="res_model">employee.deduction.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="action_employee_deduction_form" model="ir.ui.view">
+            <field name="name">Loan Ledger</field>
+            <field name="model">employee.deduction.report.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+
+                        </group>
+                        <group>
+                            <field name="company_id"
+                                   options="{'no_create': True}"
+                                   groups="base.group_multi_company"/>
+
+                        </group>
+                    </group>
+                    <footer>
+                        <button
+                                name="print_employee_deduction_details"
+                                string="Print Report"
+                                class="oe_highlight"
+                                type="object"/>
+                        <button string="Cancel" class="oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <menuitem id="menu_employee_deduction_report"
+                  name="Employee deduction Report"
+                  parent="account_reports.account_reports_partners_reports_menu"
+                  action="action_employee_deduction"/>
+    </data>
+
+</odoo>

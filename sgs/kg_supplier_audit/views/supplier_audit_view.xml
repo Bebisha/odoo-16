@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="supplier_audit_tree" model="ir.ui.view">
+            <field name="name">supplier.audit.tree</field>
+            <field name="model">supplier.audit</field>
+            <field name="arch" type="xml">
+                <tree string="Supplier Audit">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="assessor_id"/>
+                    <field name="assessment_date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+        <record id="supplier_audit_form" model="ir.ui.view">
+            <field name="name">supplier.audit.form</field>
+            <field name="model">supplier.audit</field>
+            <field name="arch" type="xml">
+                <form string="Supplier Audit">
+                    <header>
+                        <button string="Audit Creation" name="action_audit_creation" type="object" states="draft"
+                            class="oe_highlight"/>
+                        <button string="Schedule" name="action_schedule" type="object" states="audit_creation"
+                            class="oe_highlight"/>
+                        <button string="Audit Commencement" name="action_audit_commencement" type="object" states="schedule"
+                            class="oe_highlight"/>
+
+                        <button string="Send CAPA to Supplier" name="send_capa_supplier" type="object" states="audit_commencement"
+                            class="oe_highlight"/>
+                        <button string="Send for Technical Review" name="action_technical_review" type="object" attrs="{'invisible':['|', ('state','not in',['supplier_submitted']), ('technical_reviewer','=',False)]}"
+                            class="oe_highlight"/>
+                        <button string="Send for Final Submission" name="action_final_submission" type="object" attrs="{'invisible':['|', ('state','not in',['supplier_submitted']), ('technical_reviewer','=',True)]}"
+                            class="oe_highlight"/>
+                        <button string="Return Back" name="action_return_back" type="object" states="technical"
+                            class="oe_highlight"/>
+                        <button string="Send Back To Supplier" name="send_capa_supplier" type="object" states="supplier_submitted"
+                            class="oe_highlight"/>
+                        <button string="Send for Final Submission" name="action_final_submission" type="object" states="technical"
+                            class="oe_highlight"/>
+                        <button string="Mark As Done" name="action_done" type="object" states="final"
+                            class="oe_highlight"/>
+                        <button string="Cancel" name="action_cancel" type="object" attrs="{'invisible':[('state','=','canceled')]}"/>
+                        <button string="Set to Audit" name="action_audit" type="object" states="canceled"/>
+
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="get_checklist" attrs="{'invisible':[('checklist_count','=',0)]}"
+                                icon="fa-list">
+                                <field string="Checklist" name="checklist_count" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="e.g. Audit Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="access_token" invisible="1"/>
+                                <field name="audit_status" invisible="1"/>
+                                <field name="show_graph" invisible="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Company Details">
+                                <field name="supplier_id" widget="res_partner_many2one" context="{'show_address': 1, 'show_vat': True}" options="{&quot;always_reload&quot;: True}"/>
+                                <field name="pro_categ_ids" widget="many2many_tags"/>
+                                <field name="manufacturing_activities"/>
+                                <field name="ven_supp_code"/>
+                                <field name="repre_user"/>
+                                <field name="tel_no"/>
+                                <field name="email"/>
+                                <field name="technical_reviewer" widget="boolean_toggle"/>
+                                <field name="technical_reviewer_id" attrs="{'invisible': [('technical_reviewer','=', False)], 'required': [('technical_reviewer','=', True)]}" string=""/>
+                                <field name="create_uid" string="Scheduler"/>
+                                <field name="supplier_ids" invisible="1"/>
+                                <field name="checklist_ids" invisible="1"/>
+                            </group>
+                            <group string="Assessor Details">
+                                <field name="assessor_id"/>
+                                <field name="company_id"/>
+                                <field name="asse_tel_no"/>
+                                <field name="asse_email"/>
+                                <label for="street" string="Address"/>
+                                <div class="o_address_format">
+                                    <field name="street" placeholder="Street..." class="o_address_street"/>
+                                    <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                    <field name="city" placeholder="City" class="o_address_city"/>
+                                    <field name="state_id" class="o_address_state" placeholder="State" options='{"no_open": True}'/>
+                                    <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                    <field name="country_id" placeholder="Country" class="o_address_country" options='{"no_open": True, "no_create": True}'/>
+                                </div>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Assessment Details &amp; Checklist Settings">
+                                <group>
+                                    <group>
+                                        <field name="assessment_date"/>
+                                        <field name="assessment_scope"/>
+                                        <field name="assessment_level" widget="radio"/>
+                                    </group>
+                                    <group>
+                                        <field name="assessment_duration" widget="float_time"/>
+                                    </group>
+                                    <group>
+                                        <field name="return_reason" attrs="{'invisible': [('return_reason','=', False)]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Checklist" invisible="1">
+                                <field name="checklist_line_ids" widget="section_and_note_one2many">
+                                    <tree editable="bottom" decoration-success="meet_requirement == 'A'"
+                                          decoration-warning="meet_requirement == 'B'"
+                                          decoration-info="meet_requirement == 'C'"
+                                          decoration-danger="meet_requirement == 'D'"
+                                          decoration-bf="meet_requirement == 'Major'"
+                                          decoration-muted="meet_requirement == 'NA'">
+                                        <control>
+                                            <create string="Add a line"/>
+                                            <create string="Add a section"
+                                                    context="{'default_display_type': 'line_section'}"/>
+                                            <create name="add_note_control"
+                                                string="Add a note"
+                                                context="{'default_display_type': 'line_note'}"/>
+                                        </control>
+                                        <field name="display_type" invisible="1"/>
+                                        <field name="checklist_id" invisible="1"/>
+                                        <field name="item"/>
+                                        <field name="name" widget="section_and_note_text"/>
+                                        <field name="is_ko"/>
+                                        <field name="observations"/>
+                                        <field name="meet_requirement"/>
+                                        <field name="score"/>
+                                        <field name="non_conformity"/>
+                                        <field name="warnings"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="CAPA">
+                                <group>
+                                    <group>
+                                        <field name="capa_line_status"/>
+                                    </group>
+                                </group>
+                                <field name="capa_line_ids">
+                                    <tree editable="bottom" create="0" delete="0" decoration-success="meet_requirement == 'A'"
+                                          decoration-warning="meet_requirement == 'B'"
+                                          decoration-info="meet_requirement == 'C'"
+                                          decoration-danger="meet_requirement == 'D'"
+                                          decoration-bf="meet_requirement == 'Major'"
+                                          decoration-muted="meet_requirement == 'NA'">
+                                        <field name="checklist_id" invisible="1"/>
+                                        <field name="item" string="Requirement Number" readonly="1"/>
+                                        <field name="name" string="Requirement" readonly="1"/>
+                                        <field name="is_ko" readonly="1"/>
+                                        <field name="meet_requirement" string="Rating" readonly="1"/>
+                                        <field name="score" readonly="1"/>
+                                        <field name="non_conformity" readonly="1"/>
+                                        <field name="root_cause"/>
+                                        <field name="corrective_action"/>
+                                        <field name="responsibility"/>
+                                        <field name="date_implementation"/>
+                                        <field name="review_acceptance"/>
+                                        <field name="warnings"/>
+                                        <field name="technical_status"/>
+                                        <field name="capa_status" string="Status"/>
+                                        <field name="document_ids" widget="many2many_binary"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Summary">
+
+
+                                 <div class="d-inline float-right" style="float: right;" attrs="{'invisible': [('show_graph','=', False)]}">
+                                     <button string="View" name="action_view_graph" type="object" class="oe_highlight">View Graph
+                                         <i class="fa fa-chevron-right"/>
+                                     </button>
+                                 </div>
+                                <group>
+                                    <group>
+                                        <label for="pass_mark"/>
+                                        <div class="o_row" name="wage">
+                                            <field name="pass_mark" nolabel="1"/>
+                                            <span>/</span><field name="total_score"/>
+                                        </div>
+                                    </group>
+                                    <group>
+                                        <field name="final_assessment"/>
+                                        <field name="total_achieved" invisible="1"/>
+                                    </group>
+                                </group>
+                                <group string="Assessment Results"/>
+                                <button string="Compute Score" name="action_compute_score" type="object" class="oe_highlight"/>
+                                    <field name="assessment_result_line_ids">
+                                        <tree editable="bottom" edit="0" create="0" delete="0">
+                                            <field name="audit_id" invisible="1"/>
+                                            <field name="rating"/>
+                                            <field name="number"/>
+                                            <field name="score" sum="Total"/>
+                                        </tree>
+                                    </field>
+                                <group>
+                                    <group>
+                                        <field name="score_out_of_100"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="action_supplier_audit" model="ir.actions.act_window">
+            <field name="name">Supplier Audit</field>
+            <field name="res_model">supplier.audit</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="audit_back_reason_view_form" model="ir.ui.view">
+        <field name="name">audit.back.reason.form</field>
+        <field name="model">audit.back.reason</field>
+        <field name="arch" type="xml">
+            <form string="Return Back Reason">
+                <field name="audit_id" invisible="1"/>
+                <field name="name" placeholder="Reason..."/>
+                <footer>
+                    <button name="action_return" string="Return" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    </data>
+</odoo>

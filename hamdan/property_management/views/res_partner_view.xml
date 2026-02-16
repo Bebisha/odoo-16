@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_res_partner_inherit_property" model="ir.ui.view">
+            <field name="name">res.partner.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <div name="button_box" position="inside">
+                    <field name="partner_company_id" invisible="1"/>
+                    <field name="real_estate" invisible="1"/>
+                    <button class="oe_stat_button" type="object" name="get_property_contract"
+                            icon="fa-archive" attrs="{'invisible':[('real_estate','=',False)]}">
+                        <field string="Contract" name="contract_count" widget="statinfo"/>
+                    </button>
+                </div>
+                <field name="vat" position="after">
+                    <!--                    <field name="real_estate" invisible="1"/>-->
+                    <field name="kg_licence_number"/>
+                    <field name="kg_expiry_date"/>
+                    <field name="is_agent"/>
+                </field>
+            </field>
+        </record>
+        <record id="res_partner_view_search_inherited" model="ir.ui.view">
+            <field name="name">res.partner.search.inherit.contract</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_res_partner_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='inactive']" position="before">
+                    <filter string="Tenants" name="tenant"
+                            domain="[('property_contract_ids', '!=', False)]"/>
+                    <separator/>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_official_mission">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <table class="table table-borderless" style="width:100%; text-align:center;">
+                            <tr>
+                                <td width="20%">
+                                    <img t-att-src="image_data_uri(doc.company_id.favicon)"
+                                         style="width:100px; height:60px;"/>
+                                </td>
+                                <td width="75%"
+                                    style="font-size:20px; text-align:right; padding-bottom: 5  px;padding-right: 15px; line-height: 1.6;">
+                                    <span style="border-bottom: 1px solid #ccc; padding-bottom: 4px;word-spacing: 8px; letter-spacing: 1px;">
+                                        <b>HUMAN RESOURCE &amp; PERSONNEL DEPARTMENT</b>
+                                    </span>
+                                    <br/>
+                                    <span style="font-size:17px; border-bottom: 1px solid #ccc; padding-top: 4px;word-spacing: 8px; letter-spacing: 1px;">
+                                        <i>Engage, Inspire &amp; Innovate</i>
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2"
+                                    style="font-size:20px; text-align:center; padding-bottom: 1px; line-height: 1;">
+                                    <span>HAMDAN TRADING GROUP</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"
+                                    style="font-size:14px; text-align:center; padding-top: 1px; line-height: 1;">
+                                    <b>(Office of the Vice Chairman)</b>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2" style="font-size:14px; text-align:center;">
+                                    <span>Date :</span>
+                                    <span t-esc="doc.date.strftime('%d-%b-%y')"/>
+
+                                </td>
+                            </tr>
+                        </table>
+                        <p style="font-size: 15px; padding-left: 25px; margin-bottom: 5px; position: relative;">
+                            <span style="display: inline-block; width: 5px; height: 100%; background: black; position: absolute; left: 16px;"></span>
+                            Based on the interest of work, it was decided to send the below mentioned on an official
+                            mission as follows :-
+                        </p>
+
+                        <table class="table" style="border:1px solid black; border-collapse: collapse;margin-top: 0;">
+                            <tr style="border-bottom:none;">
+                                <td colspan="2" style="padding-left: 15px;padding-right: 15px;">
+                                    <table style="border:none; width:100%; border-collapse: collapse;">
+                                        <tr style="border-bottom: 1px solid #ccc; height: 30px;">
+                                            <td style="padding: 5px 0;">
+                                                <strong>Name :</strong>
+                                                <span style="font-size: 14px;" t-esc="doc.employee_id.name"/>
+                                            </td>
+                                            <td style="padding: 5px 0;">
+                                                <strong>Job Title :</strong>
+                                                <span style="font-size: 14px;"
+                                                      t-esc="doc.employee_designation_id.name"/>
+                                            </td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #ccc; height: 30px;">
+                                            <td style="padding: 5px 0;">
+                                                <strong>Financial :</strong>
+                                                <span style="font-size: 14px;"
+                                                      t-esc="dict(doc._fields['financial_class'].selection).get(doc.financial_class, '') if doc else ''"/>
+                                            </td>
+                                            <td style="padding: 5px 0;">
+                                                <strong>To :</strong>
+                                                <span style="font-size: 14px;" t-esc="doc.dest_location"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 5px 0;">
+                                                <strong>Duration :</strong>
+                                                <span style="font-size: 14px;"
+                                                      t-esc="((doc.end_date - doc.start_date).days +1 )"/>
+                                                <span style="font-size: 13px;">Day(s)</span>
+                                            </td>
+                                            <td style="padding: 5px 0;">
+                                                <strong>Mission :</strong>
+                                                <span style="font-size: 14px;"  t-esc="doc.start_date.strftime('%d-%b-%y')"/> -
+                                                <span style="font-size: 14px;"  t-esc="doc.end_date.strftime('%d-%b-%y')"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <!--                        </table>-->
+
+                        <p style="font-size: 15px; padding-left: 25px; margin-bottom: 5px; position: relative;">
+                            <span style="display: inline-block; width: 5px; height: 100%; background: black; position: absolute; left: 16px;"></span>
+                            The Determinantes:-
+                        </p>
+
+
+                        <table class="table" style="border:1px solid black; border-collapse: collapse;margin-top: 0;">
+                            <tr style="border:none;  padding-left: 20px; padding-right: 20px;">
+                                <td style="border:none; padding-bottom: 45px;" colspan="2">
+                                    <span t-esc="doc.reason"/>
+                                </td>
+                            </tr>
+
+                            <tr style="border-bottom:none;">
+                                <td colspan="2" style="padding-left: 15px;padding-right: 15px;">
+                                    <table style="border:none; width:100%;">
+                                        <tr style="border: 1px solid black;">
+                                            <td width="48%" style="text-align:right; padding: 3px;">
+                                                <strong>Statement</strong>
+                                            </td>
+                                            <td width="4%" style="text-align:center; padding: 3px;">
+                                                <strong>|</strong>
+                                            </td>
+                                            <td width="48%" style="text-align:left; padding: 3px;">
+                                                <strong>Details</strong>
+                                            </td>
+                                        </tr>
+                                        <tr style="font-size: 14px; height: 2px;"></tr>
+                                        <tr style="font-size: 14px;border-bottom: 1px solid #ccc;">
+                                            <td style="text-align:right; padding: 3px;">
+                                                <span>Financial Daily Allowance</span>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <strong>:</strong>
+                                            </td>
+                                            <td style="text-align:left; padding: 3px;">
+                                                <span t-field="doc.alw_per_day"
+                                                      t-field-options='{"widget": "monetary", "display_currency": doc.company_id.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                        <tr style="font-size: 14px; height: 2px;"></tr> <!-- Empty row for spacing -->
+                                        <tr style="font-size: 14px;border-bottom: 1px solid #ccc;">
+                                            <td style="text-align:right; padding: 3px;">
+                                                <span>Ticket Type</span>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <strong>:</strong>
+                                            </td>
+                                            <td style="text-align:left; padding: 3px;">
+                                                <span t-esc="dict(doc._fields['ticket_type'].selection).get(doc.ticket_type, '') if doc else ''"/>
+                                            </td>
+                                        </tr>
+                                        <tr style="font-size: 14px; height: 2px;"></tr> <!-- Empty row for spacing -->
+                                        <tr style="font-size: 14px;border-bottom: 1px solid #ccc;">
+                                            <td style="text-align:right; padding: 3px;">
+                                                <span>Facilities</span>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <strong>:</strong>
+                                            </td>
+                                            <td style="text-align:left; padding: 3px;">
+                                                <span t-esc="dict(doc._fields['facilities'].selection).get(doc.facilities, '') if doc else ''"/>
+                                            </td>
+                                        </tr>
+                                        <tr style="font-size: 14px; height: 2px;"></tr> <!-- Empty row for spacing -->
+                                        <tr style="font-size: 14px;">
+                                            <td style="text-align:right; padding: 3px;">
+                                                <span>Total Allowance to be paid</span>
+                                            </td>
+                                            <td style="text-align:center;">
+                                                <strong>:</strong>
+                                            </td>
+                                            <td style="text-align:left; padding: 3px;">
+                                                <t t-set="total_allowance"
+                                                   t-value="((doc.travel_end_date - doc.travel_start_date).days + 1) * doc.alw_per_day if doc.travel_start_date and doc.travel_end_date and doc.alw_per_day else 0"/>
+                                                <span t-esc="'%.{0}f'.format(doc.company_id.currency_id.decimal_places) % total_allowance"/>
+                                                <span t-esc="doc.company_id.currency_id.name"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                </td>
+
+                            </tr>
+
+
+                        </table>
+
+
+                        <p style="font-size: 13px;text-align: center">Financial allowances (100%) and deducted the cost
+                            to the account of
+                            <t t-esc="doc.cost_center_id.name"/>
+                        </p>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <div class="pre-footer" style="page-break-inside: avoid;">
+                            <table width="100%"
+                                   style="border:1px solid black;font-size:11px;margin: 0; padding: 0;table-layout:fixed "
+                                   class="table table-borderless border-collapse: collapse;">
+
+                                <t t-if="doc.approvals_json and doc.approvals_json['approved_vals']">
+                                    <tr height="30px">
+                                        <t t-foreach="doc.approvals_json['approved_vals']" t-as="val">
+                                            <t t-set="val_no" t-value="len(doc.approvals_json['approved_vals'])"/>
+                                            <t t-set="usr"
+                                               t-value="doc.env['res.users'].browse(val['approval_user']['id'])"/>
+                                            <t t-set="colspan_no" t-value="12/val_no"/>
+                                            <td t-attf-colspan="{{colspan_no}}" style="border:1px solid black;">
+                                                <table class="text-center table table-borderless " border="0"
+                                                       cellpadding="0" cellspacing="0"
+                                                       width="100%"
+                                                       style="background-color: white; padding: 0; border-collapse:separate;table-layout:fixed">
+                                                    <tr>
+                                                        <td>
+                                                            <b>
+                                                                <span t-esc="val['level']"/>
+                                                            </b>
+                                                        </td>
+                                                    </tr>
+                                                    <tr t-if="usr.sudo().sign_signature" width="100%">
+                                                        <td style="padding: 0; margin: 0;">
+                                                            <!--                                                                <t >-->
+                                                            <img t-att-src="image_data_uri(usr.sudo().sign_signature)"
+                                                                 style="height: 5mm; width: 30mm; padding: 0; margin: 0;"/>
+
+                                                            <!--<img t-att-src="image_data_uri(usr.sign_signature)" style="max-height: 4cm; max-width: 4cm;"/>-->
+                                                            <!--                                                                </t>-->
+                                                        </td>
+                                                    </tr>
+                                                    <tr align="center">
+                                                        <td style="text-align:center;  padding: 0; margin: 0;">
+                                                            <span style="font-size: 10px;" t-esc="usr.name"/>
+                                                            <br/>
+                                                            <span style="font-size: 9px;"
+                                                                  t-esc="context_timestamp(datetime.datetime.strptime(val['approval_time'], '%Y-%m-%d %H:%M:%S')).strftime('%d/%m/%Y %H:%M %p')"/>
+                                                            <hr style="border: 1px solid black; width:30%; margin: 0 auto"/>
+                                                            <span style="font-size: 7px;">
+                                                                <i>Name/Signature/Date</i>
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                        <div class="footer">
+                            <table width="100%" class="table table-borderless table-condensed table-hover">
+                                <tr style="font-size:10px">
+                                    <td width="50%" align="left">
+                                        <small align="right">
+                                            <span>Page</span>
+                                            <span class="page"/>
+                                            of
+                                            <span class="topage"/>
+                                        </small>
+                                    </td>
+                                    <td align="right" width="50%">
+                                        <small>
+                                            <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y  %H:%M %p')" align="left"/>
+<!--                                                  align="left"/>-->
+                                        </small>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_official_mission_report" model="report.paperformat">
+        <field name="name">Employee Settlement</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="official_mission_report" model="ir.actions.report">
+        <field name="name">Official Mission</field>
+        <field name="model">official.mission</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_head_quarters.report_official_mission</field>
+        <field name="report_file">kg_head_quarters.report_official_mission</field>
+        <field name="binding_model_id" ref="kg_head_quarters.model_official_mission"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="kg_head_quarters.paperformat_official_mission_report"/>
+    </record>
+</odoo>

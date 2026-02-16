@@ -1,0 +1,1473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="menu_membership_renewal_new" model="website.menu">
+        <field name="name">Membership Renewal</field>
+        <field name="url">/Membership</field>
+        <field name="parent_id" ref="website.main_menu"/>
+    </record>
+    <!--    <template id="assets_frontend_new" inherit_id="website.assets_frontend">-->
+    <!--        <xpath expr="." position="inside">-->
+    <!--            <script type="text/javascript" src="kg_website_portal/static/src/js/membership_renewal.js"/>-->
+    <!--        </xpath>-->
+    <!--    </template>-->
+    <template id="online_membership_renewal_form">
+        <t t-call="website.layout">
+            <div class="container">
+                <div class="col-md-12">
+                    <!--                    <form id="dev_form_id" action="/Membership/submit" enctype="multipart/form-data"-->
+                    <!--                          method="post">-->
+                    <section class="main-title" id='membership_renewal_form'>
+                        <form class="contact-form" id="renewal_form" method="post">
+
+
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <br/>
+
+                            <div id="cid_1" class="form-input-wide" data-type="control_head">
+                                <div class="form-header-group  header-default">
+                                    <div class="header-text">
+                                        <h1 id="header_1" class="title" data-component="header">
+                                            <center>
+                                                <font size="6">MEMBERSHIP RENEWAL</font>
+                                            </center>
+                                        </h1>
+                                    </div>
+                                </div>
+                            </div>
+                            <group>
+                                <!--                            <button type="button" class="non_collapsible">-->
+                                <!--                                <b>I. Current Membership Details</b>-->
+                                <!--                            </button>-->
+                                <!--                            <a role="button" href="/member_renewal" class="btn btn-secondary mb32">-->
+                                <!--                                <span class="d-none d-md-inline">REQUEST</span>-->
+                                <!--                                <span class="fa fa-chevron-right"/>-->
+                                <!--                            </a>-->
+                                <div class="col-md-12">
+                                    <div class="s_website_form_rows row s_col_no_bgcolor">
+                                        <div class="form-group col-12 s_website_form_field"
+                                             data-type="char" data-name="Field" style="padding-top:40px">
+                                            <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Name</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select name="partner_id" id="partner_id"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="0">
+                                                        <option></option>
+                                                        <t t-foreach="partners or []" t-as="partner" id="partner_id">
+                                                            <option t-att-value="partner.id" id="partner_id">
+                                                                <t t-esc="partner.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <br/>
+                                    <br/>
+                                    <div class="contact-form row">
+                                        <div class="col-md-6">
+                                            <button type="button" class="non_collapsible">
+                                                <b>I. Current Membership Details</b>
+                                            </button>
+                                            <br/>
+                                            <br/>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div>
+                                                <button type="button" class="non_collapsible">
+                                                    <b>II. Previous Membership Details</b>
+                                                </button>
+                                                <br/>
+                                                <br/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-form row">
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label for="">Club Member</label><![CDATA[&nbsp;]]>
+                                                <!--                                        <div class="col-sm">-->
+                                                <input type="checkbox" name="club_member" id="club_member"/>
+                                                <br/>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label for="">Club Member</label><![CDATA[&nbsp;]]>
+                                                <input type="checkbox" name="prev_club_member" id="prev_club_member"/>
+                                                <br/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-form row">
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Category</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select class="input-text" name="category_id" id="category_id"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="0">
+                                                        <option></option>
+
+                                                        <t t-foreach="categories or []" t-as="category"
+                                                           id="category_id">
+                                                            <option t-att-value="category.id" id="category_id">
+                                                                <t t-esc="category.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Category</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <select name="prev_category_id" id="prev_category_id"
+                                                            t-attf-class="form-control s_website_form_input"
+                                                            required="0">
+                                                        <option></option>
+
+                                                        <t t-foreach="categories or []" t-as="category"
+                                                           id="prev_category_id">
+                                                            <option t-att-value="category.id">
+                                                                <t t-esc="category.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-form row">
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Membership No</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="membership_no" type="text"
+                                                           class="form-control s_website_form_input"
+                                                           name="membership_no" required="0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Membership No</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="prev_membership_no" type="text"
+                                                           class="form-control s_website_form_input"
+                                                           name="prev_membership_no" required="0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-form row">
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Expiration
+                                                        Date
+                                                    </span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="membership_expiry_date" type="date"
+                                                           class="form-control s_website_form_input"
+                                                           name="membership_expiry_date"
+                                                           required="0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Expiration
+                                                        Date
+                                                    </span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="prev_membership_expiry_date" type="date"
+                                                           class="form-control s_website_form_input"
+                                                           name="prev_membership_expiry_date"
+                                                           required="0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-form row">
+                                        <div class="col-md-12">
+                                            <div>
+                                                <br/>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Rejoin Date</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input id="rejoin_date" type="date"
+                                                           class="form-control s_website_form_input" name="rejoin_date"
+                                                           required="0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="contact-form row">
+                                        <div class="col-md-12">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">No of Months</span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input type="Number" class="form-control" name="no_of_month"
+                                                           id="no_of months"
+                                                           t-att-value="no_of_months"
+                                                           required="0"/>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="contact-form row">
+                                        <div class="col-md-12">
+                                            <div>
+                                                <label class="col-form-label col-sm-auto s_website_form_label"
+                                                       style="width: 200px" for="studio1">
+                                                    <span class="s_website_form_label_content">Club Total Invoice
+                                                        Amount
+                                                    </span>
+                                                    <span class="s_website_form_mark">*</span>
+                                                </label>
+                                                <div class="col-sm">
+                                                    <input type="Number" class="form-control"
+                                                           name="prev_club_total_invoice_amount"
+                                                           id="prev_club_total_invoice_amount"
+                                                           t-att-value="prev_club_total_invoice_amount"
+                                                           required="0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+
+                                <br/>
+                                <div class="col-md-12">
+                                    <section class="s_faq_collapse pt48 pb32">
+                                        <div class="container">
+                                            <div class="row s_col_no_bgcolor">
+                                                <div class="col-lg-12 pt16 pb16">
+                                                    <div id="myCollapse" class="accordion" role="tablist">
+                                                        <div class="card bg-white">
+                                                            <a href="#" role="tab" data-toggle="collapse"
+                                                               aria-expanded="true"
+                                                               class="card-header o_default_snippet_text"
+                                                               data-parent="#myCollapse"
+                                                               data-target="#myCollapseTab1549624727365">Dependant
+                                                                Membership
+                                                            </a>
+                                                            <div class="collapse show" role="tabpanel"
+                                                                 id="myCollapseTab1549624727365">
+                                                                <div class="card-body">
+                                                                    <div class="row mt32 mb32">
+                                                                        <div class="col-lg-12">
+                                                                            <div class='row ml-1' style="width:99%;">
+                                                                                <div class="form-group col-12 show_total_project">
+                                                                                    <div class="row s_col_no_resize s_col_no_bgcolor">
+                                                                                        <table class="table table-bordered mt-3 member_renewal_table">
+                                                                                            <thead>
+                                                                                                <tr>
+                                                                                                    <td>
+                                                                                                        <strong>
+                                                                                                            Member
+                                                                                                            Name*
+                                                                                                        </strong>
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <strong>
+                                                                                                            Surname*
+                                                                                                        </strong>
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <strong>
+                                                                                                            Membership
+                                                                                                            No*
+                                                                                                        </strong>
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <strong>
+                                                                                                            DOB*
+                                                                                                        </strong>
+                                                                                                    </td>
+                                                                                                    <!--                                                                                                                    <td>-->
+                                                                                                    <!--                                                                                                                        <strong>-->
+                                                                                                    <!--                                                                                                                            Age*-->
+                                                                                                    <!--                                                                                                                        </strong>-->
+                                                                                                    <!--                                                                                                                    </td>-->
+                                                                                                    <td>
+                                                                                                        <strong>
+                                                                                                            Dependent
+                                                                                                            Type*
+                                                                                                        </strong>
+                                                                                                    </td>
+                                                                                                    <td width="5%"></td>
+                                                                                                </tr>
+                                                                                            </thead>
+                                                                                            <div class="collapse">
+                                                                                                <tbody>
+                                                                                                    <tr class="member_renewal_line">
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="text"
+                                                                                                                       name="member_name"
+                                                                                                                       class="form-control"
+                                                                                                                       id="member_name"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="text"
+                                                                                                                       name="sur_name"
+                                                                                                                       class="form-control"
+                                                                                                                       id="sur_name"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="text"
+                                                                                                                       name="membership_no"
+                                                                                                                       class="form-control"
+                                                                                                                       id="membership_no"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="Date"
+                                                                                                                       class="form-control"
+                                                                                                                       name="dob"
+                                                                                                                       id="dob"
+                                                                                                                       t-att-value="dob"
+                                                                                                                       required="1"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <!--                                                                                                                        <td>-->
+                                                                                                        <!--                                                                                                                            <div class="d-flex">-->
+                                                                                                        <!--                                                                                                                                <input type="Number"-->
+                                                                                                        <!--                                                                                                                                       class="form-control"-->
+                                                                                                        <!--                                                                                                                                       name="age"-->
+                                                                                                        <!--                                                                                                                                       id="age"-->
+                                                                                                        <!--                                                                                                                                       t-att-value="age"-->
+                                                                                                        <!--                                                                                                                                       required="1"/>-->
+                                                                                                        <!--                                                                                                                            </div>-->
+                                                                                                        <!--                                                                                                                        </td>-->
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <select class="form-control"
+                                                                                                                        name="dependent_type"
+                                                                                                                        id="dependent_type"
+                                                                                                                        vale="main">
+                                                                                                                    <option t-attf-value="main">
+                                                                                                                        Main
+                                                                                                                        Member
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="father">
+                                                                                                                        Father
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="mother">
+                                                                                                                        Mother
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="wife">
+                                                                                                                        Wife
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="husband">
+                                                                                                                        Husband
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="son">
+                                                                                                                        Son
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="daughter">
+                                                                                                                        Daughter
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="mil">
+                                                                                                                        Mother
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="fil">
+                                                                                                                        Father
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="dil">
+                                                                                                                        Daughter
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="sil">
+                                                                                                                        Son
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="driver">
+                                                                                                                        Driver
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="maid">
+                                                                                                                        Maid
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="sibling">
+                                                                                                                        Sibling
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="none">
+                                                                                                                        None
+                                                                                                                    </option>
+                                                                                                                </select>
+
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <button class="btn fa fa-trash-o remove_line_cel"
+                                                                                                                    style="color: red; margin-left: -6px;"
+                                                                                                                    name="delete"
+                                                                                                                    aria-label="Delete row 1"></button>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                    <tr class="add_extra_member_renewal d-none">
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="text"
+                                                                                                                       name="member_name"
+                                                                                                                       class="form-control"
+                                                                                                                       id="member_name"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="text"
+                                                                                                                       name="sur_name"
+                                                                                                                       class="form-control"
+                                                                                                                       id="sur_name"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="text"
+                                                                                                                       name="membership_no"
+                                                                                                                       class="form-control"
+                                                                                                                       id="membership_no"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <input type="Date"
+                                                                                                                       class="form-control"
+                                                                                                                       name="dob"
+                                                                                                                       id="dob"
+                                                                                                                       t-att-value="dob"
+                                                                                                                       required="1"/>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <!--                                                                                                                        <td>-->
+                                                                                                        <!--                                                                                                                            <div class="d-flex">-->
+                                                                                                        <!--                                                                                                                                <input type="Number"-->
+                                                                                                        <!--                                                                                                                                       class="form-control"-->
+                                                                                                        <!--                                                                                                                                       name="age"-->
+                                                                                                        <!--                                                                                                                                       id="age"-->
+                                                                                                        <!--                                                                                                                                       t-att-value="age"-->
+                                                                                                        <!--                                                                                                                                       required="1"/>-->
+                                                                                                        <!--                                                                                                                            </div>-->
+                                                                                                        <!--                                                                                                                        </td>-->
+                                                                                                        <td>
+                                                                                                            <div class="d-flex">
+                                                                                                                <select class="form-control"
+                                                                                                                        name="dependent_type"
+                                                                                                                        id="dependent_type">
+                                                                                                                    <option t-attf-value="main">
+                                                                                                                        Main
+                                                                                                                        Member
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="father">
+                                                                                                                        Father
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="mother">
+                                                                                                                        Mother
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="wife">
+                                                                                                                        Wife
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="husband">
+                                                                                                                        Husband
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="son">
+                                                                                                                        Son
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="daughter">
+                                                                                                                        Daughter
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="mil">
+                                                                                                                        Mother
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="fil">
+                                                                                                                        Father
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="dil">
+                                                                                                                        Daughter
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="sil">
+                                                                                                                        Son
+                                                                                                                        in
+                                                                                                                        Law
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="driver">
+                                                                                                                        Driver
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="maid">
+                                                                                                                        Maid
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="sibling">
+                                                                                                                        Sibling
+                                                                                                                    </option>
+                                                                                                                    <option t-attf-value="none">
+                                                                                                                        None
+                                                                                                                    </option>
+                                                                                                                </select>
+
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <button class="btn fa fa-trash-o remove_line_cel"
+                                                                                                                    style="color: red; margin-left: -6px;"
+                                                                                                                    name="delete"
+                                                                                                                    aria-label="Delete row 1"></button>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                </tbody>
+                                                                                            </div>
+                                                                                        </table>
+                                                                                    </div>
+                                                                                    <button type="button"
+                                                                                            class="btn btn-info add_total_project button-color"
+                                                                                            style="float: right; margin-right: -15px;">
+                                                                                        <i class="fa fa-plus"/>
+                                                                                    </button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+
+                                </div>
+                                <!--                            </div>-->
+                            </group>
+                            <!--                        <div style="width: 200px;">-->
+                            <!--                            <button id="submit_button" type="submit" class="btn btn-primary">-->
+                            <!--                                Submit-->
+                            <!--                            </button>-->
+                            <!--                        </div>-->
+                            <div class="form-field col-lg-12" style="padding-left:300px;">
+                                <input class="submit-btn membership_renewal_submit" type="button" value="Submit"
+                                       />
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="renewal_submit_form" name="Thank You">
+        <t t-call="website.layout">
+                <div id="wrap">
+                    <div class="container">
+                        <div class="col-md-12">
+                            <div class="alert alert-success">
+                                <p style="text-align:center;">
+                                    <img src="https://cdn.jotfor.ms/img/check-icon.png" alt="" width="128" height="128"
+                                         class="activeTyIcon"/>
+                                </p>
+                                <div style="text-align:center;">
+                                    <h1 style="text-align:center;">Thank You !</h1>
+                                    <p style="text-align:center;">Your submission has been received.</p>
+<!--                                    <span style="text-align:center;">Your Reference ID :-->
+<!--                                        <t t-esc="ref_id" id="ref_id"/>-->
+<!--                                    </span>-->
+<!--                                    <div style="visibility: hidden"/>-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+    </template>
+</odoo>
+        <!--                                                                                                                                                <div class="card bg-white">-->
+        <!--                                                            <a href="#" role="tab" data-toggle="collapse"-->
+        <!--                                                               aria-expanded="false"-->
+        <!--                                                               class="collapsed card-header o_default_snippet_text"-->
+        <!--                                                               data-parent="#myCollapse"-->
+        <!--                                                               data-target="#myCollapseTab1549624727366">Professional-->
+        <!--                                                                Experiences-->
+        <!--                                                            </a>-->
+        <!--                                                            <div class="collapse" role="tabpanel"-->
+        <!--                                                                 id="myCollapseTab1549624727366">-->
+        <!--                                                                <div class="card-body">-->
+        <!--                                                                    <div class="row mt32 mb32">-->
+        <!--                                                                        <div class="col-lg-12">-->
+        <!--                                                                            <div class="tab-content">-->
+        <!--                                                                                <div id="menu1" class="">-->
+        <!--                                                                                    <div>-->
+        <!--                                                                                        <button class="experience_btn btn btn-primary pull-right">-->
+        <!--                                                                                            Add More-->
+        <!--                                                                                        </button>-->
+        <!--                                                                                    </div>-->
+        <!--                                                                                    <table id="exp_desc_table"-->
+        <!--                                                                                           class="exp_desc_table table table-responsive mt32 mb32">-->
+        <!--                                                                                        <thead>-->
+        <!--                                                                                            <tr>-->
+        <!--                                                                                                <th scope="col">Start-->
+        <!--                                                                                                    Date-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">End-->
+        <!--                                                                                                    Date-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">Job-->
+        <!--                                                                                                    Position-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">-->
+        <!--                                                                                                    Organization-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">-->
+        <!--                                                                                                    Location-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th>-->
+        <!--                                                                                                    <button class="btn"-->
+        <!--                                                                                                            type="button"-->
+        <!--                                                                                                            disabled="disabled">-->
+        <!--                                                                                                        <i class="fa fa-pencil-square-o"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th>-->
+        <!--                                                                                                    <button class="btn"-->
+        <!--                                                                                                            type="button"-->
+        <!--                                                                                                            disabled="disabled">-->
+        <!--                                                                                                        <i class="fa fa-trash"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                            </tr>-->
+        <!--                                                                                        </thead>-->
+        <!--                                                                                        <tbody>-->
+        <!--                                                                                            <tr t-foreach="partner.experience_ids"-->
+        <!--                                                                                                t-as="experience_id">-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <span class="exeperience_start_date"-->
+        <!--                                                                                                          t-field="experience_id.start_date"-->
+        <!--                                                                                                          t-options="{'-->
+        <!--                                                                                                          format'': 'MM-->
+        <!--                                                                                                    /dd/YYYY'}"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <span class="exeperience_end_date"-->
+        <!--                                                                                                          t-field="experience_id.end_date"-->
+        <!--                                                                                                          t-options="{-->
+        <!--                                                                                                          'format': 'MM-->
+        <!--                                                                                                    /dd/YYYY'}"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="experience_id.name"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="experience_id.organization"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="experience_id.country_id.name"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td style="display:none;">-->
+        <!--                                                                                                    <t t-esc="experience_id.country_id.id"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td style="display:none;">-->
+        <!--                                                                                                    <t t-esc="experience_id.type"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-if="experience_id">-->
+        <!--                                                                                                        <button id="edit_experience"-->
+        <!--                                                                                                                t-att-data-experience_id="experience_id.id"-->
+        <!--                                                                                                                type="button"-->
+        <!--                                                                                                                class="btn edit_experience"-->
+        <!--                                                                                                                data-toggle="modal">-->
+        <!--                                                                                                            <i class="fa fa-pencil-square-o"/>-->
+        <!--                                                                                                        </button>-->
+        <!--                                                                                                        &lt;!&ndash;  Modal  &ndash;&gt;-->
+        <!--                                                                                                        <div t-attf-id="ExperienceEditModal#{experience_id.id}"-->
+        <!--                                                                                                             class="modal fade"-->
+        <!--                                                                                                             role="dialog">-->
+        <!--                                                                                                            <div class="modal-dialog">-->
+        <!--                                                                                                                &lt;!&ndash;  Modal content &ndash;&gt;-->
+        <!--                                                                                                                <div class="modal-content">-->
+        <!--                                                                                                                    <div class="modal-header">-->
+        <!--                                                                                                                        <button type="button"-->
+        <!--                                                                                                                                class="close"-->
+        <!--                                                                                                                                data-dismiss="modal"/>-->
+        <!--                                                                                                                    </div>-->
+        <!--                                                                                                                    <div class="modal-body">-->
+        <!--                                                                                                                        <div class="academic_info">-->
+        <!--                                                                                                                            <form id="info"-->
+        <!--                                                                                                                                  class="info">-->
+        <!--                                                                                                                                <div class="row">-->
+        <!--                                                                                                                                    <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                        <label for="">-->
+        <!--                                                                                                                                            <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                               aria-hidden="true"/>-->
+        <!--                                                                                                                                            Job-->
+        <!--                                                                                                                                            Position-->
+        <!--                                                                                                                                        </label>-->
+        <!--                                                                                                                                        <input type="text"-->
+        <!--                                                                                                                                               t-att-value="experience_id.name"-->
+        <!--                                                                                                                                               name="job_position"-->
+        <!--                                                                                                                                               class="form-control"/>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                    <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                        <label for="">-->
+        <!--                                                                                                                                            <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                               aria-hidden="true"/>-->
+        <!--                                                                                                                                            Job-->
+        <!--                                                                                                                                            Type-->
+        <!--                                                                                                                                        </label>-->
+        <!--                                                                                                                                        <select class="type selectpicker form-control">-->
+        <!--                                                                                                                                            <option t-att-selected="experience_id.type == 'full_time'"-->
+        <!--                                                                                                                                                    value="full_time">-->
+        <!--                                                                                                                                                Full-->
+        <!--                                                                                                                                                Time-->
+        <!--                                                                                                                                            </option>-->
+        <!--                                                                                                                                            <option t-att-selected="experience_id.type == 'part_time'"-->
+        <!--                                                                                                                                                    value="part_time">-->
+        <!--                                                                                                                                                Part-->
+        <!--                                                                                                                                                Time-->
+        <!--                                                                                                                                            </option>-->
+        <!--                                                                                                                                        </select>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                    <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                        <label for="sel1">-->
+        <!--                                                                                                                                            <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                               aria-hidden="true"/>-->
+        <!--                                                                                                                                            Location-->
+        <!--                                                                                                                                        </label>-->
+        <!--                                                                                                                                        <select name="country_id"-->
+        <!--                                                                                                                                                class="form-control country-applicant"-->
+        <!--                                                                                                                                                required="True">-->
+        <!--                                                                                                                                            <option value="">-->
+        <!--                                                                                                                                                &#45;&#45;Select&#45;&#45;-->
+        <!--                                                                                                                                            </option>-->
+        <!--                                                                                                                                            <t t-foreach="countries"-->
+        <!--                                                                                                                                               t-as="country">-->
+        <!--                                                                                                                                                <option t-att-value="country.id"-->
+        <!--                                                                                                                                                        t-att-selected="country.id == int(country_id) if country_id else country.id == experience_id.country_id.id">-->
+        <!--                                                                                                                                                    <t t-esc="country.name"/>-->
+        <!--                                                                                                                                                </option>-->
+        <!--                                                                                                                                            </t>-->
+        <!--                                                                                                                                        </select>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                    <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                        <label for="">-->
+        <!--                                                                                                                                            Start-->
+        <!--                                                                                                                                            Date-->
+        <!--                                                                                                                                        </label>-->
+        <!--                                                                                                                                        <div class="date">-->
+        <!--                                                                                                                                            <div class="input-group input-append date"-->
+        <!--                                                                                                                                                 id="datePicker_start">-->
+        <!--                                                                                                                                                <input type="date"-->
+        <!--                                                                                                                                                       name="start_date"-->
+        <!--                                                                                                                                                       class="form-control"-->
+        <!--                                                                                                                                                       t-att-value="experience_id.start_date"/>-->
+        <!--                                                                                                                                                <span class="input-group-addon add-on">-->
+        <!--                                                                                                                                                    <span class="fa fa-calendar"/>-->
+        <!--                                                                                                                                                </span>-->
+        <!--                                                                                                                                            </div>-->
+        <!--                                                                                                                                        </div>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                    <div class="form-group end_date_div col-lg-6">-->
+        <!--                                                                                                                                        <label for="">-->
+        <!--                                                                                                                                            End-->
+        <!--                                                                                                                                            Date-->
+        <!--                                                                                                                                        </label>-->
+        <!--                                                                                                                                        <div class="date">-->
+        <!--                                                                                                                                            <div class="input-group input-append date"-->
+        <!--                                                                                                                                                 id="datePicker_end">-->
+        <!--                                                                                                                                                <input type="date"-->
+        <!--                                                                                                                                                       name="end_date"-->
+        <!--                                                                                                                                                       id="end_date"-->
+        <!--                                                                                                                                                       class="form-control"-->
+        <!--                                                                                                                                                       t-att-value="experience_id.end_date"/>-->
+        <!--                                                                                                                                                <span class="input-group-addon add-on">-->
+        <!--                                                                                                                                                    <span class="fa fa-calendar"/>-->
+        <!--                                                                                                                                                </span>-->
+        <!--                                                                                                                                            </div>-->
+        <!--                                                                                                                                        </div>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                    <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                        <input type="hidden"-->
+        <!--                                                                                                                                               name="operation_type"/>-->
+        <!--                                                                                                                                        <input type="hidden"-->
+        <!--                                                                                                                                               name="opr_id"/>-->
+        <!--                                                                                                                                        <label for="">-->
+        <!--                                                                                                                                            Present:-->
+        <!--                                                                                                                                        </label>-->
+        <!--                                                                                                                                        <input type="checkbox"-->
+        <!--                                                                                                                                               name="is_still"-->
+        <!--                                                                                                                                               id="is_still"-->
+        <!--                                                                                                                                               class="form-control"-->
+        <!--                                                                                                                                               t-att-value="experience_id.is_still"/>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                            </form>-->
+        <!--                                                                                                                        </div>-->
+        <!--                                                                                                                    </div>-->
+        <!--                                                                                                                    <div class="modal-footer">-->
+        <!--                                                                                                                        <button t-att-data-experience_id="experience_id.id"-->
+        <!--                                                                                                                                type="button"-->
+        <!--                                                                                                                                class="edit_experience_existing btn btn-default"-->
+        <!--                                                                                                                                id="edit_experience"-->
+        <!--                                                                                                                                data-dismiss="modal">-->
+        <!--                                                                                                                            Confirm-->
+        <!--                                                                                                                            Change-->
+        <!--                                                                                                                        </button>-->
+        <!--                                                                                                                        <button type="button"-->
+        <!--                                                                                                                                class="btn btn-default"-->
+        <!--                                                                                                                                data-dismiss="modal">-->
+        <!--                                                                                                                            Close-->
+        <!--                                                                                                                        </button>-->
+        <!--                                                                                                                    </div>-->
+        <!--                                                                                                                </div>-->
+        <!--                                                                                                            </div>-->
+        <!--                                                                                                        </div>-->
+        <!--                                                                                                    </t>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <button type="button"-->
+        <!--                                                                                                            t-att-data-experience_id="experience_id.id"-->
+        <!--                                                                                                            class="btn delete_experience">-->
+        <!--                                                                                                        <i class="fa fa-trash"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                            </tr>-->
+        <!--                                                                                        </tbody>-->
+        <!--                                                                                    </table>-->
+        <!--                                                                                    <t t-call="job_portal.job_portal_my_experience_details"/>-->
+        <!--                                                                                </div>-->
+        <!--                                                                            </div>-->
+        <!--                                                                        </div>-->
+        <!--                                                                    </div>-->
+        <!--                                                                </div>-->
+        <!--                                                            </div>-->
+        <!--                                                        </div>-->
+        <!--                                                        <div class="card bg-white">-->
+        <!--                                                            <a href="#" role="tab" data-toggle="collapse"-->
+        <!--                                                               aria-expanded="false"-->
+        <!--                                                               class="collapsed card-header o_default_snippet_text"-->
+        <!--                                                               data-parent="#myCollapse"-->
+        <!--                                                               data-target="#myCollapseTab1549624727367">Certifications-->
+        <!--                                                            </a>-->
+        <!--                                                            <div class="collapse" role="tabpanel"-->
+        <!--                                                                 id="myCollapseTab1549624727367">-->
+        <!--                                                                <div class="card-body">-->
+        <!--                                                                    <div class="row mt32 mb32">-->
+        <!--                                                                        <div class="col-lg-12">-->
+        <!--                                                                            <div class="tab-content">-->
+        <!--                                                                                <div id="menu2" class="">-->
+        <!--                                                                                    <div>-->
+        <!--                                                                                        <button class="certification_btn btn btn-primary pull-right">-->
+        <!--                                                                                            Add More-->
+        <!--                                                                                        </button>-->
+        <!--                                                                                    </div>-->
+        <!--                                                                                    <table id="certificate_desc_table"-->
+        <!--                                                                                           class="table table-responsive mt32 mb32 certificate_desc_table">-->
+        <!--                                                                                        <thead>-->
+        <!--                                                                                            <tr>-->
+        <!--                                                                                                <th scope="col">Start-->
+        <!--                                                                                                    Date-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">End-->
+        <!--                                                                                                    Date-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">Name-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">-->
+        <!--                                                                                                    Organization-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">-->
+        <!--                                                                                                    Location-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th>-->
+        <!--                                                                                                    <button class="btn"-->
+        <!--                                                                                                            type="button"-->
+        <!--                                                                                                            disabled="disabled">-->
+        <!--                                                                                                        <i class="fa fa-pencil-square-o"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th>-->
+        <!--                                                                                                    <button class="btn"-->
+        <!--                                                                                                            type="button"-->
+        <!--                                                                                                            disabled="disabled">-->
+        <!--                                                                                                        <i class="fa fa-trash"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                            </tr>-->
+        <!--                                                                                        </thead>-->
+        <!--                                                                                        <tbody>-->
+        <!--                                                                                            <tr t-foreach="partner.certification_ids"-->
+        <!--                                                                                                t-as="certification_id">-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <span class="certification_start_date"-->
+        <!--                                                                                                          t-field="certification_id.start_date"-->
+        <!--                                                                                                          t-options="{'-->
+        <!--                                                                                                          format': 'MM-->
+        <!--                                                                                                    /dd/YYYY'}"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <span class="certification_end_date"-->
+        <!--                                                                                                          t-field="certification_id.end_date"-->
+        <!--                                                                                                          t-options="{'-->
+        <!--                                                                                                          format': 'MM-->
+        <!--                                                                                                    /dd/YYYY'}"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="certification_id.name"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="certification_id.organization"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="certification_id.country_id.name"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td style="display:none;">-->
+        <!--                                                                                                    <t t-esc="certification_id.country_id.id"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <button type="button"-->
+        <!--                                                                                                            class="btn edit_certificate"-->
+        <!--                                                                                                            data-toggle="modal"-->
+        <!--                                                                                                            t-att-data-certification_id="certification_id.id">-->
+        <!--                                                                                                        <i class="fa fa-pencil-square-o"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                    &lt;!&ndash;  Modal  &ndash;&gt;-->
+        <!--                                                                                                    <div t-attf-id="CertificationEditModal#{certification_id.id}"-->
+        <!--                                                                                                         class="modal fade"-->
+        <!--                                                                                                         role="dialog">-->
+        <!--                                                                                                        <div class="modal-dialog">-->
+        <!--                                                                                                            &lt;!&ndash;  Modal content &ndash;&gt;-->
+        <!--                                                                                                            <div class="modal-content">-->
+        <!--                                                                                                                <div class="modal-header">-->
+        <!--                                                                                                                    <button type="button"-->
+        <!--                                                                                                                            class="close"-->
+        <!--                                                                                                                            data-dismiss="modal"/>-->
+        <!--                                                                                                                </div>-->
+        <!--                                                                                                                <div class="modal-body">-->
+        <!--                                                                                                                    <div class="academic_info">-->
+        <!--                                                                                                                        <form id="info"-->
+        <!--                                                                                                                              class="info">-->
+        <!--                                                                                                                            <div class="row">-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Qualification:-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           t-att-value="certification_id.name"-->
+        <!--                                                                                                                                           name="name"-->
+        <!--                                                                                                                                           class="form-control"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Institution-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="organization"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="certification_id"-->
+        <!--                                                                                                                                           t-att-value="certification_id.organization"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Certification-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="certification"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="certification_id"-->
+        <!--                                                                                                                                           t-att-value="certification_id.certification"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Location-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="location"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="certification_id"-->
+        <!--                                                                                                                                           t-att-value="certification_id.location"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Description-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="description"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="certification_id"-->
+        <!--                                                                                                                                           t-att-value="certification_id.description"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        Grade-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           t-att-value="certification_id.grade"-->
+        <!--                                                                                                                                           name="grade"-->
+        <!--                                                                                                                                           class="form-control"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        Start-->
+        <!--                                                                                                                                        Date:-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <div class="date">-->
+        <!--                                                                                                                                        <div class="input-group input-append date"-->
+        <!--                                                                                                                                             id="datePicker_start">-->
+        <!--                                                                                                                                            <input type="text"-->
+        <!--                                                                                                                                                   name="start_date"-->
+        <!--                                                                                                                                                   class="form-control jobportal_datepicker"-->
+        <!--                                                                                                                                                   t-if="certification_id"-->
+        <!--                                                                                                                                                   t-att-value="certification_id.start_date"/>-->
+        <!--                                                                                                                                            <span class="input-group-addon add-on">-->
+        <!--                                                                                                                                                <span class="fa fa-calendar"/>-->
+        <!--                                                                                                                                            </span>-->
+        <!--                                                                                                                                        </div>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group end_date_div col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        End-->
+        <!--                                                                                                                                        Date-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <div class="date">-->
+        <!--                                                                                                                                        <div class="input-group input-append date"-->
+        <!--                                                                                                                                             id="datePicker_end">-->
+        <!--                                                                                                                                            <input type="text"-->
+        <!--                                                                                                                                                   name="end_date"-->
+        <!--                                                                                                                                                   id="end_date"-->
+        <!--                                                                                                                                                   class="form-control jobportal_datepicker"-->
+        <!--                                                                                                                                                   t-if="certification_id"-->
+        <!--                                                                                                                                                   t-att-value="certification_id.end_date"/>-->
+        <!--                                                                                                                                            <span class="input-group-addon add-on">-->
+        <!--                                                                                                                                                <span class="fa fa-calendar"/>-->
+        <!--                                                                                                                                            </span>-->
+        <!--                                                                                                                                        </div>-->
+        <!--                                                                                                                                    </div>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        Present-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="checkbox"-->
+        <!--                                                                                                                                           name="is_still"-->
+        <!--                                                                                                                                           id="is_still"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="certification_id"-->
+        <!--                                                                                                                                           t-att-value="certification_id.is_still"/>-->
+        <!--                                                                                                                                    <input type="hidden"-->
+        <!--                                                                                                                                           name="operation_type"/>-->
+        <!--                                                                                                                                    <input type="hidden"-->
+        <!--                                                                                                                                           name="opr_id"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                            </div>-->
+        <!--                                                                                                                        </form>-->
+        <!--                                                                                                                    </div>-->
+        <!--                                                                                                                </div>-->
+        <!--                                                                                                                <div class="modal-footer">-->
+        <!--                                                                                                                    <button t-att-data-certification_id="certification_id.id"-->
+        <!--                                                                                                                            type="button"-->
+        <!--                                                                                                                            class="edit_certificate btn btn-default"-->
+        <!--                                                                                                                            id="edit_certificate"-->
+        <!--                                                                                                                            data-dismiss="modal">-->
+        <!--                                                                                                                        Confirm-->
+        <!--                                                                                                                        Change-->
+        <!--                                                                                                                    </button>-->
+        <!--                                                                                                                    <button type="button"-->
+        <!--                                                                                                                            class="btn btn-default"-->
+        <!--                                                                                                                            data-dismiss="modal">-->
+        <!--                                                                                                                        Close-->
+        <!--                                                                                                                    </button>-->
+        <!--                                                                                                                </div>-->
+        <!--                                                                                                            </div>-->
+        <!--                                                                                                        </div>-->
+        <!--                                                                                                    </div>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <button type="button"-->
+        <!--                                                                                                            t-att-data-certification_id="certification_id.id"-->
+        <!--                                                                                                            class="btn delete_certificate">-->
+        <!--                                                                                                        <i class="fa fa-trash"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                            </tr>-->
+        <!--                                                                                        </tbody>-->
+        <!--                                                                                    </table>-->
+        <!--                                                                                    <t t-call="job_portal.job_portal_my_certification_details"/>-->
+        <!--                                                                                </div>-->
+        <!--                                                                            </div>-->
+        <!--                                                                        </div>-->
+        <!--                                                                    </div>-->
+        <!--                                                                </div>-->
+        <!--                                                            </div>-->
+        <!--                                                        </div>-->
+        <!--                                                        <div class="card bg-white">-->
+        <!--                                                            <a href="#" role="tab" data-toggle="collapse"-->
+        <!--                                                               aria-expanded="false"-->
+        <!--                                                               class="collapsed card-header o_default_snippet_text"-->
+        <!--                                                               data-parent="#myCollapse"-->
+        <!--                                                               data-target="#myCollapseTab1549624727369">References-->
+        <!--                                                            </a>-->
+        <!--                                                            <div class="collapse" role="tabpanel"-->
+        <!--                                                                 id="myCollapseTab1549624727369">-->
+        <!--                                                                <div class="card-body">-->
+        <!--                                                                    <div class="row mt32 mb32">-->
+        <!--                                                                        <div class="col-lg-12">-->
+        <!--                                                                            <div class="tab-content">-->
+        <!--                                                                                <div id="menu2" class="">-->
+        <!--                                                                                    <div>-->
+        <!--                                                                                        <button class="reference_btn btn btn-primary pull-right">-->
+        <!--                                                                                            Add More-->
+        <!--                                                                                        </button>-->
+        <!--                                                                                    </div>-->
+        <!--                                                                                    <table id="reference_desc_table"-->
+        <!--                                                                                           class="table table-responsive mt32 mb32 reference_desc_table">-->
+        <!--                                                                                        <thead>-->
+        <!--                                                                                            <tr>-->
+        <!--                                                                                                <th scope="col">Title-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">Name-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">-->
+        <!--                                                                                                    Position-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">-->
+        <!--                                                                                                    Address-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">Phone-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">Email-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th scope="col">-->
+        <!--                                                                                                    Company-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th>-->
+        <!--                                                                                                    <button class="btn"-->
+        <!--                                                                                                            type="button"-->
+        <!--                                                                                                            disabled="disabled">-->
+        <!--                                                                                                        <i class="fa fa-pencil-square-o"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                                <th>-->
+        <!--                                                                                                    <button class="btn"-->
+        <!--                                                                                                            type="button"-->
+        <!--                                                                                                            disabled="disabled">-->
+        <!--                                                                                                        <i class="fa fa-trash"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </th>-->
+        <!--                                                                                            </tr>-->
+        <!--                                                                                        </thead>-->
+        <!--                                                                                        <tbody>-->
+        <!--                                                                                            <tr t-foreach="partner.reference_ids"-->
+        <!--                                                                                                t-as="reference_id">-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <span t-field="reference_id.title"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="reference_id.referee_name"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="reference_id.referee_position"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="reference_id.referee_address"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="reference_id.referee_contact"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="reference_id.referee_email"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <t t-esc="reference_id.referee_company"/>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <button type="button"-->
+        <!--                                                                                                            class="btn edit_reference"-->
+        <!--                                                                                                            data-toggle="modal"-->
+        <!--                                                                                                            t-att-data-reference_id="reference_id.id">-->
+        <!--                                                                                                        <i class="fa fa-pencil-square-o"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                    &lt;!&ndash;  Modal  &ndash;&gt;-->
+        <!--                                                                                                    <div t-attf-id="ReferenceEditModal#{reference_id.id}"-->
+        <!--                                                                                                         class="modal fade"-->
+        <!--                                                                                                         role="dialog">-->
+        <!--                                                                                                        <div class="modal-dialog">-->
+        <!--                                                                                                            &lt;!&ndash;  Modal content &ndash;&gt;-->
+        <!--                                                                                                            <div class="modal-content">-->
+        <!--                                                                                                                <div class="modal-header">-->
+        <!--                                                                                                                    <button type="button"-->
+        <!--                                                                                                                            class="close"-->
+        <!--                                                                                                                            data-dismiss="modal"/>-->
+        <!--                                                                                                                </div>-->
+        <!--                                                                                                                <div class="modal-body">-->
+        <!--                                                                                                                    <div class="reference_info">-->
+        <!--                                                                                                                        <form id="info"-->
+        <!--                                                                                                                              class="info">-->
+        <!--                                                                                                                            <div class="row">-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Title:-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <select name="title"-->
+        <!--                                                                                                                                            class="form-control title-reference_id"-->
+        <!--                                                                                                                                            required="required">-->
+        <!--                                                                                                                                        <option value="">-->
+        <!--                                                                                                                                            &#45;&#45;Select&#45;&#45;-->
+        <!--                                                                                                                                        </option>-->
+        <!--                                                                                                                                        <option value="mr"-->
+        <!--                                                                                                                                                t-att-selected="'selected' if reference_id.title == 'mr' else none">-->
+        <!--                                                                                                                                            Mr-->
+        <!--                                                                                                                                        </option>-->
+        <!--                                                                                                                                        <option value="mrs"-->
+        <!--                                                                                                                                                t-att-selected="'selected' if reference_id.title == 'mrs' else none">-->
+        <!--                                                                                                                                            Mrs-->
+        <!--                                                                                                                                        </option>-->
+        <!--                                                                                                                                        <option value="miss"-->
+        <!--                                                                                                                                                t-att-selected="'selected' if reference_id.title == 'miss' else none">-->
+        <!--                                                                                                                                            Miss-->
+        <!--                                                                                                                                        </option>-->
+        <!--                                                                                                                                        <option value="dr"-->
+        <!--                                                                                                                                                t-att-selected="'selected' if reference_id.title == 'dr' else none">-->
+        <!--                                                                                                                                            Dr-->
+        <!--                                                                                                                                        </option>-->
+        <!--                                                                                                                                    </select>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Name-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="referee_name"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="reference_id"-->
+        <!--                                                                                                                                           t-att-value="reference_id.referee_name"-->
+        <!--                                                                                                                                           required="required"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Position-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="referee_position"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="reference_id"-->
+        <!--                                                                                                                                           t-att-value="reference_id.referee_position"-->
+        <!--                                                                                                                                           required="required"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Address-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="referee_address"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="referee_address"-->
+        <!--                                                                                                                                           t-att-value="reference_id.referee_address"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        <i class="fa fa-asterisk color_red"-->
+        <!--                                                                                                                                           aria-hidden="true"/>-->
+        <!--                                                                                                                                        Mobile(With-->
+        <!--                                                                                                                                        Country-->
+        <!--                                                                                                                                        Code)-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           name="referee_contact"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           t-if="reference_id"-->
+        <!--                                                                                                                                           t-att-value="reference_id.referee_contact"-->
+        <!--                                                                                                                                           required="required"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        Email-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           t-att-value="reference_id.referee_email"-->
+        <!--                                                                                                                                           name="referee_email"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           required="required"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    <label for="">-->
+        <!--                                                                                                                                        Company-->
+        <!--                                                                                                                                    </label>-->
+        <!--                                                                                                                                    <input type="text"-->
+        <!--                                                                                                                                           t-att-value="reference_id.referee_company"-->
+        <!--                                                                                                                                           name="referee_company"-->
+        <!--                                                                                                                                           class="form-control"-->
+        <!--                                                                                                                                           required="required"/>-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                                <div class="form-group col-lg-6">-->
+        <!--                                                                                                                                    &lt;!&ndash;                                                                                                                                                                                                     <label for=""> &ndash;&gt;-->
+        <!--                                                                                                                                    &lt;!&ndash;                                                                                                                                                                                                         Present &ndash;&gt;-->
+        <!--                                                                                                                                    &lt;!&ndash;                                                                                                                                                                                                     </label> &ndash;&gt;-->
+        <!--                                                                                                                                    <input type="hidden"-->
+        <!--                                                                                                                                           name="operation_type"/>-->
+        <!--                                                                                                                                    &lt;!&ndash;                                                                                                                                                                                                     <input type="hidden" &ndash;&gt;-->
+        <!--                                                                                                                                    &lt;!&ndash;                                                                                                                                                                                                            name="opr_id"/> &ndash;&gt;-->
+        <!--                                                                                                                                </div>-->
+        <!--                                                                                                                            </div>-->
+        <!--                                                                                                                        </form>-->
+        <!--                                                                                                                    </div>-->
+        <!--                                                                                                                </div>-->
+        <!--                                                                                                                <div class="modal-footer">-->
+        <!--                                                                                                                    <button t-att-data-reference_id="reference_id.id"-->
+        <!--                                                                                                                            type="button"-->
+        <!--                                                                                                                            class="edit_reference btn btn-default"-->
+        <!--                                                                                                                            id="edit_reference"-->
+        <!--                                                                                                                            data-dismiss="modal">-->
+        <!--                                                                                                                        Confirm-->
+        <!--                                                                                                                        Change-->
+        <!--                                                                                                                    </button>-->
+        <!--                                                                                                                    <button type="button"-->
+        <!--                                                                                                                            class="btn btn-default"-->
+        <!--                                                                                                                            data-dismiss="modal">-->
+        <!--                                                                                                                        Close-->
+        <!--                                                                                                                    </button>-->
+        <!--                                                                                                                </div>-->
+        <!--                                                                                                            </div>-->
+        <!--                                                                                                        </div>-->
+        <!--                                                                                                    </div>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                                <td>-->
+        <!--                                                                                                    <button type="button"-->
+        <!--                                                                                                            t-att-data-reference_id="reference_id.id"-->
+        <!--                                                                                                            class="btn delete_reference">-->
+        <!--                                                                                                        <i class="fa fa-trash"/>-->
+        <!--                                                                                                    </button>-->
+        <!--                                                                                                </td>-->
+        <!--                                                                                            </tr>-->
+        <!--                                                                                        </tbody>-->
+        <!--                                    </table>-->
+        <!--                                                                                    <t t-call="job_portal.job_portal_my_reference_details"/>-->
+        <!--                                </div>-->
+        <!--                            </div>-->
+        <!--                        </div>-->
+        <!--                    </div>-->
+        <!--                </div>-->
+        <!--            </div>-->
+        <!--        </div>-->
+        <!--    </div>-->
+        <!--</div>-->
+        <!--        </div>-->
+        <!--        </div>-->
+        <!--        </section>-->
+
+
+        <!--                                    <div class="form-group col-12 s_website_form_field "-->
+        <!--                                         data-type="char" data-name="Field">-->
+        <!--                                        <div class="row s_col_no_resize s_col_no_bgcolor">-->
+        <!--                                            <label class="col-form-label col-sm-auto s_website_form_label"-->
+        <!--                                                   style="width: 200px" for="studio1">-->
+        <!--                                                <span class="s_website_form_label_content">Name</span>-->
+        <!--                                                <span class="s_website_form_mark">*</span>-->
+        <!--                                            </label>-->
+        <!--                                            <div class="col-sm">-->
+        <!--                                                <input id="name" type="text"-->
+        <!--                                                       class="form-control s_website_form_input"-->
+        <!--                                                       name="name" required="0"/>-->
+        <!--                                            </div>-->
+        <!--                                        </div>-->
+        <!--                                    </div>-->
+
+        <!--<div class="form-group col-12 s_website_form_submit" data-name="Submit Button"-->
+        <!--     style="padding-top:40px">-->
+        <!--<div style="width: 200px;" class="s_website_form_label"/>-->
+        <!--<button type="submit" class="btn btn-primary">Submit</button>-->
+        <!--</div>-->
+        <!--        </div>-->
+        <!--        </div>-->
+        <!--        </group>-->
+        <!--        </form>-->
+        <!--        </div>-->
+        <!--        </div>-->
+        <!--        </t>-->
+        <!--        </template>-->
+        <!--        </odoo>-->

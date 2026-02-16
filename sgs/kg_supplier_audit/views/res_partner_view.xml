@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="sgs_audit_res_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.inherited</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="is_audit_supplier"/>
+                <field name="is_audit_customer"/>
+                <field name="access_token" invisible="1"/>
+                <field name="show_graph"/>
+<!--                <field name="com_audit_customer" invisible=""/>-->
+            </xpath>
+            <page name="sales_purchases" position="after">
+                <page string="Audit Suppliers" attrs="{'invisible': [('is_audit_customer', '=', False)]}">
+                    <field name="audit_cust_line_ids">
+                        <tree editable="bottom">
+                            <field name="supplier_id" invisible="1"/>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </tree>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_audit_supplier">
+        <field name="name">Audit Supplier</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('is_audit_supplier', '=', True)]</field>
+        <field name="context">{"default_is_audit_supplier":True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                 Create a new audit supplier in your address book
+            </p>
+            <p>
+                 Odoo helps you easily track all activities related to a supplier.
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_audit_customer">
+        <field name="name">Audit Customer</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('is_audit_customer', '=', True)]</field>
+        <field name="context">{"default_is_audit_customer":True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                 Create a new audit customer in your address book
+            </p>
+            <p>
+                 Odoo helps you easily track all activities related to a customer. 
+            </p>
+        </field>
+    </record>
+</odoo>

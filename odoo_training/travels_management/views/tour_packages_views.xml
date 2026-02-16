@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_travel_management_tour_package" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Tour Package</field>
+        <field name="view_mode">tree,form,kanban,calendar</field>
+        <field name="res_model">tour.package</field>
+
+    </record>
+    <record id="tour_package_views_form" model="ir.ui.view">
+        <field name="name">tour.package.form</field>
+        <field name="model">tour.package</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <sheet>
+                    <div class="oe-title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="quotation_date"/>
+                            <field name="source_location"/>
+                            <field name="destination_location"/>
+                            <field name="start_date"/>
+                        </group>
+
+                        <group>
+                            <field name="end_date"/>
+                            <field name="number_of_travellers"/>
+                            <field name="facilities_ids" widget="many2many_tags"/>
+                            <field name="vehicle_type_id"/>
+                            <field name="vehicle_list_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Estimation">
+                            <field name="estimated_ids">
+                                <tree editable="bottom">
+                                    <field name="service_id"/>
+                                    <field name="quantity"/>
+                                    <field name="amount"/>
+                                    <field name="subtotal"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_travel_management_tour_package_tree" model="ir.ui.view">
+        <field name="name">tour.package.tree</field>
+        <field name="model">tour.package</field>
+        <field name="arch" type="xml">
+
+            <tree>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="number_of_travellers"/>
+                <field name="facilities_ids" widget="many2many_tags"/>
+                <field name="vehicle_type_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="travel_management_tour_package_calendar" model="ir.ui.view">
+        <field name="name">travel.management.calendar</field>
+        <field name="model">tour.package</field>
+        <field name="arch" type="xml">
+
+            <calendar string="Booking Actions" date_start="start_date" color="vehicle_type_id">
+                <field name="vehicle_type_id"/>
+                <field name="state" invisible="1" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <menuitem id="travel_management_menu_tour_package"
+              name="Tour Package"
+              parent="travel_management_menu_configuration"
+              action="action_travel_management_tour_package"
+              sequence="4"
+    />
+</odoo>

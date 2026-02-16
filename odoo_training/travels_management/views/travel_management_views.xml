@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_travel_management_booking" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Booking</field>
+        <field name="view_mode">tree,form,kanban,calendar</field>
+        <field name="res_model">travel.management</field>
+        <field name="context">{'search_default_filter_state_not_in_expired': 1}</field>
+
+    </record>
+    <record id="travel_management_views_form" model="ir.ui.view">
+        <field name="name">travel.management.form</field>
+        <field name="model">travel.management</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" class="oe_highlight" string="CONFIRM" type="object"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}" help="Move Draft to Confirm state"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="booking_reference"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="customer_id"/>
+                            <field name="booking_date"/>
+                            <field name="expiration_date" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                            <field name="no_of_passengers"/>
+                        </group>
+                        <group>
+                            <field name="service_types_id" options="{'no_create': True}" widget="selection"/>
+                            <field name="travel_date"/>
+                            <field name="source_location"/>
+                            <field name="destination_location"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="travel_management_views_tree" model="ir.ui.view">
+        <field name="name">travel.management.tree</field>
+        <field name="model">travel.management</field>
+        <field name="arch" type="xml">
+            <tree>
+
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="booking_reference"/>
+                <field name="no_of_passengers"/>
+                <field name="service_types_id"/>
+                <field name="booking_date"/>
+                <field name="travel_date"/>
+                <field name="state" optional="hide"/>
+                <field name="destination_location" optional="hide"/>
+                <field name="source_location" optional="hide"/>
+
+
+            </tree>
+        </field>
+    </record>
+    <record id="travel_management_calendar" model="ir.ui.view">
+        <field name="name">travel.management.calendar</field>
+        <field name="model">travel.management</field>
+        <field name="arch" type="xml">
+
+            <calendar string="Booking Actions" date_start="booking_date" color="booking_reference">
+                <field name="booking_reference"/>
+                <field name="state" invisible="1" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="travel_management_views_search" model="ir.ui.view">
+        <field name="name">travel.management.search</field>
+        <field name="model">travel.management</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_id"/>
+                <field name="service_types_id"/>
+                <filter name="filter_Expired" string="Expired" domain="[('state','=','expired')]"/>
+                <filter name="filter_Confirmed" string="Confirmed" domain="[('state','=','confirmed')]"/>
+                <filter name="filter_state_not_in_expired" string="Not in Expired"
+                        domain="[('state', '!=', 'expired')]"/>
+
+                <group expand="0" string="Group by">
+                    <filter name="group_by_travel_date" string="Travel Date" context="{'group_by':'travel_date'}"/>
+                    <filter name="group_by_destination_location" string="Destination location"
+                            context="{'group_by':'destination_location'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <menuitem id="travel_management_menu_booking"
+              name="Booking"
+              parent="travel_management_menu_root"
+              action="action_travel_management_booking"
+              sequence="1"
+    />
+</odoo>

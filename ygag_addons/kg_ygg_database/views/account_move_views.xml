@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="action_form_action_print_group_invoices" model="ir.actions.server">
+        <field name="name">Print Itemised/Summarized</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="binding_model_id" ref="model_account_move"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.action_invoice_print()
+        </field>
+    </record>
+
+    <record id="action_ygg_invoice_menu" model="ir.actions.act_window">
+        <field name="name">YGG Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_id" ref="account.view_move_tree"/>
+        <field name="search_view_id" ref="account.view_account_move_filter"/>
+        <field name="domain">['|', ('is_ygg_entry', '=', True), ('move_type', '=', 'out_invoice')]</field>
+        <field name="context">{'default_move_type': 'out_invoice', 'default_is_ygg_entry': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create invoice
+            </p>
+            <p>
+                Create invoices, register payments and keep track of the discussions with your customers.
+            </p>
+        </field>
+    </record>
+
+    <record id="view_account_move_form_inherited" model="ir.ui.view">
+        <field name="name">account.move.form.inherited</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_register" type="object" class="oe_highlight"
+                        attrs="{'invisible': ['|', '|', ('state', '!=', 'posted'),('move_type', '!=', 'entry'), ('has_reconciled_entries', '!=', False)]}"
+                        string="Register Payment"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_name" attrs="{'invisible': [('move_type','=', 'entry')]}"/>
+                <field name="is_intercompany" invisible="1"/>
+                <field name="is_multi_currency" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_reference']" position="after">
+                <field name="forex_rate" attrs="{'invisible': [('move_type','not in', ['entry', 'out_invoice', 'out_refund', 'out_receipt'])],
+                 'required': [('move_type','in', ['entry', 'out_invoice', 'out_refund', 'out_receipt'])]}"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']//field[@name='partner_id']" position="attributes">
+                <attribute name="string">Customer/Retailer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']//field[@name='partner_id']" position="replace">
+                <field name="partner_id" string="Customer/Retailer"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']//field[@name='credit']" position="after">
+                <field name="base_residual_currency" optional="hide"/>
+                <field name="amount_residual_currency" optional="hide"/>
+                <field name="exchange_rate" optional="hide" string="Exchange Rate" digits="[12,6]"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']//field[@name='product_uom_id']" position="after">
+                <field name="converted_currency_id"/>
+                <field name="converted_amount" attrs="{'column_invisible': [('parent.is_multi_currency','!=', True)]}"/>
+                <field name="exchange_rate" digits="[12,6]"
+                       attrs="{'column_invisible': [('parent.move_type','in', ['out_invoice', 'out_refund', 'out_receipt'])]}"/>
+                <field name="is_multi_currency" invisible="1"/>
+                <field name="amount_residual_currency" invisible="1"/>
+                <field name="amount_in_base_currency" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']" position="attributes">
+                <attribute name="context">{'default_converted_currency_id': currency_id}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']//field[@name='price_unit']" position="attributes">
+                <attribute name="force_save">1</attribute>
+                <attribute name="attrs">{'readonly': [('is_multi_currency', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//page[@id='aml_tab']/field[@name='line_ids']/tree/field[@name='company_id']" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_ygg_invoice_tree" model="ir.ui.view">
+        <field name="name">YGG Invoices Tree</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="create_date" optional="hide" />
+                <field name="create_uid" widget="many2one_avatar_user" optional="hide" />
+                <field name="ygg_payment_state" string="YGG Payment Status" widget="badge"
+                       decoration-danger="ygg_payment_state == 'not_paid'"
+                       decoration-warning="ygg_payment_state == 'partial'"
+                       decoration-success="ygg_payment_state == 'paid'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

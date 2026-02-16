@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="create_mr_wiz_form" model="ir.ui.view">
+            <field name="name">create.mr.wizard.form</field>
+            <field name="model">create_mr.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="work_orders_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="complaints_id" invisible="1"/>
+                        <field name="work_order_ids" widget="many2many_tags" invisible="1"/>
+                        <field name="employee_id"/>
+                        <field name="department_id"/>
+                        <field name="reason_for_requisition"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Requisitions Line">
+                            <field name="mr_wizard_line_ids" readonly="1" force_save="1" editable='bottom'>
+                                <tree>
+                                    <field name="product_id"/>
+                                    <field name="workorder_id"/>
+                                    <field name="description"/>
+                                    <field name="qty"/>
+                                    <field name="uom_id"/>
+                                    <field name="mr_id"/>
+                                    <field name="requisition_id" invisible="1"/>
+
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+
+                    <footer>
+                        <button string="Generate material request" name="generate_material_request" type="object"
+                                class="btn-primary"/>
+                        <button string="Cancel" class="oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_create_mr_wiz" model="ir.actions.act_window">
+            <field name="name">Create Material request</field>
+            <field name="res_model">create_mr.wizard</field>
+            <field name="view_mode">form</field>
+        </record>
+    </data>
+</odoo>
+

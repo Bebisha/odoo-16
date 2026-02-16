@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="ageing_analysis_summary_form_view" model="ir.ui.view">
+        <field name="model">ageing.analysis.summary</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="date"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
+                        <field name="show_user"/>
+                        <field name="user_id" groups="base.group_multi_company"
+                               attrs="{'invisible': [('show_user', '=', False)]}"/>
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+                    </group>
+
+                </group>
+
+                <footer>
+                    <button name="print_ageing_analysis_xlsx" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="ageing_analysis_summary_action" model="ir.actions.act_window">
+        <field name="name">Ageing Analysis Summary</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">ageing.analysis.summary</field>
+        <field name="view_mode">form</field>
+        <!--        <field name="view_id" ref="debit_note_wizard_form_view"/>-->
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="ageing_analysis_summary_menu_action" name="Ageing Analysis Summary"
+              parent="sale.menu_sale_report" sequence="11"
+              action="ageing_analysis_summary_action" groups="dunlop_company_group"/>
+</odoo>

@@ -1,0 +1,77 @@
+<odoo>
+    <record id="account_payment_id" model="ir.ui.view">
+        <field name="name">account.payment.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_bank_id']" position="after">
+                <field name="pdc_cdc"
+                       attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly': [('state', 'in', ['posted','cancel'])],}"/>
+
+                <field name="is_guarantee_cheque"
+                       attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly': [('state', 'in', ['posted','cancel'])],}"/>
+
+                <field name="cheque_series"
+                       attrs="{'readonly': [('state', 'in', ['posted','cancel'])], 'invisible': [('payment_method_code', '!=', 'check_printing')], 'required': [('payment_method_code', '=', 'check_printing')]}"/>
+                <field name="cheque_leaf_no"
+                       attrs="{'readonly': [('state', 'in', ['posted','cancel'])], 'invisible': [('payment_method_code', '!=', 'check_printing')], 'required': [('payment_method_code', '=', 'check_printing')]}"
+                       options="{'no_create_edit': True, 'no_create': True}"/>
+                <field name="cheque_transaction_date"
+                       attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly': [('state', 'in', ['posted','cancel'])],
+                       'required': ['&amp;', ('payment_method_code', '=', 'check_printing'), ('is_guarantee_cheque', '=', False)]}"/>
+                <field name="cheque_payee_name"
+                       attrs="{'invisible': [('payment_method_code', '!=', 'check_printing')], 'readonly': [('state', 'in', ['posted','cancel'])],}"/>
+
+                <field name="journal_type" invisible="1"/>
+                <field name="is_open_cheque_leaf" invisible="1"/>
+
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="options">{'no_create_edit': True,'no_create':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id'][2]" position="attributes">
+                <attribute name="options">{'no_create_edit': True,'no_create':True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_method_line_id']" position="attributes">
+                <attribute name="string">Payment Mode</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_type']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="attributes">
+                <attribute name="string">Narration</attribute>
+            </xpath>
+            <xpath expr="//label[@for='amount']" position="before">
+                <field name="currency_id" options="{'no_create': True, 'no_open': True}" required="1"
+                       attrs="{'readonly': [('state', '!=', 'draft')]}" groups="base.group_multi_currency"/>
+            </xpath>
+            <xpath expr="//field[@name='is_internal_transfer']" position="after">
+                <field name="is_vendor_prepayment" attrs="{'readonly': [('state', '!=', 'draft')],'invisible': [('payment_type', '=', 'inbound')]}"/>
+            </xpath>
+            <xpath expr="//div[@name='amount_div']/field[@name='currency_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='mark_as_sent']" position="after">
+                <button name="update_cheque_leaf_wizard" string="Update Cheque No." type="object"
+                        attrs="{'invisible':['|',('payment_method_code', '!=', 'check_printing'),('state', '!=', 'posted')]}"/>
+                <button name="action_cheque_open" string="Keep cheque leaf open" type="object"
+                       attrs="{'invisible': ['|', ('state', '!=', 'cancel'), ('is_open_cheque_leaf', '=', True)]}"/>
+
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_matched_journal_entries" type="object"
+                        string="Matched Entries" class="oe_stat_button"
+                        icon="fa-bars"
+                        groups="account.group_account_user"
+                        attrs="{'invisible': [('state', '!=', 'posted')]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Matched</span>
+                                <span class="o_stat_text">Entries</span>
+                            </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

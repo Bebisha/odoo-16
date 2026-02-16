@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="building_wise_invoice_report_wizard_form_view" model="ir.ui.view">
+        <field name="model">building.wise.invoice.report</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <group>
+                    <group>
+                        <field name="year"/>
+                        <field name="property_id"/>
+                    </group>
+                    <group>
+                        <field name="month"/>
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+                    </group>
+
+                </group>
+                <br/>
+                <footer>
+                    <button name="print_xlsx" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="building_wise_invoice_report_action" model="ir.actions.act_window">
+        <field name="name">Building Wise Invoice Report</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">building.wise.invoice.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="building_wise_invoice_report_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="building_wise_invoice_report_wizard_menu_action" name="Building Wise Invoice Report"
+              parent="property_management.property_report_menu"
+              action="building_wise_invoice_report_action"/>
+</odoo>

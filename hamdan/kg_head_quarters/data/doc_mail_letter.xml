@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="doc_letter_email" model="mail.template">
+            <field name="name">Document Expiration</field>
+            <field name="model_id"
+                   ref="kg_head_quarters.model_hr_document"/>
+            <field name="email_from">"{{ object.company_id.name }}" &lt;{{ (object.company_id.email or user.email) }}&gt;</field>
+            <field name="subject">Expiry Notification of {{ object.name }}</field>
+            <field name="description">Document Expiry Notification mail for employees.</field>
+            <field name="email_to">{{ (not object.employee_id and object.employee_id.work_email or '') }}</field>
+            <field name="partner_to">{{ object.employee_id.id or '' }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <div style="margin: 0px; padding: 0px;">
+                        <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                            Dear <t t-out="object.employee_id.name or ''">Brandon Freeman</t>,
+                            <br/>
+                            <br/>
+                            Your
+                            <strong t-out="object.name or ''"/>
+                            is going to expire on
+                            <strong t-out="object.expiry_date or ''"/>
+                            <br/>
+                            <br/>
+                            Please renew it before the expiry date
+                            <br/>
+                            <br/>
+                            Regards,
+                            <br/>
+                            <t t-out="object.company_id.name"/>
+                        </p>
+                    </div>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

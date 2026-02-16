@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="cash_deposit_form" model="ir.ui.view">
+        <field name="model">cash.deposit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                            name="confirm_order"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"
+                    />
+                    <button name="validate" string="Validate" type="object" class="btn-primary"
+                            attrs="{'invisible': ['|',('state', 'not in', ['confirm','handover']),('is_deposit','=',False)]}"
+                    />
+                    <button name="handover_validate" string="Post" type="object" class="btn-primary"
+                            attrs="{'invisible': ['|',('state', '!=', 'confirm'),('is_deposit','=',True)]}"
+                    />
+
+                    <!--                                        <button name="get_report" string="Print" type="object"/>-->
+                    <button name="reset_to_draft" states="confirm,done" string="Back to Draft" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div name="button_box" position="inside">
+                        <button class="oe_stat_button" type="object" name="get_journal_entry"
+                                icon="fa-bars"
+                                attrs="{'invisible': [('entry_count', '=', 0)]}">
+                            <field string="Journal Entry" name="entry_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <b>
+                            <field name="operation_type" invisible="0"/>
+                        </b>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group name="main">
+                        <group name="left">
+                            <field name="order_date" attrs="{'invisible': [('operation_type', '!=', 'order')]}"/>
+                            <field name="currency_id" groups="base.group_multi_currency"/>
+                            <field name="operation_type" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+
+                            <field name="currency_id" invisible="1"/>
+                            <field name="bank_journal_id"
+                                   attrs="{'invisible': [('is_deposit', '!=', True)],'required':[('is_deposit','=',True)]}"/>
+                            <field name="cash_journal_id"/>
+                            <field name="handover_journal_id"
+                                   attrs="{'invisible': [('operation_type', '=', 'deposit')],'required':[('operation_type','=','handover')]}"/>
+                        </group>
+                        <group name="right">
+                            <field name="date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="is_deposit" readonly="1" force_save="1"/>
+                            <field name="is_reconcile" optional="show"/>
+                            <field name="total_amount"/>
+
+                                                        <field name="move_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="line_ids" nolabel="1" colspan="2"
+                                   context="{'default_currency_id': currency_id}">
+                                <tree editable="bottom">
+                                    <field name="name" width="120"/>
+                                    <field name="amount" sum="1" width="150"/>
+<!--                                                                        <field name="qty"/>-->
+<!--                                                                        <field name="subtotal" sum="1"/>-->
+                                    <field name="currency_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <group name="notes" string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="cash_deposit_tree" model="ir.ui.view">
+        <field name="model">cash.deposit</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="operation_type" optional="hide"/>
+                <field name="name" decoration-bf="1"/>
+                <field name="order_date"/>
+                <field name="date"/>
+                <field name="bank_journal_id"/>
+                <field name="cash_journal_id"/>
+                <field name="total_amount" decoration-bf="1"/>
+                <field name="currency_id" groups="base.group_multi_currency" optional="hide"/>
+                <field name="is_reconcile" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'confirmed'"
+                       decoration-success="state == 'done'"
+                />
+            </tree>
+        </field>
+    </record>
+    <record id="cash_deposit_search" model="ir.ui.view">
+        <field name="model">cash.deposit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="bank_journal_id"
+                       domain="[('type', '=', 'bank'), ('bank_account_id', '!=', False)]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group string="Group By" name="groupby">
+                    <filter name="date_groupby" string="Date" context="{'group_by': 'date'}"/>
+                    <filter name="cash_journal_groupby" string="Cash Account"
+                            context="{'group_by': 'cash_journal_id'}"
+                    />
+                    <filter name="bank_journal_id_groupby"
+                            string="Bank Account"
+                            context="{'group_by': 'bank_journal_id'}"
+                    />
+                    <filter name="currency_groupby" string="Currency" context="{'group_by': 'currency_id'}"/>
+                    <filter name="state_groupby" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="cash_deposit_action" model="ir.actions.act_window">
+        <field name="name">Cash Deposits / Handover</field>
+        <field name="res_model">cash.deposit</field>
+        <field name="view_mode">tree,form</field>
+        <!--        <field name="domain">[('operation_type', '=', 'deposit')]</field>-->
+        <!--        <field name="context">{'default_operation_type': 'deposit'}</field>-->
+    </record>
+    <menuitem
+            id="menu_cash_deposit"
+            action="cash_deposit_action"
+            parent="menu_enquiry"
+            sequence="2"
+    />
+
+</odoo>

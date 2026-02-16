@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="debit_note_report">
+        <t t-call="web.html_container">
+            <!--            <t t-foreach="docs" t-as="o">-->
+            <div class="page">
+
+                <div class="oe_structure"/>
+                <style>
+                    table, td ,th{
+                    border-collapse: collapse;
+                    }
+
+                </style>
+                <table width="100%">
+                    <tr>
+                        <td>
+                            <strong>To</strong>
+                        </td>
+                        <td>
+
+                        </td>
+                        <td/>
+
+                        <td align="right">
+                            <strong>Date:
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d.%m.%Y')"
+                                />
+                            </strong>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="4">
+                            <strong>
+                                <span t-esc="form.get('partner_id')[1]"/>
+                            </strong>
+                        </td>
+
+
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <strong>Location:
+
+                                <t t-if="street">
+                                    <span t-esc="street"/>
+                                </t>
+                                <t t-if="street2">
+                                    <span t-esc="street2"/>
+                                </t>
+                                <t t-if="city">
+                                    <span t-esc="city"/>
+                                </t>
+                                <t t-if="state">
+                                    <span t-esc="state"/>
+                                </t>
+                                <t t-if="country">
+                                    <span t-esc="country"/>
+                                </t>
+                            </strong>
+                        </td>
+
+                    </tr>
+                    <br/>
+                    <tr>
+                        <td colspan="4">
+                            <center>
+                                <h2>
+                                    <strong>DEBIT NOTE</strong>
+                                </h2>
+                            </center>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="1" width="16%">
+                            <strong>Reference No.</strong>
+
+                        </td>
+                        <td width="2%">
+                            <strong>:</strong>
+                        </td>
+                        <td colspan="2">
+                            <!--                            NEED TO ADD-->
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td colspan="1" width="16%">
+                            <strong>Name.</strong>
+
+                        </td>
+                        <td width="2%">
+                            <strong>:</strong>
+
+                        </td>
+                        <td colspan="2">
+                            <span t-esc="form.get('partner_id')[1]"/>
+
+                        </td>
+
+                    </tr>
+                    <tr>
+
+
+                        <td colspan="1" width="16%">
+                            <strong>Supplier No.</strong>
+
+                        </td>
+                        <td width="2%">
+                            <strong>:</strong>
+
+                        </td>
+                        <td colspan="2">
+                            <span t-esc="customer_code"/>
+
+                        </td>
+                    </tr>
+                </table>
+                <br/>
+                <br/>
+                <table width="100%" style="border:1px solid;">
+                    <thead>
+                        <tr>
+                            <th height="100px" style="border:1px solid;background-color:yellow;" colspan="3">
+                                PARTICULARS
+                            </th>
+                            <th height="100px" style="border:1px solid;background-color:yellow;" width="30%"
+                                colspan="1">AMOUNT
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border:1px solid;padding:10px;" colspan="3">
+                                Amount Due For Payment As Per The Annexure Attached
+                                With This Debit Note
+                            </td>
+                            <td style="border:1px solid"/>
+                        </tr>
+                        <t t-set="i" t-value="1"/>
+                        <t t-set="total" t-value="0"/>
+                        <tr t-foreach="category" t-as="brands">
+                            <td style="border:1px solid;border-right:none;" colspan="1" width="40%">
+                            </td>
+                            <td align="left" colspan="2" style="border:1px solid;border-left:none">
+                                <span t-esc="i"/>
+                                )
+                                <t t-set="i" t-value="i+1"/>
+                                For
+                                <t t-esc="brands['brand']"/>
+                                Vehicle
+                            </td>
+
+
+                            <td style="border:1px solid" align="center">
+                                <span t-esc="'{:,.3f}'.format(brands['brand_total'])"/>
+                                <t t-set="total" t-value="total+brands['brand_total']"/>
+
+                            </td>
+
+
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="border:1px solid">
+
+                                <span t-esc="amount_in_words"/> ONLY
+
+                            </td>
+                            <td colspan="1" align="center">
+                                <strong>
+                                    <span t-esc="'{:,.3f}'.format(total)"/>
+                                </strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <div>
+                    Hamdan Trading Group - Dunlop Division
+                    <br/>
+                    Sales - Accounts
+
+                </div>
+                <br/>
+                <br/>
+                <br/>
+            </div>
+            <div class="page"/>
+            <table width="100%" style="font-size:12px;text-align:center;">
+
+                <thead>
+                    <tr>
+                        <td colspan="4" width="30%" align="center">
+                            <strong>Annexure to Debit Note No.:</strong>
+                        </td>
+                        <td colspan="3" width="70%" align='left'>
+                            <!--                                NEED TO ADD-->
+                        </td>
+                    </tr>
+                    <br/>
+                    <tr>
+                        <th style="border:1px solid;font-size:12px;width:5%;padding:10px;background-color:yellow;">
+                            S#
+                        </th>
+                        <th style="border:1px solid;font-size:12px;width:10%;padding:10px;background-color:yellow;">
+                            DATE
+                        </th>
+                        <th style="border:1px solid;font-size:12px;width:20%;padding:10px;background-color:yellow;">
+                            INVOICE NO
+                        </th>
+                        <th style="border:1px solid;font-size:12px;width:18%;padding:10px;background-color:yellow;">
+                            VEHICLE NO
+                        </th>
+                        <th style="border:1px solid;font-size:12px;width:18%;padding:10px;background-color:yellow;">
+                            LPO NO
+                        </th>
+                        <th style="border:1px solid;font-size:12px;width:18%;padding:10px;background-color:yellow;">
+                            VEH NAME
+                        </th>
+                        <th style="border:1px solid;font-size:12px;width:18%;padding:10px;background-color:yellow;">
+                            AMOUNT
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="i" t-value="1"/>
+                    <t t-set="debit_total" t-value="0"/>
+                    <tr t-foreach="debit" t-as="deb">
+                        <td align="center" style="border:1px solid;padding:10px;">
+                            <t t-esc="i"/>
+                            <t t-set="i" t-value="i+1"/>
+                        </td>
+                        <td style="border:1px solid;padding:10px;">
+                            <t t-esc="deb['date']"/>
+                        </td>
+                        <td style="border:1px solid;padding:10px;">
+                            <t t-esc="deb['invoice_no']"/>
+                        </td>
+                        <td style="border:1px solid;padding:10px;">
+                            <t t-esc="deb['vehicle_no']"/>
+                        </td>
+                        <td style="border:1px solid;padding:10px;">
+                            <t t-esc="deb['lpo_reference']"/>
+                        </td>
+                        <td style="border:1px solid;padding:10px;">
+                            <t t-esc="deb['vehicle_name']"/>
+                        </td>
+                        <td style="border:1px solid;padding:10px;">
+                            <span t-esc="'{:,.3f}'.format(deb['amount'])"/>
+                            <t t-set="debit_total" t-value="debit_total+deb['amount']"/>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td colspan="6" style="padding:10px;background-color:yellow;border:1px solid;">
+                            <center>
+                                <strong>TOTAL</strong>
+                            </center>
+                        </td>
+                        <td style="padding:10px;background-color:yellow;border:1px solid;">
+                            <strong>
+                                <span t-esc="'{:,.3f}'.format(debit_total)"/>
+                            </strong>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="7">
+                            <span t-esc="amount_in_words"/> ONLY
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="footer">
+                <table width="100%" class="table table-borderless table-condensed table-hover"
+                       style="text-align:center;font-size:10px;">
+                    <tr>
+                        <td align="right">
+                            <small align="right">
+                                <span>Page</span>
+                                <span class="page"/>
+                                |
+                                <span class="topage"/>
+                            </small>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <record id="action_print_debit_note" model="ir.actions.report">
+        <field name="name">Debit Note Report</field>
+        <field name="model">debit.note.wizard</field>
+        <field name="report_name">kg_dunlop.debit_note_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_dunlop.debit_note_report</field>
+
+    </record>
+</odoo>

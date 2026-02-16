@@ -1,0 +1,1358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="sale_report_id" name="Sale Order Report" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[@t-call='web.external_layout']" position="replace">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="o">
+                    <table class="table table-sm o_main_table table-borderless mt-4" style="display:none;name">
+                        <!-- In case we want to repeat the header, remove "display: table-row-group" -->
+                        <thead style="display: table-row-group">
+                            <tr>
+                                <th name="th_description" class="text-start">Description</th>
+                                <th name="th_quantity" class="text-end">Quantity</th>
+                                <th name="th_priceunit" class="text-end">Unit Price</th>
+                                <th name="th_discount" t-if="display_discount" class="text-end">
+                                    <span>Disc.%</span>
+                                </th>
+                                <th name="th_taxes" class="text-end">Taxes</th>
+                                <th name="th_subtotal" class="text-end">
+                                    <span groups="account.group_show_line_subtotals_tax_excluded">Amount</span>
+                                    <span groups="account.group_show_line_subtotals_tax_included">Total Price</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="sale_tbody">
+
+                            <t t-set="current_subtotal" t-value="0"/>
+
+                            <t t-foreach="lines_to_report" t-as="line">
+
+                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"
+                                   groups="account.group_show_line_subtotals_tax_excluded"/>
+                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_total"
+                                   groups="account.group_show_line_subtotals_tax_included"/>
+
+                                <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                    <t t-if="not line.display_type">
+                                        <td name="td_name">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td name="td_quantity" class="text-end">
+                                            <span t-field="line.product_uom_qty"/>
+                                            <span t-field="line.product_uom"/>
+                                        </td>
+                                        <td name="td_priceunit" class="text-end">
+                                            <span t-field="line.price_unit"/>
+                                        </td>
+                                        <td t-if="display_discount" class="text-end">
+                                            <span t-field="line.discount"/>
+                                        </td>
+                                        <td name="td_taxes" class="text-end">
+                                            <span t-out="', '.join(map(lambda x: (x.description or x.name), line.tax_id))"/>
+                                        </td>
+                                        <td t-if="not line.is_downpayment" name="td_subtotal"
+                                            class="text-end o_price_total">
+                                            <span t-field="line.price_subtotal"
+                                                  groups="account.group_show_line_subtotals_tax_excluded"/>
+                                            <span t-field="line.price_total"
+                                                  groups="account.group_show_line_subtotals_tax_included"/>
+                                        </td>
+                                    </t>
+                                    <t t-elif="line.display_type == 'line_section'">
+                                        <td name="td_section_line" colspan="99">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <t t-set="current_section" t-value="line"/>
+                                        <t t-set="current_subtotal" t-value="0"/>
+                                    </t>
+                                    <t t-elif="line.display_type == 'line_note'">
+                                        <td name="td_note_line" colspan="99">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                    </t>
+                                </tr>
+
+                                <t t-if="current_section and (line_last or doc.order_line[line_index+1].display_type == 'line_section') and not line.is_downpayment">
+                                    <tr class="is-subtotal text-end">
+                                        <td name="td_section_subtotal" colspan="99">
+                                            <strong class="mr16">Subtotal</strong>
+                                            <span t-out="current_subtotal"
+                                                  t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.pricelist_id.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+                    <t t-if="o.company_id.dunlop">
+                        <div class="page">
+                            <!--                            <br/>-->
+                            <t t-if="o.state in ['draft', 'sent']">
+                                <table class="table table-borderless"
+                                       style="width: 100%;margin-top:-40px">
+                                    <tbody>
+                                        <tr>
+                                            <th style="font-size:20px; text-align: center;">
+                                                QUOTATION
+                                            </th>
+                                        </tr>
+                                        <tr style="font-size: 13px;">
+                                            <td style="font-weight: bold;">Date :
+                                                <span t-field="o.date_order" t-options='{"format": "dd-MM-yyyy"}'/>
+                                                <br/>
+                                                <strong>Ref :</strong>
+                                                <span t-field='o.name'/>
+                                            </td>
+                                        </tr>
+                                        <!--                                        <tr style="font-size: 14px;">-->
+                                        <!--                                            <td style="font-weight: bold;">Ref :-->
+                                        <!--                                                <span t-field='o.name'/>-->
+                                        <!--                                            </td>-->
+                                        <!--                                        </tr>-->
+
+                                        <tr style="font-size: 14px;">
+                                            <td style="font-weight: bold;">To,
+                                                <br/>
+                                                <span t-field="o.partner_id.name"/>
+                                                <br/>
+                                                <t t-if="o.partner_id.street">
+                                                    <span t-field="o.partner_id.street"/>
+                                                    <br/>
+                                                </t>
+                                                <t t-if="o.partner_id.street2">
+                                                    <span t-field="o.partner_id.street2"/>
+                                                    <br/>
+                                                </t>
+                                                <t t-if="o.partner_id.city">
+                                                    <span t-field="o.partner_id.city"/>
+                                                    <br/>
+                                                </t>
+                                                <t t-if="o.partner_id.state_id">
+                                                    <span t-field="o.partner_id.state_id.name"/>
+                                                    <br/>
+                                                </t>
+                                                <t t-if="o.partner_id.country_id">
+                                                    <span t-field="o.partner_id.country_id.name"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                        <!--                                        <tr style="height:20px"/>-->
+                                        <tr>
+                                            <td style="font-size:13px;font-weight: normal;">
+                                                We thank you very much for the enquiry for tires and we are pleased
+                                                to quote our best prices for your requirement
+                                            </td>
+                                        </tr>
+                                        <!--                                        <tr style="height:20px"/>-->
+                                    </tbody>
+                                </table>
+                                <table style="width: 100%; border:1px solid black;border-spacing: 0; border-collapse: separate;">
+                                    <thead>
+                                        <tr style="background-color:yellow; font-size: 14px;">
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center" rowspan="2">
+                                                S.NO
+                                            </th>
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center" rowspan="2">
+                                                DESCRIPTION
+                                            </th>
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+
+                                                class="text-center"
+                                                rowspan="2">
+                                                BRAND
+                                            </th>
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                ORIGIN
+                                            </th>
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                QTY
+                                            </th>
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                UNIT PRICE
+
+                                            </th>
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                TAX
+                                            </th>
+                                            <th style="width:2px;border-bottom:1px solid black;" class="text-center"
+                                                rowspan="2">
+                                                TOTAL AMOUNT
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="i" t-value="1"/>
+                                        <tr t-foreach="o.order_line" t-as="line" style="font-size: 13px;">
+                                            <td style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-esc="i"/>
+                                                <t t-set="i" t-value="i+1"/>
+                                            </td>
+                                            <td style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-field="line.name"/>
+                                            </td>
+                                            <td style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-field="line.product_template_id.brand_id.name"/>
+                                            </td>
+                                            <td style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-field="line.product_template_id.origin_id.name"/>
+
+                                            </td>
+                                            <td style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-field="line.product_uom_qty"/>
+                                            </td>
+                                            <td style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_unit"/>
+
+                                                <!--                                                <span t-esc="'%.2f'%(line.price_unit)"/>-->
+                                            </td>
+
+                                            <td style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_tax"/>
+
+                                                <!--                                                <span t-esc="'%.2f'%(line.price_unit)"/>-->
+                                            </td>
+                                            <td style="width:2px;padding:10px;border-bottom:1px solid black;"
+                                                class="text-center">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_total"/>
+                                                <!--                                                <span t-esc="'%.3f'%(line.price_subtotal)"/>&ndash;&gt;-->
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <br/>
+                                <table class="table table-borderless" width="100%">
+                                    <tr style="font-size:13px">
+                                        <td colspan="2" style="width:55%" align="right">
+                                            Amount Excluding VAT :
+                                        </td>
+                                        <td align="right" style="padding-right:10px">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_untaxed"/>
+
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size:13px">
+                                        <td style="width:5%"/>
+                                        <td style="width:55%">
+                                            VAT Amount :
+                                        </td>
+                                        <td align="right" style="padding-right:10px">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_tax"/>
+
+                                            <!--                                        <span t-esc="o.amount_tax"/>-->
+                                        </td>
+                                    </tr>
+                                    <tr style="width:100%; font-size:13px">
+                                        <td style="width:80%">
+                                            IN WORDS:
+                                            <span t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                            only
+                                        </td>
+
+
+                                        <td>
+                                            TOTAL
+                                            <span t-esc="o.currency_id.name"/> :
+
+                                        </td>
+                                        <td>
+
+                                            <span text-align="right"
+                                                  t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_total"/>
+                                        </td>
+
+
+                                    </tr>
+                                </table>
+                                <table class="table table-borderless" width="100%">
+<!--                                    <tr>-->
+<!--                                        <td style="font-weight: bold;font-size: 13px;">-->
+<!--                                            <span style="color: red;text-decoration: underline;">5% VAT WILL BE-->
+<!--                                                APPLICABLE AGAINST THE TOTAL-->
+<!--                                                INVOICE AMOUNT-->
+<!--                                            </span>-->
+<!--                                        </td>-->
+
+
+<!--                                    </tr>-->
+                                    <!--                                    <tr style="height:20px"/>-->
+                                    <tr style="font-size:12px;">
+                                        <td colspan="2">
+                                            <span>
+                                                <b>Availability:</b>
+                                                Ex-Stock subject to prior sale. In an unlikely event of
+                                                the
+                                                sizes not available in stock with us, the same will be
+                                                made available within 4 weeks from the date of receipt of your
+                                                confirmation to buy this size from us
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <!--                                    <tr style="height:20px"/>-->
+                                    <tr style="font-size:12px;">
+                                        <td colspan="2">
+                                            <span><b>Warranty:</b>All Dunlop Tyres 5 Years and Other Brand Tires 1 year
+                                                guaranteed against any manufacturing defect in material and/ or
+                                                workmanship. However, the performance of the tires depends on their
+                                                conditions of use. In case of any failure, Sales Engineer will examine
+                                                the tire and determine the cause of damage. All accidental damages as
+                                                well as damages due to abuse of the tire will not fall under the purview
+                                                of Warranty
+                                                <br/>
+                                                <br/>
+
+                                                We trust the above offer will meet with your kind approval and look
+                                                forward to receiving your valued order at an early date.
+                                                <br/>
+                                                <br/>
+
+                                                We take this opportunity to assure you of our best services and personal
+                                                attention at all times.
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <!--                                    <tr style="height:20px"/>-->
+                                    <!--                                    <tr>-->
+                                    <!--                                        <td colspan="2">-->
+
+                                    <!--                                            <span t-raw="o.note"/>-->
+                                    <!--                                        </td>-->
+                                    <!--                                    </tr>-->
+                                    <!--                                    <tr style="height:20px"/>-->
+                                    <tr style="height:25px;font-size: 14px;">
+                                        <td colspan="2">
+                                            <b>Thanks and Regards</b>
+                                        </td>
+                                    </tr>
+                                    <tr style="font-size: 14px;">
+                                        <td>
+                                            <b>
+                                                <t t-esc="o.user_id.name"/>
+                                                <br/>
+                                                GSM:
+                                                <t t-esc="o.user_id.phone"/>
+                                                <br/>
+                                                Email:
+                                                <t t-esc="o.user_id.login"/>
+                                                <br/>
+                                                For HAMDAN TRADING GROUP(DUNLOP TYRE DIVISION)
+                                            </b>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <table class="table table-borderless roundedCorners" align="left"
+                                       style="width:100%;
+                            border-radius: 25px; border-collapse: none; border-spacing: 0;
+                            border-collapse: separate;">
+                                    <tr style="width=100%; height: 90px;font-size:14px">
+                                        <td class="roundedCorners"
+                                            style="width:55%; border-radius: 25px; border: 1px solid black;padding-left:20px;padding-top:15px;">
+                                            <div>
+                                                Order Date:
+                                                <span t-field="o.date_order"/>
+                                                <br/>
+                                                Order Reference:
+                                                <span t-field="o.lpo"/>
+                                                <!--                                        please add order reference-->
+                                                <br/>
+                                                Desc:
+                                                <span t-field="o.desc"/>
+                                                <!--                                        please add decs-->
+                                            </div>
+
+                                        </td>
+                                        <td style="border-top:none;border-bottom:none;width:5%;"/>
+                                        <td class="roundedCorners"
+                                            style="width:45%; border-radius: 25px; border: 1px solid black;text-align:center">
+
+                                            <span style="font-weight:bold;" text-align="center">FOR HAMDAN TRADING GROUP
+                                                LLC
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </table>
+
+
+                                <div class="footer">
+                                    <table class=" table table-borderless" width="100%" style="font-size: 15px;">
+                                        <tr style="text-align:center">
+
+                                            <td>
+                                                <hr style="border: 1px solid black; width: 200%;"/>
+                                                <img t-if="o.company_id.quotation_footer"
+                                                     t-att-src="image_data_uri(o.company_id.quotation_footer)"
+                                                     style="width:100%;height:50px"/>
+                                                <br/>
+                                                <br/>
+                                                <br/>
+                                                ALWADI ALKABIR SHOWROOM TEL: 24811458, FAX: 24814380, P. O BOX 608
+                                                P.C 112.RUWI <b>_MUSCAT</b> SOHAR SHOWROOM TEL; 26846433, INDUSTRIAL
+                                                AREA,
+                                                NEAR ROYAL HOSPITAL<b>_SOHAR</b> SALALAH SHOWROOM TEL: 23291561, FAX:
+                                                23297035, P.O BOX 190, PC-211
+                                                <b>_SALALAH</b>
+
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                            </t>
+
+
+                            <!--                            </center>-->
+                            <t t-if="o.state not in ['draft', 'sent']">
+                                <center>
+                                    <table class="table table-borderless"
+                                           style="width: 20%; border: 1px solid black; height:30px;margin-top:-40px">
+                                        <tbody>
+                                            <tr>
+                                                <th class="text-center" style="font-size:20px;">
+                                                    SALE ORDER
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </center>
+
+                                <span style="font-size:14px">VATIN:
+                                    <t t-esc='o.partner_id.vat'/>
+                                </span>
+                                <br/>
+                                <table class="table table-borderless roundedCorners"
+                                       style="width:100%; height: 50px;
+                            border-radius: 25px; border:1px solid black; border-collapse: none; border-spacing: 0;
+                            border-collapse: separate;font-size:14px">
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-center"
+                                                style="padding:10px;border-right:1px solid black; border-bottom:none;">
+                                            </td>
+                                            <td class="text-center"
+                                                style="padding:10px;border-bottom:1px solid black;width:20%">
+                                                REF.NO.
+                                                <span t-field='o.name'/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:10px;border-right:1px solid black; border-bottom:none;text-align: center;">
+                                                <t t-if='o.partner_id'>
+                                                    <span t-field='o.partner_id.name'/>
+                                                    <br/>
+                                                </t>
+
+                                                <t t-if='o.partner_id.street'>
+                                                    <span t-field='o.partner_id.street'/>
+                                                    <br/>
+                                                </t>
+
+                                                <t t-if='o.partner_id.street2'>
+                                                    <span t-field='o.partner_id.street2'/>
+                                                    <br/>
+                                                </t>
+
+                                                <t t-if='o.partner_id.city'>
+                                                    <span t-field='o.partner_id.city'/>
+                                                    <br/>
+                                                </t>
+
+                                                <t t-if='o.partner_id.state_id'>
+                                                    <span t-field='o.partner_id.state_id'/>
+                                                    <br/>
+                                                </t>
+
+                                                <t t-if='o.partner_id.zip'>
+                                                    <span t-field='o.partner_id.zip'/>
+                                                    <br/>
+                                                </t>
+
+                                                <t t-if='o.partner_id.country_id'>
+                                                    <span t-field='o.partner_id.country_id'/>
+                                                    <br/>
+                                                </t>
+
+                                            </td>
+                                            <td style="padding:10px;
+                                     border-left:1px; border-bottom:none;width:50%;">
+                                                Delivery Date:
+                                                <span t-field="o.commitment_date"/>
+
+                                                <br/>
+                                                <br/>
+                                                Payment Period:
+                                                <span t-field='o.payment_term_id'/>
+                                                <br/>
+                                                <br/>
+                                                Sales Person:
+                                                <span t-field='o.user_id.name'/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-center"
+                                                style="padding:10px;border-right:1px solid black">
+                                            </td>
+                                            <td class="text-center"
+                                                style="padding:10px;">
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <br/>
+                                <table class="table table-borderless roundedCorners"
+                                       style="border-radius: 25px; border:1px solid black;border-spacing: 0;
+                            border-collapse: separate;">
+                                    <thead>
+                                        <tr style="font-size:14px">
+                                            <th style="width:1px;border-right:1px solid black;border-bottom:1px solid black;padding:10px;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                S.NO
+                                            </th>
+                                            <th style="padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                DESCRIPTION
+                                            </th>
+                                            <th style="padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                IMAGE
+                                            </th>
+                                            <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                QTY
+                                            </th>
+                                            <th style="width:6px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                RATE
+                                            </th>
+                                            <th style="width:1px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                TAX
+                                            </th>
+                                            <th style="width:1%;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                DISCOUNT
+                                            </th>
+                                            <th style="width:1px;padding:10px;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                AMOUNT
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="i" t-value="1"/>
+                                        <tr t-foreach="o.order_line" t-as="line" style="font-size:13px">
+                                            <td style="height:5px;border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <span t-esc="i"/>
+                                                <t t-set="i" t-value="i+1"/>
+                                            </td>
+                                            <td style="border-right:1px solid black;text-align:left;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <span t-field="line.name"/>
+                                            </td>
+                                            <td style="border-right:1px solid black;text-align:left;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <div width="50%">
+                                                    <center>
+                                                        <img t-if='line.product_template_id.image_1920'
+                                                             t-att-src='image_data_uri(line.product_template_id.image_1920)'
+                                                             style="margin: 0px; height: 48px;"
+                                                             alt='Logo'/>
+                                                    </center>
+
+                                                </div>
+                                            </td>
+                                            <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <span t-field="line.product_uom_qty"/>
+                                                <br/>
+                                                <span/>
+                                            </td>
+                                            <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_unit"/>
+
+                                                <!--                                                <span t-esc="'%.3f'%(line.price_unit)"/>-->
+                                            </td>
+                                            <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_tax"/>
+
+                                                <!--                                                <span t-esc="'%.2f'%(line.tax_id.amount)"/>-->
+                                            </td>
+                                            <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <span t-field="line.discount"/>
+                                                %
+                                            </td>
+                                            <td style="text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_total"/>
+
+                                                <!--                                                <span t-esc="'%.3f'%(line.price_subtotal)"/>-->
+                                            </td>
+                                        </tr>
+                                        <t t-if="len(o.order_line)&lt;5">
+                                            <tr t-foreach="range(5-len(o.order_line))" t-as="k"
+                                                style="height: 10px">
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="text-align:left;"/>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+
+                                <br/>
+                                <table class="table table-borderless" style="font-size:14px">
+                                    <tr>
+                                        <td style="width:5%"/>
+                                        <td style="width:55%">
+                                            Amount Excluding VAT
+                                        </td>
+                                        <td style="width:1%">
+
+                                            <span t-field='o.amount_untaxed'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="width:5%"/>
+                                        <td style="width:55%">
+                                            VAT Amount
+                                        </td>
+                                        <td style="width:1%">
+                                            <span t-esc="o.amount_tax"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <hr class="mt8 mb8"/>
+                                <table class="table table-borderless">
+                                    <tr style="width:100%; font-size:15px">
+                                        <td style="width:80%">
+                                            IN WORDS:
+                                            <span t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                            only
+                                        </td>
+                                        <td/>
+                                        <td/>
+                                        <td style="width:50%">
+                                            TOTAL R.O:
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % o.amount_total"/>
+
+                                            <!--                                            <t t-esc="'{0:,.2f}'.format(o.amount_total)"/>-->
+                                        </td>
+                                    </tr>
+                                </table>
+                                <t t-if="o.state == 'draft' and o.sale_order_option_ids.product_id">
+                                    <h3>
+                                        Options
+                                    </h3>
+                                    <table class="roundedCorners table table-borderless" style="border-radius: 25px; border:1px solid black; border-spacing: 0;
+                            border-collapse: separate;width: 100%; height: 100px;">
+                                        <thead>
+                                            <tr>
+                                                <th style="border-right: 1px solid black;border-bottom:1px solid black;padding:10px;"
+                                                    class="text-center">
+                                                    DESCRIPTION
+                                                </th>
+                                                <th style="border-right: 1px solid black;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                    class="text-center"
+                                                    rowspan="2">
+                                                    IMAGE
+                                                </th>
+                                                <th style="border-bottom:1px solid black;padding:10px;"
+                                                    class="text-center">
+                                                    RATE
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="o.sale_order_option_ids" t-as="option">
+                                                <td style="border-right: 1px solid black;text-align:center;padding-top:5px">
+                                                    <span t-field="option.name"/>
+                                                </td>
+
+                                                <td style="border-right:1px solid black;text-align:left;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                    <div width="50%">
+                                                        <center>
+                                                            <img t-if='option.product_id.image_1920'
+                                                                 t-att-src='image_data_uri(option.product_id.image_1920)'
+                                                                 style="margin: 0px; height: 48px;"
+                                                                 alt='Logo'/>
+                                                        </center>
+
+                                                    </div>
+                                                </td>
+
+                                                <td style="text-align:center;padding-top:10px">
+                                                    <span t-esc="'%.3f'%(option.price_unit)"/>
+                                                </td>
+                                            </tr>
+                                            <t t-if="len(o.order_line)>=5">
+                                                <tr t-foreach="range(5-len(o.order_line))" t-as="k"
+                                                    style="height: 5px">
+                                                    <td style="border-right:1px solid black;text-align:left;"/>
+                                                    <td style="border-right:1px solid black;text-align:left;"/>
+                                                    <td style="text-align:left;"/>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                                <br/>
+                                <br/>
+                                <table class="roundedCorners table table-borderless" align="left"
+                                       style="width:100%;
+                            border-radius: 25px; border-collapse: none; border-spacing: 0;
+                            border-collapse: separate;">
+                                    <tr style="width=100%; height: 90px;font-size:13px">
+                                        <td class="roundedCorners"
+                                            style="width:55%; border-radius: 25px; border: 1px solid black;padding-left:20px;padding-top:15px;">
+                                            <div>
+                                                Order Date:
+                                                <span t-field="o.date_order"/>
+                                                <br/>
+                                                Order Reference:
+                                                <span t-field="o.lpo"/>
+                                                <!--                                        please add order reference-->
+                                                <br/>
+                                                Desc:
+                                                <span t-field="o.desc"/>
+                                                <!--                                        please add decs-->
+                                            </div>
+
+                                        </td>
+                                        <td style="border-top:none;border-bottom:none;width:5%;"/>
+                                        <td class="roundedCorners"
+                                            style="width:45%; border-radius: 25px; border: 1px solid black;text-align:center">
+
+                                            <span style="font-weight:bold;" text-align="center">FOR HAMDAN TRADING
+                                                GROUP
+                                                LLC
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </t>
+                            <!--                            </center>-->
+                        </div>
+                    </t>
+                    <t t-elif="o.company_id.travel_tourism">
+                        <div class="page">
+                            <style>
+                                td{
+                                padding-left:10px;
+                                padding-right:10px;
+                                color:black
+                                }
+                            </style>
+                            <br/>
+                            <table class="table table-borderless" style="width:100%;border-top:1px solid black;
+                            border-left:1px solid black;border-right:1px solid black;margin-top:-60px">
+                                <tr>
+                                    <td colspan="6" height="5px"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6">
+                                        <center>
+                                            <t t-if="o.state == 'draft'">
+                                                <h3 style="font-size:20px;">
+                                                    <b>QUOTATION</b>
+                                                </h3>
+                                            </t>
+                                            <t t-else="o.state == 'sale'">
+                                                <h3 style="font-size:20px;">
+                                                    <b>SALE ORDER</b>
+                                                </h3>
+                                            </t>
+
+                                        </center>
+                                    </td>
+                                </tr>
+                                <!--                                <tr>-->
+                                <!--                                    <td height="10px" colspan="6"/>-->
+                                <!--                                </tr>-->
+                                <tr style="width:100%;padding:6px;height:30px;padding-left:6px; font-size:14px">
+                                    <td width="14%">
+                                        <b>
+                                            Client Name
+                                            <!--                                                <span t-field="o.partner_id.name"/>-->
+                                        </b>
+                                    </td>
+                                    <td width="2%">
+                                        <b>:</b>
+                                    </td>
+                                    <td width="350px">
+                                        <span t-field="o.partner_id.name"/>
+
+                                    </td>
+                                    <td style="padding-left:20px">
+                                        <b>
+                                            Ref.No
+                                            <!--                                                <span t-field="o.name"/>-->
+                                        </b>
+                                    </td>
+                                    <td width="2%">
+                                        <b>:</b>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.name"/>
+
+                                    </td>
+                                </tr>
+                                <tr style="padding:6px;height:30px;padding-left:6px; border-bottom:1px solid black;font-size:14px">
+                                    <td>
+                                        <b>
+                                            <!--                                            Lpo Ref-->
+                                        </b>
+                                    </td>
+                                    <td>
+                                        <!--                                        <b>:</b>-->
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                    <td style="padding-left:20px">
+                                        <b>
+                                            Date
+                                            <!--                                                <span t-field="o.date_order"/>-->
+                                        </b>
+                                    </td>
+                                    <td>
+                                        <b>:</b>
+                                    </td>
+                                    <td>
+                                        <span t-field="o.date_order"/>
+                                        <!---->
+                                    </td>
+                                </tr>
+                            </table>
+                            <table class=" table table-borderless" style="width:100%; border:1px black;
+                            border-left:1px solid black;border-right:1px solid black;border-collapse: collapse;padding-left:0px;color:black ">
+                                <thead>
+                                    <tr style="background-color: yellow;">
+                                        <th style="width:10%;text-align:center;padding:6px;
+                                            border-top:1px solid black;padding:8px;border-right:1px solid black;"
+                                            class="text-center">SR
+                                        </th>
+                                        <th style="width:40%;text-align:center;padding:6px;
+                                            border-top:1px solid black;border-left:1px solid black;padding:8px;border-right:1px solid black;"
+                                            class="text-center">PASSENGER DETAILS / TICKET No.
+                                        </th>
+                                        <th style="width:40%;text-align:center;padding:6px;
+                                            border-top:1px solid black;border-left:1px solid black;padding:8px;border-right:1px solid black;"
+                                            class="text-center">SECTOR / AIRLINE
+                                        </th>
+                                        <th style="width:10%:text-align:center;padding:8px;border-right:1px solid black;
+                                            border-top:1px solid black;border-left:1px solid black;padding:6px;"
+                                            class="text-center">AMOUNT(OMR)
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <t t-set="total_amount" t-value="0"/>
+                                <tbody style="text-align:center;padding:80px;border:1px solid black;">
+                                    <t t-set="i" t-value="1"/>
+                                    <!--                                    <tr t-foreach="o.enquiry_id.flight_ticket_ids" t-as="ticket">-->
+                                    <tr t-foreach="o.order_line" t-as="line">
+                                        <td style="border-right:1px solid black">
+                                            <span t-esc="i"/>
+                                            <t t-set="i" t-value="i+1"/>
+                                        </td>
+                                        <td style="border-right:1px solid black" align="left">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td style="border-right:1px solid black" align="left">
+                                            <t t-if="line.airline_prfd">
+                                                <span t-field="line.airline_prfd"/>
+                                            </t>
+
+                                            <t t-if="line.bus_prfd">
+                                                <span t-field="line.bus_prfd"/>
+                                            </t>
+                                        </td>
+                                        <td style="border-right:1px solid black" align="right">
+                                            <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % line.price_subtotal"/>
+
+                                            <!--                                            <span t-esc="'%.3f'%(line.price_subtotal)"/>-->
+                                            <t t-set="total_amount" t-value="total_amount+line.price_subtotal"/>
+                                        </td>
+                                    </tr>
+                                    <!--                                </tr>-->
+                                    <t>
+                                        <tr t-foreach="range(18-len(o.order_line))" t-as="k"
+                                            style="height: 8px; border-bottom:1px black;">
+                                            <td style="border-right:1px solid #484848;text-align:left;"/>
+                                            <td style="border-right:1px solid #484848;text-align:left;"/>
+                                            <td style="border-right:1px solid #484848;text-align:left;"/>
+                                            <td style="text-align:left;border-right:1px solid black;"/>
+                                        </tr>
+                                    </t>
+                                    <tr style="width:100%;border-top:1px solid black;border-left:1px solid black;padding:6px;border-right:1px solid black;height:30px">
+                                        <td colspan="3" style="padding-top:5px">
+                                            <b>
+                                                <span style="padding-left:500px;">
+                                                    TOTAL AMOUNT
+                                                </span>
+                                            </b>
+                                        </td>
+                                        <td colspan="2">
+                                            <b>
+                                                <span t-esc="'%.{0}f'.format(o.env.company.currency_id.decimal_places) % total_amount"/>
+
+                                                <!--                                                <t t-esc="'{0:,.3f}'.format(total_amount)"/>-->
+                                            </b>
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+                            <table class=" table table-borderless" style="width:100%; border:1px black;border-bottom:1px solid black;
+                            border-left:1px solid black;border-right:1px solid black;height:130px;">
+                                <tr style="border-top: 1px solid black;">
+                                    <td style="padding-left:100px">
+                                        <b>
+                                            Amount in Words :
+                                            <span t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                        </b>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-left:580px;text-align:center;">
+                                        <b>
+                                            FOR
+                                            <br/>
+                                            <span t-field='o.company_id.name'/>
+                                        </b>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="footer">
+                                <table class=" table table-borderless" width="100%" style="font-size: 14px;">
+                                    <tr>
+                                        <td style="font-size: 22; padding-right: 200px;">
+                                            <hr style="border: 1px solid black; width: 200%;"/>
+                                            <b>
+                                                CONDITIONS:- 1) Credit Period :
+                                                <span t-field="o.payment_term_id"/>
+
+                                                <span style="display: block; padding-left: 158px;">
+                                                    2) If failed to pay before the credit period, 2% interest will be
+                                                    charged on the overdue amount.
+                                                </span>
+                                            </b>
+                                        </td>
+                                    </tr>
+
+                                    <td/>
+                                    <td/>
+                                    <td/>
+                                    <tr>
+                                        <td style="font-size: 13;text-align:center">
+                                            <b>
+                                                <span t-field='o.company_id.email'/>
+                                            </b>
+                                            <hr style="border: 1px solid black; width: 20%;"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-if="not (o.company_id.dunlop or o.company_id.travel_tourism or o.company_id.transport)">
+                        <div class="page">
+
+                            <center>
+                                <table style="margin-top:-50px">
+                                    <br/>
+                                    <t t-if="o.state == 'draft'">
+                                        <table style="width: 20%; border: 1px solid black; height:30px;">
+                                            <tbody>
+                                                <tr>
+                                                    <th class="text-center" style="font-size:20px;">
+                                                        QUOTATION
+                                                    </th>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </t>
+                                    <t t-else="o.state == 'sale'">
+                                        <table style="width: 20%; border: 1px solid black; height:30px;">
+                                            <tbody>
+                                                <tr>
+                                                    <th class="text-center" style="font-size:20px;">
+                                                        SALE ORDER
+                                                    </th>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </t>
+                                </table>
+                            </center>
+
+                            VATIN:
+                            <span t-field='o.partner_id.vat'/>
+                            <br/>
+                            <table class="table table-borderless roundedCorners"
+                                   style="width:100%; height: 50px;
+                            border-radius: 25px; border:1px solid black; border-collapse: none; border-spacing: 0;
+                            border-collapse: separate;">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center"
+                                            style="padding:10px;border-right:1px solid black; border-bottom:none;">
+                                        </td>
+                                        <td class="text-center"
+                                            style="padding:10px;border-bottom:1px solid black;width:20%">
+                                            REF.No.
+                                            <span t-field='o.name'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:10px;border-right:1px solid black; border-bottom:none;text-align: center;">
+                                            <t t-if='o.partner_id'>
+                                                <span t-field='o.partner_id.name'/>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if='o.partner_id.street'>
+                                                <span t-field='o.partner_id.street'/>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if='o.partner_id.street2'>
+                                                <span t-field='o.partner_id.street2'/>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if='o.partner_id.city'>
+                                                <span t-field='o.partner_id.city'/>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if='o.partner_id.state_id'>
+                                                <span t-field='o.partner_id.state_id'/>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if='o.partner_id.zip'>
+                                                <span t-field='o.partner_id.zip'/>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if='o.partner_id.country_id'>
+                                                <span t-field='o.partner_id.country_id'/>
+                                                <br/>
+                                            </t>
+
+                                        </td>
+                                        <td style="padding:10px;
+                                     border-left:1px; border-bottom:none;width:50%;">
+                                            Delivery Date:
+                                            <span t-field="o.commitment_date"/>
+
+                                            <br/>
+                                            <br/>
+                                            Payment Period:
+                                            <span t-field='o.payment_term_id'/>
+                                            <br/>
+                                            <br/>
+                                            Sales Person:
+                                            <span t-field='o.user_id.name'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center"
+                                            style="padding:10px;border-right:1px solid black">
+                                        </td>
+                                        <td class="text-center"
+                                            style="padding:10px;">
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <table class=" table table-borderless roundedCorners"
+                                   style="border-radius: 25px; border:1px solid black;border-spacing: 0;
+                            border-collapse: separate;">
+                                <thead>
+                                    <tr>
+                                        <th style="width:1px;border-right:1px solid black;border-bottom:1px solid black;padding:10px;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            S.NO
+                                        </th>
+                                        <th style="padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            DESCRIPTION
+                                        </th>
+                                        <th style="padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            IMAGE
+                                        </th>
+                                        <th style="width:2px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            QTY
+                                        </th>
+                                        <th style="width:6px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            RATE
+                                        </th>
+                                        <th style="width:1px;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            TAX
+                                        </th>
+                                        <th style="width:1%;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            DISCOUNT
+                                        </th>
+                                        <th style="width:1px;padding:10px;border-bottom:1px solid black;"
+                                            class="text-center"
+                                            rowspan="2">
+                                            AMOUNT
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="i" t-value="1"/>
+                                    <tr t-foreach="o.order_line" t-as="line" style="font-size:14px">
+                                        <td style="height:5px;border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <span t-esc="i"/>
+                                            <t t-set="i" t-value="i+1"/>
+                                        </td>
+                                        <td style="border-right:1px solid black;text-align:left;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td style="border-right:1px solid black;text-align:left;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <div width="50%">
+                                                <center>
+                                                    <img t-if='line.product_template_id.image_1920'
+                                                         t-att-src='image_data_uri(line.product_template_id.image_1920)'
+                                                         style="margin: 0px; height: 48px;"
+                                                         alt='Logo'/>
+                                                </center>
+
+                                            </div>
+                                        </td>
+                                        <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <span t-field="line.product_uom_qty"/>
+                                            <br/>
+                                            <span/>
+                                        </td>
+                                        <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <span t-esc="'%.3f'%(line.price_unit)"/>
+                                        </td>
+                                        <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <span t-esc="'%.2f'%(line.tax_id.amount)"/>
+                                        </td>
+                                        <td style="border-right:1px solid black;text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <span t-field="line.discount"/>
+                                            %
+                                        </td>
+                                        <td style="text-align:center;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                            <span t-esc="'%.3f'%(line.price_subtotal)"/>
+                                        </td>
+                                    </tr>
+                                    <t t-if="len(o.order_line)&lt;8">
+                                        <tr t-foreach="range(8-len(o.order_line))" t-as="k"
+                                            style="height: 17px">
+                                            <td style="border-right:1px solid black;text-align:left;"/>
+                                            <td style="border-right:1px solid black;text-align:left;"/>
+                                            <td style="border-right:1px solid black;text-align:left;"/>
+                                            <td style="border-right:1px solid black;text-align:left;"/>
+                                            <td style="border-right:1px solid black;text-align:left;"/>
+                                            <td style="border-right:1px solid black;text-align:left;"/>
+                                            <td style="border-right:1px solid black;text-align:left;"/>
+                                            <td style="text-align:left;"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <br/>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td style="width:5%"/>
+                                    <td style="width:55%">
+                                        Amount Excluding VAT
+                                    </td>
+                                    <td style="width:1%">
+                                        <span t-field='o.amount_untaxed'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="width:5%"/>
+                                    <td style="width:55%">
+                                        VAT Amount
+                                    </td>
+                                    <td style="width:1%">
+                                        <span t-esc="o.amount_tax"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <hr class="mt8 mb8"/>
+                            <table class="table table-borderless">
+                                <tr style="width:100%">
+                                    <td style="width:80%">
+                                        IN WORDS:
+                                        <span t-esc="o.currency_id.amount_to_text(o.amount_total)"/>
+                                        only
+                                    </td>
+                                    <td/>
+                                    <td/>
+                                    <td style="width:50%">
+                                        TOTAL R.O:
+                                        <t t-esc="'{0:,.2f}'.format(o.amount_total)"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <t t-if="o.state == 'draft' and o.sale_order_option_ids.product_id">
+                                <h3>
+                                    Options
+                                </h3>
+                                <table class="table table-borderless roundedCorners" style="border-radius: 25px; border:1px solid black; border-spacing: 0;
+                            border-collapse: separate;width: 100%; height: 100px;">
+                                    <thead>
+                                        <tr>
+                                            <th style="border-right: 1px solid black;border-bottom:1px solid black;padding:10px;"
+                                                class="text-center">
+                                                DESCRIPTION
+                                            </th>
+                                            <th style="border-right: 1px solid black;padding:10px;border-right:1px solid black;border-bottom:1px solid black;"
+                                                class="text-center"
+                                                rowspan="2">
+                                                IMAGE
+                                            </th>
+                                            <th style="border-bottom:1px solid black;padding:10px;" class="text-center">
+                                                RATE
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="o.sale_order_option_ids" t-as="option">
+                                            <td style="border-right: 1px solid black;text-align:center;padding-top:5px">
+                                                <span t-field="option.name"/>
+                                            </td>
+
+                                            <td style="border-right:1px solid black;text-align:left;vertical-align:top;padding-bottom:8px;padding-top:10px">
+                                                <div width="50%">
+                                                    <center>
+                                                        <img t-if='option.product_id.image_1920'
+                                                             t-att-src='image_data_uri(option.product_id.image_1920)'
+                                                             style="margin: 0px; height: 48px;"
+                                                             alt='Logo'/>
+                                                    </center>
+
+                                                </div>
+                                            </td>
+
+                                            <td style="text-align:center;padding-top:10px">
+                                                <span t-esc="'%.3f'%(option.price_unit)"/>
+                                            </td>
+                                        </tr>
+                                        <t t-if="len(o.sale_order_option_ids)&lt;5">
+                                            <tr t-foreach="range(5-len(o.sale_order_option_ids))" t-as="k"
+                                                style="height: 10px">
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="border-right:1px solid black;text-align:left;"/>
+                                                <td style="text-align:left;"/>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <br/>
+                            <br/>
+                            <table class="table table-borderless roundedCorners" align="left"
+                                   style="width:100%;
+                            border-radius: 25px; border-collapse: none; border-spacing: 0;
+                            border-collapse: separate;">
+                                <tr style="width=100%; height: 90px;">
+                                    <td class="roundedCorners"
+                                        style="width:55%; border-radius: 25px; border: 1px solid black;padding-left:20px;padding-top:15px;">
+                                        <div>
+                                            Order Date:
+                                            <span t-field="o.date_order"/>
+                                            <br/>
+                                            Order Reference:
+                                            <span t-field="o.lpo"/>
+                                            <!--                                        please add order reference-->
+                                            <br/>
+                                            Desc:
+                                            <span t-field="o.desc"/>
+                                            <!--                                        please add decs-->
+                                        </div>
+
+                                    </td>
+                                    <td style="border-top:none;border-bottom:none;width:5%;"/>
+                                    <td class="roundedCorners"
+                                        style="width:45%; border-radius: 25px; border: 1px solid black;text-align:center">
+
+                                        <span style="font-weight:bold;" text-align="center">FOR HAMDAN TRADING GROUP LLC
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+
+        </xpath>
+    </template>
+
+
+    <!--    <data>-->
+    <!-- Define Paper Format -->
+    <record id="kg_paperformat_sale_order" model="report.paperformat">
+        <field name="name">Sale / Quotation Paper Format</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">57</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">50</field>
+        <field name="dpi">80</field>
+    </record>
+    <!--    </data>-->
+
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="paperformat_id" ref="kg_dunlop.kg_paperformat_sale_order"/>
+    </record>
+
+
+</odoo>

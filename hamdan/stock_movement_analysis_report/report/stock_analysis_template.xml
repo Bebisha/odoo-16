@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="stock_report">
+            <t t-call="web.html_container">
+                <t t-call="web.internal_layout">
+                    <!--                <t t-call="web.external_layout">-->
+                    <div class="page">
+                        <br/>
+                        <!--                    <center>-->
+                        <t t-if="data['form'].get('product_category_id')">
+                            <h2 align="center">Category Analysis</h2>
+                            <strong>Product Category :
+                                <t t-esc="data['form']['product_category_id'][1]"/>
+                            </strong>
+                        </t>
+                        <t t-if="data['form'].get('product_id')">
+                            <strong>
+<!--                                <h1 align="center">Hamdan Trading Group LLC</h1>-->
+                                <h2 align="center">Stock Movement Report</h2>
+                                <br/>
+                                Product :
+                                <t t-esc="data['form']['product_id'][1]"/>
+                            </strong>
+                        </t>
+                        <br/>
+                        <t t-if="data['form'].get('brand_id')">
+                            <strong>
+                                <h2 align="center">Movement Analysis</h2>
+                                Brand :
+                                <t t-esc="data['form']['brand_id'][1]"/>
+
+                            </strong>
+                        </t>
+
+                        <table class="table table-borderless">
+                            <tr>
+                                <td style="width:33%;">
+                                    <strong>
+                                        From:
+                                    </strong>
+                                    <t t-esc="datetime.datetime.strptime(data['form']['date_from'], '%Y-%m-%d').strftime('%d/%m/%Y')"/>
+                                </td>
+                                <td style="width:33%;">
+                                    <strong>
+                                        To:
+                                    </strong>
+                                    <t t-esc="datetime.datetime.strptime(data['form']['date_to'], '%Y-%m-%d').strftime('%d/%m/%Y')"/>
+                                </td>
+
+                            </tr>
+                        </table>
+                        <!--                    </center>-->
+                        <br/>
+                        <br/>
+                        <style>
+                            table, td ,th{
+                            <!--                    border: 1px solid;-->
+                            border-collapse: collapse;
+
+                            }
+
+                        </style>
+                        <t t-if="data['form'].get('type') != 'item' ">
+                            <table class="table table-condensed" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2"
+                                            style="font-size: 20px; width:33%;border:1px solid black;text-align: center;vertical-align:middle;">
+                                            Particulars
+                                        </th>
+                                        <th colspan="3"
+                                            style="font-size: 18x; width:33%;border:1px solid black;text-align: center;vertical-align:middle;">
+                                            Inwards
+                                        </th>
+                                        <th colspan="3"
+                                            style="font-size: 18px; width:33%;border:1px solid black;text-align: center;vertical-align:middle;">
+                                            Outwards
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td align="center"
+                                            style="border-right:1px solid black;border-bottom:1px solid black;">Quantity
+
+                                        </td>
+                                        <td align="center"
+                                            style="border-right:1px solid black;border-bottom:1px solid black;">Eff.Rate
+                                        </td>
+                                        <td align="center"
+                                            style="border-right:1px solid black;border-bottom:1px solid black;">Value
+
+                                        </td>
+                                        <td align="center"
+                                            style="border-right:1px solid black;border-bottom:1px solid black;">Quantity
+                                        </td>
+                                        <td align="center"
+                                            style="border-right:1px solid black;border-bottom:1px solid black;">Eff.Rate
+                                        </td>
+                                        <td align="center"
+                                            style="border-right:1px solid black;border-bottom:1px solid black;">Value
+
+                                        </td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="data['res']" t-as="product">
+                                        <t t-if="product.get('in_qty')  &gt; 0 or product.get('out_qty')  &gt; 0 ">
+                                            <td style="border-right:1px solid black;border-bottom:1px solid black; border-left:1px solid black">
+                                                <t t-esc="product['pname']"/>
+                                            </td>
+                                            <td align="center" class="text-center"
+                                                style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">
+                                                <span t-esc="'%.2f'%(product['in_qty'])"/>
+                                            </td>
+                                            <td align="right" class="text-center"
+                                                style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">
+                                                <span t-esc="'%.2f'%(product['in_cost'])"/>
+                                            </td>
+                                            <td align="right" class="text-center"
+                                                style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">
+                                                <span t-esc="'%.2f'%(product['in_amount'])"/>
+                                            </td>
+                                            <td align="center" class="text-center"
+                                                style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">
+                                                <span t-esc="'%.2f'%(product['out_qty'])"/>
+                                            </td>
+                                            <td align="right" class="text-center"
+                                                style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">
+                                                <span t-esc="'%.2f'%(product['out_cost'])"/>
+                                            </td>
+                                            <td align="right" class="text-center"
+                                                style="border-left:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">
+                                                <span t-esc="'%.2f'%(product['out_amount'])"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                    <tr t-foreach="data['result']" t-as="product1"
+                                        style="border-bottom:1px solid black;">
+                                        <t t-if="product1.get('in_qty_total') &gt;
+                                                                         0 or product1.get('in_amount_total') &gt; 0 or
+                                                                        product1.get('out_qty_total') &gt; 0 or product1.get('out_amount_total')
+                                                                        &gt; 0">
+                                            <td style="border-right:1px solid black; border-left:1px solid black;text-align:center">
+                                                <strong>Grand total</strong>
+                                            </td>
+                                            <td align="center"
+                                                style="border-left:1px solid black;border-right:1px solid black">
+                                                <span t-esc="'%.2f'%(product1['in_qty_total'])"/>
+                                            </td>
+                                            <td class="text-center">
+                                            </td>
+                                            <td align="center"
+                                                style="border-left:1px solid black;border-right:1px solid black">
+                                                <span t-esc="'%.2f'%(product1['in_amount_total'])"/>
+                                            </td>
+                                            <td align="center"
+                                                style="border-left:1px solid black;border-right:1px solid black">
+                                                <span t-esc="'%.2f'%(product1['out_qty_total'])"/>
+                                            </td>
+                                            <td class="text-center">
+                                            </td>
+                                            <td align="center"
+                                                style="border-left:1px solid black;border-right:1px solid black">
+                                                <span t-esc="'%.2f'%(product1['out_amount_total'])"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <style>
+                            td ,th{
+                            padding:5px;
+                            }
+
+
+                        </style>
+
+                        <t t-if="data['form'].get('type') == 'item' ">
+                            <table style="width:100%;border-collapse: collapse;padding:5px;"
+                                   class="table table-condensed">
+                                <thead>
+                                    <tr style="width:100%;border-top:1px solid black;">
+                                        <th style="border: 1px solid;">Document No.</th>
+                                        <th style="border: 1px solid;">Doc Type</th>
+                                        <th style="border: 1px solid;">Movement Date</th>
+                                        <th style="border: 1px solid;">Product Name</th>
+                                        <th style="border: 1px solid;">Quantity</th>
+                                        <!--                                        <th/>-->
+                                        <!--                                        <th/>-->
+                                        <!--                                        <th>Movement Value</th>-->
+                                        <!--                                        <th/>-->
+                                    </tr>
+                                    <!--                                    <tr>-->
+                                    <!--                                        <td/>-->
+                                    <!--                                        <td>Quantity</td>-->
+                                    <!--                                        <td>Basic Rate</td>-->
+                                    <!--                                        <td>Effective Rate</td>-->
+                                    <!--                                        <td>Value</td>-->
+                                    <!--                                    </tr>-->
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="border: 1px solid;"/>
+                                        <td style="text-align:center;border: 1px solid;">
+                                            <strong>Beginning Balance:</strong>
+                                        </td>
+                                        <td style="border-bottom: 1px solid;" colspan="2"/>
+                                        <!--                                        <td style="border-right:none;;"/>-->
+                                        <!--                                        <td style="border-left:none;"/>-->
+                                        <t t-set="open_value" t-value="0"/>
+                                        <td style="text-align: center;border: 1px solid;">
+                                            <t t-esc="data['product_onhand']"/>
+                                            <t t-set="open_value" t-value="open_value+data['product_onhand']"/>
+
+
+                                        </td>
+                                    </tr>
+                                    <!--                                <tr>-->
+                                    <!--                                    <td style="padding-left:10px;border: 1px solid;">Supplier:</td>-->
+                                    <!--                                    <td style="border: 1px solid;"/>-->
+                                    <!--                                    <td style="border: 1px solid;"/>-->
+                                    <!--                                    <td style="border: 1px solid;"/>-->
+                                    <!--                                    <td style="border: 1px solid;"/>-->
+                                    <!--                                </tr>-->
+                                    <t t-set="total" t-value="open_value"/>
+                                    <t t-if="data['no_entries'] == False">
+                                        <tr t-foreach="data['res']" t-as="product" style="border:1px solid">
+                                            <!--                                    <td t-if="product.get('supplier')" style="padding-left:13px;">-->
+                                            <!--                                        <t t-esc="product['supplier']"/>-->
+                                            <!--                                    </td>-->
+                                            <!--                                    <td t-if="product.get('supplier')" class="text-center">-->
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['doc_name']"/>
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['doc_type']"/>
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['date']"/>
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['product']"/>
+
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <t t-if="product['type'] == 'incoming'">
+                                                    <span t-esc="product['in_qty']"/>
+                                                </t>
+                                                <t t-if="product['type'] == 'outgoing'">
+                                                    <span t-esc="product['out_qty']"/>
+                                                </t>
+                                                <t t-if="product['type'] == 'internal'">
+                                                    <span t-esc="product['int_qty']"/>
+                                                </t>
+                                                <t t-set="total"
+                                                   t-value="total+product['in_qty']-product['out_qty']+product['int_qty']"/>
+
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr t-foreach="data['res']" t-as="product" style="border:1px solid">
+                                            <!--                                    <td t-if="product.get('supplier')" style="padding-left:13px;">-->
+                                            <!--                                        <t t-esc="product['supplier']"/>-->
+                                            <!--                                    </td>-->
+                                            <!--                                    <td t-if="product.get('supplier')" class="text-center">-->
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['doc_name']"/>
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['doc_type']"/>
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['date']"/>
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['product']"/>
+
+                                            </td>
+                                            <td style="border: 1px solid;text-align:center;">
+                                                <span t-esc="product['in_qty']"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td style="border:none;"/>
+                                        <td style="border:none;text-align:center;">
+                                            <strong>SUM:</strong>
+                                        </td>
+                                        <td/>
+                                        <td/>
+                                        <td style="border:none;text-align:center;">
+                                            <t t-esc="total"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p t-if="data['no_entries']">
+                                <strong>The product doesn't have any entries.</strong>
+                            </p>
+                        </t>
+                    </div>
+                </t>
+
+            </t>
+            <!--            </t>-->
+        </template>
+    </data>
+</odoo>

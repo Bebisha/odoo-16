@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="membership_renewal_tree">
+        <field name="name">membership.renewal.tree</field>
+        <field name="model">membership.renewal</field>
+        <field name="arch" type="xml">
+            <tree string="Membership Renewal">
+                <field name="partner_id"/>
+                <field name="membership_no"/>
+                <field name="membership_category"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_membership_renewal_form" model="ir.ui.view">
+        <field name="name">membership.renewal.form</field>
+        <field name="model">membership.renewal</field>
+        <field name="arch" type="xml">
+            <form string="Membership Renewal">
+                <header>
+
+                    <button string="Create Proforma" name="action_create_proforma" type="object"
+                            attrs="{'invisible':[('state','not in',['draft','reject','cancel'])]}"
+                            class="oe_highlight"/>
+                    <!--                    <button string="Reject" name="action_reject" type="object"-->
+                    <!--                            attrs="{'invisible':[('state','not in',['draft','reject','cancel'])]}"-->
+                    <!--                            class="oe_highlight"/>-->
+                   <button name="create_invoice" type="object" string="Create Proforma and Invoice"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <button string="Cancel" name="action_cancel" type="object"
+                            attrs="{'invisible':[('state','not in',['draft','reject','confirm'])]}"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirm,invoice"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_so" type="object"
+                                class="oe_stat_button"
+                                attrs="{'invisible': [('sale_id', '=', False)]}"
+                                string="Sale Order"
+                                context="{'default_partner_id': partner_id}"
+                                icon="fa-pencil-square-o"/>
+
+                        <button name="action_view_accounts" type="object"
+                                class="oe_stat_button"
+                                attrs="{'invisible': [('state', 'not in', 'invoice')]}"
+                                string="Invoices"
+                                context="{'default_partner_id': partner_id}"
+                                icon="fa-th-list"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="partner_id" placeholder="Member"
+                                   domain="[('free_member','=',True),('dependent_type', '=', 'main')]"
+                                   attrs="{'readonly':[('state','=','confirm')]}" options='{"no_create": True}'/>
+
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="name" invisible="1"/>
+                        <field name="sale_id" invisible="1"/>
+
+                    </group>
+                    <group>
+
+                        <group name="member" string="Current Membership Details">
+                            <!--                            <field name="club_member" attrs="{'readonly':[('state','=','confirm')]}"/>-->
+                            <field name="membership_category" options="{'no_create': True, 'no_create_edit':True}"
+                                   attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <field name="partner_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="dependent_ids" widget="many2many_tags" invisible="1"/>
+
+
+                            <field name="membership_no" attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <field name="membership_expiry" attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <!--                            <field name="sale_sub_id" attrs="{'readonly':[('state','=','confirm')]}"-->
+                            <!--                                   options="{'no_create': True, 'no_create_edit':True}"/>-->
+                        </group>
+                        <group name="previous_member" string="Previous Membership Details">
+                            <!--                            <field name="club_member_previous" attrs="{'readonly':[('state','=','confirm')]}"/>-->
+                            <field name="membership_category_previous" attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <field name="membership_no_previous" attrs="{'readonly':[('state','=','confirm')]}"/>
+                            <field name="membership_expiry_previous" attrs="{'readonly':[('state','=','confirm')]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <!--                        <group>-->
+                        <!--                            <field name="rejoin_date" attrs="{'readonly':[('state','=','confirm')]}"/>-->
+                        <!--                            <field name="no_months" attrs="{'readonly':[('state','=','confirm')]}"/>-->
+                        <!--                        </group>-->
+                        <group>
+                            <field name="total_fee" attrs="{'readonly':[('state','=','confirm')]}"/>
+                        </group>
+                        <group>
+                            <field name="account_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="account_state" invisible="0"/>
+
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Membership Products" name="dependent">
+                            <field name="product_line_ids" attrs="{'readonly':[('state','=','confirm')]}">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="product_id"/>
+                                    <field name="is_select" widget="boolean_toggle"/>
+
+                                    <field name="dependent_ids" widget="many2many_tags"
+                                           attrs="{'readonly':[('is_select','=',False)] }"
+                                           domain="[('id', 'in', parent.dependent_ids)]"/>
+                                    <!--                                    <field name="membership_type_ids" widget="many2many_tags"/>-->
+                                    <field name="qty" attrs="{'readonly':[('is_select','=',False)] }"/>
+                                    <field name="membership_fee"/>
+                                    <field name="price" invisible="1"/>
+
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right" colspan="2" name="total_membership_fee">
+                                <field name="total_membership_fee" colspan="2" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Dependent Membership" name="dependent">
+                            <field name="line_ids" attrs="{'readonly':[('state','=','confirm')]}">
+                                <tree editable="bottom">
+                                    <field name="member_name"/>
+                                    <field name="member_id" options="{'no_create': True}"/>
+                                    <field name="member_no"/>
+                                    <!--                                    <field name="new_member_no"/>-->
+                                    <!--                                    <field name="dob"/>-->
+                                    <field name="membership_type"/>
+                                    <field name="fee"/>
+                                    <!--                                    <field name="expiry"/>-->
+                                </tree>
+                            </field>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_renewal_filter_kg" model="ir.ui.view">
+        <field name="name">membership.renewal.select</field>
+        <field name="model">membership.renewal</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <search string="Membership Renewal">
+                <field name="membership_no"/>
+                <field name="partner_id" filter_domain="[('partner_id.name', 'ilike', self)]"/>
+                <field name="name"
+                       filter_domain="[('name', 'ilike', self)]"/>
+                <filter string="Paid Renewals" name="paid_invoices"
+                        domain="[('account_ids.payment_state', 'in', ['paid'])]"/>
+
+
+            </search>
+        </field>
+    </record>
+</odoo>

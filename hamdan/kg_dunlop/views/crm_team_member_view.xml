@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sales_person_action" model="ir.actions.act_window">
+        <field name="name">Sales Person</field>
+        <field name="res_model">crm.team.member</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record model="ir.ui.view" id="sales_team_form_view_inherit">
+        <field name="name">crm.team.member.form.inherit</field>
+        <field name="model">crm.team.member</field>
+        <field name="inherit_id" ref="sales_team.crm_team_member_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[@name='group_assign']" position="after">
+                <notebook>
+                    <page name="Target">
+                        <field name="sales_person_ids">
+                            <tree editable="bottom">
+                                <field name="year"/>
+                                <field name="month"/>
+                                <field name="monthly_target"/>
+                                <field name="monthly_collection_target"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+
+            </xpath>
+        </field>
+    </record>
+
+
+    <menuitem id="sales_person_menu_action" name="Sales Person" parent="sale.menu_sale_config"
+              action="sales_person_action" groups="dunlop_company_group"/>
+
+</odoo>
+

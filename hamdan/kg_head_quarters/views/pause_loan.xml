@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="pause_loan_reason_form_view" model="ir.ui.view">
+        <field name="name">pause.loan.form</field>
+        <field name="model">pause.loan</field>
+        <field name="arch" type="xml">
+            <form string="Reason">
+                <group>
+                    <group>
+                        <field name="rf_loan_id"/>
+                        <field name="type" widget="radio"/>
+                        <field name="reason"
+                               attrs="{'invisible':[('type', 'not in', ['reschedule'])], 'required':[('type', '=', 'reschedule')]}"/>
+
+                        <field name="revised_amount"
+                               attrs="{'invisible':[('type', 'not in', ['revise'])], 'required':[('type', '=', 'revise')]}"/>
+                        <field name="revised_reason"
+                               attrs="{'invisible':[('type', 'not in', ['revise'])], 'required':[('type', '=', 'revise')]}"/>
+
+                    </group>
+                    <notebook>
+                        <page string="Installments" attrs="{'invisible':[('type','=', 'revise')]}">
+                            <field name="pause_loan_line_ids">
+                                <tree editable="bottom" create="false">
+                                    <field name="date"/>
+                                    <field name="amount" widget="monetary"/>
+                                    <field name="state" readonly="1"/>
+                                    <field name="installment_id" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="is_pause"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </group>
+                <footer>
+                    <button name="save_pause_loan_data" string="Reschedule" type="object"
+                            attrs="{'invisible':[('type', 'not in', ['reschedule'])]}"
+                            class="btn-primary"/>
+                    <button name="action_revise_reason" string="Revise" type="object"
+                            attrs="{'invisible':[('type', 'not in', ['revise'])]}"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_pause_loan">
+        <field name="name">Pause Loan Form</field>
+        <field name="res_model">pause.loan</field>
+        <field name="view_mode">form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+            </p>
+        </field>
+    </record>
+</odoo>

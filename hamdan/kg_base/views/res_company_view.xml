@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_company" model="ir.ui.view">
+        <field name="name">view.res.company</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="before">
+                <field name="dunlop"/>
+                <field name="transport"/>
+                <field name="travel_tourism"/>
+                <field name="real_estate"/>
+                <field name="head_quarters"/>
+            </xpath>
+            <xpath expr="//field[@name='vat']" position="replace"/>
+            <xpath expr="//field[@name='company_registry']" position="replace"/>
+            <xpath expr="//field[@name='currency_id']" position="replace"/>
+            <xpath expr="//field[@name='favicon']" position="before">
+                <field name="vat"/>
+                <field name="company_registry"/>
+                <field name="currency_id"/>
+            </xpath>
+            <xpath expr="//field[@name='favicon']" position="after">
+                <field name="quotation_footer" widget="image" options='{"size": [120, 120]}' attrs="{'invisible':[('dunlop','!=', True)]}"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='general_info']" position="after">
+                <page name="header" string="Header">
+                    <group>
+                        <group>
+                            <field name="company_image_ids" class="o_website_sale_image_list"
+                                   context="{'default_name': name}" mode="kanban" add-label="Add a Media" nolabel="1">
+                                <form>
+                                    <field name="image_1920" widget="image"/>
+                                </form>
+                                <kanban class="o_res_partner_kanban" sample="1">
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                                                <field name="image_1920" class="o_kanban_image_fill_left d-block"
+                                                       preview_image="image_128"
+                                                       widget="background_image"
+                                                       options="{'zoom': true, 'zoom_delay': 1000}"/>
+
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                                <!--                                <field name="image_1920" widget="image"/>-->
+
+                            </field>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

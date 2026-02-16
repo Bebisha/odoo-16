@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_team_form" model="ir.ui.view">
+        <field name="name">view.crm.team.order</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <label for="gp_target"/>
+                <div class="o_row">
+                    <field name="gp_target" widget="monetary" options="{'currency_field': 'currency_id'}" class="oe_inline"/>
+                    <span class="flex-grow-1">/ Month</span>
+                </div>
+                <label for="collection_target"/>
+                <div class="o_row">
+                    <field name="collection_target" widget="monetary" options="{'currency_field': 'currency_id'}" class="oe_inline"/>
+                    <span class="flex-grow-1">/ Month</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!--    Menu and view of type of sales-->
+    <record id="type_of_sale_tree_view" model="ir.ui.view">
+        <field name="name">sale.type.view.tree</field>
+        <field name="model">sale.type</field>
+        <field name="arch" type="xml">
+            <tree string="Type Of Sale">
+                <field name="name"/>
+                <field name="journal_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="type_of_sale_form_view" model="ir.ui.view">
+        <field name="name">sale.type.view.form</field>
+        <field name="model">sale.type</field>
+        <field name="arch" type="xml">
+            <form string="Type Of Sale">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="journal_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_type_of_sale" model="ir.actions.act_window">
+        <field name="name">Type Of Sale</field>
+        <field name="res_model">sale.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create Sale Type
+            </p>
+        </field>
+    </record>
+
+<!--    <menuitem id="type_of_sale"-->
+<!--              name="Type Of Sale"-->
+<!--              parent="sale.menu_sale_config"-->
+<!--              action="action_type_of_sale"-->
+<!--              sequence="100"/>-->
+
+
+</odoo>

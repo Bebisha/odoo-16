@@ -1,0 +1,564 @@
+<!--<?xml version="1.0" encoding="UTF-8"?>-->
+<odoo>
+    <data>
+        <template id="tax_invoice_events">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-if="doc.event_id.invoice_id.id != doc.id">
+                        <div class="page" align="center">
+                            The tax event invoice can only be printed for the final invoice.
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="page">
+                            <div class="header">
+                                <table class="table table-borderless table-condensed table-hover"
+                                       style="width:100%;margin:5pt; font-size:15px;">
+                                    <tr width="100%">
+                                        <td width="50%">
+                                            <strong style="font-size:22px; text-transform:uppercase;">
+                                                <span t-esc="doc.company_id.name"/>
+                                            </strong>
+                                            <br/>
+                                            <span t-esc="doc.company_id.street"/>,
+                                            <span t-esc="doc.company_id.street2"/>
+                                            ,
+                                            <span t-esc="doc.company_id.city"/>
+                                            <br/>
+                                            <span t-esc="doc.company_id.state_id.name"/>
+                                            -
+                                            <span t-esc="doc.company_id.country_id.name"/>
+                                            <br/>
+                                            Phone:
+                                            <span t-esc="doc.company_id.phone"/>
+                                        </td>
+                                        <td width="50%">
+                                            <img t-att-src="image_data_uri(doc.company_id.logo_web)"
+                                                 style="height:90px;width:150px; margin-left: 220px"
+                                                 alt="Company Logo"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table style="width:100%;margin:5pt; font-size:18px;">
+                                    <t t-if="doc.payment_state not in ['paid','in_payment','partial']">
+                                        <tr style="border:solid white;">
+                                            <td width="80" height="18px" style="border-bottom: 2px solid black;"/>
+                                            <td width="10" style="text-align:center;" rowspan="3">
+                                                <strong>
+                                                    PROFORMA INVOICE
+                                                </strong>
+                                            </td>
+                                            <td width="80" height="18px" style="border-bottom: 2px solid black;"/>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr style="border:solid white;">
+                                            <td width="80" height="18px" style="border-bottom: 2px solid black;"/>
+                                            <td width="10" style="text-align:center;" rowspan="3">
+                                                <strong>
+                                                    TAX INVOICE
+                                                </strong>
+                                                <br/>
+                                                <strong>
+                                                    TRN NO:
+                                                    <strong t-esc="doc.company_id.vat"/>
+                                                </strong>
+                                            </td>
+                                            <td width="80" height="18px" style="border-bottom: 2px solid black;"/>
+                                        </tr>
+                                    </t>
+                                    <tr style="border:solid white;">
+                                        <td height="3px"
+                                            style="border-top:1px solid black;border-bottom:1px solid black;"/>
+                                        <!--                                                                        <td height="3px"/>-->
+                                        <td height="3px"
+                                            style="border-top:1px solid black;border-bottom:1px solid black;"/>
+                                    </tr>
+                                    <tr style="border:solid white;">
+                                        <td width="80" style="border-top: 1px solid black;" height="18px"/>
+                                        <td width="80" style="border-top: 1px solid black;" height="18px"/>
+                                    </tr>
+                                </table>
+                            </div>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <div>
+                                <table class="table table-borderless table-condensed table-hover"
+                                       style="margin-top:10px; font-size:15px;border-collapse:collapse;border-radius: 5px 5px 5px 5px;width:100%;border-bottom: 2px solid black;border-top: 2px solid black;border-left: 2px solid black;border-right: 2px solid black;">
+                                    <tr width="100%">
+                                        <td width="50%" style="padding-top:10px;">
+                                            <t t-if="doc.payment_state not in ['paid','in_payment','partial']">
+                                                <strong>Proforma Invoice Number:
+                                                    <strong t-esc="doc.name"/>
+                                                </strong>
+                                            </t>
+                                            <t t-else="">
+                                                <strong>Tax Invoice Number:
+                                                    <strong t-esc="doc.name"/>
+                                                </strong>
+                                            </t>
+                                        </td>
+                                        <td width="50%" style="padding-top:10px;" align="right">
+                                            <strong>Dated:
+                                                <span t-esc="doc.invoice_date.strftime('%d/%m/%Y')"/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div>
+                                <table style="width:100%; height:25pt; border: 1pt solid white; border-collapse:separate; border-radius:25pt;padding-top:10px;font-size:13px;">
+                                    <tr width="100%">
+                                        <td style="width:50%; height:25pt; border: 1pt solid black; border-collapse:separate; padding-top:10px;">
+                                            <table style="width:100%;" class="table-borderless">
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Client Name</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.event_id.client"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>TRN No.</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.event_id.trn_no"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Address</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td width="60%" class="text-left">
+                                                        <span t-esc="doc.event_id.client_address"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Telephone</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.event_id.contact_no"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Member Name</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.partner_id.name"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Member Phone</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.partner_id.phone"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Member Email</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.partner_id.email"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                        <td style="width:50%; height:25pt; border: 1pt solid black; border-collapse:separate;padding-top:10px;">
+                                            <table style="width:100%;" class="table-borderless">
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Booking Reference</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.event_id.id"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Booking Date</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.invoice_date.strftime('%d/%m/%Y')"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Event Name</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.event_id.name"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Event Type</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <t t-if="doc.event_id.guest_event_type">
+                                                            <span t-esc="doc.event_id.guest_event_type.capitalize()"/>
+                                                        </t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Booked From</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.event_id.date_begin.strftime('%d/%m/%Y %H:%M:%S')"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Booked Till</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="doc.event_id.date_end.strftime('%d/%m/%Y %H:%M:%S')"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-left">
+                                                        <strong>Supervisor</strong>
+                                                    </td>
+                                                    <td class="text-left">:</td>
+                                                    <td class="text-left">
+                                                        <span t-esc="dict(doc.fields_get(allfields=['supervisor'])['supervisor']['selection'])[doc.supervisor]"
+                                                              style="padding-right:20px; text-transform:uppercase;"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div>
+                                <table style="width:100%;font-size:13px;padding-right:5px;border:1px solid black;border-collapse:collapse;"
+                                       height="250px;">
+                                    <thead>
+                                        <tr style=";border:1px solid black;border-collapse:collapse;height:30px;">
+                                            <td style=";border:1px solid black;border-collapse:collapse;text-align:center;">
+                                                <strong>
+                                                    <span>Particulars</span>
+                                                </strong>
+                                            </td>
+                                            <td style=";border:1px solid black;border-collapse:collapse;text-align:center;">
+                                                <strong>
+                                                    <span>No. Of PAX</span>
+                                                </strong>
+                                            </td>
+                                            <td style=";border:1px solid black;border-collapse:collapse;text-align:center;">
+                                                <strong>
+                                                    <span>Rate(AED)</span>
+                                                </strong>
+                                            </td>
+                                            <td style=";border:1px solid black;border-collapse:collapse;text-align:center;">
+                                                <strong>
+                                                    <span>Amount(AED)</span>
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!--                                    <tr style=";border:1px solid black;border-collapse:collapse;">-->
+                                        <t t-foreach="doc.invoice_line_ids" t-as="order_line">
+                                            <t t-if="order_line.price_subtotal &gt; 0">
+                                                <tr class="text-center"
+                                                    style=";border:1px solid black;border-collapse:collapse;">
+                                                    <td style=";border:1px solid black;border-collapse:collapse;height:30px;">
+                                                        <span t-esc="order_line.name"/>
+                                                        <br/>
+                                                        <t t-if="doc.event_id.hall_id">
+                                                            <t t-foreach="doc.event_id.hall_id" t-as="hall">
+                                                                Hall:
+                                                                <span t-field="hall.name"/>
+                                                            </t>
+                                                        </t>
+                                                        <!--                                                    <t t-if="doc.event_id.pax_no">-->
+                                                        <!--                                                        &lt;!&ndash;                                                        Hall: <span t-esc="event_id.hall_id[0]"/>,&ndash;&gt;-->
+                                                        <!--                                                        , Guaranteed Pax:-->
+                                                        <!--                                                        <span t-esc="doc.event_id.pax_no"/>-->
+                                                        <!--                                                    </t>-->
+
+                                                    </td>
+                                                    <td style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:center;">
+                                                        <span t-esc="'{:.2f}'.format(order_line.quantity)"/>
+                                                    </td>
+                                                    <td style="border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+                                                        <t t-set="cutoff_date"
+                                                           t-value="datetime.datetime(2025, 8, 22, 00, 00, 00)"/>
+                                                        <t t-set="line_date"
+                                                           t-value="order_line.create_date or cutoff_date"/>
+
+                                                        <t t-if="line_date &lt; cutoff_date">
+                                                            <t t-if="order_line.quantity &gt; 0">
+                                                                <t t-set="price_unit_wo_tax"
+                                                                   t-value="order_line.price_subtotal/order_line.quantity"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t t-set="price_unit_wo_tax" t-value="0"/>
+                                                            </t>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t t-set="price_unit_wo_tax"
+                                                               t-value="order_line.price_unit"/>
+                                                        </t>
+
+                                                        <span t-esc="'{:.2f}'.format(price_unit_wo_tax)"/>
+                                                    </td>
+
+                                                    <td style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+                                                        <span t-esc="'{:.2f}'.format(order_line.price_subtotal)"/>
+                                                        <t t-set="grand_total_new" t-value="order_line.price_subtotal"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <!--                                    </tr>-->
+                                    </tbody>
+                                    <tr width="100%">
+                                        <td width="70%" colspan="3"
+                                            style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+                                            <strong>Add Muncipality Fee@7%</strong>
+                                        </td>
+                                        <td width="30%"
+                                            style=";border:1px solid black;border-collapse:collapse;text-align:right;">
+                                            <t t-if="doc.tax_totals['groups_by_subtotal']">
+                                                <t t-foreach="doc.tax_totals['groups_by_subtotal']['Untaxed Amount']"
+                                                   t-as="group">
+                                                    <!-- Check if tax group name is 'Taxes' -->
+                                                    <t t-if="group['tax_group_name'] == 'Municipality Fee 7%'">
+                                                        <!-- Render tax_group_amount for 'Taxes' -->
+                                                        <span t-esc="'{:.2f}'.format(group['tax_group_amount'])"/>
+                                                        <t t-set="grand_total_new"
+                                                           t-value="grand_total_new + group['tax_group_amount']"/>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr width="100%">
+                                        <td width="70%" colspan="3"
+                                            style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+                                            <strong>Add VAT@5%</strong>
+                                        </td>
+                                        <td width="30%"
+                                            style=";border:1px solid black;border-collapse:collapse;text-align:right;">
+                                            <t t-if="doc.tax_totals['groups_by_subtotal']">
+                                                <t t-foreach="doc.tax_totals['groups_by_subtotal']['Untaxed Amount']"
+                                                   t-as="group">
+                                                    <!-- Check if tax group name is 'Taxes' -->
+                                                    <t t-if="group['tax_group_name'] == 'VAT 5%'">
+                                                        <!-- Render tax_group_amount for 'Taxes' -->
+                                                        <span t-esc="'{:.2f}'.format(group['tax_group_amount'])"/>
+                                                        <t t-set="grand_total_new"
+                                                           t-value="grand_total_new + group['tax_group_amount']"/>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <!--                                <tr width="100%">-->
+                                    <!--                                    <td width="70%" colspan="3"-->
+                                    <!--                                        style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">-->
+                                    <!--                                        <strong>Total Tax (AED)</strong>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td width="30%"-->
+                                    <!--                                        style=";border:1px solid black;border-collapse:collapse;text-align:right;">-->
+                                    <!--                                        <t t-if="doc.tax_totals['groups_by_subtotal']">-->
+                                    <!--                                            <t t-set="total_tax" t-value="0"/>-->
+                                    <!--                                            <t t-foreach="doc.tax_totals['groups_by_subtotal']['Untaxed Amount']"-->
+                                    <!--                                               t-as="group">-->
+                                    <!--                                                <t t-set="total_tax" t-value="total_tax + group['tax_group_amount']"/>-->
+                                    <!--                                            </t>-->
+                                    <!--                                            <span t-esc="'{:.2f}'.format(total_tax)"/>-->
+                                    <!--                                        </t>-->
+                                    <!--                                    </td>-->
+                                    <!--                                </tr>-->
+                                    <tr>
+                                        <td width="50%" colspan="2"
+                                            style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:left;">
+                                            <strong>
+                                                <span t-if="doc.currency_id"
+                                                      t-esc="doc.currency_id.amount_to_text(grand_total_new)"/>
+                                            </strong>
+                                        </td>
+                                        <td width="30%"
+                                            style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+
+                                            <strong>Grand Total(AED)</strong>
+                                        </td>
+                                        <td width="20%"
+                                            style=";border:1px solid black;border-collapse:collapse;text-align:right;">
+                                            <strong>
+                                                <span t-esc="'{:.2f}'.format(grand_total_new)"/>
+                                                <!--<span t-esc="'{:.2f}'.format(doc.event_id.fnb_charges)"/>-->
+                                            </strong>
+                                        </td>
+                                        <!--                                    <td width="20%"-->
+                                        <!--                                        style=";border:1px solid black;border-collapse:collapse;text-align:right;">-->
+                                        <!--                                        <strong>-->
+                                        <!--                                            <span t-esc="'{:.2f}'.format(doc.amount_total)"/>-->
+                                        <!--                                        </strong>-->
+                                        <!--                                    </td>-->
+                                    </tr>
+                                    <tr>
+                                        <td width="70%" colspan="3"
+                                            style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+                                            <strong>
+                                                Less Advance Received(AED) -
+                                                <span t-esc="doc.event_id.adv_invoice_reference"/>
+                                            </strong>
+                                        </td>
+                                        <td width="30%"
+                                            style="border:1px solid black;border-collapse:collapse;text-align:right;">
+                                            <strong>
+                                                <span t-esc="'{:.2f}'.format(doc.event_id.total_payment_amount)"/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                    <!--                                <tr>-->
+                                    <!--                                    <td width="70%" colspan="3"-->
+                                    <!--                                        style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">-->
+                                    <!--                                        <strong>Security Amount Deposited(AED)</strong>-->
+                                    <!--                                    </td>-->
+
+
+                                    <!--                                    <td width="30%"-->
+                                    <!--                                        style=";border:1px solid black;border-collapse:collapse;text-align:right;">-->
+                                    <!--                                        <span t-esc=""/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                </tr>-->
+                                    <!--                                <tr>-->
+                                    <!--                                    <td width="70%" colspan="3"-->
+                                    <!--                                        style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">-->
+                                    <!--                                        <strong>Total Amount Deposited(AED)</strong>-->
+                                    <!--                                    </td>-->
+
+
+                                    <!--                                    <td width="30%"-->
+                                    <!--                                        style=";border:1px solid black;border-collapse:collapse;text-align:right;">-->
+                                    <!--                                        <span t-esc=""/>-->
+                                    <!--                                    </td>-->
+                                    <!--                                </tr>-->
+                                    <tr>
+                                        <td width="70%" colspan="3"
+                                            style=";border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+                                            <strong>Balance Amount Paid(AED)</strong>
+                                        </td>
+                                        <td width="30%"
+                                            style=";border:1px solid black;border-collapse:collapse;text-align:right;">
+                                            <strong>
+                                                <span t-esc="'{:.2f}'.format(doc.amount_total)"/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                    <t t-if="doc.event_id.fnb_charges &lt; doc.event_id.total_payment_amount">
+                                        <tr>
+                                            <td width="70%" colspan="3"
+                                                style="border:1px solid black;border-collapse:collapse;height:30px;text-align:right;">
+                                                <strong>Amount Received (AED)</strong>
+                                            </td>
+                                            <td width="30%"
+                                                style="border:1px solid black;border-collapse:collapse;text-align:right;">
+                                                <strong>
+                                                    <span t-esc="'{:.2f}'.format(doc.event_id.fnb_charges - doc.event_id.total_payment_amount)"/>
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </table>
+                                <t t-set="payments_vals"
+                                   t-value="doc.sudo().invoice_payments_widget and doc.sudo().invoice_payments_widget['content'] or []"/>
+                                <t t-if="payments_vals">
+                                    <div style="margin-top: 50px;">
+                                        <i>Below are the details of payment received</i>
+                                        <table style="margin-top:50px; width:100%;font-size:13px;padding-right:5px;border:1px solid black;border-collapse:collapse;">
+                                            <tr style="background-color:#aeaeae; border:1px solid black;border-collapse:collapse;height:30px;">
+                                                <td style="text-align: center">
+                                                    Payment By
+                                                </td>
+                                                <td style="text-align: center">
+                                                    Ref Number
+                                                </td>
+                                                <td style="text-align: center">
+                                                    Ref Date
+                                                </td>
+                                                <td style="text-align: center">
+                                                    Amount(AED)
+                                                </td>
+                                            </tr>
+                                            <t t-set="total_paid" t-value="0"/>
+                                            <t t-foreach="payments_vals" t-as="payment_vals">
+                                                <t t-set="total_paid" t-value="total_paid + payment_vals['amount']"/>
+                                                <tr style="border:1px solid black;border-collapse:collapse;">
+                                                    <td style="text-align: center">
+                                                        <span t-esc="payment_vals['payment_method_name']"/>
+                                                    </td>
+                                                    <td style="text-align: center">
+                                                        <span t-esc="payment_vals['ref']"/>
+                                                    </td>
+                                                    <td style="text-align: center">
+                                                        <span t-esc="payment_vals['date'].strftime('%d/%m/%Y')"/>
+                                                    </td>
+                                                    <td style="text-align: center">
+                                                        <span t-esc="payment_vals['amount']"/>
+                                                    </td>
+                                                </tr>
+                                                <tr style="border:1px solid black;border-collapse:collapse;">
+                                                    <td colspan="3">
+                                                        <strong style="margin-left:20px;">Total:</strong>
+                                                    </td>
+                                                    <td style="text-align: center">
+                                                        <span t-esc="total_paid"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </table>
+                                    </div>
+                                </t>
+                                <tr>
+                                    <table class="table table-borderless table-condensed table-hover"
+                                           style="width:100%;font-size:15px;padding-top:100px;">
+                                        <tr width="100%" align="center">
+                                            <td width="20%" style="padding-top:10px;">
+                                                <b>Signature of Cashier:</b>
+                                            </td>
+                                            <td width="7%" style="padding-top:10px;">________________________________
+                                            </td>
+                                            <td width="20%" style="padding-top:10px;">
+                                                <b>Signature of Customer:</b>
+                                                <td width="7%" style="padding-top:10px;">
+                                                    ________________________________
+                                                </td>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </tr>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

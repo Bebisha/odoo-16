@@ -1,0 +1,80 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.booking</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="50"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block"
+                     string="Booking"
+                     data-string="Booking"
+                     data-key="booking_key">
+
+                    <div id="booking_id">
+                        <h2>Penalty</h2>
+                        <div class="row mt16 o_settings_container" name="booking_setting_container">
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <label for="penalty_product" string="Penalty Product"
+                                               class="col-3 col-lg-3 o_light_label"/>
+                                        <field name="penalty_product" class="oe_inline"/>
+                                    </div>
+                                    <div class="mt16">
+                                        <label for="product_selling_price" string="Penalty Amount"
+                                               class="col-3 col-lg-3 o_light_label"/>
+                                        <field name="product_selling_price" class="oe_inline" readonly="1"
+                                               force_save="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="booking_image_id">
+                        <h2>Court Booking Image</h2>
+                        <div class="row mt16 o_settings_container" name="booking_court_image_setting_container">
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <label for="background_image" string="Background Image"
+                                               class="col-3 col-lg-3 o_light_label"/>
+                                        <field name="background_image" widget='image' class="oe_avatar"
+                                               options='{"zoom": true, "preview_image":"avatar_128"}'/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="booking_timezone">
+                        <h2>Court Booking Timezone</h2>
+                        <div class="row mt16 o_settings_container" name="booking_court_timezone_setting_container">
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <label for="booking_timezone" string="Booking Timezone"
+                                               class="col-3 col-lg-3 o_light_label"/>
+                                        <field name="booking_timezone" class="oe_inline" force_save="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_booking_config_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'booking_key','bin_size': False}</field>
+    </record>
+
+    <menuitem name="Settings" id="menu_settings_conf_booking"
+              parent="menu_booking_configuration" action="action_booking_config_settings"/>
+
+</odoo>

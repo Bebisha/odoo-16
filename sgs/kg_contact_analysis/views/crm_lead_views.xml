@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kg_view_crm_lead_form_inherit" model="ir.ui.view">
+            <field name="name">crm.lead</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <field name="phone" position="after">
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </field>
+                <xpath expr="//header" position="inside">
+                    <button name="button_action" string="Invoice Raised" class="oe_highlight" type="object"
+                            attrs="{'invisible': [('invoice_raised', '=', True)]}"/>
+                </xpath>
+                <xpath expr="//button[@name='action_set_automated_probability']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='automated_probability']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <field name="partner_phone_update" position="after">
+                    <field name="service_ids"  options="{'no_create':1,'no_create_edit':1}" required="1" widget="many2many_tags"/>
+                    <field name="sub_service_ids"  options="{'no_create':1,'no_create_edit':1}" required="1" widget="many2many_tags"/>
+                    <field name="is_won_stage" invisible="1"/>
+                    <field name="lost_before_stage_id" invisible="1"/>
+                </field>
+
+                <xpath expr="//field[@name='tag_ids']" position="after">
+                    <field name="lead_categories"/>
+                    <field name="opportunity_type"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_lost" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='lost_reason_id']" position="replace">
+                    <field name="lost_reason_id" attrs="{'invisible': [('is_lost', '=', False)]}"/>
+                </xpath>
+
+                <xpath expr="//button[@name='%(crm.crm_lead_lost_action)d']" position="replace">
+                    <button name="%(crm.crm_lead_lost_action)d" string="Lost" data-hotkey="l" title="Mark as lost"
+                            type="action" context="{'default_lead_id': active_id}"
+                            attrs="{'invisible': ['|', '|',('type', '=', 'lead'), '&amp;',('active', '=', False),('probability', '&lt;', 100),('is_lost','=',True)]}"/>
+                </xpath>
+                <xpath expr="//button[@name='action_set_won_rainbowman']" position="replace">
+                    <button name="action_set_won_rainbowman" string="Won"
+                            type="object" class="oe_highlight" data-hotkey="w" title="Mark as won"
+                            attrs="{'invisible': ['|','|','|', ('active','=',False), ('probability', '=', 100), ('type', '=', 'lead'),('is_lost','=',True)]}"/>
+                </xpath>
+                <xpath expr="//button[@name='toggle_active']" position="replace">
+                    <button name="toggle_active" string="Restore" type="object" data-hotkey="z"
+                            attrs="{'invisible': [('is_lost','=',False)]}"/>
+                </xpath>
+
+
+                <xpath expr="//group/field[@name='priority']" position="after">
+                    <field name="lead_categories"/>
+                </xpath>
+                <xpath expr="//notebook/page[@name='lead']" position='after'>
+                    <page string='Invoice'>
+                        <group>
+                            <group>
+                                <field name="invoice_raised" invisible="1"/>
+                                <field name="invoice_type"/>
+                                <field name="start_date" attrs="{'invisible': [('invoice_type', '=', False)]}"/>
+                                <field name="end_date"
+                                       attrs="{'invisible': [('invoice_type', 'not in', 'recurring')]}"/>
+                            </group>
+                        </group>
+                        <separator string="Invoice Details"/>
+                        <field name="invoice_detail_line_ids" context="{'default_salesperson_id': user_id}">
+                            <tree editable="bottom">
+                                <field name="lead_id" invisible="1"/>
+                                <field name="inv_no"/>
+                                <field name="salesperson_id"/>
+                                <field name="inv_date"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="inv_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+
+                <field name="partner_id" position="after">
+                    <field name="service_ids"/>
+                    <field name="sub_service_ids"/>
+                </field>
+
+                <xpath expr="//div[hasclass('oe_title')]" position="after">
+                    <h2 class="d-flex gap-2 g-0 align-items-end pb-3 actual-revenue"
+                        attrs="{'invisible': [('type', '=', 'lead')]}">
+                        <div>
+                            <label for="actual_revenue" class="oe_edit_only pb-1"/>
+                            <div class="d-flex align-items-end">
+                                <field name="company_currency" invisible="1"/>
+                                <field name="actual_revenue" class="oe_inline o_input_8ch" widget='monetary'
+                                       options="{'currency_field': 'company_currency'}"/>
+                                <span class="oe_grey p-2" groups="crm.group_use_recurring_revenues">+</span>
+                                <span class="oe_grey p-2" groups="!crm.group_use_recurring_revenues">at</span>
+                            </div>
+                        </div>
+                        <div groups="crm.group_use_recurring_revenues">
+                            <field name="actual_revenue" class="oe_inline o_input_10ch" widget="monetary"
+                                   options="{'currency_field': 'company_currency'}"/>
+                        </div>
+                    </h2>
+                </xpath>
+
+                <xpath expr="//field[@name='expected_revenue']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('is_won_stage', '=',True)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='recurring_revenue']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('is_won_stage', '=',True)]}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='recurring_plan']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('is_won_stage', '=',True)]}</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="kg_view_crm_lead_tree_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.tree.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+            <field name="arch" type="xml">
+                <field name="country_id" position="after">
+                    <field name="service_ids"/>
+                    <field name="sub_service_ids"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="sales_team.crm_team_action_pipeline" model="ir.actions.act_window">
+            <field name="name">Sales Team Dashboard</field>
+        </record>
+        <record id="crm.crm_menu_root" model="ir.ui.menu">
+            <field name="name">Contact Analysis</field>
+        </record>
+        <record id="crm.sales_team_menu_team_pipeline" model="ir.ui.menu">
+            <field name="name">Sales Team Dashboard</field>
+        </record>
+        <record id="sales_team_rule" model="ir.rule">
+            <field name="name">Team Records</field>
+            <field name="model_id" ref="model_crm_lead"/>
+            <field name="domain_force">['|',('user_id','=',user.id),('team_id','in',user.crm_team_ids.ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="kg_view_crm_lead_quick_create_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.quick.create.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.quick_create_opportunity_form"/>
+            <field name="arch" type="xml">
+                <field name="email_from" position="before">
+                    <field name="service_ids"  options="{'no_create':1,'no_create_edit':1}" widget="many2many_tags" required="1"/>
+                    <field name="sub_service_ids"  options="{'no_create':1,'no_create_edit':1}" widget="many2many_tags" required="1"/>
+                </field>
+            </field>
+        </record>
+        <record id="kg_view_crm_lead_filter_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.filter.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='lost']" position="replace">
+                    <filter string="Lost" name="lost"
+                            domain="['&amp;',('active', '=', True),('stage_id.is_lost', '=', True)]"/>
+                </xpath>
+                <xpath expr="//filter[@name='lost']" position="after">
+                    <filter string="Invoice Type" name="invoice_type" domain="[('invoice_type','=','recurring')]"/>
+                </xpath>
+                <xpath expr="//filter[@name='city']" position="after">
+                    <filter string="Service" name="service" context="{'group_by':'service_ids'}"/>
+                    <filter string="Sub Service" name="sub_service" context="{'group_by':'sub_service_ids'}"/>
+                </xpath>
+                <field name="user_id" position="after">
+                    <field name="service_ids"/>
+                    <field name="sub_service_ids"/>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="kg_view_crm_lead_kanban_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.kanban.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+            <field name="arch" type="xml">
+                <xpath expr="//t[@t-name='kanban-box']/div[contains(@t-attf-class, 'oe_kanban_card')]/div[contains(@class, 'oe_kanban_content flex-grow-1')]"
+                       position="replace">
+                    <div class="oe_kanban_content flex-grow-1">
+                        <div class="o_kanban_record_title oe_kanban_details">
+                            <strong>
+                                <span class="o_text_overflow" t-if="record.partner_id.value"
+                                      t-esc="record.partner_id.value"/>
+                            </strong>
+                        </div>
+                        <div class="o_kanban_record_subtitle">
+                            <t t-if="record.expected_revenue.raw_value">
+                                <field name="expected_revenue" widget="monetary"
+                                       options="{'currency_field': 'company_currency'}"/>
+                                <span t-if="record.recurring_revenue and record.recurring_revenue.raw_value"
+                                      groups="crm.group_use_recurring_revenues">+
+                                </span>
+                            </t>
+                            <t t-if="record.recurring_revenue and record.recurring_revenue.raw_value">
+                                <field name="recurring_revenue" widget="monetary"
+                                       options="{'currency_field': 'company_currency'}"
+                                       groups="crm.group_use_recurring_revenues"/>
+                                <field name="recurring_plan" groups="crm.group_use_recurring_revenues"/>
+                            </t>
+                        </div>
+                        <div>
+                            <field name="name"/>
+                        </div>
+                        <div>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+        <!--                <record id="kg_view_crm_lead_search_inherit" model="ir.ui.view">-->
+        <!--                    <field name="name">crm.lead.search.inherit</field>-->
+        <!--                    <field name="model">crm.lead</field>-->
+        <!--                    <field name="inherit_id" ref="crm.crm_opportunity_report_view_search"/>-->
+        <!--                    <field name="arch" type="xml">-->
+        <!--                        <xpath expr="//filter[@name='lost']" position="after">-->
+        <!--                            <filter string="Service" name="service"-->
+        <!--                                    domain="[]"/>-->
+        <!--                        </xpath>-->
+        <!--                    </field>-->
+        <!--                </record>-->
+
+    </data>
+</odoo>

@@ -1,0 +1,169 @@
+<odoo>
+    <data>
+        <template id="report_void_items">
+            <t t-call="web.html_container">
+
+                <div class="page">
+                    <style>
+                        .table-borderless td,
+                        .table-borderless th {
+                        border: 0;
+                        }
+                    </style>
+                    <div class="header">
+                        <table class='table table-borderless table-condensed table-hover'>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <span style="font-size:25px;">
+                                        <b>
+                                            Void Items Report
+                                        </b>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr width="100%">
+                                <td width="100%" colspan="7" align="left">
+                                    <b>INDIACLUB
+                                        <!--                                        <span t-esc="" style="font-size:20px;"/>-->
+                                    </b>
+                                </td>
+                            </tr>
+                            <td width="100%"
+                                style="border-bottom: 1px solid black;"/>
+                        </table>
+                    </div>
+                    <br/>
+                    <div style="padding-top:-1px;">
+                        <table class='table table-borderless table-condensed table-hover'>
+
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Date From</td>
+                                <td style="padding-top:10px;">:</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="date_from"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Date To</td>
+                                <td style="padding-top:10px;">:</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="date_to"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Outlets</td>
+                                <td style="padding-top:10px;">:</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="outlet_ids"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-top:10px;padding-left:10px;">Department</td>
+                                <td style="padding-top:10px;">:</td>
+                                <td style="padding-top: 10px;">
+                                    <span t-esc="department_id"/>
+                                </td>
+                            </tr>
+
+                        </table>
+                    </div>
+                    <div>
+                        <table style='border-collapse:collapse;width:100%;margin:5pt;border: 1px solid black;'>
+                            <thead style="border: 1px solid black;">
+                                <tr style="border: 1px solid black;height:30px;">
+                                    <th style="border: 1px solid black;">Cashier</th>
+                                    <th style="border: 1px solid black;">Table</th>
+                                    <th style="border: 1px solid black;">Check</th>
+                                    <th style="border: 1px solid black;">Receipt No</th>
+                                    <th style="border: 1px solid black;">Item</th>
+                                    <th style="border: 1px solid black;">Void Reason</th>
+                                    <th style="border: 1px solid black;">Qty</th>
+                                    <th style="border: 1px solid black;">Amount(AED)</th>
+                                    <th style="border: 1px solid black;">VC</th>
+                                    <!--                                    <th style="border: 1px solid black;">YTD</th>-->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="session_list" t-as="session">
+                                    <tr t-if="session in session_totals" style="border: 1px solid black;height:30px;">
+                                        <td align="left" colspan="11"
+                                            style="border: 1px solid black;background:#79b1f9;text-align:left;padding-left:25px">
+                                            <b>
+                                                <span t-esc="session" style="text-transform: uppercase;"/>
+                                            </b>
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="values" t-as="data">
+                                        <t t-if="session == data['session']">
+
+                                            <t t-foreach="data['product_list']" t-as="line">
+                                                <!--                                <t t-if="cashier == line['cashier']">-->
+                                                <tr>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                        <t t-esc="data['cashier']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                        <t t-esc="data['table']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                        <t t-esc="data['check']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                        <t t-esc="data['receipt']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:left;padding-left:5px;">
+                                                        <t t-esc="line['item']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                        <t t-esc="data['reason']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                        <t t-esc="line['quantity']"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                        <t t-esc="'{:,.2f}'.format(line['price_unit'])"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;text-align:center;">
+                                                    </td>
+                                                </tr>
+                                            </t>
+
+                                        </t>
+
+                                    </t>
+                                    <tr t-if="session in session_totals">
+                                        <td colspan="8" style="text-align:right;border: 1px solid black;color: blue;">
+                                            <b>
+                                                <span t-esc="session" style="text-transform: uppercase;"/>
+                                            </b>
+                                        </td>
+                                        <td style="text-align:right;border: 1px solid black;color: blue;">
+                                            <b>
+                                                <span t-esc="'{:,.2f}'.format(session_totals[session])"/>
+                                            </b>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="8"
+                                        style="text-align:right;border: 1px solid black;">
+                                        <b>
+                                            Grand Total
+                                        </b>
+                                    </td>
+                                    <td style="text-align:right;border: 1px solid black;">
+                                        <b>
+                                            <span t-esc="'{:,.2f}'.format(overall_sum)"/>
+                                        </b>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<odoo>
+
+    <template id="ccavenue_checkout_form">
+        <form t-att-action="transaction_url" method="get">
+            <!-- <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/> -->
+            <!-- <input type='hidden' name='tx_url' t-att-value="transaction_url"/> -->
+            <input type='hidden' name='encRequest' t-att-value="encRequest"/>
+            <input type="hidden" name="merchant_id" t-att-value="merchant_id"/>
+            <input type="hidden" name="command" t-att-value="command"/>
+            <input type="hidden" name="access_code" t-att-value="access_code"/>
+
+            <!-- <script t-if="reference != '/'" type="text/javascript" src="/payment_ccavenue_checkout/static/src/js/ccavenue_checkout.js"></script> -->
+        </form>
+    </template>
+
+    <template id="template_payment_success" name="Payment Success Page">
+        <t t-call="website.layout">
+            <div class="container mt-5 text-center">
+                <div class="card shadow p-4">
+                    <h2 class="text-success mb-3">✅ Payment Successful!</h2>
+                    <t t-if="invoice">
+                        <p>Your payment
+                            <strong t-esc="invoice.name"/>
+                            has been successfully processed.
+                        </p>
+                        <p>Amount Paid:
+                            <strong t-esc="invoice.amount_total"/>
+                            <t t-esc="invoice.currency_id.symbol"/>
+                        </p>
+                    </t>
+                    <t t-else="">
+                        <p>Payment Failed</p>
+                    </t>
+                    <a href="/" class="btn btn-primary mt-3">Go to Home</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Failed Payment -->
+    <template id="payment_failed_template" name="Payment Failed">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5 text-center">
+                <h2 class="text-danger">Payment Failed</h2>
+                <p>Unfortunately, your payment could not be processed. Please try again.</p>
+                <a href="/" class="btn btn-primary mt-3">Return to Home</a>
+            </div>
+        </t>
+    </template>
+
+    <!-- Invalid Payment -->
+    <template id="payment_invalid_template" name="Payment Invalid">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5 text-center">
+                <h2 class="text-warning">Invalid Payment</h2>
+                <p>The transaction details were invalid. Please contact support.</p>
+                <a href="/" class="btn btn-primary mt-3">Return to Home</a>
+            </div>
+        </t>
+    </template>
+
+    <!-- Pending Payment -->
+    <template id="payment_pending_template" name="Payment Pending">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5 text-center">
+                <h2 class="text-info">Payment Pending</h2>
+                <p>Your payment is still being processed. Please check back later.</p>
+                <a href="/" class="btn btn-primary mt-3">Return to Home</a>
+            </div>
+        </t>
+    </template>
+
+    <!-- <template id="assets_frontend" name="CCAvenue Payment Gateway" inherit_id="web.assets_frontend">
+       <xpath expr="script[last()]" position="after">
+           <script type="text/javascript" src="/payment_ccavenue_checkout/static/src/js/ccavenue_form.js"></script>
+       </xpath>
+   </template> -->
+
+</odoo>

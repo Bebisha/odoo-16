@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="ageing_net_pdf_template">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="width: 100%;height: 100%;">
+                        <table class="table table-borderless" width="100%">
+                            <tr>
+                                <td width="10%">
+                                    <center>
+                                        <img t-att-src="image_data_uri(o.company_id.logo)"
+                                             style="height:50px;margin-top: 10px;"/>
+                                    </center>
+                                </td>
+                                <td>
+                                    <h2>
+                                        <center>
+                                            <strong>
+                                                <t t-esc="o.company_id.name"/>
+                                            </strong>
+                                        </center>
+                                    </h2>
+                                </td>
+                                <td width="10%"/>
+                            </tr>
+
+                        </table>
+                        <!--                        <h3>-->
+                        <!--                            <center>-->
+                        <!--                                <t t-esc="o.company_id.name"/>-->
+                        <!--&lt;!&ndash;                                Sheikh Hamed Hamood Hamed Al Ghafri&ndash;&gt;-->
+                        <!--                            </center>-->
+                        <!--                        </h3>-->
+                        <!--                        <br/>-->
+                        <h3>
+                            <center>
+                                <strong>
+                                    Agewise Net Balance
+                                </strong>
+                            </center>
+                        </h3>
+
+                        <br/>
+<!--                        <br/>-->
+                        <div class="row">
+                            <div class="col-12">
+                                <t t-set="res" t-value="get_aging_detail(o)"/>
+                                <t t-set="table_header_values" t-value="create_table_header(o,res)"/>
+                                <t t-set="contract_values" t-value="get_contract(o)"/>
+                                <t t-set="table_values" t-value="create_table_values(o,res,contract_values)"/>
+                                <table class="my_table" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th width="25%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_0')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_1')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_2')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_3')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_4')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_5')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_6')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_7')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_8')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_9')"/>
+                                            </th>
+                                            <th width="9%" rowspan="2"
+                                                style="background:#d6d6d6;border:1px solid black">
+                                                <span t-esc="table_header_values.get('col_10')"/>
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr t-foreach="table_values" t-as="data">
+                                            <td style="border:1px solid black;" width="25%">
+                                                <span t-esc="data.get('col_0')"/>
+                                            </td>
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_3')"/>
+                                            </td>
+                                            <!--                                            <td width="9%" style="border:1px solid black">-->
+                                            <!--&lt;!&ndash;                                                <span t-esc="data.get('quantity_values').get('col_4')"/>&ndash;&gt;-->
+                                            <!--                                            </td>-->
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_5')"/>
+                                            </td>
+                                            <!--                                            <td width="9%" style="border:1px solid black">-->
+                                            <!--                                                <span t-esc="data.get('quantity_values').get('col_6')"/>-->
+                                            <!--                                            </td>-->
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_7')"/>
+                                            </td>
+                                            <!--                                            <td width="9%" style="border:1px solid black">-->
+                                            <!--                                                <span t-esc="data.get('quantity_values').get('col_8')"/>-->
+                                            <!--                                            </td>-->
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_9')"/>
+                                            </td>
+                                            <!--                                            <td width="9%" style="border:1px solid black">-->
+                                            <!--                                                <span t-esc="data.get('quantity_values').get('col_10')"/>-->
+                                            <!--                                            </td>-->
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_11')"/>
+                                            </td>
+                                            <!--                                            <td width="9%" style="border:1px solid black">-->
+                                            <!--                                                <span t-esc="data.get('quantity_values').get('col_12')"/>-->
+                                            <!--                                            </td>-->
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_13')"/>
+                                            </td>
+                                            <!--                                            <td width="9%" style="border:1px solid black">-->
+                                            <!--                                                <span t-esc="data.get('quantity_values').get('col_14')"/>-->
+                                            <!--                                            </td>-->
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_15')"/>
+                                            </td>
+                                            <td style="border:1px solid black" align="center"><![CDATA[&nbsp;]]></td>
+                                            <td style="border:1px solid black" align="center"><![CDATA[&nbsp;]]></td>
+                                            <td width="9%" style="border:1px solid black" align="center">
+                                                <span t-esc="data.get('quantity_values').get('col_17')"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="activity_age_debit_pdf_report" model="ir.actions.report">
+        <field name="name">Agewise Net Balance</field>
+        <field name="model">activitywise.ageing.debit</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">property_management.ageing_net_pdf_template</field>
+        <field name="report_file">property_management.ageing_net_pdf_template</field>
+        <field name="binding_model_id" ref="property_management.model_activitywise_ageing_debit"/>
+        <field name="paperformat_id" ref="property_management.paperformat_ageing_report"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

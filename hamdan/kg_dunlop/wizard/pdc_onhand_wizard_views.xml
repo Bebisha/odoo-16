@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="pdc_wizard_form_view" model="ir.ui.view">
+        <field name="model">pdc.onhand.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <!--                <br/>-->
+                <group>
+                    <group>
+                        <field name="is_as_on_date"/>
+                        <field name="date_from"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="date_to"
+                               attrs="{'invisible':[('is_as_on_date','=',True)], 'required':[('is_as_on_date','=',False)]}"/>
+                        <field name="date_to" string="As on Date"
+                               attrs="{'invisible':[('is_as_on_date','=',False)], 'required':[('is_as_on_date','=',True)]}"/>
+                    </group>
+
+                    <group>
+                        <field
+                                name="company_id"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                        />
+
+                        <field name="partner_ids" widget="many2many_tags"/>
+                    </group>
+
+                </group>
+                <br/>
+<!--                <hr/>-->
+                <div style="text-align:justify" name="info">
+                    <span
+                            class="o_form_label"
+                    >If partner is not selected,then all partners is selected by default .
+                    </span>
+                </div>
+                <footer>
+                    <button name="print_pdc_pdf" string="Print PDF" type="object" class="btn-primary"/>
+                    <button name="print_pdc_xlsx" string="Print XLSX" type="object" class="btn-primary"/>
+
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="pdc_wizard_action" model="ir.actions.act_window">
+        <field name="name">PDC Onhand</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">pdc.onhand.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="pdc_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="pdc_wizard_menu_action" name="PDC Onhand"
+              parent="account_reports.account_reports_partners_reports_menu"
+              action="pdc_wizard_action"/>
+    <!--    <menuitem-->
+</odoo>

@@ -1,0 +1,945 @@
+<odoo>
+    <!--    <template id="report_tax_invoice_kg" inherit_id="account.document_tax_totals">-->
+    <!--        <xpath expr="//tr[@class='border-black o_total']" position="after">-->
+    <!--            <t t-if="o.event_id">-->
+
+    <!--                <tr class="border-black" height="30px;">-->
+    <!--                    <td>-->
+    <!--                        <b>Advance Amount Deposited</b>-->
+    <!--                    </td> &lt;!&ndash; Add your new cell here &ndash;&gt;-->
+    <!--                    <td class="text-end">-->
+    <!--                        &lt;!&ndash;                    <span t-esc=""/>&ndash;&gt;-->
+    <!--                    </td>-->
+    <!--                </tr>-->
+    <!--                <tr class="border-black" height="30px;">-->
+    <!--                    <td>-->
+    <!--                        <b>Security Amount Deposited</b>-->
+    <!--                    </td> &lt;!&ndash; Add your new cell here &ndash;&gt;-->
+    <!--                    <td class="text-end">-->
+    <!--                        &lt;!&ndash;                    <span t-esc=""/>&ndash;&gt;-->
+    <!--                    </td>-->
+    <!--                </tr>-->
+    <!--                <tr class="border-black" height="30px;">-->
+    <!--                    <td>-->
+    <!--                        <b>Total Amount Deposited</b>-->
+    <!--                    </td> &lt;!&ndash; Add your new cell here &ndash;&gt;-->
+    <!--                    <td class="text-end">-->
+    <!--                        &lt;!&ndash;                    <span t-esc=""/>&ndash;&gt;-->
+    <!--                    </td>-->
+    <!--                </tr>-->
+    <!--            </t>-->
+    <!--        </xpath>-->
+    <!--    </template>-->
+
+
+    <template id="report_vendor_bill_kg" inherit_id="account.report_invoice_document">
+        <xpath expr="//table[@name='invoice_line_table']//thead/tr/th[@name='th_description']" position="after">
+            <span t-if="o.move_type == 'in_invoice'">
+                <th name="th_account" class="text-center">
+                    <span>Account</span>
+                </th>
+            </span>
+        </xpath>
+        <xpath expr="//div[@name='invoice_date']" position="replace"/>
+
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <span t-if="o.move_type == 'out_invoice'">
+                <attribute name="t-call">web.basic_layout</attribute>
+            </span>
+
+        </xpath>
+
+
+        <xpath expr="//div/div/h2" position="replace">
+            <h2>
+                <span t-if="o.move_type == 'out_refund'">Credit Note
+                    <span t-if="o.name != '/'" t-field="o.name"/>
+                </span>
+                <span t-if="o.move_type == 'in_refund'">Vendor Credit Note
+                    <span t-if="o.name != '/'" t-field="o.name"/>
+                </span>
+                <span t-if="o.move_type == 'in_invoice'">Purchase Voucher
+                    <span t-if="o.name != '/'" t-field="o.name"/>
+                </span>
+
+                <span t-if="o.move_type != 'out_invoice'">
+                    <div class="header">
+                        <table border="0"
+                               style="width:100%;text-align:left;border:1px solid white;border-collapse:collapse;">
+                            <tr style="border-collapse:collapse;border:1px solid white;">
+                                <td align="right">
+                                    <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo_web)"
+                                         style="height:100px;width:200px;margin-top:-22px;" alt="Company Logo"/>
+                                    <br/>
+                                    <b style="font-size:18px;">TRN :
+                                        <span t-field="o.company_id.vat"/>
+                                    </b>
+
+                                </td>
+                            </tr>
+                            <br/>
+                            <br/>
+                        </table>
+
+                    </div>
+                </span>
+                <span t-if="o.move_type == 'out_invoice'">
+                    <div class="header">
+                        <table border="0"
+                               style="width:100%;text-align:left;border:1px solid white;border-collapse:collapse;">
+                            <tr style="border-collapse:collapse;border:1px solid white;">
+                                <td align="center"
+                                    style="border-collapse:collapse;border:1px solid white;padding-left:200px;">
+                                    <h4>
+                                        <b>
+                                            Tax Invoice
+                                        </b>
+                                        <br/>
+                                        <b style="font-size:15px;">TRN :
+                                            <span t-field="o.company_id.vat"/>
+                                        </b>
+                                    </h4>
+
+                                </td>
+                                <td align="right">
+                                    <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo_web)"
+                                         style="height:90px;width:170px;margin-top:-22px;" alt="Company Logo"/>
+
+                                </td>
+                            </tr>
+                            <br/>
+                            <br/>
+                        </table>
+                    </div>
+                </span>
+            </h2>
+            <br/>
+                 <span t-if="o.move_type == 'in_invoice'">
+                        <b>Bill Date:
+
+                        </b>
+                     <span t-field="o.invoice_date"/>
+                    </span>
+        </xpath>
+        <xpath expr="//div/div/h2" position="after">
+            <!--                        <span t-if="o.move_type == 'out_invoice'">-->
+            <div class="row">
+                <div class="col-6">
+                </div>
+                <div class="col-6" style="padding-top:1px;">
+                    <span t-if="o.move_type == 'out_invoice'">
+                        <b style="padding-left:100px;">Tax Invoice No:
+                            <span t-field="o.name"/>
+                        </b>
+                    </span>
+                    <br/>
+                    <span t-if="o.move_type == 'out_invoice'">
+                        <b style="padding-left:100px;">Invoice Date:
+                            <span t-field="o.invoice_date"/>
+                        </b>
+                    </span>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <span t-if="o.move_type == 'out_invoice' and o.event_id">
+                        <table style="border:1px solid white;">
+                            <tr>
+                                <td class="text-left">
+                                    <strong>Client Name</strong>
+                                </td>
+                                <td class="text-left">:</td>
+                                <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_id.name"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">
+                                    <strong>Address</strong>
+                                </td>
+                                <td class="text-left">:</td>
+                                <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_id.name"></span>
+                                    <br/>
+                                    <t t-if="o.partner_id.street">
+                                        <span t-field="o.partner_id.street"/>,
+                                    </t>
+                                    <t t-if="o.partner_id.street2">
+                                        <span t-field="o.partner_id.street2"/>,
+                                    </t>
+                                    <t t-if="o.partner_id.street or o.partner_id.street2">
+                                        <br/>
+                                    </t>
+                                    <t t-if="o.partner_id.city">
+                                        <span t-field="o.partner_id.city"/>,
+                                    </t>
+                                    <t t-if="o.partner_id.state_id">
+                                        <span t-field="o.partner_id.state_id"/>,
+                                        <br/>
+                                    </t>
+                                    <t t-if="o.partner_id.country_id">
+                                        <span t-field="o.partner_id.country_id"/>
+                                    </t>
+                                    <t t-if="o.partner_id.vat">
+                                        VAT :
+                                        <span t-field="o.partner_id.vat"/>
+                                    </t>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">
+                                    <strong>Telephone</strong>
+                                </td>
+                                <td class="text-left">:</td>
+                                <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_id.phone"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">
+                                    <strong>Email</strong>
+                                </td>
+                                <td class="text-left">:</td>
+                                <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_id.email"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">
+                                    <strong>Contact Name</strong>
+                                </td>
+                                <td class="text-left">:</td>
+                                <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.contact_person_id.name"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">
+                                    <strong>Contact Phone</strong>
+                                </td>
+                                <td class="text-left">:</td>
+                                <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.contact_person_id.phone"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left">
+                                    <strong>Contact Email</strong>
+                                </td>
+                                <td class="text-left">:</td>
+                                <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.contact_person_id.email"/>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </span>
+                    <span t-else="">
+                        <t t-if="o.partner_shipping_id and (o.partner_shipping_id != o.partner_id)">
+                            <div class="col-6">
+                                <t t-set="information_block">
+                                    <div groups="account.group_delivery_invoice_address" name="shipping_address_block">
+                                        <strong>Shipping Address:</strong>
+                                        <div t-field="o.partner_shipping_id"
+                                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                    </div>
+                                </t>
+                            </div>
+                            <div style="padding-top:5px;">
+                                <b>
+                                    <span t-field="o.partner_id.name"></span>
+                                </b>
+                                <br/>
+                                <t t-if="o.partner_id.street">
+                                    <span t-field="o.partner_id.street"/>,
+                                </t>
+                                <t t-if="o.partner_id.street2">
+                                    <span t-field="o.partner_id.street2"/>,
+                                </t>
+                                <t t-if="o.partner_id.street or o.partner_id.street2">
+                                    <br/>
+                                </t>
+                                <t t-if="o.partner_id.city">
+                                    <span t-field="o.partner_id.city"/>,
+                                </t>
+                                <t t-if="o.partner_id.state_id">
+                                    <span t-field="o.partner_id.state_id"/>,
+                                    <br/>
+                                </t>
+                                <t t-if="o.partner_id.country_id">
+                                    <span t-field="o.partner_id.country_id"/>
+                                </t>
+
+                            </div>
+                            <div t-if="o.move_type == 'out_invoice' and o.partner_id.vat">
+                                <t t-if="o.company_id.account_fiscal_country_id.vat_label"
+                                   t-esc="o.company_id.account_fiscal_country_id.vat_label"
+                                   id="inv_tax_id_label"/>
+                                <t t-else="">Tax ID</t>:
+                                <span t-field="o.partner_id.vat"/>
+                            </div>
+
+                            <div class="col-6" name="address_not_same_as_shipping">
+                                <t t-set="address">
+                                    <address class="mb-0" t-field="o.partner_id"
+                                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                    <!--                                    <div style="padding-top:5px;">-->
+                                    <!--                                        <span t-field="o.partner_id.name"></span>-->
+                                    <!--                                        <br/>-->
+                                    <!--                                        <t t-if="o.partner_id.street">-->
+                                    <!--                                            <span t-field="o.partner_id.street"/>,-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.street2">-->
+                                    <!--                                            <span t-field="o.partner_id.street2"/>,-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.street or o.partner_id.street2">-->
+                                    <!--                                            <br/>-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.city">-->
+                                    <!--                                            <span t-field="o.partner_id.city"/>,-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.state_id">-->
+                                    <!--                                            <span t-field="o.partner_id.state_id"/>,-->
+                                    <!--                                            <br/>-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.country_id">-->
+                                    <!--                                            <span t-field="o.partner_id.country_id"/>-->
+                                    <!--                                        </t>-->
+
+                                    <!--                                    </div>-->
+
+<!--                                    <div t-if="o.partner_id.vat">-->
+<!--                                        <t t-if="o.company_id.account_fiscal_country_id.vat_label"-->
+<!--                                           t-esc="o.company_id.account_fiscal_country_id.vat_label"-->
+<!--                                           id="inv_tax_id_label"/>-->
+<!--                                        <t t-else="">Tax ID</t>:-->
+<!--                                        <span t-field="o.partner_id.vat"/>-->
+<!--                                    </div>-->
+
+                                </t>
+                            </div>
+                        </t>
+
+                        <t t-elif="o.partner_shipping_id and (o.partner_shipping_id == o.partner_id)">
+                            <div class="offset-col-6 col-6" name="address_same_as_shipping">
+
+                                <t t-set="address">
+                                    <address class="mb-0" t-field="o.partner_id"
+                                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+<!--                                    <div t-if="o.partner_id.vat">-->
+<!--                                        <t t-if="o.company_id.account_fiscal_country_id.vat_label"-->
+<!--                                           t-esc="o.company_id.account_fiscal_country_id.vat_label"-->
+<!--                                           id="inv_tax_id_label"/>-->
+<!--                                        <t t-else="">Tax ID</t>:-->
+<!--                                        <span t-field="o.partner_id.vat"/>-->
+<!--                                    </div>-->
+                                </t>
+                                <div style="padding-top:5px;">
+                                    <b>
+                                        <span t-field="o.partner_id.name"></span>
+                                    </b>
+                                    <br/>
+                                    <t t-if="o.partner_id.street">
+                                        <span t-field="o.partner_id.street"/>,
+                                    </t>
+                                    <t t-if="o.partner_id.street2">
+                                        <span t-field="o.partner_id.street2"/>,
+                                    </t>
+                                    <t t-if="o.partner_id.street or o.partner_id.street2">
+                                        <br/>
+                                    </t>
+                                    <t t-if="o.partner_id.city">
+                                        <span t-field="o.partner_id.city"/>,
+                                    </t>
+                                    <t t-if="o.partner_id.state_id">
+                                        <span t-field="o.partner_id.state_id"/>,
+                                        <br/>
+                                    </t>
+                                    <t t-if="o.partner_id.country_id">
+                                        <span t-field="o.partner_id.country_id"/>
+                                    </t>
+
+                                </div>
+                                <div t-if="o.move_type == 'out_invoice' and o.partner_id.vat">
+                                    <t t-if="o.company_id.account_fiscal_country_id.vat_label"
+                                       t-esc="o.company_id.account_fiscal_country_id.vat_label"
+                                       id="inv_tax_id_label"/>
+                                    <t t-else="">Tax ID</t>:
+                                    <span t-field="o.partner_id.vat"/>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="offset-col-6 col-6" name="no_shipping">
+                                <t t-set="address">
+                                    <address class="mb-0" t-field="o.partner_id"
+                                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+<!--                                    <div t-if="o.partner_id.vat">-->
+<!--                                        <t t-if="o.company_id.account_fiscal_country_id.vat_label"-->
+<!--                                           t-esc="o.company_id.account_fiscal_country_id.vat_label"-->
+<!--                                           id="inv_tax_id_label"/>-->
+<!--                                        <t t-else="">Tax ID</t>:-->
+<!--                                        <span t-field="o.partner_id.vat"/>-->
+<!--                                    </div>-->
+                                    <!--                                    <div style="padding-top:5px;">-->
+                                    <!--                                        <b>-->
+                                    <!--                                            <span t-field="o.partner_id.name"></span>-->
+                                    <!--                                        </b>-->
+                                    <!--                                        <br/>-->
+                                    <!--                                        <t t-if="o.partner_id.street">-->
+                                    <!--                                            <span t-field="o.partner_id.street"/>,-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.street2">-->
+                                    <!--                                            <span t-field="o.partner_id.street2"/>,-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.street or o.partner_id.street2">-->
+                                    <!--                                            <br/>-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.city">-->
+                                    <!--                                            <span t-field="o.partner_id.city"/>,-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.state_id">-->
+                                    <!--                                            <span t-field="o.partner_id.state_id"/>,-->
+                                    <!--                                            <br/>-->
+                                    <!--                                        </t>-->
+                                    <!--                                        <t t-if="o.partner_id.country_id">-->
+                                    <!--                                            <span t-field="o.partner_id.country_id"/>-->
+                                    <!--                                        </t>-->
+
+                                    <!--                                    </div>-->
+
+                                    <!--                                    <div t-if="o.partner_id.vat">-->
+                                    <!--                                        <t t-if="o.company_id.account_fiscal_country_id.vat_label"-->
+                                    <!--                                           t-esc="o.company_id.account_fiscal_country_id.vat_label"-->
+                                    <!--                                           id="inv_tax_id_label"/>-->
+                                    <!--                                        <t t-else="">Tax ID</t>:-->
+                                    <!--                                        <span t-field="o.partner_id.vat"/>-->
+                                    <!--                                    </div>-->
+                                </t>
+                            </div>
+                        </t>
+                    </span>
+                </div>
+                <div class="col-6">
+                    <t t-if="o.event_id">
+                        <div style="padding-left:-10px;text-align:left;">
+                            <table style="border:1px solid white;">
+                                <tr>
+                                    <td class="text-left">
+                                        <strong>Booking Referenc</strong>
+                                    </td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                        <span t-field="o.event_id.id"/>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">
+                                        <strong>Booking Date</strong>
+                                    </td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                        <span t-field="o.invoice_date"/>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">
+                                        <strong>Event Name</strong>
+                                    </td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                        <span t-field="o.event_id.name"/>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">
+                                        <strong>Event Type</strong>
+                                    </td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                        <span t-field="o.event_id.event_type_id.name"/>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">
+                                        <strong>Booked From</strong>
+                                    </td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                        <span t-field="o.event_id.date_begin"/>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">
+                                        <strong>Booked Till</strong>
+                                    </td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+
+                                        <span t-field="o.event_id.date_end"/>
+
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            <!--            </span>-->
+        </xpath>
+        <!--    <xpath expr="//div[@class='col-auto col-3 mw-100 mb-2' and @t-if='(o.invoice_date_due and o.move_type == 'out_invoice' and o.state =='posted')']" position="replace"></xpath>-->
+
+        <!--        <xpath expr="//table[@class='table table-sm']" position="after">-->
+        <xpath expr="//div[@id='total']/div/table" position="inside">
+            <t t-if="o.event_id">
+
+                <tr class="border-black" height="30px;">
+                    <td>
+                        <b>Advance Amount Deposited</b>
+                    </td> <!-- Add your new cell here -->
+                    <td class="text-end">
+                        <!--                    <span t-esc=""/>-->
+                    </td>
+                </tr>
+                <tr class="border-black" height="30px;">
+                    <td>
+                        <b>Security Amount Deposited</b>
+                    </td> <!-- Add your new cell here -->
+                    <td class="text-end">
+                        <!--                    <span t-esc=""/>-->
+                    </td>
+                </tr>
+                <tr class="border-black" height="30px;">
+                    <td>
+                        <b>Total Amount Deposited</b>
+                    </td> <!-- Add your new cell here -->
+                    <td class="text-end">
+                        <!--                    <span t-esc=""/>-->
+                    </td>
+                </tr>
+            </t>
+        </xpath>
+        <xpath expr="//div[@name='due_date']" position="replace"></xpath>
+
+        <xpath expr="//div[@id='informations']" position="after">
+            <span t-if="o.move_type == 'out_invoice'">
+                <!--                <div>-->
+                <!--                    <b>TRN No</b>:-->
+                <!--                    <span t-field="o.partner_id.vat"></span>-->
+                <!--                    <br/>-->
+                <!--                </div>-->
+                <div>
+                    <p>
+                        <b>Kind Attention:
+                            <span t-esc="o.kind_attention"/>
+                        </b>
+                    </p>
+                    <p>
+                        We have pleasure in submitting the following invoice/s for favor of an early payment.
+                    </p>
+                </div>
+            </span>
+        </xpath>
+
+
+        <xpath expr="//tbody[@class='invoice_tbody']/t/tr/t/td[@name='account_invoice_line_name']" position="after">
+            <span t-if="o.move_type == 'in_invoice'">
+                <td name="account_invoice_line_account">
+                    <span t-field="line.account_id" t-if="line.account_id"/>
+                </td>
+            </span>
+        </xpath>
+
+
+        <xpath expr="//p[@name='incoterm']" position="after">
+            <br/>
+            <span t-if="o.event_id">
+                <table class='table table-borderless table-condensed table-hover'
+                       style='width:100%;font-size:15px;padding-top:500px;'>
+
+                    <tr width="100%" align="center">
+
+                        <td width="20%" style="padding-top:10px;">
+                            <b>Signature of Cashier:</b>
+                        </td>
+                        <td width="7%" style="padding-top:10px;">________________________________</td>
+                        <!--                        <td width="3%" style="padding-top:10px;"/>-->
+                        <!--                        <td width="3%" style="padding-top:10px;"/>-->
+
+
+                        <td width="20%" style="padding-top:10px;">
+                            <b>Signature of Customer:</b>
+                            <td width="7%" style="padding-top:10px;">________________________________</td>
+                        </td>
+                    </tr>
+                </table>
+
+            </span>
+
+            <span t-if="(o.move_type == 'out_invoice') and (o.state == 'posted' or o.state == 'draft' or o.state == 'cancel') and not(o.event_id)">
+                <div class="row">
+                    <div class="col-4">
+                        <table style="width:60%; border: 1pt solid black; border-collapse:separate; margin:1pt;white-space: nowrap;">
+
+                            <tr>
+                                <td width="60%" colspan="3">
+
+                                    <u>
+                                        <strong>ALL PAYMENTS ARE TO BE MADE IN FAVOUR OF</strong>
+                                    </u>
+                                </td>
+                            </tr>
+                            <!--                            <t t-foreach="o.company_id.bank_ids" t-as="bank">-->
+
+                            <tr style="height:30px;padding-top:20px;">
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:20%;">
+                                    <b>Bank</b>
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:1%;">
+                                    :
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:39%;">
+                                    <![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_bank_id.bank_id.name"/>
+
+                                </td>
+                            </tr>
+                            <tr style="height:30px;">
+
+
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:20%;">
+                                    <b>Account Name</b>
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:1%;">
+                                    :
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:39%;">
+                                    <![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_bank_id.partner_id.name"/>
+
+                                </td>
+                            </tr>
+                            <tr style="height:30px;">
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:20%;">
+                                    <b>Account No</b>
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:1%;">
+                                    :
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:39%;">
+                                    <![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_bank_id.acc_number"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:20%;">
+                                    <b>IBAN</b>
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:1%;">
+                                    :
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:39%;">
+                                    <![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_bank_id.bank_id.bank_iban_number"/>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:20%;">
+                                    <b>Swift Code</b>
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:1%;">
+                                    :
+                                </td>
+                                <td class="text-left"
+                                    style="border-collapse:collapse;border:1px solid white;width:39%;">
+                                    <![CDATA[ &nbsp;]]>
+
+                                    <span t-field="o.partner_bank_id.bank_id.bic"/>
+
+                                </td>
+                            </tr>
+                            <!--                            </t>-->
+
+                        </table>
+                    </div>
+                    <div class="col-4">
+                    </div>
+                    <div class="col-4">
+                        <table>
+                            <tr>
+                                <td style="border: 1pt solid white;padding-top:90px;">
+                                    ________________________________________
+                                </td>
+
+                            </tr>
+                            <tr style="border: 1pt solid white;">
+                                <td style="border: 1pt solid white;padding-left:65px;padding-top:2px;">
+                                    Authorized Signatory
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="footer">
+                    <table class="table table-borderless table-condensed table-hover">
+                        <tr style="border-bottom: 1px solid black;;;width:100%">
+                            <td style="border-bottom: 1px solid black;" colspan="100%"/>
+                        </tr>
+                        <tr align="center">
+                            <td>
+                                <br/>
+                                <t t-if="o.company_id.zip">PO Box #
+                                    <span t-field="o.company_id.zip"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.street">
+                                    <span t-field="o.company_id.street"/>
+                                </t>
+                                <!--                                <br/>-->
+                                <t t-if="o.company_id.street2">
+                                    <span t-field="o.company_id.street2"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.city">
+                                    <span t-field="o.company_id.city"/>,
+                                </t>
+                                <!--                                <br/>-->
+                                <t t-if="o.company_id.state_id">
+                                    <span t-field="o.company_id.state_id.name"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.country_id">
+                                    <span t-field="o.company_id.country_id.name"/>
+                                </t>
+                                <br/>
+                                <t t-if="o.company_id.email">
+                                    <span style="color:#900C3F;">
+                                        <i class="fa fa-envelope"/>
+                                    </span>
+                                    :
+                                    <span t-field="o.company_id.email"/>,
+                                </t>
+
+                                <t t-if="o.company_id.phone">
+                                    <span style="color:#900C3F;">
+                                        <i class="fa fa-phone"/>
+                                    </span>
+                                    :
+                                    <span t-field="o.company_id.phone"/>
+                                </t>
+                                <br/>
+
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </div>
+
+
+            </span>
+        </xpath>
+
+        <xpath expr="//p[@name='incoterm']" position="after">
+            <br/>
+            <br/>
+            <br/>
+
+            <span t-if="(o.move_type == 'in_invoice')">
+                <div class="row"/>
+                <table class='table table-borderless table-condensed table-hover'
+                       style='width:100%;font-size:15px;padding-top:500px;'>
+                    <tr width="100%">
+                        <td width="3%" style="padding-bottom:20px;padding-top:15px;"/>
+                        <td width="22%"
+                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>
+                        <td width="3%" style="padding-bottom:20px;padding-top:15px;"/>
+                        <!--                        <td width="22%"-->
+                        <!--                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>-->
+                        <td width="3%" style="padding-bottom:20px;padding-top:15px;"/>
+                        <!--                        <td width="22%"-->
+                        <!--                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>-->
+                        <td width="3%" style="padding-bottom:20px;padding-top:15px;"/>
+                        <td width="22%"
+                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>
+                    </tr>
+                    <tr width="100%" align="center">
+                        <td width="3%" style="padding-top:10px;"/>
+                        <td width="22%" style="padding-top:10px;">
+                            <b>Prepared By</b>
+                        </td>
+                        <td width="3%" style="padding-top:10px;"/>
+
+                        <td width="3%" style="padding-top:10px;"/>
+
+                        <td width="3%" style="padding-top:10px;"/>
+                        <td width="20%" style="padding-top:10px;">
+                            <b>CEO</b>
+                        </td>
+                    </tr>
+                    <br/>
+                    <tr>
+                        <td>
+
+                        </td>
+                    </tr>
+                    <tr width="100%">
+                        <td width="3%" style="padding-bottom:20px;padding-top:15px;"/>
+                        <td width="22%"
+                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>
+                        <td width="3%" style="padding-bottom:20px;padding-top:15px;"/>
+                        <!--                        <td width="22%"-->
+                        <!--                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>-->
+                        <td width="22%"
+                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>
+                        <!--                        <td width="22%"-->
+                        <!--                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>-->
+                        <td width="3%" style="padding-bottom:20px;padding-top:15px;"/>
+                        <td width="22%"
+                            style="padding-bottom:20px;padding-top:15px;border-bottom: 1px solid black;"/>
+                    </tr>
+                    <tr width="100%" align="center">
+                        <td width="3%" style="padding-top:10px;"/>
+                        <td width="22%" style="padding-top:10px;">
+                            <b>Finance Manager</b>
+                        </td>
+                        <td width="3%" style="padding-top:10px;"/>
+
+                        <td width="3%" style="padding-top:10px;">
+                            <b>Internal Auditor</b>
+                        </td>
+
+                        <td width="3%" style="padding-top:10px;"/>
+                        <td width="20%" style="padding-top:10px;">
+                            <b>Received By</b>
+                        </td>
+                    </tr>
+                </table>
+                <div class="footer">
+                    <table class="table table-borderless table-condensed table-hover">
+                        <tr style="border-bottom: 1px solid black;;;width:100%">
+                            <td style="border-bottom: 1px solid black;" colspan="100%"/>
+                        </tr>
+                        <tr align="center">
+                            <td>
+                                <br/>
+                                <t t-if="o.company_id.zip">PO Box #
+                                    <span t-field="o.company_id.zip"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.street">
+                                    <span t-field="o.company_id.street"/>
+                                </t>
+                                <!--                                <br/>-->
+                                <t t-if="o.company_id.street2">
+                                    <span t-field="o.company_id.street2"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.city">
+                                    <span t-field="o.company_id.city"/>,
+                                </t>
+                                <!--                                <br/>-->
+                                <t t-if="o.company_id.state_id">
+                                    <span t-field="o.company_id.state_id.name"/>
+                                    ,
+                                </t>
+                                <t t-if="o.company_id.country_id">
+                                    <span t-field="o.company_id.country_id.name"/>
+                                </t>
+                                <br/>
+                                <t t-if="o.company_id.email">
+                                    <span style="color:#900C3F;">
+                                        <i class="fa fa-envelope"/>
+                                    </span>
+                                    :
+                                    <span t-field="o.company_id.email"/>,
+                                </t>
+
+                                <t t-if="o.company_id.phone">
+                                    <span style="color:#900C3F;">
+                                        <i class="fa fa-phone"/>
+                                    </span>
+                                    :
+                                    <span t-field="o.company_id.phone"/>
+                                </t>
+                                <br/>
+
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </div>
+
+
+                <!--                <div class="row">-->
+                <!--                    <div class="col-6">-->
+                <!--                        -&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+
+                <!--                    </div>-->
+
+
+                <!--                    <div class="col-6" align="right">-->
+                <!--                        -&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+                <!--                    </div>-->
+                <!--                </div>-->
+                <!--                <div class="row">-->
+                <!--                    <div class="col-6">-->
+                <!--                        <strong>Prepared by</strong>-->
+
+                <!--                    </div>-->
+
+                <!--                    <div class="col-6" align="right">-->
+                <!--                        <strong>Approved by</strong>-->
+                <!--                    </div>-->
+                <!--                </div>-->
+            </span>
+        </xpath>
+
+    </template>
+</odoo>

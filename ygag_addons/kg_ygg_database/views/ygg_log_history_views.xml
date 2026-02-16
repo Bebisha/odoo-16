@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ygg_log_history_tree" model="ir.ui.view">
+            <field name="name">ygg.log.history.tree</field>
+            <field name="model">ygg.log.history</field>
+            <field name="arch" type="xml">
+                <tree string="YGG Log History">
+                    <field name="fetch_time"/>
+                    <field name="ygg_table_id"/>
+                    <field name="db_id"/>
+                    <field name="status"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ygg_log_history_form" model="ir.ui.view">
+            <field name="name">ygg.log.history.form</field>
+            <field name="model">ygg.log.history</field>
+            <field name="arch" type="xml">
+                <form string="Currency">
+                    <header>
+                        <field name="status" widget="statusbar" statusbar_visible="success,failed"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="fetch_time"/>
+                                <field name="ygg_table_id" options='{"no_open": True}'/>
+                            </group>
+                            <group>
+                                <field name="db_id"/>
+                                <field name="db_name"/>
+                            </group>
+                        </group>
+                        <field name="message"/>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_log_history" model="ir.actions.act_window">
+            <field name="name">Log History</field>
+            <field name="res_model">ygg.log.history</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'create':0}</field>
+        </record>
+
+    </data>
+</odoo>

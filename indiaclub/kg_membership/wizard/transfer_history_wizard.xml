@@ -1,0 +1,45 @@
+<odoo>
+    <data>
+
+        <menuitem id="menu_membership_analysis_inherit"
+                  name="Membership Analysis" parent="membership.menu_report_membership" action="membership.action_report_membership_tree" sequence="1"/>
+
+        <record id="transfer_history_report_action" model="ir.actions.act_window">
+            <field name="name">Transfer History</field>
+            <field name="res_model">transfer.history.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+
+        <menuitem id="menu_transfer_history_report" action="transfer_history_report_action"
+                  name="Transfer History" parent="membership.menu_report_membership" sequence="2"/>
+
+        <record id="transfer_history_wizard_view" model="ir.ui.view">
+            <field name="name">Transfer History Wizard</field>
+            <field name="model">transfer.history.report.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group name="main_info">
+                            <field name="date_from" required="1"/>
+                        </group>
+                        <group>
+                            <field name="date_to" required="1"/>
+                            <field name="current_user" invisible="1"/>
+
+                        </group>
+                    </group>
+                    <footer>
+                        <button
+                                name="button_transfer_history_report"
+                                string="Print Report"
+                                type="object"/>
+
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

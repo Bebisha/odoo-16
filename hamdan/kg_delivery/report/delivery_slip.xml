@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_delivery_document_inherit" inherit_id="stock.report_delivery_document">
+        <xpath expr="//t[@t-set='address']" position="replace">
+            <br/>
+            <br/>
+            <div align="center">
+                <t t-if="o.origin and o.origin.startswith('SO')">
+                    <t t-if="o.picking_type_id.code == 'outgoing'">
+                        <center>
+                            <h2>Sale Order Delivery</h2>
+                        </center>
+                    </t>
+                </t>
+                <t t-if="o.origin and o.origin.startswith('Re')">
+                    <center>
+                        <h2>Sale Order Return</h2>
+                    </center>
+                </t>
+                <t t-if="o.origin and o.origin.startswith('LPO') or o.origin and o.origin.startswith('IPO')">
+                    <t t-if="o.picking_type_id.code == 'incoming'">
+                        <center>
+                            <h2>Purchase Order Delivery</h2>
+                        </center>
+                    </t>
+                </t>
+                <t t-if="not o.origin">
+                    <center>
+                        <h2>Purchase Order Return</h2>
+                    </center>
+                </t>
+            </div>
+
+            <div name="div_outgoing_address">
+                <div name="outgoing_delivery_address"
+                     t-if="o.should_print_delivery_address()">
+                    <span>
+                        <strong>Delivery Address:</strong>
+                    </span>
+                    <div t-field="o.move_ids[0].partner_id"
+                         t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                </div>
+                <div name="outgoing_warehouse_address"
+                     t-elif="o.picking_type_id.code != 'internal' and o.picking_type_id.warehouse_id.partner_id">
+                    <span>
+                        <strong>Warehouse Address:</strong>
+                    </span>
+                    <div t-field="o.picking_type_id.warehouse_id.partner_id"
+                         t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@name='div_origin']/p" position="after">
+            <p t-if="o.origin and o.origin.startswith('Re')">
+                <strong>Return of :</strong>
+                <span t-field="o.sale_id.name"/>
+            </p>
+        </xpath>
+        <xpath expr="//div[@name='div_sched_date']" position="inside">
+            <t t-if="not o.origin">
+                <strong>Return of</strong>
+                <t t-set="po_return"
+                   t-value="', '.join(o.env['purchase.order.return'].sudo().search([('knk_picking_ids', 'in', o.id),('company_id', '=', o.company_id.id)]).mapped('knk_purchase_order_id.name'))"/>
+                <t t-esc="po_return"/>
+            </t>
+        </xpath>
+
+    </template>
+
+</odoo>
+

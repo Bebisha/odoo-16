@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_update_discount_form" model="ir.ui.view">
+        <field name="name">view.update.discount</field>
+        <field name="model">update.discount</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|','|', ('is_done','=',False), ('approval_state', '!=', 'request'),('is_req_for_approval', '=', True)]}"
+                            help="Request for Approval"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight"
+                            attrs="{'invisible':['|',('state', '=', 'done'),('approval_state', 'not in', ['approve','reject'])]}"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|','|', ('is_done','=',False), ('approval_state', '!=', 'request'),('is_req_for_approval', '=', True)]}"
+                            help="Reject the Approval"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+
+                    <field name="approval_state" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sale_id"/>
+                            <field name="approval_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+
+                            <field name="previous_discount_limit"/>
+                            <!--                            <field name="requesting_discount_limit"/>-->
+                            <field name="company_id"/>
+                        </group>
+                        <notebook>
+
+                            <page name="Discounts" string="Discounts">
+                                <field name="discount_ids">
+                                    <tree editable="bottom">
+                                        <field name="product_id"/>
+                                        <field name="sale_line_id" invisible="1"/>
+                                        <field name="requesting_discount"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                        <group>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_update_discount_tree" model="ir.ui.view">
+        <field name="name">view.update.discount.tree</field>
+        <field name="model">update.discount</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="sale_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="update_discount_action" model="ir.actions.act_window">
+        <field name="name">Update Discount</field>
+        <field name="res_model">update.discount</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem
+            id="sale_order_approvals"
+            name="Approvals"
+            parent="sale.sale_order_menu"
+            sequence="100"/>
+
+    <menuitem
+            id="request_discount_update_menu"
+            name="Update Discount"
+            parent="kg_dunlop.sale_order_approvals"
+            action="kg_dunlop.update_discount_action"
+            sequence="1"/>
+</odoo>

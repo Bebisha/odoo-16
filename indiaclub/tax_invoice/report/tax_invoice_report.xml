@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_tax_invoice_doc">
+            <t t-call="web.basic_layout">
+                <t t-set="o" t-value="o.with_context({'lang':o.partner_id.lang})"/>
+
+                <!--                <th t-foreach="docs" t-as="o"/>-->
+                <!--                <div class="page">-->
+                <style>
+                    .divider_line {
+                    border-bottom: 2px solid black;
+                    margin-top: 6px;
+                    margin-bottom: 12px;
+                    width: 100%;
+                    }
+                    .table-borderless td,
+                    .table-borderless th {
+                    border: 0;
+                    }
+                </style>
+                <!--                <div class="page">-->
+                <!--                <div class="header" height="100%" style="line-height:1pt;">-->
+                <!--                <div class="header">-->
+                <!--                    <div class="row">-->
+
+                <table style="width:100%;font-size:16px;border:1px solid white;">
+                    <tr>
+                        <td style="width:50%">
+                            <table style="border:1px solid white;">
+                                <tr>
+                                    <td class="text-left">Invoice No</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.account_ids.name"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">Date</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.account_ids.invoice_date"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">Member Name</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.partner_id.display_name"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">Address</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <t t-if="o.partner_id.street">
+                                            <span t-field="o.partner_id.street"/>,
+                                        </t>
+                                        <t t-if="o.partner_id.street2">
+                                            <span t-field="o.partner_id.street2"/>,
+                                        </t>
+                                        <t t-if="o.partner_id.street or o.partner_id.street2">
+                                            <br/>
+                                        </t>
+                                        <t t-if="o.partner_id.city">
+                                            <span t-field="o.partner_id.city"/>,
+                                        </t>
+                                        <t t-if="o.partner_id.state_id">
+                                            <span t-field="o.partner_id.state_id"/>,
+                                            <br/>
+                                        </t>
+                                        <t t-if="o.partner_id.country_id">
+                                            <span t-field="o.partner_id.country_id"/>
+                                        </t>
+                                    </td>
+
+
+                                </tr>
+                                <tr>
+                                    <td class="text-left">Member ID</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.partner_id.membership_no"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">Membership Type</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.partner_id.membership_type_id"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">TRN No</td>
+                                    <td class="text-left">:</td>
+                                    <td class="text-left"><![CDATA[ &nbsp;]]>
+                                        <strong>
+                                            <span t-field="o.partner_id.vat"/>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="width:25%">
+                            <table style="border:1px solid white;">
+                                <tr>
+                                    <td width="30%">
+                                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)"
+                                             style="max-height:150px;max-width:170px;" alt="Logo"/>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong style="font-size:26px">
+                                            <u>TAX INVOICE</u>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td style="width:25%">
+                            <table style="border:1px solid white;">
+                                <tr>
+                                    <span class="text-left"
+                                          style="font-size: 18pt;font-weight: bold;font-family:Helvetica,Verdana,Arial,sans,Lucida Grande,Calibri;"
+                                          t-field="o.company_id.name"/>
+                                    <br/>
+                                    <t t-if="o.company_id.zip">PO Box #
+                                        <span t-field="o.company_id.zip"/>
+                                        ,
+                                    </t>
+                                    <t t-if="o.company_id.street">
+                                        <span t-field="o.company_id.street"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.street2">
+                                        <span t-field="o.company_id.street2"/>
+                                        ,
+                                    </t>
+                                    <t t-if="o.company_id.city">
+                                        <span t-field="o.company_id.city"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.state_id">
+                                        <span t-field="o.company_id.state_id.name"/>
+                                        ,
+                                    </t>
+                                    <t t-if="o.company_id.country_id">
+                                        <span t-field="o.company_id.country_id.name"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.email">
+                                        <span style="color:#900C3F;">
+                                            <i class="fa fa-envelope"/>
+                                        </span>
+                                        :
+                                        <span t-field="o.company_id.email"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.phone">
+                                        <span style="color:#900C3F;">
+                                            <i class="fa fa-phone"/>
+                                        </span>
+                                        :
+                                        <span t-field="o.company_id.phone"/>
+                                    </t>
+                                    <br/>
+                                    <t t-if="o.company_id.vat">
+                                        <span>TRN NO :</span>
+                                        <span t-field="o.company_id.vat"/>
+                                    </t>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="divider_line"></div>
+                <div class="page">
+
+                    <div class="row">
+                        <div style="font-size:18px">
+                            <p>
+                                <i>Below are the tax invoice details</i>
+                            </p>
+
+                            <table class='table table-borderless table-condensed table-hover'
+                                   style='borderless-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;'>
+                                <thead>
+                                    <tr style="border-bottom: 1px solid black;;;width:100%">
+                                        <td style="border-bottom: 1px solid black;" colspan="8"/>
+                                    </tr>
+
+                                    <tr width="100%" style="font-size:13;background-color:#AEAEAE;">
+                                        <td width="30%">
+                                            <strong>Particulars</strong>
+                                        </td>
+                                        <td width="10%">
+                                            <strong>Fee</strong>
+                                        </td>
+                                        <td width="10%">
+                                            <strong>Nos</strong>
+                                        </td>
+                                        <td width="10%">
+                                            <strong>Amount</strong>
+                                        </td>
+                                        <td width="10%">
+                                            <strong>Discount(%)</strong>
+                                        </td>
+                                        <td width="10%">
+                                            <strong>Taxable Amt</strong>
+                                        </td>
+                                        <td width="10%">
+                                            <strong>5% VAT</strong>
+                                        </td>
+                                        <td width="10%">
+                                            <strong>Gross Amount(AED)</strong>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid black;;;width:100%">
+                                        <td style="border-bottom: 1px solid black;" colspan="8"/>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.account_ids.invoice_line_ids" t-as="order_line">
+                                        <td>
+
+                                            <strong>
+                                                <span t-esc="order_line.mno"/>
+                                            </strong>
+                                            <strong>
+                                                <span t-esc="order_line.p_id"/>
+                                            </strong>
+                                            <br/>
+                                            <span t-esc="order_line.product_id.name"/>
+                                            <span t-esc="order_line.rejoin_date"/>-
+                                            <span t-esc="order_line.membership_expiry"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="order_line.price_unit"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="order_line.quantity"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="order_line.price_subtotal"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="order_line.discount"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="order_line.l10n_ae_vat_amount"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="order_line.tax_ids.name"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="order_line.price_total"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <!--                            <order line values></order>-->
+                                <tr style="border-bottom: 1px solid black;;;width:100%">
+                                    <td style="border-bottom: 1px solid black;" colspan="8"/>
+                                </tr>
+
+                                <tr width="100%">
+                                    <td width="50%" colspan="3">
+                                        <strong>Total:</strong>
+                                    </td>
+                                    <td width="10%">
+                                        <span t-esc="sum(order_line.price_subtotal for order_line in o.account_ids.invoice_line_ids)"/>
+                                    </td>
+                                    <td width="10%">
+                                        <span t-esc="sum(order_line.discount for order_line in o.account_ids.invoice_line_ids)"/>
+                                    </td>
+                                    <td width="10%">
+                                        <span t-esc="sum(order_line.l10n_ae_vat_amount for order_line in o.account_ids.invoice_line_ids)"/>
+
+                                    </td>
+                                    <td width="10%">
+                                        <span></span>
+                                    </td>
+                                    <td width="10%">
+                                        <span t-esc="sum(order_line.price_total for order_line in o.account_ids.invoice_line_ids)"/>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid black;;;width:100%">
+                                    <td style="border-bottom: 1px solid black;" colspan="8"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="40%">
+                                        <strong>Amount in Words</strong>
+                                    </td>
+                                    <td width="10%">
+                                        :
+                                    </td>
+
+                                    <td width="50%">
+                                        <span t-if="o.account_ids.currency_id"
+                                              t-esc="o.account_ids.currency_id.amount_to_text(o.account_ids.amount_total)"/>
+                                    </td>
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span>only</span>-->
+                                    <!--                                    </td>-->
+                                </tr>
+
+                                <tr width="100%">
+                                    <td width="70%">
+                                        <strong>Total taxable amount in AED</strong>
+                                    </td>
+                                    <td width="10%">
+                                        :
+                                    </td>
+                                    <td width="20%">
+                                        <span t-field="o.account_ids.amount_total"></span>
+
+                                    </td>
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                </tr>
+                                <tr width="100%">
+                                    <td width="70%">
+                                        <strong>Total VAT amount in AED</strong>
+                                    </td>
+                                    <td width="10%">
+                                        :
+                                    </td>
+                                    <td width="20%">
+                                        <span t-esc="o.account_ids.tax_totals['groups_by_subtotal']['Untaxed Amount'][0]['tax_group_amount']"/>
+                                    </td>
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                    <!--                                    <td width="10%">-->
+                                    <!--                                        <span></span>-->
+                                    <!--                                    </td>-->
+                                </tr>
+                            </table>
+                            <br/>
+
+                            <div style="font-size:18px">
+                                <p>
+                                    <i>Below are the details of payment recieved</i>
+                                </p>
+                            </div>
+
+                            <table class='table table-borderless table-condensed table-hover'
+                                   style='border-collapse:collapse;width:100%;margin:5pt;border-radius: 5px 5px 5px 5px;'>
+                                <thead>
+                                    <tr style="border-bottom: 1px solid black;;;width:100%">
+                                        <td style="border-bottom: 1px solid black;" colspan="4"/>
+                                    </tr>
+                                    <tr width="100%" style="font-size:13;background-color:#AEAEAE;">
+                                        <td width="70%" align="right">
+                                            Reciept
+                                        </td>
+                                        <td width="10%">
+
+                                        </td>
+                                        <td width="10%">
+
+                                        </td>
+                                        <td width="10%">
+
+                                        </td>
+
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid black;;;width:100%">
+                                        <td style="border-bottom: 1px solid black;" colspan="4"/>
+                                    </tr>
+
+                                    <tr width="100%" style="font-size:13;background-color:#AEAEAE;">
+                                        <td width="25%">
+                                            Payment By
+                                        </td>
+                                        <td width="25%">
+                                            Ref Number
+                                        </td>
+                                        <td width="25%">
+                                            Ref Date
+                                        </td>
+                                        <td width="25%">
+                                            Amount(AED)
+                                        </td>
+
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.lines(o.account_ids)" t-as="line">
+                                        <t t-foreach="line" t-as="payment">
+                                            <tr>
+                                                <td width="25%">
+                                                    <span t-esc="payment.journal_id.name"/>
+                                                </td>
+                                                <td width="25%">
+                                                    <span t-esc="payment.ref"/>
+                                                </td>
+                                                <td width="25%">
+                                                    <span t-esc="payment.date"/>
+                                                </td>
+                                                <td width="25%">
+                                                    <span t-esc="payment.amount"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tr>
+                                </tbody>
+                                <tr style="border-bottom: 1px solid black;;;width:100%">
+                                    <td style="border-bottom: 1px solid black;" colspan="8"/>
+                                </tr>
+                                <!--                         oreder line details-->
+                                <tr width="100%">
+                                    <td width="60%" colspan="3">
+                                        <strong>Total:</strong>
+                                    </td>
+                                    <td width="10%">
+                                        <t t-if="payment">
+                                            <span t-esc="sum(payment.mapped('amount'))"></span>
+                                        </t>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid black;;;width:100%">
+                                    <td style="border-bottom: 1px solid black;" colspan="8"/>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="30%">
+                                        Remarks:
+                                    </td>
+                                    <td width="70%">
+                                        Renewal
+                                    </td>
+                                    <!--                                    <td width="35%">-->
+                                    <!--                                    </td>-->
+                                </tr>
+                            </table>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+
+                            <table class='table table-borderless table-condensed table-hover'
+                                   style='width:100%;'>
+                                <tr width="100%">
+                                    <td width="30%">
+                                    </td>
+                                    <td width="10%"></td>
+                                    <td width="30%">
+                                        <br/>
+                                        <strong>
+                                            <u>Prepared By</u>
+                                        </strong>
+
+
+                                    </td>
+                                    <td width="10%"></td>
+                                    <td width="30%">
+                                        <br/>
+                                        <strong>
+                                            <u>Verified By</u>
+                                        </strong>
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr width="100%">
+                                    <td width="30%">
+                                    </td>
+                                    <td width="10%"></td>
+                                    <td width="30%">
+
+                                        <strong></strong>
+
+
+                                    </td>
+                                    <td width="10%"></td>
+                                    <td width="30%">
+
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--                <div class="divider_line"></div>-->
+
+                <div class="footer">
+
+
+                    <table class="table table-borderless table-condensed table-hover">
+                        <tr style="border-bottom: 1px solid black;;;width:100%">
+                            <td style="border-bottom: 1px solid black;" colspan="100%"/>
+                        </tr>
+
+                        <tr width="100%">
+                            <td width="20%">
+
+                            </td>
+                            <td width="15%">
+
+                            </td>
+                            <td width="15%">
+                                Printed by:
+                            </td>
+                            <td width="15%">
+
+                            </td>
+                            <td width="15%">
+                                Business date:
+                            </td>
+
+                            <td width="20%">
+
+                            </td>
+
+                        </tr>
+                    </table>
+                </div>
+                <!--                </div>-->
+            </t>
+            <!--    </t>-->
+        </template>
+        <template id="report_tax_invoice">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="tax_invoice.report_tax_invoice_doc" t-lang="o.partner_id.lang"/>
+                </t>
+            </t>
+        </template>
+
+    </data>
+
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data>
+        <record id="purchase_order_form_bi_inherit" model="ir.ui.view">
+            <field name="name">purchase.order.form.bi.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <field name="notes" position="before">
+                    <field name="discount_type"/>
+                    <field name="discount_mode" attrs="{'invisible': [('discount_type', '!=', 'global')]}"/>
+                    <field name="order_untaxed" invisible="1"/>
+                    <field name="discount_global"
+                           attrs="{'required': [('discount_mode', '=', 'percent')],'invisible': ['|','|',('discount_mode', '=', 'fixed'), ('discount_type', '=', False), ('discount_type', '=', 'lines')]}"/>
+                    <field name="discount_amt_global"
+                           attrs="{'invisible': ['|','|',('discount_mode', '=', 'percent'), ('discount_type', '=', False), ('discount_type', '=', 'lines')]}"/>
+                    <field name="disc_amt_global" invisible="1"/>
+                    <field name="description"/>
+                </field>
+                <xpath expr="//notebook/page/field[@name='order_line']/tree/field[@name='price_unit']"
+                       position="after">
+                    <field name="discount_type" invisible="1"/>
+                    <field name="line_untaxed" invisible="1"/>
+                    <field name="hide_mode" invisible="1"/>
+                    <field name="price_without_discount" colspan="2" string="Unit Price"/>
+                    <field name="discount_mode" attrs="{'column_invisible': [('parent.discount_type', '=', 'global')]}"
+                           colspan="2"/>
+                    <field name="discount" attrs="{'column_invisible': [('parent.discount_type', '=', 'global')]}"
+                           colspan="2" digits="[12,3]"/>
+                    <field name="vendor_spec" optional="hide"/>
+                </xpath>
+                <field name="price_unit" position="attributes">
+                    <attribute name="string">Price with discount</attribute>
+                    <attribute name="readonly">True</attribute>
+                    <attribute name="optional">hide</attribute>
+                </field>
+                <xpath expr="//div[@name='reminder']" position="after">
+                    <field name="attention"/>
+                    <field name="delivery_at" attrs="{'readonly':[('state', 'in', ['done','purchase'])]}"/>
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

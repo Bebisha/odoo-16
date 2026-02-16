@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_payroll_transaction_tree" model="ir.ui.view">
+        <field name="name">payroll.transaction.tree</field>
+        <field name="model">payroll.transaction</field>
+        <field name="arch" type="xml">
+            <tree string="Payroll Transaction" default_order="id desc">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="salary_rule_id"/>
+                <field name="amount"/>
+                <field name="date"/>
+                <field name="effective_date"/>
+                <field name="company_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'validate'" decoration-muted="state == 'cancel'" decoration-success="state == 'approve'" decoration-danger="state == 'reject'"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_payroll_transaction_form" model="ir.ui.view">
+        <field name="name">payroll.transaction.form</field>
+        <field name="model">payroll.transaction</field>
+        <!--        <field name="priority" eval="8"/>-->
+        <field name="arch" type="xml">
+            <form string="Payroll Transaction">
+                <header>
+                    <!--                    <button name="approve" string="Approve" type="object"-->
+                    <!--                            class="btn-primary" groups="hr_payroll.group_hr_payroll_employee_manager"-->
+                    <!--                            help="Request for Approval" attrs="{'invisible': [('state','in',['approve','cancel'])]}"/>-->
+                    <!--                    <button name="cancel" string="Cancel" type="object"-->
+                    <!--                            class="btn-primary" groups="hr_payroll.group_hr_payroll_manager"-->
+                    <!--                            attrs="{'invisible': [('state','in',['approve','cancel'])]}"/>-->
+                    <!--                    <field name="state" widget="statusbar" decoration-info="state == 'draft'"/>-->
+
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+
+                    <button name="change_effective_date" string="Change Effective Date" type="object"
+                            attrs="{'invisible':[('state','!=','approve')]}" groups="hr.group_hr_manager"
+                            help="Change Effective Date"/>
+
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft_pt" states='cancel,reject'/>
+                    <button string="Cancel" type="object"
+                            name="cancel_pt" states="validate,draft,approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="employee_code"/>
+                            <field name="salary_rule_id" domain="[('id', 'in', allowed_salary_rule_ids)]"
+                                   options="{'no_create':1,'no_create_edit':1}"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="allowed_salary_rule_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="notes" placeholder="Define your notes"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                        <group>
+                            <field name="date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="effective_date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="reference" invisible="1"/>
+                            <field name="payslip_id" readonly="1" attrs="{'invisible': [('payslip_id', '=', False)]}"/>
+                            <field name="loan_id" readonly="1" attrs="{'invisible': [('loan_id', '=', False)]}"/>
+                            <field name="salary_advance_id" readonly="1"
+                                   attrs="{'invisible': [('salary_advance_id', '=', False)]}"/>
+                            <field name="employee_gratuity_id"
+                                   attrs="{'invisible': [('employee_gratuity_id', '=', False)]}" readonly="1"/>
+                            <field name="ot_request_id"
+                                   attrs="{'invisible': [('ot_request_id', '=', False)]}" readonly="1"/>
+                            <field name="gsm_id"
+                                   attrs="{'invisible': [('gsm_id', '=', False)]}" readonly="1"/>
+                            <field name="air_ticket_id"
+                                   attrs="{'invisible': [('air_ticket_id', '=', False)]}" readonly="1"/>
+                            <field name="emp_bonus_id"
+                                   attrs="{'invisible': [('emp_bonus_id', '=', False)]}" readonly="1"/>
+                            <field name="ref" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="company_id"
+                                   options="{'no_create':1,'no_create_edit':1}"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                    </group>
+                    <!--                    <group>-->
+                    <!--                        <group>-->
+                    <!--                            <field name="notes" placeholder="Define your notes"/>-->
+                    <!--                        </group>-->
+                    <!--                    </group>-->
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_payroll_transaction_view" model="ir.actions.act_window">
+        <field name="name">Payroll Transaction</field>
+        <field name="res_model">payroll.transaction</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', 'not in', ['cancel','reject'])]</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Payroll Transactions
+            </p>
+        </field>
+    </record>
+
+    <record id="payroll_transaction_approve_action" model="ir.actions.server">
+        <field name="name">Approve</field>
+        <field name="state">code</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_payroll_transaction"/>
+        <field name="binding_model_id" ref="model_payroll_transaction"/>
+        <field name="binding_view_types">list</field>
+        <field name="code">
+            for record in records:
+            record.approve_pts()
+        </field>
+    </record>
+
+    <record id="payroll_transaction_reject" model="ir.actions.server">
+        <field name="name">Reject</field>
+        <field name="state">code</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_payroll_transaction"/>
+        <field name="binding_model_id" ref="model_payroll_transaction"/>
+        <field name="binding_view_types">list</field>
+        <field name="code">
+            for record in records:
+            record.reject()
+        </field>
+    </record>
+
+    <record id="payroll_transaction_request" model="ir.actions.server">
+        <field name="name">Request</field>
+        <field name="state">code</field>
+        <field name="type">ir.actions.server</field>
+        <field name="model_id" ref="model_payroll_transaction"/>
+        <field name="binding_model_id" ref="model_payroll_transaction"/>
+        <field name="binding_view_types">list</field>
+        <field name="code">
+            for record in records:
+            record.request()
+        </field>
+    </record>
+    <!--    <record id="payroll_transaction_import" model="ir.actions.server">-->
+    <!--        <field name="name">Import</field>-->
+    <!--        <field name="state">code</field>-->
+    <!--        <field name="type">ir.actions.server</field>-->
+    <!--        <field name="model_id" ref="model_payroll_transaction"/>-->
+    <!--        <field name="binding_model_id" ref="model_payroll_transaction"/>-->
+    <!--        <field name="binding_view_types">list</field>-->
+    <!--        <field name="code">-->
+    <!--            if records:-->
+    <!--            action = records.import_pt()-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="payroll_transaction_search_view" model="ir.ui.view">
+        <field name="name">payroll.transaction.search</field>
+        <field name="model">payroll.transaction</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="employee_code"/>
+                <field name="salary_rule_id"/>
+                <filter string="Employee" name="employee_filter" domain="[]" context="{'group_by': 'employee_id'}"/>
+                <filter string="Salary Rule" name="salary_rule_filter" domain="[]" context="{'group_by': 'salary_rule_id'}"/>
+            </search>
+        </field>
+    </record>
+
+
+    <menuitem id="menu_hr_payroll_transaction"
+              name="Payroll Transaction"
+              parent="hr_payroll.menu_hr_payroll_payslips"
+              action="action_payroll_transaction_view" sequence="3"/>
+</odoo>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_create_entry_gift_shop_orders" model="ir.actions.server">
+            <field name="name">Create Entry</field>
+            <field name="model_id" ref="model_gift_shop_orders" />
+            <field name="binding_model_id" ref="model_gift_shop_orders" />
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_create_entry()
+            </field>
+        </record>
+        <record id="action_tree_action_post_gift_shop_orders" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_gift_shop_orders" />
+            <field name="binding_model_id" ref="model_gift_shop_orders" />
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+
+        <record id="gift_shop_orders_tree" model="ir.ui.view">
+            <field name="name">gift.shop.orders.tree</field>
+            <field name="model">gift.shop.orders</field>
+            <field name="arch" type="xml">
+                <tree string="GiftShop Issuance Orders" decoration-info="state =='invoice'"
+                    decoration-success="state =='entry_posted'">
+                    <field name="create_date" string="Fetching Time" optional="hide" />
+                    <field name="created_on" />
+                    <field name="order_id" />
+                    <field name="corporate_id" />
+                    <field name="invoicing_type" />
+                    <field name="brand_id" />
+                    <field name="corporate_categ_id" />
+                    <field name="currency_id" />
+                    <field name="sub_total" />
+                    <field name="state" />
+                    <field name="corporate_categ_id" invisible="1" />
+                    <field name="company_id" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="gift_shop_orders_form" model="ir.ui.view">
+            <field name="name">gift.shop.orders.form</field>
+            <field name="model">gift.shop.orders</field>
+            <field name="arch" type="xml">
+                <form string="GiftShop Issuance Orders">
+                    <header>
+                        <button name="action_reset" string="Reset" type="object"
+                            attrs="{'invisible': ['|', ('move_ids', '=', []), ('invoicing_type', '=', 'gift_activation')]}" />
+                        <button name="action_create_entry" string="Create Entry"
+                            class="oe_highlight" type="object"
+                            attrs="{'invisible': ['|', ('move_ids', '!=', []), ('invoicing_type', '=', 'gift_activation')]}" />
+                    </header>
+                    <sheet>
+                        <div name="button_box" class="oe_button_box">
+                            <field name="move_ids" invisible="1" />
+                            <field name="picking_id" invisible="1" />
+                            <field name="return_picking_id" invisible="1" />
+                            <field name="shop_gift_ids" invisible="1" />
+                            <button class="oe_stat_button" name="action_view_gifts" icon="fa-gift"
+                                type="object" attrs="{'invisible': [('shop_gift_ids', '=', [])]}"
+                                string="Gifts">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_entry"
+                                icon="fa-list" string="Entry"
+                                attrs="{'invisible': [('move_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_picking"
+                                icon="fa-truck"
+                                type="object" attrs="{'invisible': [('picking_id', '=', False)]}"
+                                string="Delivery">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_ret_picking"
+                                icon="fa-truck"
+                                type="object"
+                                attrs="{'invisible': [('return_picking_id', '=', False)]}"
+                                string="Return">
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name" />
+                            <h1>
+                                <field name="name" />
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="move_ids" widget="many2many_tags" invisible="1"/>
+                                <field name="corporate_id" />
+                                <field name="invoicing_type" />
+                                <field name="brand_id" options='{"no_open": True}' />
+                                <field name="country_id" options='{"no_open": True}' />
+                                <field name="currency_id" options='{"no_open": True}' />
+                                <field name="quantity_ordered" />
+                                <field name="amount" />
+                                <field name="sub_total" />
+                            </group>
+                            <group>
+                                <field name="created_on" />
+                                <field name="modified_on" />
+                                <field name="company_id" options='{"no_open": True}' />
+                                <field name="corporate_categ_id" />
+                                <field name="is_inter_company" />
+                                <field name="state" invisible="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="Orderline">
+                                <field name="order_lines"
+                                    attrs="{'readonly': [('state', 'not in', ['pending', 'completed'])]}">
+                                    <tree editable="bottom">
+                                        <field name="code_order_id" invisible="1" />
+                                        <field name="company_id" invisible="1" />
+                                        <field name="brand_id" />
+                                        <field name="corporate_id" optional="hide"
+                                            options='{"no_open": True}' />
+                                        <field name="retailer_id" optional="hide"
+                                            options='{"no_open": True}' />
+                                        <field name="reference_id" />
+                                        <field name="currency_id" optional="show" />
+                                        <field name="commission_value" sum="Commission Total" />
+                                        <field name="amount" sum="Total" />
+                                        <field name="discount_amount_in_base_currency" sum="Total"/>
+                                        <field name="base_amount" sum="Total"/>
+                                        <field name="sold_on" optional="hide" />
+                                        <field name="expiry_date" optional="hide" />
+                                        <field name="cancelled_on" optional="hide" />
+                                        <field name="status" optional="hide" />
+                                        <field name="comm_calculated" optional="hide" />
+                                        <field name="shop_gift_ids" widget="many2many_tags"
+                                            optional="hide" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" />
+                        <field name="activity_ids" widget="mail_activity" />
+                        <field name="message_ids" widget="mail_thread" />
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_gift_shop_orders_filter" model="ir.ui.view">
+            <field name="name">gift.shop.orders.filter</field>
+            <field name="model">gift.shop.orders</field>
+            <field name="priority" eval="15" />
+            <field name="arch" type="xml">
+                <search string="Search Gift Shop Orders">
+                    <field name="ygg_record_id" />
+                    <field name="corporate_id" />
+                    <field name="brand_id" />
+                    <field name="currency_id" />
+                    <field name="order_id" />
+                    <separator />
+                    <group expand="0" string="Group By">
+                        <filter string="Record Created Date" name="create_date" domain="[]"
+                            context="{'group_by': 'create_date'}" />
+                        <filter string="Date Added" name="created_on" domain="[]"
+                            context="{'group_by': 'created_on'}" />
+                        <filter string="Corporate" name="corporate_id" domain="[]"
+                            context="{'group_by': 'corporate_id'}" />
+                        <filter string="Currency" name="currency_id" domain="[]"
+                            context="{'group_by': 'currency_id'}" />
+                        <filter string="Brand" name="brand_id" domain="[]"
+                            context="{'group_by': 'brand_id'}" />
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_gift_shop_orders" model="ir.actions.act_window">
+            <field name="name">GiftShop Issuance Orders</field>
+            <field name="res_model">gift.shop.orders</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('invoicing_type', '=', 'gift_creation')]</field>
+        </record>
+
+    </data>
+</odoo>

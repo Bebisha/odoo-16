@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="membership_cancellation_tree">
+        <field name="name">membership.cancellation.tree</field>
+        <field name="model">membership.cancellation</field>
+        <field name="arch" type="xml">
+            <tree string="Membership Cancellation">
+                <field name="partner_id"/>
+                <field name="membership_no"/>
+                <field name="member_type"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_membership_cancellation_form" model="ir.ui.view">
+        <field name="name">membership.cancellation.form</field>
+        <field name="model">membership.cancellation</field>
+        <field name="arch" type="xml">
+            <form string="Membership Cancellation">
+                <header>
+                    <button string="Confirm" name="action_confirm" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+
+                    <button name="action_register_payment_1" type="object" string="Register Payment"
+                            attrs="{'invisible':[('state','not in',['confirm','reject'])]}" class="oe_highlight"/>
+                    <button string="Reject" name="action_cancel" type="object"
+                            attrs="{'invisible':[('state','not in',['draft'])]}"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirm"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" icon="fa-pencil-square-o" name="get_payment"
+                                string="Payments"
+                                attrs="{'invisible': [('state','not in','paid')]}"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="partner_id" placeholder="Member" domain="['&amp;',('free_member','=',True),('dependent_type', 'in', ['main'])]"
+                                   attrs="{'readonly':[('state','in',['confirm','paid'])]}"
+                                   options='{"no_create": True}'/>
+
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="name" invisible="1"/>
+
+                        <!--                        <field name="partner_id" domain="[('free_member','=',True)]"/>-->
+                    </group>
+                    <group>
+                        <group>
+                            <field name="member_type" options="{'no_create': True, 'no_create_edit':True}"
+                                   attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="membership_no" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="date_joined" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="date_expiry" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="amount" attrs="{'readonly':[('state','in',['paid'])]}"/>
+
+                        </group>
+                        <group>
+                            <field name="date_today" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="prepared_by" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="closing_date" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="closing_reason" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                            <field name="remarks" attrs="{'readonly':[('state','in',['confirm','paid'])]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Dependent Membership" name="dependent">
+                            <field name="line_ids" attrs="{'readonly':[('state','in',['confirm','paid'])]}">
+                                <tree editable="bottom">
+<!--                                    <field name="member_id"/>-->
+                                    <field name="member_name"/>
+<!--                                    <field name="sur_name"/>-->
+                                    <field name="membership_num"/>
+                                    <field name="dob" invisible="1"/>
+                                    <field name="dependent_type"/>
+                                </tree>
+                                <!--                                <form string="Dependents>">-->
+                                <!--                                    <sheet>-->
+                                <!--                                        <div class="oe_title">-->
+                                <!--                                            <h1>-->
+                                <!--                                                <field name="member_name"/>-->
+                                <!--                                            </h1>-->
+                                <!--                                        </div>-->
+                                <!--                                        <group>-->
+                                <!--                                            <group>-->
+                                <!--                                                &lt;!&ndash;                                            <field name="firstname" attrs="{'readonly':[('state','=','done')]}"/>&ndash;&gt;-->
+                                <!--                                                <field name="sur_name"/>-->
+                                <!--                                                <field name="membership_num"/>-->
+                                <!--                                                <field name="whatsapp_no"/>-->
+                                <!--                                                <field name="dob"/>-->
+                                <!--                                                <field name="age"/>-->
+                                <!--                                                <field name="gender"/>-->
+                                <!--                                                <field name="dependent_type"/>-->
+                                <!--                                                <field name="marital_status"/>-->
+                                <!--                                                <field name="emirates_id"/>-->
+                                <!--                                                <field name="card_expiry"/>-->
+                                <!--                                                <field name="nationality" invisible="1"/>-->
+
+                                <!--                                            </group>-->
+
+                                <!--                                            <group>-->
+
+                                <!--                                                <field name="occupation_id"/>-->
+                                <!--                                                <field name="profession_id"/>-->
+                                <!--                                                &lt;!&ndash;                                                <field name="employer_id"/>&ndash;&gt;-->
+                                <!--                                                <field name="employed_with"/>-->
+                                <!--                                                <field name="kg_industry_id"/>-->
+                                <!--                                                <field name="designation"/>-->
+                                <!--                                                <field name="passport_no"/>-->
+                                <!--                                                <field name="passport_validity"/>-->
+                                <!--                                                <field name="visa_validity"/>-->
+
+                                <!--                                            </group>-->
+                                <!--                                        </group>-->
+                                <!--                                    </sheet>-->
+                                <!--                                </form>-->
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

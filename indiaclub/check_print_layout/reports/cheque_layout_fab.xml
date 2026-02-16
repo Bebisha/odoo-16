@@ -1,0 +1,120 @@
+<odoo>
+    <record id="paperformat_cheque_layout_fab" model="report.paperformat">
+        <field name="name">Check layout fab</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">120</field>
+        <field name="page_width">220</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+        <template id="cheque_layout_content_report_fab">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <link href="https://fonts.googleapis.com/css?family=Times New Roman" rel="stylesheet"/>
+
+                <div class="page" t-attf-style="font-size: {{o.layout_id.font_size}}px;"
+                     style="height:12cm;width:22cm;margin-top:-50px;font-family:Times New Roman;font-size:15px;">
+                    <style>
+                        .oe_inline .word-spacing {
+<!--                        margin-right: 40px;-->
+                        font-family:Times New Roman;
+                        }
+
+                    </style>
+                    <table style="height:2cm;width:22cm;font-family:Times New Roman;">
+                        <tr>
+                            <div t-attf-style="position: absolute;padding-top: {{o.layout_id.date_top_padding}}mm;margin-left: {{o.layout_id.date_left_margin}}mm;">
+
+                                <span t-field="o.cheque_date" t-field-options="{&quot;format&quot;:&quot;dd/mm/yyyy&quot;}"/>
+
+
+                            </div>
+
+                            <div t-attf-style="position: absolute;padding-top: {{o.layout_id.ben_top_padding}}mm;margin-left: {{o.layout_id.ben_left_margin}}mm;">
+
+                                <span t-field="o.partner_id"/>
+
+                            </div>
+
+                            <div t-attf-style="position: absolute;padding-top: {{o.layout_id.amt_top_padding}}mm;margin-left: {{o.layout_id.amt_left_margin}}mm;">
+
+                                <span t-esc="'{:,.2f}'.format(o.amount)"
+                                />
+                            </div>
+
+                            <div t-attf-style="position: absolute;max-width: {{o.layout_id.amt_words_max_width}}mm;line-height: {{o.layout_id.amt_words_line_height}}mm;padding-top: {{o.layout_id.amt_words_top_padding}}mm;margin-left: {{o.layout_id.amt_words_left_margin}}mm;">
+
+                                <span t-field="o.check_amount_in_words"/>
+
+                            </div>
+<!--                            <tr>-->
+<!--                                <div class="oe_inline" style="padding-top:345px;padding-left:290px;">-->
+<!--                                    <span class="word-spacing">Authorized Signatory</span>-->
+<!--                                    <span class="word-spacing">Authorized Signatory</span>-->
+
+<!--                                </div>-->
+<!--                            </tr>-->
+                        </tr>
+                    </table>
+
+                    <!--                    <table style="height:2cm;width:22cm;font-family:Times New Roman;">-->
+                    <!--                        <tr>-->
+                    <!--                            <div t-attf-style="position: absolute;padding-top: 87px;margin-left:12.1cm;">-->
+
+                    <!--                                <span t-field="o.date" t-field-options="{&quot;format&quot;:&quot;dd/mm/yyyy&quot;}"/>-->
+
+                    <!--                            </div>-->
+
+                    <!--                            <div t-attf-style="position: absolute;padding-top: 2.8cm;margin-left: 3.5cm;">-->
+
+                    <!--                                <span t-field="o.partner_id"/>-->
+
+                    <!--                            </div>-->
+
+                    <!--                            <div t-attf-style="position: absolute;padding-top: 4.5cm;margin-left: 12.5cm;">-->
+
+                    <!--                                <span t-esc="'{:,.2f}'.format(o.amount)"-->
+                    <!--                                />-->
+                    <!--                            </div>-->
+
+                    <!--                            <div t-attf-style="position: absolute;padding-top: 3.8cm;margin-left: 1.5cm;">-->
+
+                    <!--                                <span t-field="o.check_amount_in_words"/>-->
+
+                    <!--                            </div>-->
+                    <!--                            <tr>-->
+                    <!--                                <div class="oe_inline" style="padding-top:345px;padding-left:290px;">-->
+                    <!--                                    <span class="word-spacing">Authorized Signatory</span>-->
+                    <!--                                    <span class="word-spacing">Authorized Signatory</span>-->
+
+                    <!--                                </div>-->
+                    <!--                            </tr>-->
+                    <!--                        </tr>-->
+                    <!--                    </table>-->
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_check_layout_fab" model="ir.actions.report">
+        <field name="name">Cheque FAB</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">check_print_layout.cheque_layout_content_report_fab</field>
+        <field name="report_file">check_print_layout.cheque_layout_content_report_fab</field>
+        <field name="paperformat_id" ref="check_print_layout.paperformat_cheque_layout_fab"/>
+<!--        <field name="binding_model_id" ref="account.model_account_payment"/>-->
+        <field name="binding_model_id" eval="False"/>
+        <!--        <field name="report_domain">[('layout_id', '=', ref('check_print_layout.check_layout_fab'))]</field>-->
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

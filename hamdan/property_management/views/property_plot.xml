@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="property_plot_kanban">
+            <field name="name">property.plot.kanban</field>
+            <field name="model">property.plot</field>
+            <field name="arch" type="xml">
+                <kanban class="o_res_partner_kanban" sample="1">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                                <div class="oe_kanban_details d-flex flex-column">
+                                    <strong class="o_kanban_record_title oe_partner_heading">
+                                        <field name="name"/>
+                                    </strong>
+
+                                    <ul>
+                                        <li>
+                                            <strong>Code :</strong>
+                                            <field name="code"/>
+                                        </li>
+                                        <li>
+                                            <strong>Area (m²) :</strong>
+                                            <field name="area"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="property_plot_form">
+            <field name="name">property.plot.form</field>
+            <field name="model">property.plot</field>
+            <field name="arch" type="xml">
+                <form string="Property plot">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" default_focus="1" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="map_no"/>
+                                <field name="schemation_map_no"/>
+                                <field name="plot_no"/>
+                                <field name="sq_no"/>
+                            </group>
+                            <group>
+                                <field name="municipality_no"/>
+                                <field name="area"/>
+                                <field name="plot_area"/>
+                                <field name="street_name"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Property">
+                                <field name="property_ids"/>
+
+                            </page>
+
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_plot_tree">
+            <field name="name">property.plot.tree</field>
+            <field name="model">property.plot</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="area"/>
+                    <field name="municipality_no"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_property_plot_graph" model="ir.ui.view">
+            <field name="name">property.plot.graph</field>
+            <field name="model">property.plot</field>
+            <field name="arch" type="xml">
+                <graph string="Plot" sample="1">
+                    <field name="name" type="row"/>
+                    <field name="code" type="row"/>
+                    <field name="municipality_no" type="row"/>
+                    <!--                    <field name="area" type="measure"/>-->
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_property_plot_pivot" model="ir.ui.view">
+            <field name="name">property.plot.pivot</field>
+            <field name="model">property.plot</field>
+            <field name="arch" type="xml">
+                <pivot string="Plots" sample="1">
+                    <field name="name" type="row"/>
+                    <field name="code" type="row"/>
+                    <field name="municipality_no" type="row"/>
+                    <!--                    <field name="area" type="measure"/>-->
+                </pivot>
+            </field>
+        </record>
+
+
+        <!--Facility Plot menu action-->
+        <record id="property_plot_action" model="ir.actions.act_window">
+            <field name="name">Plot</field>
+            <field name="res_model">property.plot</field>
+            <field name="view_mode">kanban,tree,form,pivot,graph</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Plot.
+                </p>
+            </field>
+        </record>
+<!--        <menuitem id="property_plot_menu" name="Plot" parent="property_top_menu" sequence="1"-->
+<!--                  action="property_plot_action"/>-->
+    </data>
+</odoo>

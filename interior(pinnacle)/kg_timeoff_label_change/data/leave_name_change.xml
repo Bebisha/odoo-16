@@ -1,0 +1,45 @@
+<odoo>
+    <data>
+
+        <function name="write" model="ir.model.data">
+                    <function name="search" model="ir.model.data">
+                        <value eval="[('name', 'in', ['holiday_status_cl']),
+                 ('module', '=', 'hr_holidays')]"/>
+                    </function>
+                    <value eval="{'noupdate': False}"/>
+        </function>
+        <record id="hr_holidays.holiday_status_cl" model="hr.leave.type">
+            <field name="name">Paid Leave</field>
+            <field name="requires_allocation">yes</field>
+            <field name="employee_requests">no</field>
+            <field name="leave_validation_type">both</field>
+            <field name="allocation_validation_type">officer</field>
+            <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave"/>
+            <field name="allocation_notif_subtype_id" ref="hr_holidays.mt_leave_allocation"/>
+            <field name="responsible_id" ref="base.user_admin"/>
+            <field name="icon_id" ref="hr_holidays.icon_14"/>
+            <field name="color">2</field>
+        </record>
+
+
+        <function name="write" model="ir.model.data">
+                    <function name="search" model="ir.model.data">
+                        <value eval="[('name', 'in', ['holiday_status_sl']),
+                 ('module', '=', 'hr_holidays')]"/>
+                    </function>
+                    <value eval="{'noupdate': False}"/>
+        </function>
+        <record id="hr_holidays.holiday_status_sl" model="hr.leave.type">
+            <field name="name">Sick Leave</field>
+            <field name="requires_allocation">no</field>
+            <field name="color_name">red</field>
+            <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave_sick"/>
+            <field name="responsible_id" ref="base.user_admin"/>
+            <field name="support_document">True</field>
+            <field name="icon_id" ref="hr_holidays.icon_21"/>
+            <field name="color">3</field>
+        </record>
+
+
+    </data>
+</odoo>

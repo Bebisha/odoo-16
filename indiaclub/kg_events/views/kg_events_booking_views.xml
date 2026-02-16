@@ -1,0 +1,215 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="kg_events_booking_tree_view">
+            <field name="name">Events Booking Tree View</field>
+            <field name="model">kg.events.bookings</field>
+            <field name="arch" type="xml">
+                <tree string="Events Bookings">
+                    <field name="name"/>
+                    <field name="address_id"/>
+                    <field name="user_id"/>
+                    <field name="date_begin"/>
+                    <field name="date_end"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="kg_events_booking_form_view" model="ir.ui.view">
+            <field name="name">Events Booking Form View</field>
+            <field name="model">kg.events.bookings</field>
+            <field name="arch" type="xml">
+                <form string="Events Bookings">
+                    <header>
+                        <button name="button_booking_confirm" string="Confirm" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('is_confirm','=',True)]}"/>
+                        <button name="button_booking_cancel" string="Cancel" type="object"
+                                attrs="{'invisible': [('is_cancel','=',True)]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirm,cancel"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_events" type="object"
+                                    class="oe_stat_button" icon="fa-files-o" string="Events"
+                                    attrs="{'invisible': [('event_id','=',False)]}">
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name" string="Booking Event Name"/>
+                            <h1>
+                                <field class="text-break" name="name" placeholder="e.g. Conference for Architects"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <label for="date_begin" string="Date"/>
+                                <div class="o_row">
+                                    <field name="date_begin" widget="daterange" nolabel="1" class="oe_inline"
+                                           options="{'related_end_date': 'date_end'}"
+                                           attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                    <i class="fa fa-long-arrow-right mx-2" aria-label="Arrow icon" title="Arrow"/>
+                                    <field name="date_end" widget="daterange" nolabel="1" class="oe_inline"
+                                           options="{'related_start_date': 'date_begin'}"
+                                           attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                </div>
+                                <field name="date_tz" attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="company_id" invisible="1"/>
+                                <field name="event_type_id" string="Template" options="{'no_create':True}"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="preference" widget="radio" options="{'horizontal': True}"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="package_id" attrs="{'readonly': [('is_confirm','=',True)]}"/>
+
+                                <field name="hall_id" widget="many2many_tags"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="pax_no"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="tag_ids" widget="many2many_tags"
+                                       options="{'color_field': 'color', 'no_quick_create': True}"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                            </group>
+                            <group name="right_event_details">
+                                <field name="organizer_id" attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="user_id" domain="[('share', '=', False)]"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="company_id" groups="base.group_multi_company"
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="address_id"
+                                       context="{'show_address': 1}"
+                                       options='{"always_reload": True}'
+                                       attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <div colspan="2" class="o_checkbox_optional_field">
+                                    <label for="seats_limited" string="Limit Registrations"/>
+                                    <field name="seats_limited" attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                    <span attrs="{'readonly': [('seats_limited', '=', False)], 'required': [('seats_limited', '=', False)],'invisible': [('seats_limited','=',False)]}">
+                                        to
+                                        <field name="seats_max" class="oe_inline"
+                                               attrs="{'readonly': [('is_confirm','=',True)],'invisible': [('seats_limited','=',False)]}"
+                                               force_save="1"/>
+                                        Confirmed Attendees
+                                    </span>
+                                </div>
+                                <field name="lunch" attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="dinner" attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="auto_confirm" attrs="{'readonly': [('is_confirm','=',True)]}"/>
+                                <field name="event_id" readonly="1" force_save="1" invisible="1"/>
+                                <field name="is_confirm" invisible="1"/>
+                                <field name="is_cancel" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="event_booking_kanban_view" model="ir.ui.view">
+            <field name="name">kg.event.bookings.kanban</field>
+            <field name="model">kg.events.bookings</field>
+            <field name="arch" type="xml">
+                <kanban class="o_event_kanban_view" default_group_by="state" default_order="state desc"
+                        quick_create_view="event.event_event_view_form_quick_create"
+                        records_draggable="1">
+                    <field name="state"/>
+                    <field name="user_id"/>
+                    <field name="name"/>
+                    <field name="address_id"/>
+                    <field name="date_begin"/>
+                    <field name="date_end"/>
+                    <field name="auto_confirm"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="d-flex flex-column p-0 oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_content p-0 m-0 position-relative row d-flex flex-fill">
+                                    <div class="col-3 text-bg-primary p-2 text-center d-flex flex-column justify-content-center">
+                                        <div t-esc="luxon.DateTime.fromISO(record.date_begin.raw_value).toFormat('d')"
+                                             class="o_event_fontsize_20"/>
+                                        <div>
+                                            <t t-esc="luxon.DateTime.fromISO(record.date_begin.raw_value).toFormat('MMM yyyy')"/>
+                                        </div>
+                                        <div>
+                                            <t t-esc="luxon.DateTime.fromISO(record.date_begin.raw_value).toFormat('t')"/>
+                                        </div>
+                                        <div t-if="record.date_begin.raw_value !== record.date_end.raw_value">
+                                            <i class="fa fa-arrow-right me-2 o_event_fontsize_09" title="End date"/>
+                                            <t t-esc="luxon.DateTime.fromISO(record.date_end.raw_value).toFormat('d MMM')"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-9 py-2 px-3 d-flex flex-column justify-content-between pt-3">
+                                        <div>
+                                            <div class="o_kanban_record_title o_text_overflow"
+                                                 t-att-title="record.name.value" style="font-size:20px;">
+                                                <field name="name"/>
+                                            </div>
+                                            <div t-if="record.address_id.value" class="d-flex">
+                                                <i class="fa fa-map-marker mt-1 me-1" title="Location"/>
+                                                <span t-esc="record.address_id.value"/>
+                                            </div>
+                                            <br/>
+                                            <t t-if="record.preference.value">
+                                                <div class="o_kanban_record_title o_text_overflow"
+                                                     t-att-title="record.preference.value">
+                                                    <p>Preference :
+                                                        <field name="preference"/>
+                                                    </p>
+                                                </div>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if="record.package_id.value">
+                                                <div class="o_kanban_record_title o_text_overflow"
+                                                     t-att-title="record.package_id.value">
+                                                    <p>Package :
+                                                        <field name="package_id" widget="many2one_avatar_package"/>
+                                                    </p>
+                                                </div>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if="record.hall_id">
+                                                <div class="o_kanban_record_title o_text_overflow"
+                                                     t-att-title="record.hall_id.value">
+                                                    <span class="oe_kanban_list_many2many">
+                                                        <p>Hall :
+                                                            <field name="hall_id" widget="many2many_tags"/>
+                                                        </p>
+                                                    </span>
+                                                </div>
+                                                <br/>
+                                            </t>
+
+                                            <t t-if="record.tag_ids">
+                                                <div class="o_kanban_record_title o_text_overflow"
+                                                     t-att-title="record.tag_ids.value">
+                                                    <span class="oe_kanban_list_many2many">
+                                                        <p>Tags :
+                                                            <field name="tag_ids" widget="many2many_tags"
+                                                                   options="{'color_field':'color'}"/>
+                                                        </p>
+                                                    </span>
+                                                </div>
+                                                <br/>
+                                            </t>
+                                        </div>
+
+                                        <div class="o_kanban_record_bottom">
+                                            <div class="oe_kanban_bottom_right">
+                                                <field name="user_id" widget="many2one_avatar_user"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+    </data>
+</odoo>

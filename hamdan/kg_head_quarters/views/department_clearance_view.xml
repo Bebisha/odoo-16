@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_department_clearance_tree" model="ir.ui.view">
+        <field name="name">department.clearance.tree</field>
+        <field name="model">department.clearance</field>
+        <field name="arch" type="xml">
+            <tree string="Department Clearance">
+                <!--                <field name="name"/>-->
+                <field name="department_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_department_clearance_form" model="ir.ui.view">
+        <field name="name">department.clearance.form</field>
+        <field name="model">department.clearance</field>
+        <field name="arch" type="xml">
+            <form string="Department Clearance">
+                <header>
+                    <button name="request" string="Request For Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                            help="Request for Approval"/>
+                    <button name="approve" string="Approve" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Request for Approval"/>
+                    <button name="reject" string="Reject" type="object"
+                            attrs="{'invisible':['|',('is_done','=',True), ('approval_state', '!=', 'request')]}"
+                            help="Reject the Approval"/>
+                    <button string="Set to Draft" type="object" groups="hr.group_hr_manager"
+                            name="reset_to_draft" states='cancel'/>
+                    <button string="Cancel" type="object"
+                            name="cancel" states="validate,draft,approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,request,validate,approve"/>
+                    <field name="is_done" invisible="1"/>
+                    <field name="approval_state" invisible="1"/>
+                    <field name="is_req_for_approval" invisible="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box">
+                        <field name="approvals_json" readonly="1" widget="approval"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="department_id"/>
+                        <h1>
+                            <field name="department_id" placeholder="Department"
+                                   attrs="{'readonly':[('state','in',('approve','cancel'))]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!--                            <field name="department_id" attrs="{'readonly':[('state','in',('approve','cancel'))]}"/>-->
+                            <field name="dept_approval_user_ids" widget="many2many_tags"
+                                   attrs="{'readonly':[('state','in',('approve','cancel'))]}"/>
+                        </group>
+                        <group>
+                            <field name="company_id" attrs="{'readonly':[('state','in',('approve','cancel'))]}"/>
+
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="check_list" string="Check List">
+                            <field name="clearance_checklist_ids" widget="section_and_note_one2many">
+                                <tree editable="bottom" default_order="sequence" create="0"
+                                      decoration-muted="display_type == 'line_section'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="heading"/>
+                                    <field name="remarks"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="sequence" optional="hide"/>
+                                    <field name="is_override" widget="boolean_toggle"
+                                           attrs="{'invisible': [('heading', '=', True)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_department_clearance" model="ir.actions.act_window">
+        <field name="name">Department Clearance</field>
+        <field name="res_model">department.clearance</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_department_clearance" parent="hr.menu_human_resources_configuration"
+              action="action_department_clearance"
+              name="Department Clearances"/>
+
+
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="leave_settlement_form_view" model="ir.ui.view">
+        <field name="name">leave.settlement.form.view</field>
+        <field name="model">leave.settlement</field>
+        <field name="arch" type="xml">
+            <form string="Leave Settlement">
+                <header>
+                    <button name="action_pay" type="object" class="btn btn-primary" string="Pay"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_set_draft" type="object" class="btn btn-primary" string="Reset To Draft"
+                            attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h2>
+                        <field name="name"/>
+                    </h2>
+                    <separator/>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="emp_job_title"/>
+                            <field name="department_id"/>
+                            <field name="holiday_status_id"/>
+                            <field name="leave_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="emp_registration_number"/>
+                            <field name="leave_accrued"/>
+                            <field name="balance_leave"/>
+                            <field name="leaves_taken"/>
+                            <field name="leave_pay"/>
+                            <!--                            <label for="working_days" string="Working Days"/>-->
+                            <!--                            <div class="o_row mw-50" name="total_sal">-->
+                            <!--                                <field name="working_days" class="oe_inline o_hr_narrow_field" nolabel="1"/>-->
+                            <!--                                <div class="mb-3" name="working_days_label">Days</div>-->
+                            <!--                            </div>-->
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Other Allowances">
+                            <field name="leave_allowances_ids">
+                                <tree editable="bottom">
+                                    <field name="name" width="50"/>
+                                    <field name="allowance_type" width="50"/>
+                                    <field name="days" width="15"/>
+                                    <field name="leave_date"/>
+                                    <field name="old_contract" width="5"/>
+                                    <field name="month_days" width="5" optional="hide"/>
+                                    <field name="amount" width="30"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <group class="oe_subtotal_footer oe_right" colspan="2">
+                            <field name="amount_to_pay"/>
+
+                        </group>
+                    </notebook>
+                    <group class="oe_subtotal_footer oe_right" colspan="2">
+                        <field name="amount_to_pay"/>
+
+                    </group>
+                    <!--                    <button name="action_compute" type="object" class="btn btn-primary" string="Compute"-->
+                    <!--                            attrs="{'invisible':[('is_pending_sal','=',False)]}"/>-->
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="leave_settlement_tree_view" model="ir.ui.view">
+        <field name="model">leave.settlement</field>
+        <field name="name">leave.settlement.tree.view</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <!--                <field name="date_join"/>-->
+                <!--                <field name="date_last_working"/>-->
+            </tree>
+        </field>
+    </record>
+</odoo>

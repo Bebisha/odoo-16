@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <template id="sales_rep_collection_report">
+        <t t-call="web.html_container">
+            <!--        <t t-foreach="docs" t-as="o">-->
+            <!--            <t t-call="web.internal_layout">-->
+            <table width="100%" style="border:none">
+                <tr style="border:none">
+                    <td width="10%" style="border:none">
+                        <img t-att-src="image_data_uri(env.company.favicon)"
+                             style="width:85px;height:75px"/>
+                    </td>
+                    <td width="80%" style="text-align:center;border:none">
+                        <h3>HAMDAN TRADING GROUP LLC:</h3>
+                        <span style="font-size:16px">
+                            <strong>
+                                <t t-esc="env.company.name"/>
+                            </strong>
+                        </span>
+                    </td>
+                    <td width="10%" style="border:none">
+                        <img t-if="env.company.logo" t-att-src="image_data_uri(env.company.logo)" alt="Logo"
+                             style="width:75px;height:75px"/>
+                    </td>
+                </tr>
+            </table>
+            <div class="page">
+                <div class="oe_structure"/>
+                <h1 style="font-size:18px;text-align:center;">
+                    <strong>
+                        Sales and Collection Details
+                    </strong>
+                </h1>
+                <strong style="font-size:15px;">
+                    From :
+                    <t t-esc="start"/>
+                </strong>
+                <br></br>
+                <strong style="font-size:15px;">
+                    To :
+                    <t t-esc="end"/>
+                </strong>
+                <br/>
+                <br/>
+                <style>
+                    td ,th{
+                    border: 1px solid black;
+                    }
+                </style>
+
+                <!--                <strong style="font-size:22px;">-->
+                <!--                    Sales Rep. :-->
+                <!--                </strong>-->
+                <!--                <span style="font-size:22px;">-->
+                <!--                    &lt;!&ndash;                    <t t-set="sales_persons" t-value="form.get('sales_person_ids').mapped('name')"/>&ndash;&gt;-->
+                <!--                    &lt;!&ndash;                    <t t-esc="sales_persons"/>&ndash;&gt;-->
+                <!--                    <t t-set="sales_persons"-->
+                <!--                       t-value="env['res.users'].browse(form.get('sales_person_ids')).mapped('name')"/>-->
+                <!--                    <t t-esc="', '.join(sales_persons)"/>-->
+
+
+                <!--                </span>-->
+                <!--                <table style="width:100%;border-collapse: collapse;">-->
+                <!--                    <style>-->
+                <!--                        td ,th{-->
+                <!--                        border: 1px solid black;-->
+                <!--                        }-->
+                <!--                    </style>-->
+                <!--                    <thead style="width:200px;">-->
+                <!--                        <tr>-->
+                <!--                            <b>-->
+                <!--                                <th style="text-align:center;padding:10px;font-size:20px;">SL NO</th>-->
+                <!--                                <th style="text-align:center;padding:10px;font-size:20px;">Doc Date</th>-->
+                <!--                                <th style="text-align:center;padding:10px;font-size:20px;">Doc No.</th>-->
+                <!--                                <th style="text-align:center;padding:10px;font-size:20px;">Cust. Name</th>-->
+                <!--                                <th style="text-align:center;padding:10px;font-size:20px;">Sales</th>-->
+                <!--                                <th style="text-align:center;padding:10px;font-size:20px;">Collections</th>-->
+                <!--                            </b>-->
+                <!--                        </tr>-->
+                <!--&lt;!&ndash;                    </thead>&ndash;&gt;-->
+                <!--                    <t t-set="i" t-value="1"/>-->
+                <!--                    <t t-set="total_sale_amount" t-value="0"/>-->
+                <!--                    <t t-set="total_collection_amount" t-value="0"/>-->
+                <!--                    <tbody>-->
+                <t t-foreach="customers" t-as="customer">
+                    <table class="table table-borderless table-condensed table-hover border-collapse: collapse;"
+                           width="100%">
+                        <tr>
+                            <td style="border:none;" width="90px">
+                                <strong style="font-size:15px;">
+                                    Sales Rep. :
+                                </strong>
+                            </td>
+                            <td style="border:none">
+                                <span style="font-size:15px;">
+                                    <span t-esc="customer['sales_rep']"/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                    <table class="table table-borderless table-condensed table-hove" style="border-collapse: collapse;"
+                           width="100%">
+                        <tr>
+
+                            <th style="text-align:center;padding:10px;font-size:15px;">SL NO</th>
+                            <th style="text-align:center;padding:10px;font-size:15px;">Doc Date</th>
+                            <th style="text-align:center;padding:10px;font-size:15px;">Doc No.</th>
+                            <th style="text-align:center;padding:10px;font-size:15px;">Cust. Name</th>
+                            <th style="text-align:center;padding:10px;font-size:15px;">Sales</th>
+                            <th style="text-align:center;padding:10px;font-size:15px;">Collections</th>
+
+                        </tr>
+                        <t t-set="i" t-value="1"/>
+                        <t t-set="total_sale_amount" t-value="0"/>
+                        <t t-set="total_collection_amount" t-value="0"/>
+
+                        <tr t-foreach="customer['customer']" t-as="customer_data">
+                            <td style="text-align:center;padding:7px;font-size:12px;">
+                                <span t-esc="i"/>
+                                <t t-set="i" t-value="i+1"/>
+                            </td>
+                            <td style="text-align:center;padding:7px;font-size:12px;">
+                                <span t-esc="customer_data['doc_date']"/>
+
+                            </td>
+                            <td style="text-align:center;padding:7px;font-size:12px;">
+                                <span t-esc="customer_data['doc_no']"/>
+                            </td>
+                            <td style="text-align:center;padding:7px;font-size:12px;">
+                                <span t-esc="customer_data['customer_name']"/>
+                            </td>
+                            <td style="text-align:center;padding:7px;font-size:12px;">
+                                <t t-esc="'{0:,.2f}'.format(customer_data['sales_amount'])"/>
+                                <t t-set="total_sale_amount"
+                                   t-value="total_sale_amount+customer_data['sales_amount']"/>
+                            </td>
+                            <td style="text-align:center;padding:7px;font-size:12px;">
+                                <t t-esc="'{0:,.2f}'.format(customer_data['collection'])"/>
+                                <t t-set="total_collection_amount"
+                                   t-value="total_collection_amount+customer_data['collection']"/>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="4" style="text-align:center;padding:7px;">
+                                <span style="font-weight: bold; font-size:15px;">Total</span>
+                            </td>
+                            <td style="text-align:center;font-size:12px;">
+                                <t t-esc="'{0:,.2f}'.format(total_sale_amount)"/>
+                            </td>
+                            <td style="text-align:center;font-size:12px;">
+                                <t t-esc="'{0:,.2f}'.format(total_collection_amount)"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+                </t>
+                <!--                    </tbody>-->
+                <!--                </table>-->
+
+
+            </div>
+            <div class="footer">
+                <table class="table table-borderless table-condensed table-hover" style="font-size:10px;"
+                       width="100%">
+                    <tr>
+                        <td align="left" width="33.33%">
+                            <small>
+                                Printed by:
+                                <span t-esc="request.env.user.name"
+                                      align="left"/>
+                            </small>
+                        </td>
+                        <td align="center" width="33.33%">
+                            <small align="right">
+                                <span>Page</span>
+                                <span class="page"/>
+                                of
+                                <span class="topage"/>
+                            </small>
+                        </td>
+                        <td align="right" width="33.33%">
+                            <small>
+                                <!--                                        Print Date:-->
+                                <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"
+                                      align="left"/>
+                            </small>
+                        </td>
+
+
+                    </tr>
+                </table>
+            </div>
+            <!--            </t>-->
+        </t>
+        <!--        </t>-->
+    </template>
+    <record id="paperformat_sales_rep_collection_report" model="report.paperformat">
+        <field name="name">Business partner ledger</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">30</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="action_print_sales_rep_collection_report" model="ir.actions.report">
+        <field name="name">Sales Rep Collection Report</field>
+        <field name="model">sales.rep.collection.details</field>
+        <field name="report_name">kg_dunlop.sales_rep_collection_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_file">kg_dunlop.sales_rep_collection_report</field>
+        <field name="paperformat_id" ref="paperformat_sales_rep_collection_report"/>
+    </record>
+</odoo>

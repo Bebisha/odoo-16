@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="item_sl_wizard_view" model="ir.ui.view">
+        <field name="name">Item Wise Stock ledger Report</field>
+        <field name="model">stock.ledger.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Options">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="is_incl_stock_hold_loc"/>
+                        <field name="location_ids" domain="[('company_id','=',company_id)]" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <group string="Products">
+                    <field name="product_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button string="Print PDF" name="print_pdf" type="object" class="oe_highlight" icon="fa-print"/>
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_item_wise_sl_wizard_view" model="ir.actions.act_window">
+        <field name="name">Item Wise Stock Ledger Report</field>
+        <field name="res_model">stock.ledger.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="binding_view_types">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="item_sl_wizard_view"/>
+        <field name="context">{}</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_action_stock_ledger_wizard"
+              name="Item wise Stock Ledger"
+              action="action_item_wise_sl_wizard_view"
+              parent="stock.menu_warehouse_report"/>
+</odoo>

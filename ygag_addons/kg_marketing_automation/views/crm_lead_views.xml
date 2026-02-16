@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_crm_lead_form_custom_crm_create_date" model="ir.ui.view">
+        <field name="name">crm.lead.form.custom.crm.create.date</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="custom_crm_create_date"/>
+            </xpath>
+            <xpath expr="//field[@name='day_open']" position="before">
+                <field name="custom_crm_create_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_view_crm_case_kanban_view_leads" model="ir.ui.view">
+        <field name="name">kg.crm.lead.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <field name="active" position="after">
+                <field name="custom_crm_create_date_int" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="kg_crm_lead_view_tree_inherit" model="ir.ui.view">
+        <field name="name">kg.crm.lead.view.tree</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="custom_crm_create_date_int" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

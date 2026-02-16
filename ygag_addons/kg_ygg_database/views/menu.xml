@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="ygg_menu" name="YouGotaGift" groups="kg_ygg_database.ygg_group_user"
+            action="action_ygg_config" sequence="50"
+            web_icon="kg_ygg_database,static/description/odoo_icon.png" />
+        <menuitem id="menu_ygg_invoices" name="YGG Invoices"
+            parent="account.menu_finance_receivables"
+            action="action_ygg_invoice_menu" sequence="1" />
+        <menuitem id="menu_ygg_invoices1" name="YGG Invoices" parent="kg_ygg_database.ygg_menu"
+            action="action_ygg_invoice_menu" sequence="3" />
+        <menuitem id="menu_database" name="YGG DBs" parent="kg_ygg_database.ygg_menu" sequence="2" />
+        <menuitem id="menu_legacy" name="Legacy" parent="kg_ygg_database.menu_database" sequence="1" />
+        <menuitem id="ygg_legacy_orders" name="Corporate API - Orders"
+            parent="kg_ygg_database.menu_legacy"
+            action="action_ygg_legacy_order" sequence="1" />
+        <menuitem id="ygg_legacy_credit_sales_orders" name="Credit Sales Orders"
+            parent="kg_ygg_database.menu_legacy"
+            action="action_ygg_legacy_credit_sales_order" sequence="1" />
+        <menuitem id="action_ygg_payment" name="Corporate Payment - Topup"
+            parent="kg_ygg_database.menu_legacy"
+            action="action_ygg_payment_table" sequence="2" />
+        <menuitem id="action_white_label_order" name="White Label Order"
+            parent="kg_ygg_database.menu_legacy"
+            action="action_ygg_white_label_order" sequence="3" />
+        <menuitem id="action_ygg_white_bulk_pay" name="White Label-Bulk Pay"
+            parent="kg_ygg_database.menu_legacy"
+            action="action_white_bulk_pay" sequence="4" />
+        <menuitem id="menu_rewards" name="Rewards" parent="kg_ygg_database.menu_database"
+            sequence="2" />
+        <menuitem id="ygg_rewards_orders" name="Orders" parent="kg_ygg_database.menu_rewards"
+            action="action_ygg_orders_order" sequence="1" />
+        <menuitem id="ygg_proforma_invoice" name="Pro-Forma Invoice"
+            parent="sale.menu_sale_invoicing"
+            action="action_ygg_proforma_invoice" sequence="1" />
+        <menuitem id="ygg_topups" name="Rewards Topup" parent="kg_ygg_database.menu_rewards"
+            action="action_ygg_topup" sequence="2" />
+        <menuitem id="ygg_unrealised_commission" name="Unrealised Commission"
+            parent="kg_ygg_database.menu_rewards"
+            action="action_unrealised_commission" sequence="5" />
+        <menuitem id="menu_ecom" name="ECOM" parent="kg_ygg_database.menu_database" sequence="3" />
+        <menuitem id="menu_ecom_orders" name="Orders" parent="kg_ygg_database.menu_ecom"
+            action="action_ecom_orders" sequence="1" />
+        <menuitem id="menu_ecom_bulk_pay" name="Ecom Bulk Pay" parent="kg_ygg_database.menu_ecom"
+            action="action_ecom_bulk_pay" sequence="2" />
+        <menuitem id="menu_split_swap" name="ECOM Gift-Split/Swap"
+            parent="kg_ygg_database.menu_database" sequence="4" />
+        <menuitem id="menu_ecom_gifts" name="Gifts" parent="kg_ygg_database.menu_split_swap"
+            action="action_ecom_gifts" sequence="1" />
+        <menuitem id="menu_ecom_split_swap" name="Split Swap"
+            parent="kg_ygg_database.menu_split_swap"
+            action="action_ecom_split_swap" sequence="3" />
+        <menuitem id="menu_ecom_spend_log" name="Spend Logs"
+            parent="kg_ygg_database.menu_split_swap"
+            action="action_ecom_spend_log_entry" sequence="2" />
+        <menuitem id="menu_ygg_gift_report" name="Gift Report"
+            parent="kg_ygg_database.menu_split_swap"
+            action="action_ygg_gift_report" sequence="10" />
+        <menuitem name="Group Gift" id="menu_group_gift" parent="kg_ygg_database.menu_database"
+            sequence="5" />
+        <menuitem name="Orders" id="menu_group_gift_orders" parent="kg_ygg_database.menu_group_gift"
+            sequence="20" action="kg_ygg_database.action_group_gift_order" />
+        <menuitem name="Contributions" id="menu_group_gift_contribution"
+            parent="kg_ygg_database.menu_group_gift"
+            sequence="20" action="kg_ygg_database.action_group_gift_contribution" />
+        <menuitem name="Bulk Pay - Contributions" id="menu_gift_bulk_pay"
+            parent="kg_ygg_database.menu_group_gift"
+            sequence="21" action="kg_ygg_database.action_gift_bulk_pay" />
+        <menuitem id="menu_my_rewards" name="My Rewards" parent="kg_ygg_database.menu_database"
+            sequence="6" />
+        <menuitem id="ygg_my_rewards_orders" name="Orders" parent="kg_ygg_database.menu_my_rewards"
+            action="action_my_rewards_order" sequence="1" />
+        <!-- Gift Shop Start-->
+        <menuitem
+            name="Gift Shop"
+            id="menu_gift_shop"
+            parent="kg_ygg_database.menu_database"
+            sequence="7" />
+        <menuitem
+            name="Issuance Orders"
+            id="menu_gift_shop_orders_1"
+            parent="kg_ygg_database.menu_gift_shop"
+            sequence="1"
+            action="kg_ygg_database.action_gift_shop_orders" />
+        <menuitem
+            name="Activation Orders"
+            id="menu_gift_shop_orders_2"
+            parent="kg_ygg_database.menu_gift_shop"
+            sequence="1"
+            action="kg_ygg_database.gift_shop_order_line_action" />
+        <menuitem name="Gift Shop Topup"
+            id="menu_gift_shop_corporate_payments_1" parent="kg_ygg_database.menu_gift_shop"
+            sequence="2" action="kg_ygg_database.action_gift_shop_corporate_corporatepayment" />
+        <menuitem name="Gift Shop - Gifts"
+            id="menu_gift_shop_gifts" parent="kg_ygg_database.menu_gift_shop"
+            sequence="2" action="kg_ygg_database.action_gift_shop_gifts" />
+        <!-- Gift Shop End-->
+        <menuitem id="menu_preset" name="Purchase" parent="kg_ygg_database.ygg_menu"
+            action="action_block_code_monitor" sequence="2" />
+        <menuitem id="menu_ygg_purchase_request" name="Purchase Request"
+            parent="kg_ygg_database.menu_preset"
+            action="action_ygg_purchase_request" sequence="1" />
+        <menuitem id="menu_ygg_merchant" name="Merchant" parent="kg_ygg_database.menu_preset"
+            action="action_ygg_merchant_topup" sequence="3" />
+        <menuitem id="menu_ygg_merchant_topup" name="Merchant Topup"
+            parent="kg_ygg_database.menu_ygg_merchant"
+            action="action_ygg_merchant_topup" sequence="1" />
+        <menuitem id="ygg_commission_configuration" name="Commission"
+            parent="kg_ygg_database.ygg_menu"
+            action="action_ygg_commission_conf" sequence="8" />
+        <menuitem name="Payment Gateway" id="menu_payment_gateway_main"
+            parent="kg_ygg_database.ygg_menu"
+            sequence="9" />
+        <menuitem name="Group Gift Payment Gateway" id="menu_payment_gateway"
+            parent="kg_ygg_database.menu_payment_gateway_main"
+            sequence="21" action="kg_ygg_database.action_payment_gateway" />
+        <menuitem name="ECOM Payment Gateway" id="menu_ecom_payment_gateway"
+            parent="kg_ygg_database.menu_payment_gateway_main"
+            sequence="21" action="kg_ygg_database.action_ecom_payment_gateway" />
+        <menuitem name="Payment Method" id="menu_payment_gateway_method"
+            parent="kg_ygg_database.menu_payment_gateway_main"
+            sequence="22" action="kg_ygg_database.action_payment_gateway_method" />
+        <menuitem name="PG Import" id="menu_pg_import"
+            parent="kg_ygg_database.menu_payment_gateway_main"
+            sequence="23" action="kg_ygg_database.action_pg_import" />
+        <menuitem id="menu_ygg_reporting" name="Reporting" parent="kg_ygg_database.ygg_menu"
+            sequence="99" />
+        <menuitem id="menu_code_engine_report" action="action_code_engine_report"
+            name="Inventory Report"
+            parent="kg_ygg_database.menu_ygg_reporting" sequence="1" />
+        <menuitem id="ygg_configuration" name="Configuration" parent="kg_ygg_database.ygg_menu"
+            action="kg_ygg_database.action_ygg_table" sequence="100"
+            groups="kg_ygg_database.ygg_group_admin" />
+        <menuitem name="Settings" id="menu_settings_conf_ygg"
+            parent="ygg_configuration" action="action_booking_config_settings" sequence="1" />
+        <menuitem id="ygg_configuration_db" name="DB Connectivity"
+            parent="kg_ygg_database.ygg_configuration"
+            sequence="2" />
+        <menuitem id="ygg_config" name="Configure Database"
+            parent="kg_ygg_database.ygg_configuration_db"
+            action="action_ygg_config" sequence="1" />
+        <menuitem id="ygg_table" name="YGG Table" parent="kg_ygg_database.ygg_configuration_db"
+            action="action_ygg_table" sequence="2" />
+        <menuitem id="ygg_log_history" name="Log History"
+            parent="kg_ygg_database.ygg_configuration_db"
+            action="action_ygg_log_history" sequence="100" />
+        <menuitem id="ygg_db_currency" name="Currency" parent="kg_ygg_database.ygg_configuration"
+            sequence="3" />
+        <menuitem id="ygg_currency" name="YGG Currency" parent="kg_ygg_database.ygg_db_currency"
+            action="action_ygg_currency" sequence="1" />
+        <menuitem id="ygg_base_currency" name="Base Currency"
+            parent="kg_ygg_database.ygg_db_currency"
+            action="action_custom_res_currency" sequence="2" />
+        <menuitem id="ygg_exchange_rate" name="Exchange Rate"
+            parent="kg_ygg_database.ygg_db_currency"
+            action="action_ygg_exchange_rate" sequence="3" />
+        <menuitem id="ygg_db_corporate" name="Customer" parent="kg_ygg_database.ygg_configuration"
+            sequence="4" />
+        <menuitem id="ygg_brand_corporate" name="Corporates"
+            parent="kg_ygg_database.ygg_db_corporate"
+            action="account.res_partner_action_customer" sequence="1" />
+        <menuitem id="ygg_business_level_category" name="Business Level Category"
+            parent="kg_ygg_database.ygg_db_corporate"
+            action="action_ygg_business_level_category" sequence="2" />
+        <menuitem id="ygg_business_level_subcategory" name="Business Level SubCategory"
+            parent="kg_ygg_database.ygg_db_corporate"
+            action="action_ygg_business_level_subcategory" sequence="3" />
+        <menuitem id="ygg_corporate_category" name="Corporate Category"
+            parent="kg_ygg_database.ygg_db_corporate"
+            action="action_ygg_corporate_category" sequence="4" />
+        <menuitem id="ygg_corporate_region" name="Corporate Region"
+            parent="kg_ygg_database.ygg_db_corporate"
+            action="action_ygg_corporate_region" sequence="5" />
+        <menuitem id="ygg_db_product" name="Products" parent="kg_ygg_database.ygg_configuration"
+            sequence="5" />
+        <menuitem id="ygg_brand_products" name="Brand Products"
+            parent="kg_ygg_database.ygg_db_product"
+            action="action_brand_product" sequence="1" />
+        <menuitem id="ygg_core_products" name="Core Products"
+            parent="kg_ygg_database.ygg_db_product"
+            action="action_core_products" sequence="2" />
+        <menuitem id="ygg_brand_commission" name="Brand Commission"
+            parent="kg_ygg_database.ygg_db_product"
+            action="action_ygg_brand_commission" sequence="3" />
+        <menuitem id="ygg_brand_discount" name="Brand Discount"
+            parent="kg_ygg_database.ygg_db_product"
+            action="action_ygg_brand_discount" sequence="4" />
+        <menuitem id="ygg_db_vendors" name="Vendor" parent="kg_ygg_database.ygg_configuration"
+            sequence="6" />
+        <menuitem id="ygg_brand_merchants" name="Merchants" parent="kg_ygg_database.ygg_db_vendors"
+            action="account.res_partner_action_supplier" sequence="1" />
+        <menuitem id="ygg_new_retailers" name="New Retailers"
+            parent="kg_ygg_database.ygg_db_vendors"
+            action="action_new_retailers" sequence="2" />
+        <menuitem id="ygg_configuration_default_masters" name="Other"
+            parent="kg_ygg_database.ygg_configuration"
+            sequence="10" />
+        <menuitem id="ygg_country" name="Country"
+            parent="kg_ygg_database.ygg_configuration_default_masters"
+            action="action_ygg_country" sequence="5" />
+        <menuitem id="menu_entry_batch_post"
+            parent="account.menu_finance_entries_accounting_miscellaneous" name="Batch Post Entries"
+            action="action_entry_batch_post" />
+        <menuitem
+            id="intercompany_accounting_menu"
+            name="Intercompany Accounting"
+            action="kg_ygg_database.intercompany_accounting_action"
+            parent="kg_ygg_database.ygg_configuration_default_masters"
+            sequence="10" />
+
+    </data>
+</odoo>

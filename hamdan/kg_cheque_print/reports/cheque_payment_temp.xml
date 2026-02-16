@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="custom_cheque_header_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <t t-if="not company">
+            <!-- Multicompany -->
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <div class="header">
+            <div class="row">
+                <div class="col-3 mb4" t-attf-style="height: {{o.journal_id.cheque_layout_id.header_height}}cm;">
+
+                    <!--                    <img t-if="company.favicon" t-att-src="image_data_uri(company.favicon)" style="max-height: 4cm;" alt="Logo"/>-->
+                    <!--                    <br/>-->
+                    <!--                    <span style="padding-left:20px;">HAMDAN</span><br/>-->
+                    <!--                    <span style="font-size:12px;">TRADING GROUP LLC</span>-->
+                    <!--                </div>-->
+                    <!--                <div class="col-9 mb4 text-left">-->
+                    <!--                    <br/>-->
+                    <!--                    <h4><b>HAMDAN</b> TRADING GROUP LLC / <b t-esc="company.name"/></h4><br/>-->
+                    <!--&lt;!&ndash;                    <span t-esc="company.street"/>,<span t-esc="company.street2"/>,<span t-esc="company.city"/>,<span t-esc="company.state_id.name"/>,<span t-esc="company.country_id.name"/>,<span t-esc="company.phone"/>,<span t-esc="company.email"/>&ndash;&gt;-->
+                    <!--                </div>-->
+                    <!--                <div class="row col-12">-->
+                    <!--                        <table class="table">-->
+                    <!--                            <tr style="font-size:21px !important;background-color:#CC0000;">-->
+                    <!--                                    <td class="text-center" style="color:white;border-radius: 30px 0px 30px 0px;">-->
+                    <!--                                        <b>Bank Payment Voucher</b>-->
+                    <!--                                    </td>-->
+
+                    <!--                                </tr>-->
+                    <!--                        </table>-->
+                </div>
+            </div>
+        </div>
+        <div class="footer"/>
+
+        <div class="article" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+    </template>
+
+
+    <template id="kg_cheque_print_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <!--                <t t-call="kg_cheque_print.custom_cheque_header_layout"-->
+                    <!--                   t-attf-style="height: {{o.journal_id.cheque_layout_id.header_height}}cm;">-->
+                    <!--<div t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.header_height}}cm; left: {{o.journal_id.cheque_layout_id.table_margin_left}}cm;">-->
+                    <div class="page"
+                         t-attf-style="width:{{o.journal_id.cheque_layout_id.header_width}}cm; height: {{o.journal_id.cheque_layout_id.header_height}}cm;font-size:{{o.journal_id.cheque_layout_id.font_size}}px;">
+
+                        <!--<div t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.header_height}}cm; left: {{o.journal_id.cheque_layout_id.table_margin_left}}cm;"/>-->
+                        <div t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.a_height}}cm; left: {{o.journal_id.cheque_layout_id.a_margin_left}}cm;">
+                            <table class="table table-borderless"
+                                   t-attf-style="font-size:{{o.journal_id.cheque_layout_id.header_font_size}}px;!important;">
+                                <tr t-attf-style="height:{{o.journal_id.cheque_layout_id.row_height}}cm;">
+                                    <td class="text-left" colspan="2" style="">
+                                        <div class="row col-12"
+                                             t-attf-style="margin-left:{{o.journal_id.cheque_layout_id.bank_name_div_left}}cm; margin-top: {{o.journal_id.cheque_layout_id.bank_name_div_top}}px;">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.label_width}}cm;"/>
+                                            <div>
+                                                <span t-field="o.journal_id.bank_id"/>
+                                                <span style="padding-left:5px;" t-field="o.journal_id.bank_account_id"/>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr t-attf-style="height:{{o.journal_id.cheque_layout_id.row_height}}cm;">
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.fcolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.label_width}}cm;"/>
+                                            <div>
+                                                <span t-attf-style="width:{{o.journal_id.cheque_layout_id.payee_name_left}}px;"
+                                                      t-esc="o.partner_id.name"/>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.scolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.slabel_width}}cm;"/>
+                                            <div>
+                                                <span t-attf-style="width:{{o.journal_id.cheque_layout_id.payment_ref_left}}cm;"
+                                                      t-esc="o.name"/>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr t-attf-style="height:{{o.journal_id.cheque_layout_id.row_height}}cm;">
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.fcolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.label_width}}cm;"/>
+                                            <div>
+                                                <span t-attf-style="width:{{o.journal_id.cheque_layout_id.payee_name_left}}px;"
+                                                      t-esc="o.cheque_payee_name"/>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.scolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.slabel_width}}cm;"/>
+                                            <div>
+                                                <span t-attf-style="width:{{o.journal_id.cheque_layout_id.payment_date_left}}cm;"
+                                                      t-field="o.date"/>
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                                <tr t-attf-style="height:{{o.journal_id.cheque_layout_id.row_height}}cm;">
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.fcolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.label_width}}cm;"/>
+                                            <div>
+                                                <!--                                                <span style="padding-left:10px;" t-field="o.cheque_leaf_no"/>-->
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.scolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.slabel_width}}cm;"/>
+                                            <div>
+                                                <span t-attf-style="height:{{o.journal_id.cheque_layout_id.cheque_trans_date_left}}cm;"
+                                                      t-field="o.cheque_transaction_date"/>
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                                <tr t-attf-style="height:{{o.journal_id.cheque_layout_id.row_height}}cm;">
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.fcolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.label_width}}cm;"/>
+                                            <div>
+                                                <span t-attf-style="width:{{o.journal_id.cheque_layout_id.header_amount_left}}px;"
+                                                      t-esc="o.amount"
+                                                      t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 3}"/>
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                    <td class="text-left"
+                                        t-attf-style="width:{{o.journal_id.cheque_layout_id.scolumn_width}}cm;">
+                                        <div class="row col-12">
+                                            <div t-attf-style="width:{{o.journal_id.cheque_layout_id.slabel_width}}cm;"/>
+                                            <div>
+                                                <span t-attf-style="width:{{o.journal_id.cheque_layout_id.currency_left}}cm;"
+                                                      t-field="o.currency_id"/>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div t-attf-style="position: absolute; margin-top: {{o.journal_id.cheque_layout_id.p_margin_top}}cm; margin-left: {{o.journal_id.cheque_layout_id.p_margin_left}}cm; margin-right: {{o.journal_id.cheque_layout_id.p_margin_right}}cm; margin-bottom: {{o.journal_id.cheque_layout_id.p_margin_bottom}}cm;">
+                            <table class="table table-borderless table-responsive">
+                                <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;">
+                                    <td class="text-center"
+                                        t-attf-style="min-width:{{o.journal_id.cheque_layout_id.col1_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col1_width}}cm;">
+                                    </td>
+                                    <td class="text-center"
+                                        t-attf-style="min-width:{{o.journal_id.cheque_layout_id.col2_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col2_width}}cm;">
+                                    </td>
+                                    <td class="text-center"
+                                        t-attf-style="min-width:{{o.journal_id.cheque_layout_id.col3_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col3_width}}cm;">
+                                    </td>
+                                    <td class="text-center"
+                                        t-attf-style="min-width:{{o.journal_id.cheque_layout_id.col4_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col4_width}}cm;">
+                                    </td>
+                                    <td class="text-center"
+                                        t-attf-style="min-width:{{o.journal_id.cheque_layout_id.col5_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col5_width}}cm;">
+                                    </td>
+                                </tr>
+                                <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;height:{{o.journal_id.cheque_layout_id.psrow_height}}cm;">
+                                    <td rowspan="2" class="text-center"
+                                        t-attf-style="word-wrap: break-word;min-width:{{o.journal_id.cheque_layout_id.col1_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col1_width}}cm;">
+                                        <!--style="word-wrap: break-word;min-width: 160px;max-width: 160px;-->
+                                        <!--                                        <span t-field="o.ref"/>-->
+                                        <t t-set="reconciled_bills_inv"
+                                           t-value="', '.join(o.reconciled_invoice_ids.mapped('name')) if o.reconciled_invoice_ids else ', '.join(o.reconciled_bill_ids.mapped('name'))"/>
+                                        <t t-set="reconciled_bills_list" t-value="reconciled_bills_inv.split(', ')"/>
+                                        <!--                                        <t t-if="len(reconciled_bills_list) &lt; 6">-->
+                                        <t t-set="reconciled_bills_list_max" t-value="o.get_reconciled_bills_list()"/>
+                                        <t t-if="len(reconciled_bills_list_max) > 0">
+                                            <span t-esc="', '.join(reconciled_bills_list_max)"/>
+                                        </t>
+                                        <!--                                            <span t-esc="reconciled_bills_inv"/>-->
+                                        <!--                                        </t>-->
+
+                                    </td>
+                                    <td class="text-center" rowspan="2"
+                                        t-attf-style="word-wrap: break-word;min-width:{{o.journal_id.cheque_layout_id.col2_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col2_width}}cm;padding: 10px;">
+
+                                        <span t-field="o.date"/>
+
+                                    </td>
+                                    <!--<td t-attf-style="width:{{o.journal_id.cheque_layout_id.col3_width}}cm; padding: 0px,10px,0px,10px;">-->
+
+                                    <!--    <span t-field="o.ref"/>-->
+
+                                    <!--</td>-->
+                                    <td t-attf-style="word-wrap: break-word;min-width:{{o.journal_id.cheque_layout_id.col3_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col3_width}}cm;padding: 10px;">
+
+                                        <span t-field="o.ref"/>
+
+                                    </td>
+                                    <td class="text-right"
+                                        t-attf-style="word-wrap: break-word;min-width:{{o.journal_id.cheque_layout_id.col4_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col4_width}}cm;">
+
+                                        <span t-esc="o.amount"
+                                              t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 3}"/>
+
+                                    </td>
+                                    <td class="text-right"
+                                        t-attf-style="word-wrap: break-word;min-width:{{o.journal_id.cheque_layout_id.col5_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col5_width}}cm;">
+
+                                        <span t-esc="o.amount"
+                                              t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 3}"/>
+
+                                    </td>
+                                </tr>
+                                <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;margin-top:{{o.journal_id.cheque_layout_id.prow_height}}cm !important;">
+                                    <td class="text-right" style="">
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-esc="o.amount" style="margin-top: 150px;"
+                                              t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 3}"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-esc="o.amount"
+                                              t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 3}"/>
+                                    </td>
+                                </tr>
+
+                                <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;margin-top:{{o.journal_id.cheque_layout_id.amount_row_height}}cm !important;">
+                                    <td class="text-left" colspan="4" style="position: relative;">
+                                        <!--<div class="row col-12">-->
+                                        <!--<div t-attf-style="width:{{o.journal_id.cheque_layout_id.col1_width + o.journal_id.cheque_layout_id.col2_width}}cm;"/>-->
+                                        <!--<div>-->
+                                        <t t-set="rial" t-value="int(o.amount)"/>
+                                        <t t-set="baisa" t-value="round((o.amount - rial) * 1000)"/>
+                                        <t t-set="amount_text" t-value="o.currency_id.amount_to_text(rial)"/>
+                                        <t t-set="currencies_label" t-value="o.currency_id.currency_unit_label"/>
+                                        <t t-set="amount_text_without_last_rial"
+                                           t-value=" amount_text.rsplit(currencies_label, 1)[0].strip()"/>
+                                        <span t-esc="o.check_amount_in_words"
+                                              t-attf-style="margin-left:{{o.journal_id.cheque_layout_id.amount_row_margin_left}}cm;display: block; overflow: hidden;">
+                                            <!--Omani Rial-->
+                                            <!--<t t-esc="o.currency_id.full_name.title()"/>-->
+                                            <!--<t t-esc="amount_text_without_last_rial"/>-->
+                                            <!--<t t-if="round((o.amount - rial)* 1000)">and <t t-esc="float(baisa/1000)"/> Only-->
+                                            <!--</t>-->
+                                        </span>
+                                        <!--                                                    <span/>-->
+                                        <!--                                                                                                    <span style="padding-left:50px;" t-esc="o.currency_id.amount_to_text(o.amount)"/>-->
+                                        <!--</div>-->
+                                        <!--</div>-->
+
+                                    </td>
+                                </tr>
+
+
+                            </table>
+                        </div>
+                        <!--<div t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.amount_row_height}}cm; left: {{o.journal_id.cheque_layout_id.amount_row_margin_left}}cm;">-->
+                        <!--<div t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.amount_row_height}}cm; left: {{o.journal_id.cheque_layout_id.amount_row_margin_left}}cm;">-->
+                        <!--    <table class="table table-bordered">-->
+                        <!--        <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;height:{{o.journal_id.cheque_layout_id.amount_row_height}}cm;">-->
+                        <!--            <td class="text-left" colspan="2" style="">-->
+                        <!--                <div class="row col-12">-->
+                        <!--                    <div t-attf-style="width:{{o.journal_id.cheque_layout_id.col1_width + o.journal_id.cheque_layout_id.col2_width}}cm;"/>-->
+                        <!--                    <div>-->
+                        <!--                        <t t-set="rial" t-value="int(o.amount)"/>-->
+                        <!--                        <t t-set="baisa" t-value="round((o.amount - rial) * 1000)"/>-->
+                        <!--                        <t t-set="amount_text" t-value="o.currency_id.amount_to_text(rial)"/>-->
+                        <!--                        <t t-set="currencies_label" t-value="o.currency_id.currency_unit_label"/>-->
+                        <!--                        <t t-set="amount_text_without_last_rial" t-value=" amount_text.rsplit(currencies_label, 1)[0].strip()"/>-->
+                        <!--                        <span style="padding-left:50px;">-->
+                        <!--                                                                                Omani Rial-->
+                        <!--                            <t t-esc="o.currency_id.full_name.title()"/>-->
+                        <!--                            <t t-esc="amount_text_without_last_rial"/>-->
+                        <!--                            <t t-if="round((o.amount - rial)* 1000)">and<t t-esc="baisa"/>/1000-->
+                        <!--                            </t>-->
+                        <!--                            Only-->
+                        <!--                        </span>-->
+                        <!--                                                                        <span/>-->
+                        <!--                                                                                                                        <span style="padding-left:50px;" t-esc="o.currency_id.amount_to_text(o.amount)"/>-->
+                        <!--                    </div>-->
+                        <!--                </div>-->
+
+                        <!--            </td>-->
+                        <!--        </tr>-->
+                        <!--    </table>-->
+                        <!--</div>-->
+                        <div class="row col-12">
+                            <table class="table table-borderless">
+                                <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;height:{{o.journal_id.cheque_layout_id.sig_row_height}}cm;">
+                                    <td class="text-center" colspan="1">
+                                    </td>
+                                    <td class="text-center" colspan="1">
+                                    </td>
+                                    <td class="text-center" colspan="1">
+                                    </td>
+                                    <td class="text-center" colspan="1">
+                                    </td>
+                                    <td class="text-center" colspan="1">
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-12"
+                             style="position: relative; top: {{o.journal_id.cheque_layout_id.sig_row_height}}cm;">
+                            <span t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.chequeno_top}}cm; left: {{o.journal_id.cheque_layout_id.chequeno_left}}cm;"/>
+                            <span t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.date_top}}cm; left: {{o.journal_id.cheque_layout_id.date_left}}cm;"
+                                  t-esc="o.cheque_transaction_date"
+                                  t-options="{&quot;widget&quot;: &quot;date&quot;,&quot;format&quot;: &quot;dd/MMM/yyyy&quot;}"/>
+                            <span t-attf-style="position: relative; top: {{o.journal_id.cheque_layout_id.payee_top}}cm; left: {{o.journal_id.cheque_layout_id.payee_left}}cm;"
+                                  t-esc="o.cheque_payee_name"/>
+                            <span t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.date_top}}cm; left: {{o.journal_id.cheque_layout_id.date_left}}cm;"/>
+                            <span t-esc="o.check_amount_in_words"
+                                  t-attf-style="position: absolute; width: 15cm; top: {{o.journal_id.cheque_layout_id.word_top}}cm; left: {{o.journal_id.cheque_layout_id.word_left}}cm; font-weight:{{'bold' if o.journal_id.cheque_layout_id.font_bold else 'normal'}}">
+                                <!--                                <strong>-->
+                                <!--<t t-esc="amount_text_without_last_rial"/>-->
+                                <!--<t t-if="round((o.amount - rial)* 1000)">and <t t-esc="baisa/1000"/>-->
+                                <!--</t>-->
+                                <!--Only-->
+                                <!--                                </strong>-->
+                                <!--                                                </span>-->
+                            </span>
+                            <span t-attf-style="position: absolute; top: {{o.journal_id.cheque_layout_id.amount_top}}cm; left: {{o.journal_id.cheque_layout_id.amount_left}}cm;"
+                                  t-esc="o.amount"
+                                  t-options="{&quot;widget&quot;: &quot;float&quot;, &quot;precision&quot;: 3}"/>
+                        </div>
+                        <t t-set="reconciled_bills_inv"
+                           t-value="', '.join(o.reconciled_invoice_ids.mapped('name')) if o.reconciled_invoice_ids else ', '.join(o.reconciled_bill_ids.mapped('name'))"/>
+                        <t t-set="reconciled_bills_list" t-value="reconciled_bills_inv.split(', ')"/>
+                        <t t-if="len(reconciled_bills_list) &gt; 5">
+                            <div class="col-12"
+                                 style="position: relative; top: 8cm;">
+                                <span>Ref No:</span>
+                                <table class="table table-borderless table-responsive">
+                                    <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;">
+                                        <td class="text-center"
+                                            t-attf-style="min-width:{{o.journal_id.cheque_layout_id.col1_width}}cm;max-width:{{o.journal_id.cheque_layout_id.col1_width}}cm;">
+                                        </td>
+                                    </tr>
+                                    <tr t-attf-style="font-size:{{o.journal_id.cheque_layout_id.font_size}}px !important;height:{{o.journal_id.cheque_layout_id.psrow_height}}cm;">
+                                        <td class="text-center">
+                                            <t t-set="reconciled_bills_inv"
+                                               t-value="', '.join(o.reconciled_invoice_ids.mapped('name')) if o.reconciled_invoice_ids else ', '.join(o.reconciled_bill_ids.mapped('name'))"/>
+                                            <t t-set="reconciled_bills_list"
+                                               t-value="reconciled_bills_inv.split(', ')"/>
+                                            <t t-if="len(reconciled_bills_list) &gt; 5">
+                                                <span t-esc="reconciled_bills_inv"/>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                        </t>
+
+
+                    </div>
+                    <!--                </t>-->
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="kg_cheque_print_report" model="ir.actions.report">
+        <field name="name">Cheque</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_cheque_print.kg_cheque_print_template</field>
+        <field name="report_file">kg_cheque_print.kg_cheque_print_template</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>
+
+

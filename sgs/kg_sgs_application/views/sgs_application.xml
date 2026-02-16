@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="sgs_application_view_form" model="ir.ui.view">
+        <field name="name">sgs.application.form</field>
+        <field name="model">sgs.application</field>
+        <field name="arch" type="xml">
+            <form string="Application">
+                <header>
+                    <!--                    <button name="confirm_button" type="object" string="Confirm" class="oe_highlight" states="draft"/>-->
+                    <!--                    <button name="confirm_2_button" type="object" string="Confirm" class="oe_highlight" />-->
+                    <field name="state" widget="statusbar" statusbar_visible="draft,assigned,send_back,action_done,wait,sent_sce,payment_done,pending,completed,rejected"  options="{'clickable': '1', 'fold_field': 'fold'}" groups="base.group_system"/>
+
+<!--                    <t t-name="TimerTemplate">-->
+<!--                        <div class="timer-widget">-->
+<!--                            <span class="timer-display">00:00:00</span>-->
+<!--                            <button type="button" class="btn btn-primary btn-play">Play</button>-->
+<!--                            <button type="button" class="btn btn-secondary btn-pause">Pause</button>-->
+<!--                        </div>-->
+<!--                    </t>-->
+
+
+                </header>
+<!--                <div class="o_form_view o_form_timer">-->
+<!--                    <t t-call="kg_sgs_application.TimerTemplate"/>-->
+<!--                </div>-->
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field string="Customer" name="attention_ids" widget="many2many_tags"/>
+                            <field name="service_type"/>
+                            <field name="batch_id" invisible="1"/>
+                            <field name="engineer_id"/>
+                            <field name="senior_engineer_id"/>
+                            <field name="sequence" invisible="1"/>
+                            <field name="parent_id" invisible="0"/>
+                        </group>
+                        <group>
+                            <field name="section_id"/>
+                            <field name="regulation_id"/>
+                            <field name="product_category_id"/>
+                            <field name="sub_category_id"/>
+                            <field name="document_ids" widget="many2many_binary"/>
+                            <field name="evaluation_id"/>
+                            <field name="user_id"/>
+                            <field name="payment" invisible="1"/>
+                            <field name="start_time" invisible="1"/>
+                            <field name="end_time" invisible="1"/>
+                            <field name="elapsed_time" invisible="1"/>
+
+
+
+                        </group>
+                        <notebook>
+                            <page string="Products">
+                                <field name="product_ids">
+                                    <tree default_order="sl_no asc" editable="bottom">
+                                        <field name="sl_no"/>
+                                        <field name="name"/>
+                                        <field name="model_no"/>
+                                        <field name="brand_name"/>
+                                        <field name="test_report_date"/>
+                                        <field name="test_report"/>
+                                        <field name="factory"/>
+                                        <field name="dimension_size"/>
+                                        <field name="barcode"/>
+                                        <field name="country_id"/>
+<!--                                        <field name="standard" invisible="1"/>-->
+<!--                                        <field name="standard_id" column_invisible="1"/>-->
+                                        <field name="standard_ids" widget="many2many_tags"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Timeline" invisible="1">
+                                <field name="timeline_event_ids">
+                                    <tree editable="bottom">
+                                        <!--                                        <field name="sl_no"/>-->
+                                        <field name="event_name"/>
+                                        <field name="event_date"/>
+                                        <field name="description"/>
+                                        <field name="user_id"/>
+                                        <field name="application_id"/>
+
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Documents">
+                                <field name="attachment_ids" widget="many2many_binary"/>
+
+
+                            </page>
+                            <page string="Evaluation Checklist">
+                                <group>
+                                    <field name="remarks"/>
+                                    <field name="description"/>
+                                    <field name="invoice_no"/>
+                                </group>
+
+
+                            </page>
+                            <page string="Certificate">
+                                <group>
+                                    <field name="certificate_id"/>
+                                    <field name="name_bool" invisible="1"/>
+                                    <field name="certificate_no" force_save="1"/>
+                                    <field name="issue_date" force_save="1"/>
+                                    <field name="expiry_date" force_save="1"/>
+                                    <field name="tax_invoice" force_save="1"/>
+                                </group>
+
+
+                            </page>
+                        </notebook>
+
+
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="sgs_application_view_tree" model="ir.ui.view">
+        <field name="name">sgs.application.tree</field>
+        <field name="model">sgs.application</field>
+        <field name="arch" type="xml">
+            <tree default_order="name desc" string="Application">
+                <!--                <field name="sequence" widget="handle"/>-->
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="attention_ids" widget="many2many_tags" optional="hide"/>
+                <field name="service_type"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sgs_application_view_search" model="ir.ui.view">
+        <field name="name">Application Search View</field>
+        <field name="model">sgs.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter string="Company" name="partner_id" context="{'group_by': 'partner_id'}"/>
+                <filter string="Service Type" name="service_type" context="{'group_by': 'service_type'}"/>
+                <filter string="Section" name="section_id" context="{'group_by': 'section_id'}"/>
+                <filter string="Product Category" name="product_category_id"
+                        context="{'group_by': 'product_category_id'}"/>
+                <filter string="Sub Category" name="sub_category_id" context="{'group_by': 'sub_category_id'}"/>
+
+
+
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_sgs_application" model="ir.actions.act_window">
+        <field name="name">Application</field>
+        <field name="res_model">sgs.application</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!--    <menuitem-->
+    <!--            id="sgs_application"-->
+    <!--            action="action_sgs_application"-->
+    <!--            parent="hr.menu_human_resources_configuration"-->
+    <!--            sequence="3"-->
+    <!--            groups="base.group_no_one"/>-->
+
+
+    <menuitem id="application_root_menu"
+              name="Application" web_icon="fa fa-newspaper-o,#ffffff,#2d3b63"
+    >
+
+        <menuitem id="applications_sub_menu"
+                  name="Applications"
+                  sequence="10">
+
+            <menuitem id="menu_sgs_application"
+                      name="Application"
+                      action="action_sgs_application"
+                      sequence="10"/>
+        </menuitem>
+    </menuitem>
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="customer_details_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">Customer Details</field>
+        <field name="model">customer.details</field>
+        <field name="arch" type="xml">
+            <form string="XLSX report">
+                <group>
+                    <field name="partner_ids" widget="many2many_tags"/>
+                    <field
+                            name="company_id"
+                            options="{'no_create': True}"
+                            groups="base.group_multi_company"
+                    />
+                </group>
+                <footer>
+                    <button name="xlsx_print" string="Print XLSX" type="object" class="btn-primary"/>
+                    <button name="cancel" special="cancel" string="cancel" type="object" class="btn-secondary"/>
+
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="customer_details_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Customer Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">customer.details</field>
+        <field name="view_mode">form,tree</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="menu_reporting"
+            name="Reporting" sequence="1"
+            parent="contacts.menu_contacts"/>
+    <menuitem
+            id="customer_details"
+            name="Customer Details" sequence="1"
+            parent="menu_reporting" action="customer_details_report_wizard_action"/>
+
+    <menuitem id="contacts.res_partner_menu_contacts"
+              name="Contacts"
+              action="contacts.action_contacts"
+              parent="contacts.menu_contacts"
+              sequence="0"/>
+
+</odoo>

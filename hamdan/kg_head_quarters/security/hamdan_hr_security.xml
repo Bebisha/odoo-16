@@ -1,0 +1,77 @@
+<odoo>
+    <!--    Loan Personal-->
+    <record id="hr_loan_manager_rule" model="ir.rule">
+        <field name="name">Loan Forms Modification Accounts and Hr</field>
+        <field name="model_id" ref="model_hr_loan"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+    <record id="hr_loan_personal_rule_manager" model="ir.rule">
+        <field name="name">Employee</field>
+        <field ref="kg_head_quarters.model_hr_loan" name="model_id"/>
+        <field name="domain_force">[('employee_id.user_id.id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="groups" eval="[(4,ref('base.group_user'))]"/>
+    </record>
+    <!--    Salary Advance -->
+    <record id="hr_salary_manager_rule" model="ir.rule">
+        <field name="name">Advance salary Forms Modification Accounts and Hr</field>
+        <field name="model_id" ref="model_hr_salary_advance"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+    <record id="hr_salary_adv_user" model="ir.rule">
+        <field name="name">Employee</field>
+        <field ref="kg_head_quarters.model_hr_salary_advance" name="model_id"/>
+        <field name="domain_force">[('employee_id.user_id.id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="groups" eval="[(4,ref('base.group_user'))]"/>
+    </record>
+    <!--    Passport Withdrawal-->
+    <record id="hr_pp_withdrawal_manager_rule" model="ir.rule">
+        <field name="name">PP Withdrawal Forms Modification Accounts and Hr</field>
+        <field name="model_id" ref="model_hr_passport_withdrawal"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+    <record id="hr_pp_withdrawal_user" model="ir.rule">
+        <field name="name">Employee Passport Withdrawal</field>
+        <field ref="kg_head_quarters.model_hr_passport_withdrawal" name="model_id"/>
+        <field name="domain_force">[('employee_id.user_id.id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="groups" eval="[(4,ref('base.group_user'))]"/>
+    </record>
+
+
+    <record id="official_mission_employee_rules" model="ir.rule">
+        <field name="name">Official Mission: Restrict to Own Records</field>
+        <field name="model_id" ref="kg_head_quarters.model_official_mission"/>
+        <field name="domain_force">
+            ['|',('employee_id.user_id', '=', user.id),
+            ('approval_user_ids', 'in', [user.id])]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="groups" eval="[(4,ref('base.group_user'))]"/>
+    </record>
+</odoo>

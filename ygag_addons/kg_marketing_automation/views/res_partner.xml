@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kg_res_partner_view_team_inherited" model="ir.ui.view">
+        <field name="name">res.partner.view.kg.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="sales_team.res_partner_view_team"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="last_sale_order_date"/>
+                <field name="custom_last_sale_order_date"/>
+                <field name="custom_create_dates"/>
+                <field name="custom_last_time_entries_checked"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="kg_marketing_automation_partner_kanban_view" model="ir.ui.view">
+        <field name="name">kg.res.partner.kanban.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+        <field name="priority" eval="10"/>
+        <field name="arch" type="xml">
+            <field name="id" position="after">
+                <field name="custom_create_dates" invisible="1"/>
+                <field name="last_sale_order_date" invisible="1"/>
+                <field name="custom_last_time_entries_checked" invisible="1"/>
+                <field name="custom_last_sale_order_date" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="kg_view_partner_tree_inherit" model="ir.ui.view">
+        <field name="name">res.partner</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="active" position="after">
+                <field name="custom_create_dates" invisible="1"/>
+                <field name="last_sale_order_date" invisible="1"/>
+                <field name="custom_last_time_entries_checked" invisible="1"/>
+                <field name="custom_last_sale_order_date" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

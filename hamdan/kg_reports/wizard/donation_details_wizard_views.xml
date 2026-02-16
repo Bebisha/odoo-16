@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="action_donation_details" model="ir.actions.act_window">
+            <field name="name">Donation Details</field>
+            <field name="res_model">donation.details.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="action_donation_details_wizard_form" model="ir.ui.view">
+            <field name="name">Donation Details</field>
+            <field name="model">donation.details.wizard</field>
+            <field name="arch" type="xml">
+                <form name="Report Options">
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="start_date"/>
+
+                        </group>
+                        <group>
+                            <field name="company_id"
+                                   options="{'no_create': True}"
+                                   groups="base.group_multi_company"/>
+                            <field name="end_date"/>
+
+                        </group>
+                    </group>
+                    <footer>
+                        <button
+                                name="print_donation_details"
+                                string="Print Report"
+                                class="oe_highlight"
+                                type="object"/>
+                        <button string="Cancel" class="oe_highlight" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <menuitem id="menu_donation_details_wizard"
+                  name="Donation Details"
+                  parent="hr.hr_menu_hr_reports"
+                  action="action_donation_details"/>
+    </data>
+
+</odoo>

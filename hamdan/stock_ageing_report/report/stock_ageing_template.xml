@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="stock_ageing_report">
+            <t t-call="web.html_container">
+                <!--                <t t-call="web.external_layout">-->
+
+
+                <style>
+                    table, td ,th{
+                    border-collapse: collapse;
+                    }
+                </style>
+                <table width="100%">
+                    <tr>
+                        <td width="10%">
+                            <img t-att-src="image_data_uri(env.company.favicon)"
+                                 style="width:85px;height:75px"/>
+                        </td>
+                        <td width="80%" style="text-align:center">
+                            <h2>HAMDAN TRADING GROUP LLC:</h2>
+                            <span style="font-size:20px">
+                                <strong>
+                                    <t t-esc="env.company.name"/>
+                                </strong>
+                            </span>
+                        </td>
+                        <td width="10%">
+                            <img t-if="env.company.logo" t-att-src="image_data_uri(env.company.logo)" alt="Logo"
+                                 style="width:75px;height:75px"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="page">
+                    <br/>
+                    <h3 align="center">Stock Ageing Report</h3>
+                    <hr/>
+                    <br/>
+                    <table width="100%">
+                        <tr>
+                            <td width="50%" style="padding:10px">
+                                <span>
+                                    <strong>Company :</strong>
+                                    <t t-esc="data['form']['company_id'][1]"/>
+                                </span>
+                            </td>
+                            <td width="50%" style="padding:10px">
+                                <span>
+                                    <strong>Warehouse :</strong>
+                                    <t t-esc="data['form']['warehouse_id'][1]"/>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="50%" style="padding:10px">
+                                <span>
+                                    <strong>As on:</strong>
+                                    <t t-esc="data['form']['date_to']"
+                                       t-options='{"widget": "date","format": "dd-MM-yyyy"}'/>
+                                </span>
+                            </td>
+                            <td width="50%" style="padding:10px">
+                                <span>
+                                    <strong>Period Length (days) :</strong>
+                                    <t t-esc="data['form']['period_length']"/>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="50%" style="padding:10px">
+                                <span>
+                                    <strong>Location :</strong>
+                                    <t t-esc="data['form']['location_id'][1]"/>
+                                </span>
+                            </td>
+                            <td width="50%" style="padding:10px">
+                                <span>
+                                    <strong>Product Category :</strong>
+                                    <t t-if="data['form'].get('product_category_id')">
+                                        <t t-esc="data['form']['product_category_id'][1]"/>
+                                    </t>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td width="50%" style="padding:10px">
+                                <t t-if="data['form'].get('kg_brand_id')">
+                                    <span>
+                                        <strong>Brand :</strong>
+                                        <t t-esc="data['form']['kg_brand_id'][1]"/>
+                                    </span>
+                                </t>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+
+
+                    <table width="100%" class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th style="border:1px solid black;padding:3px;">Products</th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">
+                                    <span t-esc="data['form']['6']['name']"/>
+                                </th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">
+                                    <span t-esc="data['form']['5']['name']"/>
+                                </th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">
+                                    <span t-esc="data['form']['4']['name']"/>
+                                </th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">
+                                    <span t-esc="data['form']['3']['name']"/>
+                                </th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">
+                                    <span t-esc="data['form']['2']['name']"/>
+                                </th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">
+                                    <span t-esc="data['form']['1']['name']"/>
+                                </th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">
+                                    <span t-esc="data['form']['0']['name']"/>
+                                </th>
+                                <th style="border:1px solid black;padding:3px;" class="text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--                            <span>sss</span>-->
+                            <!--                            <span t-esc="product['1']"/>-->
+                            <tr t-foreach="docs.get_lines(data['form'])" t-as="product">
+                                <t t-set="total_amount" t-value="0"/>
+                                <td style="border:1px solid black;text-align:left;padding:3px;">
+                                    <span t-esc="product['pname']"/>
+                                </td>
+
+                                <td style="border:1px solid black;text-align:center;padding:3px;" class="text-center">
+                                    <span t-esc="product['6']"/>
+                                    <t t-set="total_amount" t-value="total_amount+product['6']"/>
+                                </td>
+                                <td style="border:1px solid black;text-align:center;padding:3px;" class="text-center">
+                                    <span t-esc="product['5']"/>
+                                    <t t-set="total_amount" t-value="total_amount+product['5']"/>
+                                </td>
+                                <td style="border:1px solid black;text-align:center;padding:3px;" class="text-center">
+                                    <span t-esc="product['4']"/>
+                                    <t t-set="total_amount" t-value="total_amount+product['4']"/>
+                                </td>
+                                <td style="border:1px solid black;text-align:center;padding:3px;" class="text-center">
+                                    <span t-esc="product['3']"/>
+                                    <t t-set="total_amount" t-value="total_amount+product['3']"/>
+                                </td>
+                                <td style="border:1px solid black;text-align:center;padding:3px;" class="text-center">
+                                    <span t-esc="product['2']"/>
+                                    <t t-set="total_amount" t-value="total_amount+product['2']"/>
+                                </td>
+                                <td style="border:1px solid black;text-align:center;padding:3px;" class="text-center">
+                                    <span t-esc="product['1']"/>
+                                    <t t-set="total_amount" t-value="total_amount+product['1']"/>
+                                </td>
+                                <td style="border:1px solid black;text-align:center;padding:3px;" class="text-center">
+                                    <span t-esc="product['0']"/>
+                                    <t t-set="total_amount" t-value="total_amount+product['0']"/>
+                                </td>
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0">-->
+                                <!--                                    <span t-esc="product['pname']"/>-->
+                                <!--                                </td>-->
+
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['0']"/>-->
+                                <!--                                     <t t-set="total_amount" t-value="total_amount+product['0']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0 and (product['0'] &gt; 0 or product['1'] &gt; 0 or product['2'] &gt; 0 or product['3'] &gt; 0 or product['4'] &gt; 0 or product['5'] &gt; 0 or product['6'] &gt; 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['0']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['0']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['1']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['1']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0 and (product['0'] &gt; 0 or product['1'] &gt; 0 or product['2'] &gt; 0 or product['3'] &gt; 0 or product['4'] &gt; 0 or product['5'] &gt; 0 or product['6'] &gt; 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['1']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['1']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['2']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['2']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0 and (product['0'] &gt; 0 or product['1'] &gt; 0 or product['2'] &gt; 0 or product['3'] &gt; 0 or product['4'] &gt; 0 or product['5'] &gt; 0 or product['6'] &gt; 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['2']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['2']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['3']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['3']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0 and (product['0'] &gt; 0 or product['1'] &gt; 0 or product['2'] &gt; 0 or product['3'] &gt; 0 or product['4'] &gt; 0) or product['5'] &gt; 0 or product['6'] &gt; 0"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['3']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['3']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['4']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['4']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0 and (product['0'] &gt; 0 or product['1'] &gt; 0 or product['2'] &gt; 0 or product['3'] &gt; 0 or product['4'] &gt; 0 or product['5'] &gt; 0 or product['6'] &gt; 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['4']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['4']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['5']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['5']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0 and (product['0'] &gt; 0 or product['1'] &gt; 0 or product['2'] &gt; 0 or product['3'] &gt; 0 or product['4'] &gt; 0 or product['5'] &gt; 0 or product['6'] &gt; 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['5']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['5']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0)"-->
+                                <!--                                    class="tex` t-center">-->
+                                <!--                                    <span t-esc="product['6']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['6']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0 and product.get('onhand_qty', 0) &gt; 0 and (product['0'] &gt; 0 or product['1'] &gt; 0 or product['2'] &gt; 0 or product['3'] &gt; 0 or product['4'] &gt; 0 or product['5'] &gt; 0 or product['6'] &gt; 0)"-->
+                                <!--                                    class="text-center">-->
+                                <!--                                    <span t-esc="product['6']"/>-->
+                                <!--                                    <t t-set="total_amount" t-value="total_amount+product['6']"/>-->
+                                <!--                                </td>-->
+                                <!--                                <td style="border:1px solid black;text-align:center;"-->
+                                <!--                                    t-if="product.get('onhand_qty', 0) != 0" class="text-center">-->
+                                <!--                                    <span t-esc="total_amount"/>-->
+                                <!--                                    &lt;!&ndash;                                    <span t-esc="product.get('onhand_qty', 0)"/>&ndash;&gt;-->
+                                <!--                                </td>-->
+                                <td style="border:1px solid black;text-align:center;" class="text-center">
+                                    <span t-esc="total_amount"/>
+                                </td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+            <!--            </t>-->
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,116 @@
+<odoo>
+    <data>
+
+
+        <record id="view_leave_tree_inh" model="ir.ui.view">
+            <field name="name">hr.leave.inherit</field>
+            <field name="model">hr.leave</field>
+            <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='holiday_status_id']" position="attributes">
+                    <attribute name="string">Leave Type</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="hr_holidays.hr_leave_action_my" model="ir.actions.act_window">
+            <field name="name">My Leave</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hr.leave</field>
+            <field name="view_mode">tree,form,kanban,activity</field>
+            <field name="context">{}</field>
+            <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_my"/>
+            <field name="domain">[('user_id', '=', uid)]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Keep track of your PTOs.
+                </p>
+                <p>
+                    A great way to keep track on your time off requests, sick days, and approval status.
+                </p>
+            </field>
+        </record>
+
+        <record id="hr_holidays.hr_leave_action_action_approve_department" model="ir.actions.act_window">
+            <field name="name">All Leave</field>
+            <field name="res_model">hr.leave</field>
+            <field name="view_mode">tree,kanban,form,calendar,activity</field>
+            <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_manager"/>
+            <field name="context">{
+                'search_default_approve': 1,
+                'search_default_my_team': 2,
+                'search_default_active_employee': 3,
+                'search_default_active_time_off': 4,
+                'hide_employee_name': 1}
+            </field>
+            <field name="domain">[]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Meet the time off dashboard.
+                </p>
+                <p>
+                    A great way to keep track on employee’s PTOs, sick days, and approval status.
+                </p>
+            </field>
+        </record>
+
+        <record id="hr_holidays.hr_leave_action_action_department" model="ir.actions.act_window">
+            <field name="name">Leave Analysis</field>
+            <field name="res_model">hr.leave</field>
+            <field name="view_mode">graph,pivot</field>
+            <field name="context">{
+                'search_default_department_id': [active_id],
+                'default_department_id': active_id}
+            </field>
+            <field name="domain">[('holiday_type','=','employee')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No data yet!
+                </p>
+            </field>
+        </record>
+
+
+        <record id="hr_holidays.action_hr_available_holidays_report" model="ir.actions.act_window">
+            <field name="name">Time Off Analysis</field>
+            <field name="res_model">hr.leave</field>
+            <field name="view_mode">graph,pivot,calendar,form</field>
+            <field name="context">{'search_default_year': 1, 'search_default_active_employee': 2,
+                'search_default_group_employee': 1, 'search_default_group_type': 1}
+            </field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No data yet!
+                </p>
+            </field>
+        </record>
+
+
+        <record id="hr_holidays.open_view_holiday_status" model="ir.actions.act_window">
+            <field name="name">Time Off Types</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hr.leave.type</field>
+            <field name="view_mode">tree,kanban,form</field>
+        </record>
+
+        <record model="ir.ui.menu" id="hr_holidays.menu_hr_holidays_root">
+            <field name="name">Leaves</field>
+        </record>
+        <record model="ir.ui.menu" id="hr_holidays.menu_hr_holidays_my_leaves">
+            <field name="name">My Leaves</field>
+        </record>
+        <record model="ir.ui.menu" id="hr_holidays.hr_leave_menu_my">
+            <field name="name">My Leaves</field>
+        </record>
+        <record model="ir.ui.menu" id="hr_holidays.menu_open_department_leave_approve">
+            <field name="name">Leaves</field>
+        </record>
+
+        <record model="ir.ui.menu" id="hr_holidays.hr_holidays_status_menu_configuration">
+            <field name="name">Leave Type</field>
+        </record>
+
+
+    </data>
+</odoo>

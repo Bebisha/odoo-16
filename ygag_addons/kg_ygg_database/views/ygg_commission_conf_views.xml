@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="cron_update_sold_redeemed_dates" model="ir.cron">
+            <field name="name">Update Sold/Redeemed Dates</field>
+            <field name="model_id" ref="model_ygg_commission_conf"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_fetch_all_dates()</field>
+            <field name='interval_number'>1</field>
+            <field name='interval_type'>days</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <record id="ygg_commission_conf_tree" model="ir.ui.view">
+            <field name="name">ygg.commission.conf.tree</field>
+            <field name="model">ygg.commission.conf</field>
+            <field name="arch" type="xml">
+                <tree string="Commission">
+                    <field name="vendor_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="state"/>
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        <record id="ygg_commission_config_form" model="ir.ui.view">
+            <field name="name">ygg.commission.conf.form</field>
+            <field name="model">ygg.commission.conf</field>
+            <field name="arch" type="xml">
+                <form string="Commission">
+                    <header>
+                        <button name="action_create_commission_entry" type="object" class="btn-primary"
+                                string="Generate Entry" states="draft"/>
+
+                        <button name="fetch_all_dates" type="object"
+                                string="Update Latest Dates" states="draft"/>
+                        <button name="action_cancel" type="object"
+                                string="Cancel" states="paid,posted"/>
+                        <button name="action_reset" type="object"
+                                string="Reset" states="cancel"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,cancel"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="view_invoice"
+                                    icon="fa-list" string="Entry" attrs="{'invisible': [('invoice_ids', '=', [])]}">
+                            </button>
+
+                            <button class="oe_stat_button" type="object" name="view_group_gift"
+                                    icon="fa-list" string="Group Gift"
+                                    attrs="{'invisible': [('group_gift_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_rewards"
+                                    icon="fa-list" string="Rewards" attrs="{'invisible': [('rewards_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_my_rewards"
+                                    icon="fa-list" string="My Rewards"
+                                    attrs="{'invisible': [('my_rewards_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_legacy_order"
+                                    icon="fa-list" string="Legacy"
+                                    attrs="{'invisible': [('legacy_line_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_ecom_order"
+                                    icon="fa-list" string="ECOM" attrs="{'invisible': [('ecom_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" type="object" name="view_gift_shop"
+                                    icon="fa-list" string="Gift Shop"
+                                    attrs="{'invisible': [('gift_shop_line_ids', '=', [])]}">
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="start_date"/>
+                                <field name="vendor_id"/>
+                                <field name="merchant_type"/>
+                                <field name="base_currency_id"/>
+                                <field name="month"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="invoice_ids" invisible="1"/>
+                                <field name="ecom_ids" invisible="1"/>
+                                <field name="my_rewards_ids" invisible="1"/>
+                                <field name="rewards_ids" invisible="1"/>
+                                <field name="legacy_line_ids" invisible="1"/>
+                                <field name="group_gift_ids" invisible="1"/>
+                                <field name="gift_shop_line_ids" invisible="1"/>
+                                <field name="product_type"/>
+                                <field name="product_ids" domain="[('inventory_category', '=', product_type)]"
+                                       widget="many2many_tags"/>
+                                <field name="group_gift_ids" widget="many2many_tags" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="end_date"/>
+                                <field name="payable_tax_id"/>
+                                <field name="payment_term_id"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="qr_code_str" invisible="1"/>
+                                <field name="company_id" invisible="0"/>
+                            </group>
+                        </group>
+
+                        <button name="compute_commission_line" type="object" class="btn-primary" string="Compute"
+                                states="draft"/>
+                        <separator string="Commission Lines"/>
+                        <field name="commission_line_ids">
+                            <tree editable="bottom">
+                                <field name="brand_id"/>
+                                <field name="database" required="1"/>
+                                <field name="product_qty"/>
+                                <field name="commission_amount" string="Commission"/>
+                                <field name="unit_price" string="Subtotal"/>
+                                <field name="sub_total" invisible="1"/>
+                                <field name="tax_id" invisible="1"/>
+                                <field name="payable_tax_id"/>
+                                <field name="currency_id" invisible="1"/>
+                            </tree>
+                        </field>
+                        <group name="note_group" col="6" class="mt-2 mt-md-0">
+                            <group colspan="4" string="In Base Currency">
+                                <field name="base_total_commission" colspan="2" widget="monetary"
+                                       options="{'currency_field': 'base_currency_id'}"/>
+                                <field name="base_total_redemption" colspan="2" widget="monetary"
+                                       options="{'currency_field': 'base_currency_id'}"/>
+                                <field name="base_total_vat_payable" colspan="2" widget="monetary"
+                                       options="{'currency_field': 'base_currency_id'}"/>
+                                <field name="base_total_payable" colspan="2" widget="monetary"
+                                       options="{'currency_field': 'base_currency_id'}"/>
+                            </group>
+                            <group colspan="2" name="total_commission" string="In Company Currency">
+                                <field name="total_commission" colspan="2"/>
+                                <field name="total_redemption" colspan="2"/>
+                                <field name="total_vat_payable" colspan="2"/>
+                                <field name="total_payable" colspan="2"/>
+
+                            </group>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_commission_conf" model="ir.actions.act_window">
+            <field name="name">Commission</field>
+            <field name="res_model">ygg.commission.conf</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_bulk_white_label_order" model="ir.actions.server">
+            <field name="name">Create Entry</field>
+            <field name="model_id" ref="model_white_label_order"/>
+            <field name="binding_model_id" ref="model_white_label_order"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_create_entry()
+            </field>
+        </record>
+
+        <record id="action_tree_action_post_white_order" model="ir.actions.server">
+            <field name="name">Post Entries</field>
+            <field name="model_id" ref="model_white_label_order"/>
+            <field name="binding_model_id" ref="model_white_label_order"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_post_entries()
+            </field>
+        </record>
+
+        <record id="action_tree_action_update_reference" model="ir.actions.server">
+            <field name="name">Update Payment Reference - ADCBTochpoints</field>
+            <field name="model_id" ref="model_white_label_order"/>
+            <field name="binding_model_id" ref="model_white_label_order"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = model.action_update_reference()
+            </field>
+        </record>
+
+        <record id="cron_update_reference" model="ir.cron">
+            <field name="name">Update Payment Reference - ADCBTochpoints</field>
+            <field name="model_id" ref="model_white_label_order"/>
+            <field name="state">code</field>
+            <field name="code">model.action_cron_update_reference()</field>
+            <field name='interval_number'>1</field>
+            <field name='interval_type'>days</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <record id="view_white_label_order_filter" model="ir.ui.view">
+            <field name="name">white.label.order.filter</field>
+            <field name="model">white.label.order</field>
+            <field name="priority" eval="15"/>
+            <field name="arch" type="xml">
+                <search string="Search Legacy Order">
+                    <field name="name"/>
+                    <field name="ygg_record_id"/>
+                    <field name="state"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Record Created Date" name="create_date" domain="[]"
+                                context="{'group_by': 'create_date'}"/>
+                        <filter string="Date Added" name="date_created" domain="[]" context="{'group_by': 'date_created'}"/>
+                        <filter string="Status" name="state" domain="[]" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ygg_white_label_order_tree" model="ir.ui.view">
+            <field name="name">ygg.table.tree</field>
+            <field name="model">white.label.order</field>
+            <field name="arch" type="xml">
+                <tree string="White-Label Order" decoration-info="order_status == 'draft'"
+                      decoration-warning="order_status == 'partial'"
+                      decoration-success="order_status in ['accounted', 'paid']">
+                    <field name="create_date" string="Fetching Time" optional="hide"/>
+                    <field name="ygg_record_id"/>
+                    <field name="customer_id" invisible="1"/>
+                    <field name="sold_on"/>
+                    <field name="date_created"/>
+                    <field name="customer_name"/>
+                    <field name="customer_email" invisible="1"/>
+                    <field name="customer_phone" invisible="1"/>
+                    <field name="check_order_status" invisible="1"/>
+                    <field name="currency_id" string="Order Currency"/>
+                    <field name="amount_total"/>
+                    <field name="gift_value_aed"/>
+                    <field name="amount_tax"/>
+                    <field name="amount_handling_fee"/>
+                    <field name="state"/>
+                    <field name="order_status"/>
+                    <field name="company_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ygg_white_label_order_form" model="ir.ui.view">
+            <field name="name">white.label.order.form</field>
+            <field name="model">white.label.order</field>
+            <field name="arch" type="xml">
+                <form string="Legacy Orders">
+                    <header>
+                        <button name="action_reset" string="Reset" type="object"
+                                attrs="{'invisible': [('state', 'not in', ['entry_created', 'entry_posted'])]}"/>
+                        <button name="action_create_entry" string="Create Entry" class="oe_highlight" type="object"
+                                attrs="{'invisible': [('move_ids', '!=', [])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="pending,completed"/>
+                    </header>
+                    <sheet>
+                        <div name="button_box" class="oe_button_box">
+                            <button class="oe_stat_button" type="object" name="view_entry"
+                                    icon="fa-list" string="Entry"
+                                    attrs="{'invisible': [('move_ids', '=', [])]}">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('picking_id', '=', False)]}" string="Delivery">
+                            </button>
+                            <button class="oe_stat_button" name="action_view_ret_picking" icon="fa-truck"
+                                    type="object" attrs="{'invisible': [('return_picking_id', '=', False)]}" string="Return">
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Name"/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="move_ids" invisible="1"/>
+                                <field name="ygg_record_id" readonly="1"/>
+                                <field name="sold_on" attrs="{'readonly': [('state', 'in', ['invoice', 'entry_posted'])]}"/>
+                                <field name="customer_id" invisible="1"/>
+                                <field name="company_id" />
+                            </group>
+                            <group>
+                                <field name="date_created" attrs="{'readonly': [('state', 'in', ['invoice', 'entry_posted'])]}"/>
+                                <field name="customer_name" attrs="{'readonly': [('state', 'in', ['invoice', 'entry_posted'])]}"/>
+                                <field name="customer_email" invisible="1"/>
+                                <field name="customer_phone" invisible="1"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="check_order_status" invisible="1"/>
+                                <field name="order_status" invisible="1"/>
+                                <field name="picking_id" invisible="1"/>
+                                <field name="return_picking_id" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="Orderitems">
+                                <field name="order_items" attrs="{'readonly': [('state', 'in', ['invoice', 'entry_posted'])]}">
+                                    <tree editable="bottom">
+                                        <field name="brand_id"/>
+                                        <field name="retailer_id"/>
+                                        <field name="order_id" optional="hide"/>
+                                        <field name="date_added"/>
+                                        <field name="payment_method_id"/>
+                                        <field name="payment_reference" optional="hide"/>
+                                        <field name="settlement_id" optional="hide"/>
+                                        <field name="payment_currency_id" invisible="1"/>
+                                        <field name="object_id" invisible="1"/>
+                                        <field name="sold_on" optional="show"/>
+                                        <field name="redeemed_date" optional="show" widget="date"/>
+                                        <field name="fulfillment_date" optional="show" widget="date"/>
+                                        <field name="cancelled_date" optional="show" widget="date"/>
+                                        <field name="expiry_date" optional="show" widget="date"/>
+                                        <field name="qty" optional="show"/>
+                                        <field name="amount"/>
+                                        <field name="gift_value_aed" optional="hide"/>
+                                        <field name="vat_amount"/>
+                                        <field name="gateway_charge" widget="monetary"/>
+                                        <field name="redeemed_amount" widget="monetary"/>
+                                        <field name="paid_amount" widget="monetary"/>
+                                        <field name="currency_id" string="Invoice Currency" optional="hide"/>
+                                    </tree>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right">
+                                    <field name="amount_total" string="Total Amount" colspan="2"/>
+                                    <field name="amount_tax" string="Total VAT" colspan="2"/>
+                                    <field name="amount_gateway_charge" string="Total Gateway Charge" colspan="2"/>
+                                    <field name="amount_handling_fee" string="Total Handling Fee" colspan="2"/>
+                                    <field name="total_all_amount" string="Total" colspan="2"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ygg_white_label_order" model="ir.actions.act_window">
+            <field name="name">White-Label Order</field>
+            <field name="res_model">white.label.order</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

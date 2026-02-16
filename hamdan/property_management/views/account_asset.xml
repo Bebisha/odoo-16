@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="kg_view_account_property_asset_form">
+        <field name="name">kg.account.asset.revenue.form</field>
+        <field name="model">account.asset</field>
+        <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='model_id']" position="after">
+                <field name="property_asset_id" string="Related Asset in Realestate"/>
+                <field name="is_real_estate"/>
+
+            </xpath>
+            <xpath expr="//h1" position="after">
+                <group>
+                    <group>
+                        <field name="asset_type_id"/>
+                    </group>
+                </group>
+
+            </xpath>
+            <xpath expr="//button[@name='validate']" position="after">
+                <button name="create_real_estate" string="Create Real Estate" type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': ['|','|',('is_real_estate','=',False),('property_asset_id','>',0), ('state','=','draft')]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

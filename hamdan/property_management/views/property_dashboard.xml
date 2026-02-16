@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="property_unit_analysis_report_tree">
+            <field name="name">property.unit.analysis.tree</field>
+            <field name="model">property.unit.analysis</field>
+            <field name="arch" type="xml">
+                    <tree>
+                      <field name="unit_id"/>
+                        <field name="property_id"/>
+                        <field name="contract_id"/>
+                        <field name="state"/>  
+                       <field name="c_end_date"/>  
+                    </tree>
+            </field>
+        </record>
+        
+        
+
+        <record model="ir.ui.view" id="property_unit_analysis_report_pivot">
+            <field name="name">property.unit.analysis.pivot</field>
+            <field name="model">property.unit.analysis</field>
+            <field name="arch" type="xml">
+                <pivot string="Unit Analysis" >
+                         <field name="unit_id"/>
+                        <field name="property_id"/>
+                        <field name="contract_id"/>
+                        <field name="state"/>  
+                       <field name="c_end_date"/>                                               
+                                                
+                                                
+                </pivot>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="property_unit_analysis_report_graph">
+            <field name="name">property.unit.analysis.graph</field>
+            <field name="model">property.unit.analysis</field>
+            <field name="arch" type="xml">
+                <graph string="Unit Analysis" type="pie">
+                      <field name="unit_id"/>
+                        <field name="property_id"/>
+                        <field name="contract_id"/>
+                        <field name="state"/>  
+                       <field name="c_end_date"/>  
+                </graph>
+            </field>
+        </record>
+
+        <!-- Dashboard menu action-->
+        <record id="property_unit_analysis_report_action" model="ir.actions.act_window">
+            <field name="name">Unit Analysis</field>
+            <field name="res_model">property.unit.analysis</field>
+            <field name="view_mode">graph,pivot</field>
+<!--            <field name="search_view_id" ref="property_unit_analysis_report_serach"/>-->
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    No Unit to Show
+                </p>
+            </field>
+        </record>
+        <menuitem id="property_unit_analysis_report_menu" name="Dashboard" parent="property_menu" sequence="0" action="property_unit_analysis_report_action"/>
+    </data>
+</odoo>

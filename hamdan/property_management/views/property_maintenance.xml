@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="property_maintenance_form">
+            <field name="name">property.complaints.form</field>
+            <field name="model">property.maintenance</field>
+            <field name="arch" type="xml">
+                <form string="Property complaints">
+                    <header>
+                       <button type="object" string="Confirm" name="complaint_action_confirm" class="oe_highlight" attrs="{'invisible': ['|', ('is_done', '=', False), ('state', '=', 'work_order')]}"/>
+                        <button type="object" name="reset_to_draft" string="Reset to Draft" class="oe_highlight"
+                                attrs="{'invisible': [('state', '!=', 'cancel')]}"/>
+                        <button type="object" string="Create Maintenance WorkOrder " name="assign_work_order"
+                                class="oe_highlight"
+                                states="mr_request"/>
+                        <button type="object" string="Create MR" name="create_mr_wizard"
+                                class="oe_highlight" attrs="{'invisible': [('state', 'not in', ['work_order'])]}"/>
+                        <button type="object" string="Done" name="done"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('state', 'in', ['draft','done','cancel'])]}"/>
+                        <button id="cancel" name="cancel" string="Cancel"
+                                type="object" class="oe_highlight" attrs="{'invisible': [('state', '=', 'cancel')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done,cancel"/>
+
+                        <button name="request" string="Request For Approve" type="object"
+                                class="btn-primary"
+                                attrs="{'invisible':[('is_req_for_approval', '=', False)]}"
+                                help="Request for Approval"/>
+                        <button name="approve" string="Approve" type="object"
+                                class="btn-primary"
+                               attrs="{'invisible':['|','|',('is_done','=',True),('is_req_for_approval','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Request for Approval"/>
+                        <button name="reject" string="Reject" type="object"
+                                 attrs="{'invisible':['|','|',('is_done','=',True),('is_req_for_approval','=',True), ('approval_state', '=', 'reject')]}"
+                                help="Reject the Approval"/>
+                        <field name="is_done" invisible="1"/>
+                        <field name="is_req_for_approval" invisible="1"/>
+
+                        <field name="approval_state" invisible="1"/>
+
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_work_order" type="object" string="Work Order"
+                                    attrs="{'invisible': [('work_order_count', '=', 0)]}"
+                                    class="oe_stat_button" icon="fa-pencil-square-o" widget="statinfo">
+                                <field name="work_order_count" widget="statinfo" string="Work Order"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object" string="Material Request"
+                                    name="get_material_request_smart_button"
+                                    attrs="{'invisible': [('mr_count', '=', 0)]}" icon="fa-pencil-square-o">
+                                <field string="Material Request" name="mr_count" widget="statinfo"/>
+                            </button>
+
+                        </div>
+
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger"
+                                attrs="{'invisible': [('active', '=', True)]}"/>
+                        <div class="oe_button_box">
+                            <field name="approvals_json" readonly="1" widget="approval"/>
+                        </div>
+                        <div class="oe_title">
+                            <field name="active" invisible="1"/>
+                            <h1>
+                                <field name="name" default_focus="1" placeholder="Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="issue_against" string="Complaint Type" widget="selection_badge"
+                                       options="{'horizontal': True}"/>
+                                <label for="unit_id" attrs="{'invisible': [('issue_against', '=', 'property')]}"/>
+                                <div class="o_row" attrs="{'invisible': [('issue_against', '=', 'property')]}">
+                                    <field name="unit_id"
+                                           attrs="{'required': [('issue_against', '=', 'unit')],'invisible': [('issue_against', '=', 'property')]}"
+                                           options="{'no_create_edit': True,'no_create':True}"/>
+
+                                    <button name="action_show_unit_material_request"
+                                            type="object" icon="fa-wrench" help="Show material issue related to unit"/>
+                                </div>
+                                <label for="property_id"/>
+                                <div class="o_row">
+                                    <field name="property_id" force_save="1"
+                                           options="{'no_create_edit': True,'no_create':True}"
+                                           attrs="{'required': [('issue_against', '=', 'property')],'readonly': [('issue_against', '=', 'unit')]}"/>
+
+                                    <button name="action_show_property_material_request"
+                                            type="object" icon="fa-wrench"
+                                            help="Show material issue related to Property"
+                                            attrs="{'invisible': [('issue_against', '=', 'unit')]}"/>
+                                </div>
+                                <field name="project_id" readonly="1" force_save="1"/>
+                                <field name="request_date"/>
+                                <field name="company_id" invisible="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="user_id"/>
+                            </group>
+                            <group>
+                                <field name="tenant_id" options="{'no_create_edit': True,'no_create':True}"
+                                       attrs="{'invisible': [('issue_against', '=', 'property')]}"/>
+                                <field name="phone"/>
+                                <field name="vendor_id" invisible="1"/>
+                                <field name="complaint_category_id" attrs="{'invisible':[('state', '=', 'draft')]}"/>
+                                <field name="fix_type" attrs="{'invisible':[('state', '=', 'draft')]}"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="material_request_ids" widget="many2many_tags" invisible="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes" placeholder="Internal Notes"/>
+                        </group>
+                        <notebook>
+                            <page string="Complaints">
+                                <field name="workorder_line_ids"
+                                       attrs="{'readonly': [('state', 'in', ['cancel','done'])]}">
+                                    <tree string="Material Lines" editable="bottom">
+                                        <field name="name"/>
+                                        <field name="complaint"/>
+                                        <field name="technician" invisible="1"/>
+                                        <field name="emp_technician_id"
+                                               options="{'no_create_edit': True,'no_create':True}" required="1"/>
+                                        <field name="state" widget="badge" decoration-success="state == 'done'"
+                                               decoration-warning="state == 'draft'"
+                                               decoration-muted="state == 'hold'"
+                                               decoration-danger="state == 'rejected'"
+                                               decoration-info="state == 'assigned'"/>
+                                        <field name="mr_id" string="Material Issue" invisible="1"/>
+                                        <field name="material_requested" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                        <field name="activity_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="property_maintenance_tree">
+            <field name="name">property.complaints.tree</field>
+            <field name="model">property.maintenance</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="tenant_id"/>
+                    <field name="unit_id"/>
+                    <field name="property_id"/>
+                    <field name="state" widget="badge" decoration-success="state == 'done'"
+                           decoration-warning="state == 'work_order'"
+                           decoration-danger="state == 'cancel'"
+                           decoration-info="state == 'assigned'"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--property contract search-->
+        <record id="property_maintenance_search" model="ir.ui.view">
+            <field name="name">property.maintenance.search</field>
+            <field name="model">property.maintenance</field>
+            <field name="arch" type="xml">
+                <search string="Property maintenance">
+                    <field name="name" string="Maintenance" filter_domain="[('name','ilike',self)]"/>
+                    <field string="Tenants" name="tenant_id"/>
+                    <field string="Property" name="property_id"/>
+                    <field string="Responsible" name="user_id"/>
+                    <field string="State" name="state"/>
+                </search>
+            </field>
+        </record>
+
+        <!--Property Contract menu action-->
+        <record id="property_maintenance_action" model="ir.actions.act_window">
+            <field name="name">Complaints</field>
+            <field name="res_model">property.maintenance</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to add new Maintenance Request.
+                </p>
+            </field>
+        </record>
+        <menuitem id="property_maintenance_menu" name="Complaints" parent="maintenance.menu_m_request" sequence="1"
+                  action="property_maintenance_action"/>
+
+    </data>
+</odoo>

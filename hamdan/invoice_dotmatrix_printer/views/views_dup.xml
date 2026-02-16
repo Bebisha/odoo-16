@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="name">account.move.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <button name="preview_invoice" position="after">
+                <button name="print_new_receipt" type="object" string="Receipt"/>
+            </button>
+        </field>
+    </record>
+
+    <record id="view_move_line_form" model="ir.ui.view">
+        <field name="name">account.move.line.form</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page/field[@name='invoice_line_ids']/tree/field[@name='product_id']"
+                   position="before">
+                <field name="seq_ref" invisible="1" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_dotmatrix_text" model="ir.actions.report">
+        <field name="name">Account Dotmatrix</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-text</field>
+        <field name="report_name">invoice_dotmatrix_printer.template_dotmatrix_ai_final</field>
+        <field name="report_file">invoice_dotmatrix_printer.template_dotmatrix_ai_final</field>
+    </record>
+
+    <record model="ir.ui.view" id="account_dotmatrix_receipt_form">
+        <field name="name">account.dotmatrix.receipt.form</field>
+        <field name="model">account.dotmatrix.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Account Dotmatrix Receipt">
+                <script>
+                    $(document).ready(function(){
+                    $(".print").click(function(){
+                    var url = "http://localhost:8000/dotmatrix/print";
+                    var printer_data = $(".receipt_content div div div").text();
+                    console.log('/////////////////////////////////////////////');
+                    if (!printer_data){
+                    alert('No data to print. Please click Update Printer Data');
+                    return;
+                    }
+                    console.log(printer_data,"1123324455");
+
+                    $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: {
+                    printer_data : printer_data
+                    },
+
+                    success: function(data) {
+                    alert('Success');
+                    console.log(data);
+                    },
+                    error: function(data) {
+                    alert('Failed');
+                    },
+                    });
+                    });
+                    });
+                </script>
+                <div class="button print">
+                    <i class="fa fa-print"></i>
+                    Print Receipt
+                </div>
+
+                    <style>
+                        .print {
+                        line-height: 40px;
+                        padding: 3px 13px;
+                        font-size: 15px;
+                        text-align: center;
+                        background: rgb(230, 230, 230);
+                        margin-bottom: 0px;
+                        border-radius: 3px;
+                        border: solid 1px rgb(209, 209, 209);
+                        cursor: pointer;
+                        }
+
+                    </style>
+                    <div style="float:right;font-size: 19px;" class="receipt_content">
+                        <field name="name" nolabel="1" readonly="1" widget="html"/>
+                    </div>
+
+                <footer>
+                    <button special="cancel" string="Cancel" class="btn-default"/>
+                    <button name="print_new_receipt1" string="Print" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!--    <template id="template_dotmatrix_ai" name="Dot Matrix AI">-->
+    <!--        <pre style="font-size: 8px;">-->
+    <!--            <t t-foreach="object.get_line_items()" t-as="obj">-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+    <!--        &#160;-->
+
+    <!--            -&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+    <!--            <t t-esc="object.name.rjust(70)"/>-->
+    <!--            <t t-esc="object.ref.rjust(70) if object.ref else ''"/>-->
+    <!--                                                                    <t t-esc="str(object.invoice_date).rjust(70)"/>-->
+    <!--            &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+
+
+    <!--            <t t-esc="object.partner_id.name.ljust(10) if object.partner_id.name else ''"/> <t t-esc="object.partner_shipping_id.name.rjust(40) if object.partner_shipping_id else ''"/>-->
+
+
+    <!--            <t t-esc="object.currency_id.name.rjust(10)"/><t t-esc="object.ref.rjust(25) if object.ref else '                     '"/>                          <t t-esc="object.delivery_date"/>-->
+    <!--            <t t-esc="object.invoice_payment_term_id.name.rjust(10) if object.invoice_payment_term_id else '     '"/><t t-esc="object.invoice_origin.rjust(25) if object.invoice_origin else '                     '"/><t t-esc="object.driver.name.rjust(30) if object.driver else ''"/>-->
+    <!--            <t t-esc="object.source_id.name.rjust(10) if object.source_id else ''.rjust(10)"/><t t-esc="object.invoice_user_id.partner_id.name.rjust(25)"/><t t-esc="object.carrier_id.name.rjust(40) if object.carrier_id else ''"/>-->
+
+
+    <!--<t t-set="i" t-value="1"/>-->
+    <!--<t t-foreach="obj['lines']" t-as="line"> <t t-esc='"{:4,.0f}".format(line.seq_ref).rjust(5)'/><t t-set="i" t-value="i+1"/>|<t t-esc="line.product_id.display_name[:15]"/> | <t t-esc="line.product_id.name[:15]"/>|<t t-esc="line.product_uom_id.name[:4].ljust(4) if line.product_uom_id else ''"/>|<t t-esc='"{:4,.0f}".format(line.quantity).rjust(6)'/>|<t t-esc="'{:,.2f}'.format(line.product_packaging_qty).rjust(8)"/>|<t t-esc="'{:,.2f}'.format(line.pkg_unit_price).rjust(8)"/>|<t t-esc="'{:,.2f}'.format(line.discount).rjust(3)"/>|<t t-esc="'{:,.2f}'.format(line.price_subtotal).rjust(11)"/>|<t t-esc="', '.join(map(lambda x: (x.description or x.name), line.tax_ids)).rjust(5)" id="line_tax_ids"/>|<t t-esc="'{:,.2f}'.format(line.l10n_ae_vat_amount).rjust(10)"/>|<t t-esc="'{:,.2f}'.format(line.price_subtotal + line.l10n_ae_vat_amount).ljust(5)"/>-->
+    <!--&lt;!&ndash;<t t-foreach="obj['lines']" t-as="line"> <t t-esc='"{:4,.0f}".format(i).rjust(5)'/><t t-set="i" t-value="i+1"/>|<t t-esc="line.product_id.display_name[:15]"/> | <t t-esc="line.product_id.name[:15]"/>|<t t-esc="line.product_uom_id.name[:4] if line.product_uom_id else ''"/>|<t t-esc='"{:4,.0f}".format(line.quantity).ljust(1)'/>|<t t-esc="'{:,.2f}'.format(line.product_packaging_qty).rjust(5)"/>|<t t-esc="'{:,.2f}'.format(line.pkg_unit_price).rjust(6)"/>|<t t-esc="'{:,.2f}'.format(line.discount).rjust(5)"/>|<t t-esc="'{:,.2f}'.format(line.price_subtotal).rjust(8)"/>|<t t-esc="', '.join(map(lambda x: (x.description or x.name), line.tax_ids)).rjust(5)" id="line_tax_ids"/>|<t t-esc="'{:,.2f}'.format(line.l10n_ae_vat_amount).rjust(5)"/>|<t t-esc="'{:,.2f}'.format(line.price_subtotal + line.l10n_ae_vat_amount).ljust(5)"/>&ndash;&gt;-->
+    <!--</t>-->
+    <!--            &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
+
+
+    <!--            </t>-->
+    <!--        </pre>-->
+    <!--    </template>-->
+
+
+
+
+
+
+
+<!--    <template id="template_dotmatrix_ai" name="Dot Matrix AI">-->
+<!--        &lt;!&ndash;        <t t-foreach="object.get_line_items()" t-as="obj">&ndash;&gt;-->
+<!--        <div class="row col-12" style="text-align: right;float:right;font-size:8px;">-->
+<!--            &lt;!&ndash;            <div class="col-4">&ndash;&gt;-->
+<!--            &lt;!&ndash;            </div>&ndash;&gt;-->
+<!--            <div class="col-12">-->
+<!--                <thead>-->
+<!--                    <tr>-->
+<!--                        <td style="text-align: right;float:right;" align="right">-->
+<!--                            <t t-esc="object.name" align="right"-->
+<!--                               style="text-align: right;font-size:8px;"/>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td style="text-align: right;float:right;" align="right">-->
+<!--                            <t t-esc="object.ref" align="right"-->
+<!--                               style="text-align: right;font-size:8px;"/>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                    <tr>-->
+<!--                        <td style="text-align: right;float:right;" align="right">-->
+<!--                            <t t-esc="object.invoice_date if object.invoice_date else ''" align="right"-->
+<!--                               style="text-align: right;font-size:8px;"/>-->
+<!--                        </td>-->
+<!--                    </tr>-->
+<!--                </thead>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="row col-12" style="font-size:8px;float:left;">-->
+<!--            <div class="col-6" style="text-align: left;float:left;font-size:8px;">-->
+<!--                <tr>-->
+<!--                    <td style="border:2px solid black;">-->
+<!--                        <t t-esc="object.partner_id.name"/>-->
+<!--                        &lt;!&ndash;                            <br/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <br/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <br/>&ndash;&gt;-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--            </div>-->
+<!--            <div class="col-6" style="text-align: right;float:right;font-size:8px;">-->
+<!--                <tr>-->
+<!--                    <td style="border:2px solid black;">-->
+<!--                        <t t-esc="object.partner_shipping_id.name"/>-->
+<!--                        &lt;!&ndash;                            <br/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <br/>&ndash;&gt;-->
+<!--                        &lt;!&ndash;                            <br/>&ndash;&gt;-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="row col-12" style="font-size: 8px;">-->
+<!--            <div class="col-12">-->
+<!--                <tr>-->
+<!--                    <td>-->
+<!--                        <t t-esc="object.currency_id.name"/>-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                    <td>-->
+<!--                        <t t-esc="object.invoice_payment_term_id.name"/>-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                    <td>-->
+<!--                        <t t-esc="object.invoice_user_id.partner_id.name"/>-->
+<!--                    </td>-->
+<!--                </tr>-->
+<!--            </div>-->
+<!--        </div>-->
+        <!--        </t>-->
+
+    <template id="template_dotmatrix_ai" name="Dot Matrix AI">
+        <div>
+            <t t-foreach="object.get_line_items()" t-as="obj">
+                <div class="row col-12" style="font-size: 8px;">
+                    <div class="col-4">
+                    </div>
+                    <div class="col-4" style="text-align: center;float:center;">
+                    </div>
+                    <div class="col-4">
+                        <tr>
+                            <td style="border-bottom:white;border-top:2px solid black;">
+                                <t t-esc="object.name"/>
+                            </td>
+                        </tr>
+                        <br/>
+                        <tr>
+                            <td style="border-bottom:white;">
+                                <t t-esc="object.ref"/>
+                            </td>
+                        </tr>
+                        <br/>
+                        <tr>
+                            <td>
+                                <t t-esc="object.invoice_date"/>
+                            </td>
+                        </tr>
+                        <!--                </table>-->
+                    </div>
+                </div>
+                <div class="row col-12" style="font-size: 8px;">
+                    <div class="col-6">
+                        <tr>
+                            <td style="border:2px solid black;">
+                                <t t-esc="object.partner_id.name.rjust(30)"/>
+                                <br/>
+                                <br/>
+                                <br/>
+                            </td>
+                        </tr>
+                    </div>
+                    <div class="col-6">
+                        <tr>
+                            <td style="border:2px solid black;">
+                                <t t-esc="object.partner_shipping_id.name"/>
+                                <br/>
+                                <br/>
+                                <br/>
+                            </td>
+                        </tr>
+                    </div>
+                </div>
+                <div class="row col-12" style="font-size: 8px;">
+                    <div class="col-12">
+                        <table width="100" class="table table-sm">
+                            <tr>
+                                <td>
+                                    <t t-esc="object.currency_id.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="object.ref"/>
+                                </td>
+                                <td>
+                                    <t t-esc="object.delivery_date"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <t t-esc="object.invoice_payment_term_id.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="object.invoice_origin"/>
+                                </td>
+                                <td>
+                                    <t t-esc="object.driver"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <t t-esc="object.source_id.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="object.invoice_user_id.partner_id.name"/>
+                                </td>
+                                <td>
+                                    <t t-esc="object.carrier_id.name"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="row col-12">
+                    <div class="col-12" style="font-size:8px;">
+                        <t t-if="object.invoice_line_ids">
+                            <table width="100" class="table table-sm">
+                                <!--                        <thead>-->
+                                <!--                            <tr>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    S/N-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    Item No-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    Item Description-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    UM-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    Quantity-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    Unit Price-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    Disc-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    Invoice Value-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    VAT%-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    VAT Amount-->
+                                <!--                                </th>-->
+                                <!--                                <th class="text-center" style="border: 1px solid black;background-color:#C8C8C8;">-->
+                                <!--                                    Tax Invoice Value-->
+                                <!--                                </th>-->
+                                <!--                            </tr>-->
+                                <!--                        </thead>-->
+                                <t t-foreach="obj['lines']" t-as="line">
+                                    <tr>
+                                        <td>
+                                            <!--                                        <t t-esc='"{:4,.0f}".format(line.seq_ref).rjust(5)'/> <t t-set="i" t-value="i+1"/>-->
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.product_id.display_name[:15]"/>
+                                            <!--        </t>-->
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.product_id.name[:15]"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="line.product_uom_id.name[:4] if line.product_uom_id else ''"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc='"{:4,.0f}".format(line.quantity)'/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="'{:,.2f}'.format(line.product_packaging_qty)"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="'{:,.2f}'.format(line.pkg_unit_price)"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="'{:,.2f}'.format(line.discount)"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="'{:,.2f}'.format(line.price_subtotal)"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="', '.join(map(lambda x: (x.description or x.name), line.tax_ids))"
+                                               id="line_tax_ids"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="'{:,.2f}'.format(line.l10n_ae_vat_amount)"/>
+                                        </td>
+                                        <td>
+                                            <t t-esc="'{:,.2f}'.format(line.price_subtotal + line.l10n_ae_vat_amount)"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </template>
+</odoo>

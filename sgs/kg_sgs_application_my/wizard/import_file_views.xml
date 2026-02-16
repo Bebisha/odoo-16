@@ -1,0 +1,42 @@
+<odoo>
+    <record id="import_wizard_form" model="ir.ui.view">
+        <field name="name">import.wizard.form</field>
+        <field name="model">import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Data template">
+                <sheet>
+                    <group>
+
+                        <field name="data_file"/>
+                    </group>
+                    <group>
+
+                        <field name="service_type"/>
+                        <field name="partner_id"/>
+                        <field name="section_id"/>
+                        <field name="regulation_id"/>
+                        <field name="product_category_id"/>
+                        <field name="sub_category_id"/>
+                    </group>
+                    <footer>
+                        <button name="update_file" string="Update" type="object"
+                                class="oe_highlight"/>
+                        <button string="Close" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="import_wizard_wizard" model="ir.actions.act_window">
+        <field name="name">Data Import</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="import_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="import_license_date_wizard_template" name="Import Application" parent="kg_sgs_application.product_sub_menu"
+              action="import_wizard_wizard" sequence="40"/>
+
+</odoo>

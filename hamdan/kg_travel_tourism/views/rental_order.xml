@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="rental_order_view_form" model="ir.ui.view">
+        <field name="name">rental.order.view.form</field>
+        <field name="model">rental.order</field>
+        <field name="arch" type="xml">
+            <form string="Flight Tickets">
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
+                            groups="base.group_user" attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>
+                    <button name="pickup_vehicle" type="object" string="PickUp" class="btn-primary"
+                            attrs="{'invisible': [('state', 'not in', ['done'])]}"
+                            groups="base.group_user"/>
+                    <button name="return_vehicle" type="object" string="Return Vehicle" class="btn-primary"
+                            attrs="{'invisible': [('state', 'not in', ['in_progress','cancel'])]}"
+                            groups="base.group_user"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            attrs="{'invisible': [('state', 'in', ['cancel'])]}"
+                            groups="base.group_user"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="Draft,Done,cancel"/>
+                </header>
+                <sheet>
+                    <h1 class="d-flex">
+                        <field name="name" placeholder='Name'
+                               class="flex-grow-1"/>
+                    </h1>
+                    <group>
+                        <group string="Passenger Details">
+                            <field name="partner_id"/>
+                            <field name="civil_id"/>
+                            <field name="passport_number"/>
+                        </group>
+                        <group string="Vehicle details">
+                            <field name="vehicle_type"/>
+                            <field name="vehicle_id"
+                                   attrs="{'required':[('vehicle_type' ,'=','own')], 'invisible': [('vehicle_type', '!=', 'own')]}"/>
+                            <field name="ext_vehicle_id"
+                                   attrs="{'invisible': [('vehicle_type', '!=', 'external')]}"/>
+                            <field name="odoo_meter_reading_starting"
+                                   string="Odoo Meter Reading(KM)"/>
+                        </group>
+                        <group string="Rental details">
+                            <field name="rent_type" string="Rent Type"/>
+                            <label for="rent_start_date" string="Date"/>
+                            <div>
+                                <field name="rent_start_date" class="oe_inline"/>
+                                <span>to</span>
+                                <field name="rent_end_date" class="oe_inline ms-3"/>
+
+                            </div>
+                            <label for="price" string="Price Per Day"
+                                   attrs="{'invisible': [('rent_type', 'not in', ['day'])]}"/>
+                            <label for="price" string="Price Per Month"
+                                   attrs="{'invisible': [('rent_type', 'not in', ['month'])]}"/>
+                            <label for="price" string="Price Per Year"
+                                   attrs="{'invisible': [('rent_type', 'not in', ['year'])]}"/>
+                            <div>
+                                <field name="price" widget="monetary"/>
+                            </div>
+                            <field name="additional_cost"/>
+                            <field name="total_price" widget="monetary" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Other Information">
+                            <field name="company_id" readonly="1"/>
+                            <field name="enquiry_id" readonly="1"/>
+                            <field name="product_id" attrs="{'readonly': [('state', 'in', ['done','cancel'])]}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_order_view_tree" model="ir.ui.view">
+        <field name="name">rental.order.view.tree</field>
+        <field name="model">rental.order</field>
+        <field name="arch" type="xml">
+            <tree string="Flight Tickets" sample="1">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="company_id"/>
+                <field name="rent_type"/>
+                <field name="vehicle_type"/>
+                <field name="vehicle_id"/>
+                <field name="rent_start_date"/>
+                <field name="rent_end_date"/>
+                <field name="total_price"/>
+                <field name="enquiry_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="rental_order_action" model="ir.actions.act_window">
+        <field name="name">Rental Order</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">rental.order</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="menu_travel_location"
+              name="Rental Order"
+              parent="menu_travel_tickets"
+              action="rental_order_action"
+              sequence="5"/>
+</odoo>

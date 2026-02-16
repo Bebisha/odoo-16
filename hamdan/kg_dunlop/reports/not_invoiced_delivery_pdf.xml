@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_not_invoiced_delivery">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <div class="page" style="width: 100%;height: 100%;">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-2">
+                                <img t-att-src="image_data_uri(request.env.user.company_id.logo)"
+                                     style="width:75px;height:60px"/>
+                            </div>
+                            <div class="col-8 text-center">
+                                <strong style="font-size:20px; font-family:jacob;">
+                                    <b>
+                                        NotInvoiced DeliveryNote
+                                    </b>
+                                </strong>
+                            </div>
+                            <div class="col-2"/>
+                            <div class=" col-12">
+                                <strong>
+                                    Organization :
+                                </strong>
+                                <span t-esc="request.env.user.company_id.name"></span>
+                            </div>
+                            <div class=" col-12">
+                                <strong>
+                                    Date :
+                                </strong>
+                                <span t-esc="to_date" />
+                                <span>:</span>
+                                <span t-esc="from_date"/>
+
+                            </div>
+                            <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr style="background-color:#00ffff; border:1px solid black">
+
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Branch</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Doc No</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black;">
+                                            <span>Date</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Description</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Customer</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Product</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Qty</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Amt</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Total</span>
+                                        </th>
+                                        <th class="text-left" style="border-right:1px solid black">
+                                            <span>Sales Rep</span>
+                                        </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="sale_list" t-as="det">
+                                        <tr style="border:1px solid black">
+                                            <td style="border-right:1px solid black; vertical-align: middle;">
+                                                <span t-esc="det['branch']"/>
+                                            </td>
+                                            <td style="border-right:1px solid black; vertical-align: middle;">
+                                                <span t-esc="det['doc_no']"/>
+                                            </td>
+                                            <td style="border-right:1px solid black; vertical-align: middle;">
+                                                <span t-esc="det['date']" t-options='{"widget": "date"}'/>
+                                            </td>
+                                            <td style="border-right:1px solid black">
+                                                <t t-foreach="det['products']" t-as="prdct">
+                                                    <span t-esc="prdct['desc']"/>
+                                                    <br/>
+                                                    <br/>
+                                                </t>
+                                            </td>
+                                            <td style="border-right:1px solid black">
+                                                <span t-esc="det['customer']"/>
+                                            </td>
+                                            <td style="border-right:1px solid black">
+                                                <t t-foreach="det['products']" t-as="prdct">
+                                                    <span t-esc="prdct['product']"/>
+                                                    <br/>
+                                                    <br/>
+                                                </t>
+                                            </td>
+                                            <td style="border-right:1px solid black">
+                                                <t t-foreach="det['products']" t-as="prdct">
+                                                    <span t-esc="prdct['qty']"/>
+                                                    <br/>
+                                                    <br/>
+                                                    <br/>
+
+                                                </t>
+                                            </td>
+                                            <td style="border-right:1px solid black">
+                                                <t t-foreach="det['products']" t-as="prdct">
+                                                    <span t-esc="prdct['amt']"/>
+                                                    <br/>
+                                                    <br/>
+
+                                                    <br/>
+                                                </t>
+                                            </td>
+
+                                            <td style="border-right:1px solid black;vertical-align: middle;">
+                                                <span t-esc="det['total']"/>
+                                            </td>
+                                            <td style="vertical-align: middle;">
+                                                <span t-esc="det['sales_rep']"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_not_invoiced_delivery_note" model="report.paperformat">
+        <field name="name">Not Invoiced Delivery Note</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">4</field>
+        <field name="margin_right">4</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">45</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="action_not_invoiced_delivery_note_pdf_report" model="ir.actions.report">
+        <field name="name">Not Invoiced Delivery Report</field>
+        <field name="model">delivery.note.details</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kg_dunlop.report_not_invoiced_delivery</field>
+        <field name="report_file">kg_dunlop.report_not_invoiced_delivery</field>
+        <field name="binding_model_id" ref="model_delivery_note_details"/>
+        <field name="paperformat_id" ref="paperformat_not_invoiced_delivery_note"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

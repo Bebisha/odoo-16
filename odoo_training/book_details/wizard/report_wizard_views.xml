@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <data>
+        <record id="action_report_menu_wizard_form" model="ir.ui.view">
+            <field name="name">report.wizard.form</field>
+            <field name="model">report.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+
+                            <field name="from_date" />
+                            <field name="to_date" />
+                            <field name="book_ids"  widget="many2many_tags" attrs="{'invisible': [('product', '=', False)]}"/>
+                            <field name="customer" attrs="{'invisible': [('product', '=', True)]}" />
+                            <field name="product" attrs="{'invisible': [('customer', '=', True)]}"/>
+                            <field name="partner_id" attrs="{'invisible': [('customer', '=', False)]}"/>
+
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="print_report" string="Print PDF" type="object" class="btn-primary"/>
+                        <button name="print_xlsx_report" string="Print XLSX" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special ="cancel"/>
+
+                    </footer>
+                </form>
+            </field>
+
+        </record>
+        <record id="action_report_menu" model="ir.actions.act_window">
+            <field name="name">Report</field>
+            <field name="res_model">report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+    <menuitem id="book_details_menu_report"
+              name="Report"
+              parent="book_details_menu_reports"
+              action="action_report_menu"
+              sequence="4"
+    />
+</odoo>

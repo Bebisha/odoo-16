@@ -1,0 +1,345 @@
+<odoo>
+    <data>
+          <record id="mail_earning_deduction_record_activity" model="mail.activity.type">
+            <field name="name">Earnings and Deduction Request</field>
+            <field name="res_model">hr.deduction</field>
+        </record>
+        <record id="hr_earnings_or_deduction_custom" model="ir.ui.view">
+            <field name="name">hr.salary.rule.bool</field>
+            <field name="model">hr.salary.rule</field>
+            <field name="inherit_id" ref="hr_payroll.hr_salary_rule_form"/>
+            <field name="arch" type="xml">
+                <field name="appears_on_payslip" position="after">
+                    <field name="is_earn_deduct"/>
+                    <field name="gratuity_next_month"/>
+                    <!--                <field name="is_arrear"/>-->
+                </field>
+            </field>
+        </record>
+
+
+        <record id="hr_payroll_earnings_deduction_balance" model="ir.ui.view">
+            <field name="name">hr.payroll.input</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="/form/sheet/notebook/page/field[@name='input_line_ids']/tree/field[@name='contract_id']"
+                       position="after">
+                    <field name="balance"/>
+                    <field name="salary_rule_id" invisible="1"/>
+                    <field name="e_and_d_line_id" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!--Deduction Tree view-->
+        <record id="hr_deduction_tree_view" model="ir.ui.view">
+            <field name="name">hr.deduction.tree</field>
+            <field name="model">hr.deduction</field>
+            <field name="arch" type="xml">
+                <tree string="Deduction Requests">
+                    <field name="name"/>
+                    <field name="employee_id"/>
+                    <field name="deduction_amount"/>
+                    <field name="date" string="Date"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--Deduction Form view-->
+        <record id="hr_deduction_form_view" model="ir.ui.view">
+            <field name="name">hr.deduction.form</field>
+            <field name="model">hr.deduction</field>
+            <field name="arch" type="xml">
+                <form string="Deduction Request">
+                    <header>
+                        <button name="action_validate" type="object" string="Validate" states="draft,refuse"
+                                class="oe_highlight"/>
+                        <button name="action_approve" type="object" string="Approve" states="validate"
+                                class="oe_highlight"/>
+                        <button name="action_refuse" type="object" string="Refuse" states="validate,approve"
+                                class="oe_highlight"/>
+                        <button name="action_cancel" type="object" string="Cancel" states="approve,refuse"/>
+                        <button name="action_draft" type="object" string="Mark as Draft" states="cancel"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,validate,approve,refuse,cancel"/>
+                    </header>
+
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group col="4">
+                            <field name="employee_id" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="contract_id" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="date"/>
+                            <field name="department_id"/>
+                            <field name="job_position"/>
+
+                            <field name="super_approval_previllege"  widget="boolean_toggle" groups="in_self_service.admin_access_group" />
+                            <field name="type" widget="radio" attrs="{'readonly':[('state','!=','draft')]}"
+                                   required="1"/>
+                            <field name="deduction_rule_id"
+                                   attrs="{'readonly':[('state','=','approve')],'invisible':[('type','=','earnings')],'required':[('type','=','deductions')]}"
+                                   options="{'no_create': True}"/>
+                            <field name="allowance_rule_id"
+                                   attrs="{'readonly':[('state','=','approve')],'invisible':[('type','=','deductions')],'required':[('type','=','earnings')]}"
+                                   options="{'no_create': True}"/>
+                            <field name="deduction_amount" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="installment" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <field name="payment_date" attrs="{'readonly':[('state','=','approve')]}"/>
+                            <!--                        <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>-->
+                            <field name="currency_id" options="{'no_create': True}" groups="base.group_multi_company"
+                                   invisible="1"/>
+<!--                            <field name="normal_ot_hours"/>-->
+<!--                            <field name="normal_ot_amount" readonly="1"/>-->
+<!--                            <field name="public_ot_hours"/>-->
+<!--                            <field name="public_ot_amount" readonly="1"/>-->
+<!--                            <field name="friday_ot_hours"/>-->
+
+<!--                            <field name="friday_ot_amount" readonly="1"/>-->
+<!--                            <field name="leave_encashment" readonly="0"/>-->
+<!--                            <field name="leave_balance" readonly="0" />-->
+<!--                            <field name="leave_balance_to_use"/>-->
+
+                        </group>
+                        <notebook>
+                            <page string="Installments">
+                                <field name="deduction_lines">
+                                    <tree string="Installments" editable="bottom" delete="false">
+                                        <field name="date"/>
+                                        <field name="amount"/>
+                                        <field name="state" invisible="1"/>
+                                        <button name="action_skip" type="object" string="Skip" states="active"
+                                                class="oe_highlight"/>
+                                        <field name="paid"/>
+                                    </tree>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right" colspan="2">
+                                    <field name="total_amount" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}" force_save="1"/>
+                                    <field name="total_paid_amount" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}" force_save="1"/>
+                                    <field name="balance_amount" class="oe_subtotal_footer_separator" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}" force_save="1"/>
+                                </group>
+                                <button type="object" name="compute_installment" string="Compute Installment"
+                                        colspan="2" attrs="{'invisible':[('state','=','approve')]}"
+                                        class="oe_stat_button"
+                                        icon="fa-clock-o"/>
+                                <div class="oe_clear"/>
+                            </page>
+                        </notebook>
+                        <field name="multi_level_validation" invisible="1"/>
+                        <notebook attrs="{'invisible': [('multi_level_validation', '=', False)]}">
+                            <page string="Validation Status">
+                                <field name="deduction_approvals" mode="tree">
+                                    <tree string="Users" editable="false" create="false" delete="false">
+                                        <field name="sequence" invisible="1"/>
+                                        <field name="approval_by"/>
+                                        <!--                                <field name="level_of_approval"/>-->
+                                        <field name="validating_users"/>
+                                        <field name="validation_status" force_save="1"/>
+                                        <field name="leave_comments"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <field name="validating_users"/>
+                                            <field name="leave_comments"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="hr_deduction_tree_view_kanban_view" model="ir.ui.view">
+            <field name="name">hr.deduction.kanban</field>
+            <field name="model">hr.deduction</field>
+            <field name="arch" type="xml">
+                <kanban string=" Earnings And Deductions">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_content oe_kanban_global_click">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <strong>
+                                            <span>
+                                                <field name="name"/>
+                                            </span>
+                                        </strong>
+                                    </div>
+                                    <div class="col-12">
+
+                                        <strong>Employee Name:</strong>
+                                        <span></span>
+
+                                        <field name="employee_id"/>
+                                    </div>
+                                    <br></br>
+                                    <div class="col-12">
+                                        <span></span>
+                                        <strong>Date:</strong>
+
+                                        <span>
+                                            <field name="payment_date"/>
+                                        </span>
+                                    </div>
+                                    <div class="col-12">
+                                        <span>
+                                            <field name="type"/>
+                                        </span>
+                                        <span>  : </span>
+
+                                            <field name="deduction_rule_id" attrs="{'invisible':[('type','=','earnings')]}"/>
+
+
+                                            <field name="allowance_rule_id" attrs="{'invisible':[('type','!=','earnings')]}"/>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <record id="action_deduction_management" model="ir.actions.act_window">
+            <field name="name">Earnings And Deductions</field>
+            <field name="res_model">hr.deduction</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <!--        <field name="context">{'search_default_myloan': 1}</field>-->
+            <!--        <field name="search_view_id" ref="view_loan_request_search_form"/>-->
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to create a new deduction request.
+                </p>
+                <p>
+                    Use this menu to create deduction requests.
+                </p>
+            </field>
+        </record>
+
+        <record id="ir_seq_hr_loan" model="ir.sequence">
+            <field name="name">Earnings And Deductions</field>
+            <field name="code">hr.deduction.seq</field>
+            <field name="prefix">DR/</field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+            <!--			<field name="number_next_actual">1</field>-->
+            <field name="implementation">standard</field>
+        </record>
+
+        <menuitem id="main_menu_deduction" name="Earnings &amp; Deductions" parent="hr.menu_hr_root" sequence="5"/>
+
+
+        <menuitem name="Earnings &amp; Deductions"
+                  parent="main_menu_deduction"
+                  id="menu_hr_deduction"
+                  action="action_deduction_management"/>
+
+
+        <record model="ir.ui.view" id="search_earnings_deduction_search_view">
+            <field name="name">hr.deduction.search</field>
+            <field name="model">hr.deduction</field>
+            <field name="arch" type="xml">
+                <search string="Search Alias">
+                    <field name="employee_id"/>
+
+                    <separator/>
+                    <field name="employee_id" string="Employee Number"
+                           filter_domain="[('employee_id.emp_id','ilike',self)]"/>
+
+                </search>
+            </field>
+        </record>
+
+        <!--E&D Elements Tree view-->
+        <record id="earn_ded_elements_tree_view" model="ir.ui.view">
+            <field name="name">earn.ded.elements.tree</field>
+            <field name="model">earn.ded.elements</field>
+            <field name="arch" type="xml">
+                <tree string="E&amp;D Elements" decoration-muted="active == False">
+                    <field name="name"/>
+                    <field name="short_code"/>
+                    <field name="element_type"/>
+                    <field name="salary_struct_id"/>
+                    <field name="active" widget="boolean_toggle" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!--E&D Elements Form view-->
+        <record id="earn_ded_elements_form_view" model="ir.ui.view">
+            <field name="name">earn.ded.elements.form</field>
+            <field name="model">earn.ded.elements</field>
+            <field name="arch" type="xml">
+                <form string="E&amp;D Elements">
+                    <header>
+                        <button name="apply_rule" type="object" string="Apply"
+                                attrs="{'invisible':[('active','=',True)]}" class="oe_highlight"/>
+                        <button name="disable_rule" type="object" string="Disable"
+                                attrs="{'invisible':[('active','=',False)]}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="0" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="active" widget="boolean_toggle" readonly="1" invisible="1"/>
+                            <field name="short_code" required="1" attrs="{'readonly':[('active','=',True)]}"/>
+                            <field name="element_type" required="1" attrs="{'readonly':[('active','=',True)]}"/>
+                            <field name="salary_struct_id" required="1" attrs="{'readonly':[('active','=',True)]}"
+                                   options="{'no_create': True}"/>
+                            <field name="rule_id" invisible="1" attrs="{'readonly':[('active','=',True)]}"/>
+                            <!--                        <field name="x_css" force_save="1" nolabel="1"/>-->
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!--E&D Elements Action-->
+        <record id="action_earn_ded_elements" model="ir.actions.act_window">
+            <field name="name">E&amp;D Elements</field>
+            <field name="res_model">earn.ded.elements</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">['|',('active','=',True),('active','=',False)]</field>
+            <!--        <field name="context">{'search_default_myloan': 1}</field>-->
+            <!--        <field name="search_view_id" ref="view_loan_request_search_form"/>-->
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click to create a new E&amp;D Record.
+                </p>
+                <!--             <p>-->
+                <!--                Use this menu to create deduction requests.-->
+                <!--            </p>-->
+            </field>
+        </record>
+
+        <menuitem name="Elements"
+                  parent="main_menu_deduction"
+                  id="menu_earn_ded_elements"
+                  action="action_earn_ded_elements"
+                  sequence="15"/>
+
+
+    </data>
+</odoo>
